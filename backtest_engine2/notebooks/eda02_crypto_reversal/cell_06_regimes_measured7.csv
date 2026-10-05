@@ -1,0 +1,6 @@
+reg,days,days_in_position,mean_ret_active_bp,hit_active,IR_ann,share_of_total_pnl,share_of_drawdown_loss,share_days_underwater
+BEAR-calm,293,34,-104.6,0.44,-1.34,-0.29,0.19,1.0
+BEAR-wild,352,72,203.7,0.62,2.44,1.02,0.22,0.94
+BULL-calm,348,51,-53.5,0.61,-0.84,-0.26,0.27,0.96
+BULL-wild,340,84,106.3,0.67,1.61,0.58,0.28,0.87
+n/a,204,5,-117.3,0.6,-0.57,-0.05,0.04,0.07

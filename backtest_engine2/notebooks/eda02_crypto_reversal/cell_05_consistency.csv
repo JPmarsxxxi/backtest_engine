@@ -1,0 +1,3 @@
+universe,days,days_in_position,IR_daily,IR_ann,IR_daily_active_days,mean_return_active_day_bp,hit_rate_active_days,months,positive_months,best_month_pct,worst_month_pct,IR_2019,IR_2020,IR_2021,IR_2022,IR_2023
+all10,1537,276,0.0291,0.56,0.0894,57.3,0.598,51,0.549,47.7,-36.3,-1.49,1.47,1.74,-0.45,-1.49
+measured7,1537,246,0.0362,0.69,0.1116,68.0,0.61,51,0.608,34.1,-20.7,-1.57,1.29,1.55,0.54,0.0

@@ -1,4 +1,5 @@
-"""EDA#2 costs (Cell 3). Spread = max(FTMO x098 measured half-spread, MEASURED Binance half-spread by hour) per coin per bar;
+"""EDA#2 costs (Cell 3). Spread = FTMO's own bid/ask AT THE TRADE MINUTE (ftmo_trade_minute_half_frames, user 2026-10-04;
+replaces the 2026-09-30 Binance-quote frame, kept below as measured_half_frames for the record);
 commission 3.25 bp/side; FTMO swap charged ONCE per night at the rollover with Friday triple (user decisions 2026-09-30)."""
 import numpy as np
 import pandas as pd
@@ -42,6 +43,46 @@ class FTMOSwapNightly(CostModel):
             return 0.0
         rate = np.where(pos > 0, self.long_rate, self.short_rate)
         return float((-rate * pos.abs() * NIGHT * m).sum())
+
+
+def ftmo_trade_minute_half_frames(index, tick_minutes, bar_spread, snapshot_half, ks=(0, 1, 2, 4)):
+    """FTMO half-spread (bp) charged at each bar-close stamp t (user 2026-10-04: Cell 3 decisions 1a, 2a).
+      tick coins   (tick_minutes[c]: t -> half_bp, the FTMO quote in force at t, 2022-02..TRAIN end)
+                   LOW  = the MEASURED half-spread at t when t was sampled (observable at t: no look-ahead);
+                          otherwise the coin's median at hour t.hour (k in ks) over the whole tick sample  [ASSUMPTION]
+                   HIGH = max(measured at t, p90 at hour t.hour); unsampled t -> p90 at hour t.hour        [ASSUMPTION]
+                   hours outside ks (never traded by the strategies) -> the largest k median / p90
+      bar coins    (bar_spread[c]: t -> FTMO H1 bar spread bp, bar = the hour that starts at t's hour; the bar spread is
+                   the hour's MINIMUM - unverified for BNB/BCH, whose FTMO ticks start 2025): LOW/HIGH = median/p90 half
+                   by hour of day over the whole bar sample                                               [ASSUMPTION]
+      snapshot     (snapshot_half[c]: one live x098 value, used where FTMO has no pre-seal data - SOL)     [ASSUMPTION]
+    Returns (LOW, HIGH, kind) - kind[c] in {'measured-at-t', 'stat', 'bar-stat', 'snapshot'} per stamp."""
+    hrs = pd.Index(index.hour)
+    low, high, kind = {}, {}, {}
+    for c in set(tick_minutes) | set(bar_spread) | set(snapshot_half):
+        if c in tick_minutes:
+            m = tick_minutes[c].dropna()
+            by = m.groupby(m.index.hour)
+            med, p90 = by.median(), by.quantile(0.9)
+            med_h = med.reindex(range(24)).fillna(med.max())
+            p90_h = p90.reindex(range(24)).fillna(p90.max())
+            meas = m.reindex(index)
+            lo = np.where(meas.notna(), meas, med_h.to_numpy()[hrs])
+            hi = np.where(meas.notna(), np.maximum(meas, p90_h.to_numpy()[hrs]), p90_h.to_numpy()[hrs])
+            kd = np.where(meas.notna(), "measured-at-t", "stat")
+        elif c in bar_spread:
+            h = bar_spread[c].dropna() / 2.0
+            by = h.groupby(h.index.hour)
+            lo = by.median().reindex(range(24)).to_numpy()[hrs]
+            hi = by.quantile(0.9).reindex(range(24)).to_numpy()[hrs]
+            kd = np.full(len(index), "bar-stat")
+        else:
+            lo = hi = np.full(len(index), float(snapshot_half[c]))
+            kd = np.full(len(index), "snapshot")
+        low[c], high[c], kind[c] = lo, hi, kd
+    cols = sorted(low)
+    return (pd.DataFrame(low, index=index)[cols], pd.DataFrame(high, index=index)[cols],
+            pd.DataFrame(kind, index=index)[cols])
 
 
 def measured_half_frames(quotes, index, floor):

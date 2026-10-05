@@ -13,13 +13,30 @@ from backtest.strategy.base import Strategy
 RISK_G1 = RiskConfig(max_position=1.0, max_gross=1.0, max_net=1.0)   # G = 1.0 x equity (user, 2026-09-30)
 
 
+def ftmo_scheduled_gap(stamps):
+    """True for hourly CLOSE stamps inside FTMO's fixed Saturday windows (measured 2022-01..2023-11, user rule (b),
+    2026-10-04): bars closing 06:00-11:00 New York (weekly maintenance) and 18:00 New York (rollover hour).
+    A price may be MISSING there without voiding the day - nothing is filled; the day's return still needs both 00:00
+    end prices. Pure calendar rule: uses no data, so it cannot look ahead."""
+    ny = pd.DatetimeIndex(stamps).tz_convert("America/New_York")
+    return pd.Series((ny.dayofweek == 5) & (((ny.hour >= 6) & (ny.hour <= 11)) | (ny.hour == 18)), index=stamps)
+
+
 def daily_panel(prices, volume=None, end=None):
     """Daily log returns (and quote volume) for complete UTC days ending at or before `end` (a 00:00 stamp).
-    Day d is labelled by its END stamp (00:00 of d+1)."""
+    Day d is labelled by its END stamp (00:00 of d+1). Complete = every hour has a price, except hours inside FTMO's
+    scheduled Saturday windows (ftmo_scheduled_gap)."""
     p = prices.loc[:end] if end is not None else prices
+    if p.empty:                                        # nothing known yet (first bars of the run)
+        e = pd.DataFrame(columns=prices.columns, dtype=float, index=pd.DatetimeIndex([], tz=prices.index.tz))
+        return {"r": e, "v": e.copy()} if volume is not None else {"r": e}
+    grid = pd.date_range(p.index.min(), p.index.max(), freq="h")
+    p = p.reindex(grid)                                # hours absent for every coin become explicit NaN (not filled)
+    allowed = ftmo_scheduled_gap(grid)
     # hourly bar close at h belongs to the day ending at ceil(h, D); the 00:00 close closes the previous day
     key = p.index.ceil("D")
-    cnt = p.notna().groupby(key).sum()
+    ok = p.notna().values | (allowed.values[:, None] & p.isna().values)
+    cnt = pd.DataFrame(ok.astype(int), index=p.index, columns=p.columns).groupby(key).sum()
     at_end = p.reindex(cnt.index)                      # the 00:00 stamp = close of the day's 23:00 bar
     full = cnt >= 24
     r = np.log(at_end / at_end.shift(1)).where(full & full.shift(1, fill_value=False))
@@ -74,6 +91,30 @@ class CrashRebound(_Base):
         d = daily_panel(data.prices, end=self._end(t))
         w = h7_weights_table(d["r"], G=self.G)
         return w.iloc[-1] if len(w) and w.index[-1] == self._end(t) else pd.Series(0.0, index=data.prices.columns)
+
+
+def btc_wild(prices, btc="BTCUSD", win=30, minp=25, min_hist=90):
+    """PREREG_vol_filter.md (2026-10-04): at each 00:00 UTC stamp E, BTC 30-day vol (std of daily log returns of the
+    00:00 closes x sqrt(365)) > the expanding median of that vol over PRIOR days (min 90). Uses closes up to E only."""
+    b = prices[btc][prices.index.hour == 0].dropna()
+    vol = np.log(b).diff().rolling(win, min_periods=minp).std() * np.sqrt(365)
+    cut = vol.expanding(min_hist).median().shift(1)
+    return (vol > cut).rename("wild")
+
+
+def h7_vf_weights_table(r, wild, **kw):
+    w = h7_weights_table(r, **kw)
+    return w.mul(wild.reindex(w.index).fillna(False).astype(float), axis=0)
+
+
+class CrashReboundVolFilter(CrashRebound):
+    """H7 + pre-registered volatility filter: enter only when btc_wild is True at the day boundary E."""
+
+    def generate_weights(self, data, t):
+        w = super().generate_weights(data, t)
+        wild = btc_wild(data.prices.loc[:self._end(t)])
+        on = len(wild) and wild.index[-1] == self._end(t) and bool(wild.iloc[-1])
+        return w if on else w * 0.0
 
 
 class VolShockReversal(_Base):
