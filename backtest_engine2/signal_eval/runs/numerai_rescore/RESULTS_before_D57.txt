@@ -1,0 +1,59 @@
+== F1
+no prices, no costs, no capacity: not evidence a strategy makes money
+economics: UNTESTED: needs prices
+C1: mean score +0.0059 (t 2.36, effective sample 20.1 of 104 dates); extra over baseline +0.0151 (t 6.40, effective sample 22.3); hit rate 0.69; rank autocorr 0.970
+C1 tripwire: shuffled z -1.06, real |mean| 0.0059 -> quiet
+C2: mean score -0.0004 (t -0.26, effective sample 27.2 of 104 dates); extra over baseline +0.0086 (t 5.46, effective sample 28.3); hit rate 0.49; rank autocorr 0.978
+C2 tripwire: shuffled z -0.15, real |mean| 0.0004 -> quiet
+C3: mean score +0.0002 (t 0.12, effective sample 31.5 of 104 dates); extra over baseline +0.0096 (t 4.76, effective sample 24.2); hit rate 0.54; rank autocorr 0.977
+C3 tripwire: shuffled z -0.21, real |mean| 0.0002 -> quiet
+VAL: mean score -0.0050 (t -2.83, effective sample 21.2 of 104 dates); extra over baseline +0.0017 (t 0.77, effective sample 17.3); hit rate 0.26; rank autocorr 0.974
+VAL tripwire: shuffled z +0.29, real |mean| 0.0050 -> quiet
+
+== F2
+no prices, no costs, no capacity: not evidence a strategy makes money
+economics: UNTESTED: needs prices
+C1: mean score +0.0077 (t 5.75, effective sample 21.8 of 104 dates); extra over baseline +0.0087 (t 7.64, effective sample 26.9); hit rate 0.88; rank autocorr 0.999
+C1 tripwire: shuffled z +0.98, real |mean| 0.0077 -> quiet
+C2: mean score +0.0070 (t 6.76, effective sample 29.2 of 104 dates); extra over baseline +0.0065 (t 8.15, effective sample 44.1); hit rate 0.90; rank autocorr 0.999
+C2 tripwire: shuffled z -0.17, real |mean| 0.0070 -> quiet
+C3: mean score +0.0079 (t 7.66, effective sample 28.4 of 104 dates); extra over baseline +0.0073 (t 7.52, effective sample 30.3); hit rate 0.93; rank autocorr 0.999
+C3 tripwire: shuffled z +1.45, real |mean| 0.0079 -> quiet
+VAL: mean score +0.0075 (t 11.51, effective sample 56.9 of 104 dates); extra over baseline +0.0075 (t 9.19, effective sample 40.7); hit rate 0.94; rank autocorr 0.999
+VAL tripwire: shuffled z +1.68, real |mean| 0.0075 -> quiet
+
+== F3
+no prices, no costs, no capacity: not evidence a strategy makes money
+economics: UNTESTED: needs prices
+C1: mean score +0.0024 (t 1.03, effective sample 20.1 of 104 dates); extra over baseline +0.0084 (t 4.28, effective sample 24.3); hit rate 0.58; rank autocorr 0.984
+C1 tripwire: shuffled z +1.07, real |mean| 0.0024 -> quiet
+C2: mean score +0.0033 (t 2.54, effective sample 35.9 of 104 dates); extra over baseline +0.0085 (t 5.81, effective sample 29.1); hit rate 0.67; rank autocorr 0.984
+C2 tripwire: shuffled z -0.21, real |mean| 0.0033 -> quiet
+C3: mean score +0.0063 (t 4.33, effective sample 27.9 of 104 dates); extra over baseline +0.0127 (t 7.87, effective sample 22.5); hit rate 0.81; rank autocorr 0.984
+C3 tripwire: shuffled z -0.55, real |mean| 0.0063 -> quiet
+VAL: mean score +0.0069 (t 2.93, effective sample 18.2 of 104 dates); extra over baseline +0.0130 (t 5.08, effective sample 17.0); hit rate 0.74; rank autocorr 0.983
+VAL tripwire: shuffled z +0.19, real |mean| 0.0069 -> quiet
+
+== F4
+no prices, no costs, no capacity: not evidence a strategy makes money
+economics: UNTESTED: needs prices
+C1: mean score +0.0111 (t 3.84, effective sample 23.1 of 104 dates); extra over baseline +0.0071 (t 2.49, effective sample 22.7); hit rate 0.76; rank autocorr 0.966
+C1 tripwire: shuffled z +0.48, real |mean| 0.0111 -> quiet
+C2: mean score +0.0129 (t 6.68, effective sample 29.7 of 104 dates); extra over baseline +0.0083 (t 4.18, effective sample 28.3); hit rate 0.90; rank autocorr 0.966
+C2 tripwire: shuffled z +1.26, real |mean| 0.0129 -> quiet
+C3: mean score +0.0126 (t 4.87, effective sample 14.9 of 104 dates); extra over baseline +0.0085 (t 2.85, effective sample 13.3); hit rate 0.92; rank autocorr 0.964
+C3 tripwire: shuffled z -0.56, real |mean| 0.0126 -> quiet
+VAL: mean score +0.0084 (t 3.63, effective sample 21.3 of 104 dates); extra over baseline +0.0044 (t 1.74, effective sample 19.4); hit rate 0.76; rank autocorr 0.964
+VAL tripwire: shuffled z +1.11, real |mean| 0.0084 -> quiet
+
+== F5
+no prices, no costs, no capacity: not evidence a strategy makes money
+economics: UNTESTED: needs prices
+C1: mean score +0.0184 (t 5.05, effective sample 15.4 of 104 dates); extra over baseline +0.0184 (t 5.27, effective sample 16.0); hit rate 0.89; rank autocorr 0.943
+C1 tripwire: shuffled z +1.73, real |mean| 0.0184 -> quiet
+C2: mean score +0.0139 (t 7.03, effective sample 37.8 of 104 dates); extra over baseline +0.0117 (t 5.96, effective sample 38.5); hit rate 0.88; rank autocorr 0.944
+C2 tripwire: shuffled z +0.43, real |mean| 0.0139 -> quiet
+C3: mean score +0.0100 (t 2.63, effective sample 17.8 of 104 dates); extra over baseline +0.0069 (t 1.95, effective sample 18.6); hit rate 0.72; rank autocorr 0.942
+C3 tripwire: shuffled z -0.17, real |mean| 0.0100 -> quiet
+VAL: mean score +0.0114 (t 4.28, effective sample 18.7 of 104 dates); extra over baseline +0.0078 (t 2.97, effective sample 18.2); hit rate 0.81; rank autocorr 0.941
+VAL tripwire: shuffled z +2.03, real |mean| 0.0114 -> quiet

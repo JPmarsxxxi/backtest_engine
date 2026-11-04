@@ -1,0 +1,40 @@
+{
+ "slices": [
+  {
+   "name": "EXPLORE",
+   "sealed": false,
+   "from": "2003-01-03",
+   "to_exclusive": "2009-10-16"
+  },
+  {
+   "name": "C1",
+   "sealed": false,
+   "from": "2010-01-15",
+   "to_exclusive": "2012-01-13"
+  },
+  {
+   "name": "C2",
+   "sealed": false,
+   "from": "2012-04-13",
+   "to_exclusive": "2014-04-11"
+  },
+  {
+   "name": "C3",
+   "sealed": false,
+   "from": "2014-07-11",
+   "to_exclusive": "2016-07-08"
+  },
+  {
+   "name": "VAL",
+   "sealed": false,
+   "from": "2016-10-07",
+   "to_exclusive": "2018-10-05"
+  },
+  {
+   "name": "TEST",
+   "sealed": true,
+   "from": "2019-01-04",
+   "to_exclusive": "2100-01-01"
+  }
+ ]
+}
