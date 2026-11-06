@@ -189,3 +189,26 @@ Result, 1,500 null runs, 150 dates, horizon 12, true skill zero, target 5 percen
 
 ## 2026-11-04 - D58: A.4 left as is for now (user's call: option 3)
 `metrics.PERSISTENCE_NOTE` is printed in every `report_text`. No statistic changed. Future build recorded in MODULE_WALK D58: persistence-matched null for the bar. The two strict xfails stay until then.
+
+## 2026-11-05 - D59: fake data fitted to the real answers' overlap; per-block sizing (user's call; MODULE_WALK D59 first)
+
+Steps: (1) makers take required `answer_weights` (equal weights = old maker exactly); (2) group maker's country effect uses the same window; (3) `validator.fit_answer_weights` (exact bucket mapping + least squares); (4) RunSpec carries `answer_weights`; (5) tests updated + new known-answer test (fit recovers planted weights); (6) backtest-routine: per-block fake data, validator, self-tests, power; (7) validator-only check on the real Numerai blocks; (8) smoke run + gate.
+
+## 2026-11-05 - Block-resampled null on Numerai (read-only; no code changed)
+
+Base model `lgbm` vs `target_jupiter_60`, TRAIN C1-C3, mean across Fridays of the rank correlation of the prediction on week t with the answer on week t+k (scratchpad `shuffle_probe.py`):
+
+| k (weeks) | 0 | 4 | 8 | 13 | 20 | 26 | 52 | 104 |
+|---|---|---|---|---|---|---|---|---|
+| prediction vs LATER answer (t+k) | 0.039 | 0.035 | 0.028 | 0.019 | 0.012 | 0.007 | 0.008 | 0.005 |
+| prediction vs EARLIER answer (t-k) | 0.039 | -0.039 | -0.150 | -0.249 | -0.145 | -0.094 | -0.041 | 0.027 |
+| answer vs answer | 1 | 0.53 | 0.25 | -0.01 | -0.01 | 0.00 | 0.01 | 0.01 |
+
+Reading: the answers themselves do not swing back (answer vs answer is about 0 beyond 12 weeks). The prediction is strongly against the stock's PAST 12-week answer (-0.25 at 13 weeks back): the base model ranks recent losers high (a reversal tilt; the past answer window is the stock's recent move). The block-resampled null pairs each date's prediction with answers from other dates of the same 104-week block, half of them earlier, so it inherits that -0.25 and centres at about -0.04. Not a leak and not a bug in the resampler: moving answers in time is not a no-skill null for a signal built from the stock's own past. Not acted on.
+
+### D59 results (2026-11-05)
+- Tests: 122 pass, 2 strict xfail (D58, unchanged). New: equal weights reproduce the old maker exactly; `bucket_rank_corr` matches a 400k simulation; the fit recovers a planted overlap shape (fitted vs real < 0.01) and its fake passes where the flat one fails; group maker overlaps like the noise maker.
+- Fit: equal-weights start is a symmetric trap (lands on a wrong shape); fixed multi-start (equal, falling line, 4 seeded random) keeps the best. Any weight set with the right autocorrelation gives the same fake answers' overlap.
+- Real Numerai blocks, approved tolerances (scratchpad `d59_real_check.py`), noise maker overlap gap old -> new: C1 0.049 -> 0.026, C2 0.045 -> 0.017, C3 0.045 -> 0.005; stocks per date C3 0.122 -> 0.000. Noise maker trusted in all three blocks. Fitted overlap equals the real overlap to 3 decimals at lags 1-11.
+- Group maker (A6) overlap gap new: C1 0.068, C2 0.069, C3 0.016. Seed spread on C1 (20 seeds): 0.013 to 0.071, passes in 70 percent of seeds (noise maker: 0.019 to 0.028, 100 percent). With 8 groups carrying about 40 percent of the answer, the group part's overlap is noisy from draw to draw; the shape is right on average. Not tuned (n_groups and loading are A6's definition).
+- Null check on the same data: answers moved in time centre at -0.043 / -0.038 / -0.034; a stock-relabel null (one fixed shuffle of stock names over the whole block, so both overlaps are kept) centres at -0.0007 / -0.0002 / +0.0003, sd about 0.005, real score 0.04 is about 8 sd above it. Candidate replacement, not built.

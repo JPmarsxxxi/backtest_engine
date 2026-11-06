@@ -590,6 +590,12 @@ Both are numbers against a threshold written here (5 percent), not verdicts (D52
 
 Decision D58 (user's call, 2026-11-04, after the A.4 diagnosis in BUILD_LOG): for now the error estimate is left as it is (option 3). Every score report carries a fixed note that for a slow, persistent signal the printed t is about 1.3 times too big and the p-values (plain, fixed-b, sign-flip) should be read as roughly double. No number changes. FUTURE BUILD (not scheduled): take the bar from a simulated null that matches the signal's own rank autocorrelation instead of iid noise, so the persistence bias is corrected where it arises; success test = the persistent-signal null rate in A.4b lands in 5 +/- 1 percent (the two strict xfails in tests/test_stage3.py flip to pass and are then removed). Diagnosis numbers: BUILD_LOG 2026-11-04 "A.4 diagnosis".
 
+Decision D59 (user's call, 2026-11-05: "Improve the fake data and investigate shuffled results", after the Numerai base-model run where the noise maker missed the validator on overlap (C1 0.0526 vs 0.05) and stocks per date (C3 12.2 vs 10 percent), and the group maker missed overlap by 0.25):
+- The fake answer's week-to-week overlap is no longer fixed to a flat window. Makers `pure_noise`, `planted`, `baseline_duplicate`, `group_factor` take a required `answer_weights` (length = horizon): the hidden answer on a date is the weighted sum of the next `horizon` noise pieces. Equal weights give exactly the old maker (same numbers, same seeds). `fit_answer_weights(real_answer, horizon)` fits the weights to the real answers' overlap pattern at lags 1..horizon-1 (exact mapping from hidden correlation to bucketed rank correlation, then least squares). Fitted on non-sealed dates only, by the caller.
+- The group maker's country effect now moves through time with the same window (it was fresh every date), so the group fake overlaps like the real answers. This changes A6's fake data.
+- backtest-routine sizes the fake data per block (that block's dates, median stocks per date, signal persistence and fitted weights) and runs the validator, self-tests and power per block. The noise maker is trusted only if it passes in every block. No tolerance changed.
+- Block-resampled null: investigated, not changed (BUILD_LOG 2026-11-05 "Block-resampled null on Numerai"). Any change waits for the user's call.
+
 ## Arguments collected so far (no defaults unless stated)
 
 `horizon`, `answer_start_offset`, `freq`, `embargo` (derived from horizon, overridable), `neutralise_against`, `baseline` (optional),

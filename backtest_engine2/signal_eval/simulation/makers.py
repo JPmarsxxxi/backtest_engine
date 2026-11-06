@@ -52,21 +52,39 @@ def _ar1(rng, shape, rho):
     return out
 
 
-def _latent_answer(rng, n_dates, n_stocks, horizon):
-    """Rolling sum of the next `horizon` innovations per stock: neighbouring dates share horizon-1 of their horizon pieces."""
-    eps = rng.normal(size=(n_dates + horizon - 1, n_stocks))
-    c = np.cumsum(np.vstack([np.zeros((1, n_stocks)), eps]), axis=0)
-    return (c[horizon:] - c[:-horizon]) / np.sqrt(horizon)
+def flat_weights(horizon: int) -> np.ndarray:
+    return np.ones(horizon)
 
 
-def pure_noise(*, n_dates, n_stocks, seed, horizon, signal_persistence, start, freq) -> Synthetic:
-    """Signal unrelated to the answer. The answer's windows overlap by `horizon`; the signal is persistent."""
+def _check_weights(w, horizon):
+    w = np.asarray(w, float)
+    if w.shape != (horizon,) or not np.isfinite(w).all() or not (w != 0).any():
+        raise ValueError(f"answer_weights must be {horizon} finite numbers, not all zero")
+    return w
+
+
+def _latent_answer(rng, n_dates, n_cols, horizon, weights):
+    """Weighted sum of the next `horizon` innovations per column: neighbouring dates share horizon-1 of their pieces.
+
+    Equal weights keep the original cumulative-sum path so the old makers' numbers are reproduced exactly."""
+    w = _check_weights(weights, horizon)
+    eps = rng.normal(size=(n_dates + horizon - 1, n_cols))
+    if np.all(w == w[0]):
+        c = np.cumsum(np.vstack([np.zeros((1, n_cols)), eps]), axis=0)
+        return (c[horizon:] - c[:-horizon]) / np.sqrt(horizon)
+    w = w / np.sqrt((w**2).sum())
+    return sum(w[j] * eps[j:j + n_dates] for j in range(horizon))
+
+
+def pure_noise(*, n_dates, n_stocks, seed, horizon, answer_weights, signal_persistence, start, freq) -> Synthetic:
+    """Signal unrelated to the answer. The answer's windows overlap by `horizon` (shape set by `answer_weights`); the signal is persistent."""
     rng = np.random.default_rng(seed)
     idx, cols = _frames(n_dates, n_stocks, start, freq)
-    ans = bucket_rows(_latent_answer(rng, n_dates, n_stocks, horizon))
+    ans = bucket_rows(_latent_answer(rng, n_dates, n_stocks, horizon, answer_weights))
     sig = _ar1(rng, (n_dates, n_stocks), signal_persistence)
     return Synthetic("pure_noise", pd.DataFrame(sig, idx, cols), pd.DataFrame(ans, idx, cols), truth=dict(ic=0.0),
-                     config=dict(n_dates=n_dates, n_stocks=n_stocks, seed=seed, horizon=horizon, signal_persistence=signal_persistence))
+                     config=dict(n_dates=n_dates, n_stocks=n_stocks, seed=seed, horizon=horizon, answer_weights=list(map(float, answer_weights)),
+                                 signal_persistence=signal_persistence))
 
 
 def planted_population_ic(strength: float) -> float:
@@ -88,9 +106,10 @@ def planted_population_ic(strength: float) -> float:
     return float(cov / np.sqrt((1 / 12) * ((p * mid**2).sum() - 0.25)))
 
 
-def planted(*, n_dates, n_stocks, seed, horizon, strength, signal_persistence, start, freq) -> Synthetic:
+def planted(*, n_dates, n_stocks, seed, horizon, answer_weights, strength, signal_persistence, start, freq) -> Synthetic:
     """Known strength. `strength` is the loading on the standardised answer; truth['ic'] is the exact population rank IC."""
-    base = pure_noise(n_dates=n_dates, n_stocks=n_stocks, seed=seed, horizon=horizon, signal_persistence=signal_persistence, start=start, freq=freq)
+    base = pure_noise(n_dates=n_dates, n_stocks=n_stocks, seed=seed, horizon=horizon, answer_weights=answer_weights,
+                      signal_persistence=signal_persistence, start=start, freq=freq)
     u = standardise_rows(base.answer.to_numpy())
     sig = strength * u + np.sqrt(1 - strength**2) * base.signal.to_numpy()
     return Synthetic("planted", pd.DataFrame(sig, base.signal.index, base.signal.columns), base.answer,
@@ -116,26 +135,30 @@ def shuffled(base: Synthetic, seed: int) -> Synthetic:
     return Synthetic("shuffled", pd.DataFrame(S, base.signal.index, base.signal.columns), base.answer, truth=dict(ic=0.0), config=base.config)
 
 
-def baseline_duplicate(*, n_dates, n_stocks, seed, horizon, strength, copy_noise, start, freq) -> Synthetic:
+def baseline_duplicate(*, n_dates, n_stocks, seed, horizon, answer_weights, strength, copy_noise, start, freq) -> Synthetic:
     """A baseline with real strength and a signal that is that baseline plus `copy_noise` of independent noise: adds nothing beyond it."""
-    pl = planted(n_dates=n_dates, n_stocks=n_stocks, seed=seed, horizon=horizon, strength=strength, signal_persistence=0.0, start=start, freq=freq)
+    pl = planted(n_dates=n_dates, n_stocks=n_stocks, seed=seed, horizon=horizon, answer_weights=answer_weights, strength=strength,
+                 signal_persistence=0.0, start=start, freq=freq)
     rng = np.random.default_rng(seed + 1)
     sig = pl.signal.to_numpy() + copy_noise * rng.normal(size=pl.signal.shape)
     return Synthetic("baseline_duplicate", pd.DataFrame(sig, pl.signal.index, pl.signal.columns), pl.answer, baseline=pl.signal, truth=dict(extra=0.0),
                      config=dict(pl.config, copy_noise=copy_noise))
 
 
-def group_factor(*, n_dates, n_stocks, n_groups, seed, group_loading, horizon, start, freq) -> Synthetic:
-    """A group (country) effect shared by the answer and the signal, plus noise on both. The signal has no stock-level skill."""
+def group_factor(*, n_dates, n_stocks, n_groups, seed, group_loading, horizon, answer_weights, start, freq) -> Synthetic:
+    """A group (country) effect shared by the answer and the signal, plus noise on both. The signal has no stock-level skill.
+
+    The group effect moves through time with the same window as the stock part (D59), so the answer keeps the real overlap shape."""
     rng = np.random.default_rng(seed)
     idx, cols = _frames(n_dates, n_stocks, start, freq)
     g = rng.integers(0, n_groups, n_stocks)
-    eff = rng.normal(size=(n_dates, n_groups))[:, g]
-    z = group_loading * eff + _latent_answer(rng, n_dates, n_stocks, horizon)
+    eff = _latent_answer(rng, n_dates, n_groups, horizon, answer_weights)[:, g]
+    z = group_loading * eff + _latent_answer(rng, n_dates, n_stocks, horizon, answer_weights)
     sig = eff + 0.5 * rng.normal(size=eff.shape)
     lab = np.tile(np.array([f"g{k}" for k in g]), (n_dates, 1))
     return Synthetic("group_factor", pd.DataFrame(sig, idx, cols), pd.DataFrame(bucket_rows(z), idx, cols), group=pd.DataFrame(lab, idx, cols),
-                     truth=dict(raw_positive=True, neutral_ic=0.0), config=dict(n_groups=n_groups, group_loading=group_loading, seed=seed))
+                     truth=dict(raw_positive=True, neutral_ic=0.0),
+                     config=dict(n_groups=n_groups, group_loading=group_loading, seed=seed, answer_weights=list(map(float, answer_weights))))
 
 
 def block_resampled(base: Synthetic, block: int, horizon: int, seed: int) -> Synthetic:

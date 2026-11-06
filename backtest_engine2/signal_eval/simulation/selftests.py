@@ -22,6 +22,7 @@ class RunSpec:
     n_dates: int
     n_stocks: int
     horizon: int
+    answer_weights: tuple
     offset: int
     freq: str
     start: str
@@ -41,7 +42,8 @@ def _score(spec, syn, guard, **kw):
 
 
 def _base(spec, **kw):
-    return dict(n_dates=spec.n_dates, n_stocks=spec.n_stocks, seed=spec.seed, horizon=spec.horizon, start=spec.start, freq=spec.freq, **kw)
+    return dict(n_dates=spec.n_dates, n_stocks=spec.n_stocks, seed=spec.seed, horizon=spec.horizon, answer_weights=spec.answer_weights,
+                start=spec.start, freq=spec.freq, **kw)
 
 
 def pure_noise(spec: RunSpec) -> dict:

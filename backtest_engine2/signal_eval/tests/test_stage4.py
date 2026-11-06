@@ -19,7 +19,7 @@ def null_series():
     if "x" not in _NULL:
         ser = np.empty((R, T))
         for i in range(R):
-            s = mk.pure_noise(n_dates=T, n_stocks=N, seed=9000 + i, horizon=H, signal_persistence=0.0, start="2010-01-01", freq="W-FRI")
+            s = mk.pure_noise(n_dates=T, n_stocks=N, seed=9000 + i, horizon=H, answer_weights=mk.flat_weights(H), signal_persistence=0.0, start="2010-01-01", freq="W-FRI")
             ser[i] = quick_series(s)
         _NULL["x"] = ser
     return _NULL["x"]

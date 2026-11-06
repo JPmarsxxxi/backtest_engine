@@ -9,10 +9,10 @@ from signal_eval.simulation.harness import SynthCache
 from signal_eval.simulation.power import power_curve, quick_card
 from signal_eval.simulation.validator import ValidatorSpec, validate
 
-SPEC = st.RunSpec(n_dates=150, n_stocks=300, horizon=12, offset=1, freq="W-FRI", start="2010-01-01", strengths=(0.02, 0.05, 0.10), se_mult=2.0,
+SPEC = st.RunSpec(n_dates=150, n_stocks=300, horizon=12, answer_weights=tuple(mk.flat_weights(12)), offset=1, freq="W-FRI", start="2010-01-01", strengths=(0.02, 0.05, 0.10), se_mult=2.0,
                   engine_kw=dict(nw_lag=12, step=1, seed=7, tripwire_z=4.0, ic_cap=0.2, neutralise_against=None, min_stocks=3, min_baseline_share=0.5),
                   seed=101)
-BASE = dict(n_dates=60, n_stocks=200, seed=1, horizon=6, start="2010-01-01", freq="W-FRI")
+BASE = dict(n_dates=60, n_stocks=200, seed=1, horizon=6, answer_weights=mk.flat_weights(6), start="2010-01-01", freq="W-FRI")
 
 
 # ------------------------------------------------------------------ makers
@@ -27,7 +27,7 @@ def test_same_seed_same_panel_and_shares_exact_every_date():
 
 
 def test_answers_overlap_and_signal_is_persistent():
-    s = mk.pure_noise(**dict(BASE, n_dates=200, horizon=8), signal_persistence=0.9)
+    s = mk.pure_noise(**dict(BASE, n_dates=200, horizon=8, answer_weights=mk.flat_weights(8)), signal_persistence=0.9)
     from signal_eval.simulation.validator import _overlap
     o = _overlap(s.answer, 10)
     assert o[0] > 0.7 > o[5] > o[9] - 0.05 and abs(o[9]) < 0.1  # shrinks to about 0 past the horizon
@@ -35,7 +35,7 @@ def test_answers_overlap_and_signal_is_persistent():
 
 
 def test_planted_population_ic_matches_a_large_simulation():
-    syn = mk.planted(n_dates=20, n_stocks=20000, seed=3, horizon=1, strength=0.3, signal_persistence=0.0, start="2010-01-01", freq="W-FRI")
+    syn = mk.planted(n_dates=20, n_stocks=20000, seed=3, horizon=1, answer_weights=mk.flat_weights(1), strength=0.3, signal_persistence=0.0, start="2010-01-01", freq="W-FRI")
     got = quick_card(syn, 0)["mean"]
     assert got == pytest.approx(syn.truth["ic"], abs=0.006)
     assert 0.2 < syn.truth["ic"] < 0.3
@@ -89,7 +89,7 @@ def test_validator_accepts_matching_and_marks_bad_generators_untrusted():
     bad_shares.answer = pd.DataFrame(a, bad_shares.answer.index, bad_shares.answer.columns)
     r = validate(bad_shares, real.answer, VSPEC)
     assert not r["passed"]["bucket_shares"] and not bad_shares.trusted
-    no_overlap = mk.pure_noise(**dict(BASE, seed=53, horizon=1), signal_persistence=0.0)
+    no_overlap = mk.pure_noise(**dict(BASE, seed=53, horizon=1, answer_weights=mk.flat_weights(1)), signal_persistence=0.0)
     assert not validate(no_overlap, real.answer, VSPEC)["passed"]["overlap_pattern"]
     fewer = mk.pure_noise(**dict(BASE, seed=54, n_stocks=100, horizon=6), signal_persistence=0.0)
     assert not validate(fewer, real.answer, VSPEC)["passed"]["stocks_per_date"]
@@ -210,9 +210,47 @@ def test_D57_gaps_use_the_segments_and_card_carries_the_new_fields():
 # ------------------------------------------------------------------ power
 def test_power_curve_rises_with_strength_and_stops_adaptively():
     def make(s, seed):
-        return mk.planted(n_dates=100, n_stocks=200, seed=seed, horizon=4, strength=s, signal_persistence=0.0, start="2010-01-01", freq="W-FRI")
+        return mk.planted(n_dates=100, n_stocks=200, seed=seed, horizon=4, answer_weights=mk.flat_weights(4), strength=s, signal_persistence=0.0, start="2010-01-01", freq="W-FRI")
     out = power_curve(make, [0.0, 0.03, 0.10], bar=0.0, confidence=0.95, nw_lag=4, target_se=0.05, batch=20, max_reps=200, power_level=0.8, seed0=1000)
     t = out["table"]
     assert t["detected"].is_monotonic_increasing and t["detected"].iloc[0] < 0.2 and t["detected"].iloc[-1] > 0.95
     assert (t["error"] <= 0.05 + 1e-9).all() or (t["reps"] == 200).any()
     assert out["min_detectable_strength"] in (0.03, 0.10)
+
+
+# ------------------------------------------------------------------ D59: fitted overlap
+def test_D59_equal_weights_reproduce_the_old_maker_exactly():
+    a = mk.pure_noise(**BASE, signal_persistence=0.5)
+    b = mk.pure_noise(**dict(BASE, answer_weights=3.0 * np.ones(6)), signal_persistence=0.5)
+    assert a.answer.equals(b.answer) and a.signal.equals(b.signal)
+    with pytest.raises(ValueError):
+        mk.pure_noise(**dict(BASE, answer_weights=np.ones(5)), signal_persistence=0.0)
+
+
+def test_D59_bucket_rank_corr_is_exact():
+    from signal_eval.simulation.validator import bucket_rank_corr
+    assert bucket_rank_corr(0.0) == pytest.approx(0.0, abs=1e-6) and bucket_rank_corr(0.99) > 0.9
+    rng = np.random.default_rng(5)
+    x = rng.normal(size=(1, 400000))
+    y = 0.6 * x + 0.8 * rng.normal(size=x.shape)
+    from scipy.stats import spearmanr
+    assert spearmanr(mk.bucket_rows(x)[0], mk.bucket_rows(y)[0]).statistic == pytest.approx(bucket_rank_corr(0.6), abs=0.005)
+
+
+def test_D59_fit_recovers_a_planted_overlap_shape_and_passes_where_flat_fails():
+    from signal_eval.simulation.validator import _overlap, fit_answer_weights
+    true_w = np.array([3.0, 2.0, 1.5, 1.0, 0.5, 0.25])
+    real = mk.pure_noise(**dict(BASE, n_dates=300, n_stocks=2000, seed=60, answer_weights=true_w), signal_persistence=0.0)
+    fit = fit_answer_weights(real.answer, 6)
+    assert np.abs(fit["fitted"] - fit["real"]).max() < 0.01
+    fake = mk.pure_noise(**dict(BASE, n_dates=300, n_stocks=2000, seed=61, answer_weights=fit["weights"]), signal_persistence=0.0)
+    flat = mk.pure_noise(**dict(BASE, n_dates=300, n_stocks=2000, seed=61), signal_persistence=0.0)
+    gap = lambda s: np.abs(_overlap(s.answer, 5) - _overlap(real.answer, 5)).max()
+    assert gap(fake) < 0.02 < gap(flat)
+
+
+def test_D59_group_maker_overlaps_like_the_noise_maker():
+    from signal_eval.simulation.validator import _overlap
+    g = mk.group_factor(**dict(BASE, n_dates=200, seed=62), n_groups=8, group_loading=0.8)
+    n = mk.pure_noise(**dict(BASE, n_dates=200, seed=63), signal_persistence=0.0)
+    assert np.abs(_overlap(g.answer, 6) - _overlap(n.answer, 6)).max() < 0.06
