@@ -38,6 +38,33 @@ def row_partial(X: np.ndarray, Y: np.ndarray, B: np.ndarray, M: np.ndarray, min_
     return out
 
 
+def row_partial_pwl(X: np.ndarray, Y: np.ndarray, B: np.ndarray, M: np.ndarray, pieces: int, min_n: int = 3) -> np.ndarray:
+    """Correlation of X and Y along each row after removing from both a piecewise-linear function of B's rank (D60).
+
+    B is rescaled per row to 0-1 over the cells in M; hinges sit at the interior multiples of 1/pieces."""
+    out = np.full(X.shape[0], np.nan)
+    knots = np.arange(1, pieces) / pieces
+    for i in range(X.shape[0]):
+        m = M[i]
+        n = int(m.sum())
+        if n < max(min_n, pieces + 2):
+            continue
+        b = B[i][m]
+        lo, hi = b.min(), b.max()
+        if hi - lo <= 0:
+            continue
+        b = (b - lo) / (hi - lo)
+        Q, _ = np.linalg.qr(np.column_stack([np.ones(n), b] + [np.maximum(b - k, 0.0) for k in knots]))
+        x, y = X[i][m], Y[i][m]
+        x = x - Q @ (Q.T @ x)
+        y = y - Q @ (Q.T @ y)
+        sxx, syy = x @ x, y @ y
+        if sxx <= 1e-12 * n or syy <= 1e-12 * n:
+            continue
+        out[i] = (x @ y) / np.sqrt(sxx * syy)
+    return out
+
+
 def row_demean_groups(X: np.ndarray, G: np.ndarray, M: np.ndarray) -> np.ndarray:
     """Subtract the within-group mean (per row, over cells where M is True). G holds integer codes, -1 for no label."""
     out = np.full(X.shape, np.nan)

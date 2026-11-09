@@ -596,6 +596,12 @@ Decision D59 (user's call, 2026-11-05: "Improve the fake data and investigate sh
 - backtest-routine sizes the fake data per block (that block's dates, median stocks per date, signal persistence and fitted weights) and runs the validator, self-tests and power per block. The noise maker is trusted only if it passes in every block. No tolerance changed.
 - Block-resampled null: investigated, not changed (BUILD_LOG 2026-11-05 "Block-resampled null on Numerai"). Any change waits for the user's call.
 
+Decision D60 (user's call, 2026-11-07: "yh go with fix b, do the test correction too", after self-test A5 failed on the n-eda-numerai TEST block: a noisy copy of the baseline showed extra +0.0015, 2.4 standard errors, and the same sign in all 7 earlier blocks):
+- Cause (BUILD_LOG 2026-11-07 "A5 bias"): the extra score was the partial correlation of the ranks given the baseline's rank, which removes only a straight line in the baseline's rank. The rank-space link between a signal and the baseline is curved, and the curved part leaked into the extra. Simulated with true extra 0: +0.0043 (copy, normal noise), +0.0040 (fat-tailed), -0.0025 (curved answer link); either sign.
+- Change: the extra score is now the correlation of the signal's rank and the answer's rank after both have a piecewise-linear function of the baseline's rank removed (least squares per date, intercept, slope and hinges at the 9 interior tenths of the baseline's rank scaled to 0-1: 10 pieces). The 10 is fixed here and never tuned to a result. Same in the plain and the clean (quality-masked) extra. Simulated, the same worlds give +0.0009, +0.0007, +0.0002 (each within 1.2 standard errors of 0); a signal with real skill of its own scores 0.1775 against 0.1773 before.
+- Acceptance: A5 passes on the n-eda-numerai TEST-sized fake data; a test pins that a noisy copy of a baseline scores about 0 extra and that an independent signal's extra is unchanged in expectation.
+- Every extra number from before D60 is superseded. backtest-routine reruns are recorded in its SPEC (D-Q14), including a labelled method correction on the already-opened n-eda-numerai TEST block (user's call, same message).
+
 ## Arguments collected so far (no defaults unless stated)
 
 `horizon`, `answer_start_offset`, `freq`, `embargo` (derived from horizon, overridable), `neutralise_against`, `baseline` (optional),

@@ -7,12 +7,14 @@ import numpy as np
 import pandas as pd
 
 from . import metrics as M
-from ._rank import avg_rank, row_corr, row_demean_groups, row_partial
+from ._rank import avg_rank, row_corr, row_demean_groups, row_partial_pwl
 from .guard import GuardError
 from .panel import PanelError, SignalPanel
 from .signal import Signal, SignalError
 from .signal_hygiene import shuffle_within_dates
 from .splitters import BlockSplit, CombinatorialPurgedCV, Splitter, WalkForward
+
+EXTRA_PIECES = 10  # D60: fixed, never tuned
 
 
 class EngineError(ValueError):
@@ -132,7 +134,7 @@ class ScoreEngine:
         if with_extra and Rb is not None:
             Mb = Mu & ~np.isnan(Rb)
             share = Mb.sum(1) / np.maximum(pres.sum(1), 1)
-            extra = row_partial(Rn, Ra, Rb, Mb)
+            extra = row_partial_pwl(Rn, Ra, Rb, Mb, EXTRA_PIECES)
             extra[(share < self.min_baseline_share) | (Mb.sum(1) < self.min_stocks)] = np.nan
             base_ic = row_corr(Rb, Ra, Mb)
         out.update(extra=extra, base_ic=base_ic)
@@ -149,7 +151,7 @@ class ScoreEngine:
             ex_c = np.full(len(ix), np.nan)
             if with_extra and Rb is not None:
                 Mbc = Mc & ~np.isnan(Rb)
-                ex_c = row_partial(Rn, Ra, Rb, Mbc)
+                ex_c = row_partial_pwl(Rn, Ra, Rb, Mbc, EXTRA_PIECES)
                 ex_c[Mbc.sum(1) < self.min_stocks] = np.nan
             out.update(ic_clean=ic_c, extra_clean=ex_c)
         else:

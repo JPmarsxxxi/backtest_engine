@@ -212,3 +212,15 @@ Reading: the answers themselves do not swing back (answer vs answer is about 0 b
 - Real Numerai blocks, approved tolerances (scratchpad `d59_real_check.py`), noise maker overlap gap old -> new: C1 0.049 -> 0.026, C2 0.045 -> 0.017, C3 0.045 -> 0.005; stocks per date C3 0.122 -> 0.000. Noise maker trusted in all three blocks. Fitted overlap equals the real overlap to 3 decimals at lags 1-11.
 - Group maker (A6) overlap gap new: C1 0.068, C2 0.069, C3 0.016. Seed spread on C1 (20 seeds): 0.013 to 0.071, passes in 70 percent of seeds (noise maker: 0.019 to 0.028, 100 percent). With 8 groups carrying about 40 percent of the answer, the group part's overlap is noisy from draw to draw; the shape is right on average. Not tuned (n_groups and loading are A6's definition).
 - Null check on the same data: answers moved in time centre at -0.043 / -0.038 / -0.034; a stock-relabel null (one fixed shuffle of stock names over the whole block, so both overlaps are kept) centres at -0.0007 / -0.0002 / +0.0003, sd about 0.005, real score 0.04 is about 8 sd above it. Candidate replacement, not built.
+
+## 2026-11-07 - A5 bias and D60 (corrected extra score)
+
+Found on backtest-routine's n-eda-numerai TEST run: A5 (noisy copy of the baseline, true extra 0) read +0.0015, se 0.0006,
+and the same sign in all 7 earlier blocks (+0.0004 to +0.0020). Cause: `row_partial` removes a straight line in the
+baseline's rank; the rank-space link between a near-copy and the baseline is curved, and the rest leaked into the extra.
+Simulated (300 dates x 6,000 stocks, true extra 0): straight line +0.0043 (normal noise), +0.0040 (fat-tailed),
+-0.0025 (curved answer link); normal scores +0.0008/+0.0007/+0.0007; piecewise-linear 10 pieces +0.0009/+0.0007/+0.0002.
+Unrelated signal about 0 under all three; a signal with real own skill 0.1773 (old) vs 0.1775 (piecewise).
+D60 (MODULE_WALK): `_rank.row_partial_pwl`, engine `EXTRA_PIECES = 10`, used for extra and clean extra. `row_partial`
+kept (tests compare against it). tests/test_d60.py added. Suite: 126 passed, 2 xfailed (D58). backtest-routine: 59 pass.
+On real data A5 now passes in every block (routine BUILD_LOG 2026-11-07/08).
