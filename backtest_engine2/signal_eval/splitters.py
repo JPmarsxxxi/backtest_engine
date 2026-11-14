@@ -137,3 +137,85 @@ class CombinatorialPurgedCV(Splitter):
     def identity(self):
         return dict(kind=self.kind, pool_blocks=self.pool_blocks, n_groups=self.n_groups, n_test_groups=self.n_test_groups,
                     purge=self.purge, embargo=self.embargo, splits=self.panel.guard.splits_sha256)
+
+
+class RegimeBalancedSplit(Splitter):
+    """trading-data decision 12/17: K folds of contiguous calendar blocks, each block tagged with its majority regime,
+    dealt so every fold's share of each regime (in days) is within `tolerance` of the pool's overall share.
+
+    labels: market mode = a Series date -> state (one label per day for every asset); instrument mode = a DataFrame
+    date x asset, allowed only on a single-asset panel in v1 (a multi-symbol panel raises: use market mode).
+    Train = the pool minus every date within purge + embargo grid steps of the fold's test blocks (as CPCV).
+    Sealed blocks (TEST, vaults) cannot be pool blocks and never reach the panel (the guard refuses them).
+    """
+    kind = "regime_balanced"
+
+    def __init__(self, panel: SignalPanel, *, labels, pool_blocks: list[str], purge: int, embargo: int, k: int = 5,
+                 block: str = "M", tolerance: float = 0.10, mode: str = "market"):
+        _check_common(panel, purge, embargo, pool_blocks)
+        if k < 2:
+            raise SplitError("need k >= 2 folds")
+        if not 0 < tolerance < 1:
+            raise SplitError("tolerance is a share between 0 and 1")
+        if mode == "instrument":
+            if not isinstance(labels, pd.DataFrame):
+                raise SplitError("instrument mode needs labels as a date x asset DataFrame")
+            if len(panel.assets) != 1:
+                raise SplitError("per-instrument regime mode on a multi-symbol panel: one date could be train for one symbol "
+                                 "and validation for another. v1 supports it for single-instrument panels only; use market mode")
+            labels = labels[panel.assets[0]]
+        elif mode == "market":
+            if not isinstance(labels, pd.Series):
+                raise SplitError("market mode needs labels as a Series date -> state")
+        else:
+            raise SplitError("mode must be 'market' or 'instrument'")
+        self.panel, self.pool_blocks, self.k, self.block, self.tolerance, self.mode = panel, list(pool_blocks), int(k), block, tolerance, mode
+        self.purge, self.embargo = int(purge), int(embargo)
+        pool = pd.DatetimeIndex(sorted(set().union(*[set(panel.guard.dates_of(b, panel.dates)) for b in pool_blocks])))
+        lab = pd.Series(labels).copy()
+        lab.index = pd.DatetimeIndex(lab.index)
+        lab = lab.reindex(pool)
+        if lab.isna().any():
+            raise SplitError(f"{int(lab.isna().sum())} pool date(s) have no regime label, first {lab.index[lab.isna()][0].date()}")
+        self.labels_sha = hashlib.sha256(pd.util.hash_pandas_object(lab.astype(str)).values.tobytes()).hexdigest()
+        per = pool.to_period(block)
+        self.blocks = [pool[per == p] for p in pd.unique(per)]
+        tags = [lab[b].value_counts().sort_index().idxmax() for b in self.blocks]
+        states = sorted(lab.unique())
+        overall = lab.value_counts(normalize=True)
+        assign, nxt = [None] * len(self.blocks), 0
+        for st in states:
+            for i in [i for i, t in enumerate(tags) if t == st]:
+                assign[i] = nxt % k
+                nxt += 1
+        self.assign = assign
+        self.shares = {}
+        for f in range(k):
+            mine = [self.blocks[i].values for i in range(len(self.blocks)) if assign[i] == f]
+            if not mine:
+                raise SplitError(f"fold {f} has no block: {len(self.blocks)} blocks for {k} folds - use fewer folds or shorter blocks")
+            d = pd.DatetimeIndex(np.concatenate(mine))
+            self.shares[f] = lab[d].value_counts(normalize=True).reindex(states, fill_value=0.0)
+        for st in sorted(states, key=lambda s: (overall[s], s)):     # rarest first: that is the one to name
+            for f in range(k):
+                if abs(self.shares[f][st] - overall[st]) > tolerance:
+                    n_blocks = sum(1 for t in tags if t == st)
+                    raise SplitError(f"cannot balance regime {st}: {n_blocks} block(s) tagged {st} for {k} folds; fold {f} share "
+                                     f"{self.shares[f][st]:.2f} vs overall {overall[st]:.2f} (tolerance {tolerance:.2f}). "
+                                     "Use fewer folds or shorter blocks")
+        gp = panel._gpos
+        ppos = gp[pool].to_numpy()
+        self.folds = []
+        for f in range(k):
+            test_blocks = [self.blocks[i] for i in range(len(self.blocks)) if assign[i] == f]
+            drop = np.zeros(len(pool), bool)
+            for b in test_blocks:
+                lo, hi = gp[b[0]], gp[b[-1]]
+                drop |= (ppos >= lo - purge - embargo) & (ppos <= hi + purge + embargo)
+            test = pd.DatetimeIndex(np.sort(np.concatenate([b.values for b in test_blocks])))
+            self.folds.append(Fold(pool[~drop], test, f"fold{f}"))
+
+    def identity(self):
+        return dict(kind=self.kind, pool_blocks=self.pool_blocks, k=self.k, block=self.block, tolerance=self.tolerance,
+                    mode=self.mode, purge=self.purge, embargo=self.embargo, labels=self.labels_sha,
+                    splits=self.panel.guard.splits_sha256)
