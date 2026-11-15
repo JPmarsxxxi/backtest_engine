@@ -1,0 +1,19 @@
+{
+ "measure": "power",
+ "events": 2024,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.8096,
+ "se": 0.007852333156457385,
+ "lower": 0.7885881894067148,
+ "upper": 0.8294187461631601,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null,
+ "task": "generator/GaussianGenerator/few_assets/power",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 10.098744000002625
+}

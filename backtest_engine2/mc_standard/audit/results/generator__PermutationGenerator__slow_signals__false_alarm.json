@@ -1,0 +1,19 @@
+{
+ "measure": "false_alarm",
+ "events": 807,
+ "n": 1900,
+ "nominal": 0.05,
+ "outcome": "fail",
+ "rate": 0.42473684210526313,
+ "se": 0.011340088579058853,
+ "lower": 0.39548372369521295,
+ "upper": 0.454371030441711,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null,
+ "task": "generator/PermutationGenerator/slow_signals/false_alarm",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 4.65940469999623
+}

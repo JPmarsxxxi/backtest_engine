@@ -1,0 +1,22 @@
+{
+ "task": "battery/iid_resample/price_path/fat_tails/power",
+ "seconds": 5.1,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "iid_resample",
+ "kind": "price_path",
+ "case": "fat_tails",
+ "measure": "power",
+ "events": 2472,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.9888,
+ "se": 0.0021047147075078836,
+ "lower": 0.9821645619459708,
+ "upper": 0.9934878652910966,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

@@ -1,0 +1,63 @@
+{
+ "task": "laws/dcc",
+ "seconds": 9.4,
+ "code_hash": "889c91d2370be9405bdb1ca3ff515365b2895b60f11d175ece513017f775ce89",
+ "workers": 12,
+ "checks": [
+  {
+   "check": "dcc: R_t positive definite on every simulated step (|rho| < 1)",
+   "share_of_paths": 1.0,
+   "passed": true,
+   "rule": "every path"
+  },
+  {
+   "check": "dcc: stationarity identity of eq. 23, E[Q] = ((1-a-b) S + a E[R]) / (1-b)",
+   "closed_form": 0.0,
+   "estimate": {
+    "kind": "mean",
+    "value": 0.00012672280784643068,
+    "se": 0.00023191440809359042,
+    "lower": -0.00047064912043623776,
+    "upper": 0.0007240947361290992,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "passed": true,
+   "rule": "the closed form lies inside the estimate's 99% interval"
+  },
+  {
+   "check": "dcc: long-run mean of Q_t minus S (reported: equals 0 only if E[R_t] = S, which it is not exactly; SPEC 5.3's 'matches Qbar after rescaling' holds only approximately)",
+   "estimate": {
+    "kind": "mean",
+    "value": -0.003033657577170267,
+    "se": 0.0003701163923878164,
+    "lower": -0.0039870142264066075,
+    "upper": -0.002080300927933926,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "passed": null,
+   "rule": "reported only"
+  },
+  {
+   "check": "dcc: time-average of R_t's correlation minus S's (reported: R_t is Q_t rescaled, so its mean equals S only approximately)",
+   "estimate": {
+    "kind": "mean",
+    "value": -0.006320760770032976,
+    "se": 0.0002981512977796966,
+    "lower": -0.007088747619745052,
+    "upper": -0.005552773920320899,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "passed": null,
+   "rule": "reported only: no closed form for the mean of R_t"
+  }
+ ]
+}

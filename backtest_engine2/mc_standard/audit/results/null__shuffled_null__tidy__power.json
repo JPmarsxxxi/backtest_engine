@@ -1,0 +1,19 @@
+{
+ "measure": "power",
+ "events": 2312,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.9248,
+ "se": 0.005274275684868967,
+ "lower": 0.9101878902091874,
+ "upper": 0.9377646901842206,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null,
+ "task": "null/shuffled_null/tidy/power",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 438.4471279999998
+}

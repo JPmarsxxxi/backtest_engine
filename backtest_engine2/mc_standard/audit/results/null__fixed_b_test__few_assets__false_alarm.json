@@ -1,0 +1,19 @@
+{
+ "measure": "false_alarm",
+ "events": 93,
+ "n": 1900,
+ "nominal": 0.05,
+ "outcome": "pass",
+ "rate": 0.04894736842105263,
+ "se": 0.004949828468357388,
+ "lower": 0.037078884758793965,
+ "upper": 0.0631342917645138,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null,
+ "task": "null/fixed_b_test/few_assets/false_alarm",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 6.787960899993777
+}

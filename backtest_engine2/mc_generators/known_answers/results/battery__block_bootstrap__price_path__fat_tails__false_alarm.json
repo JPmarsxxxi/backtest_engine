@@ -1,0 +1,22 @@
+{
+ "task": "battery/block_bootstrap/price_path/fat_tails/false_alarm",
+ "seconds": 160.3,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "block_bootstrap",
+ "kind": "price_path",
+ "case": "fat_tails",
+ "measure": "false_alarm",
+ "events": 92,
+ "n": 1900,
+ "nominal": 0.05,
+ "outcome": "pass",
+ "rate": 0.04842105263157895,
+ "se": 0.004924506616677388,
+ "lower": 0.03661902538788918,
+ "upper": 0.06254453421957872,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

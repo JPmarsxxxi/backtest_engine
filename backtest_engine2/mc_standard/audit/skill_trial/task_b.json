@@ -1,0 +1,21 @@
+{
+ "check_type": "stability_check",
+ "plain_question": "How much would this made-up panel's ranking score of 0.03 move if the sample of dates had come out differently?",
+ "randomised": "chunks of 12 dates, resampled from the panel; the exact chunk resampling method was not stated by the user; no fitting is rerun",
+ "kept": "the panel's rows within each date and the ranking score's formula",
+ "estimand": "the resampling range of the ranking score around the observed 0.03; the range's percentiles were not stated by the user",
+ "run_count": {"mode": "pilot_fixed", "pilot_size": 200, "target_error": 0.001},
+ "max_failed_share": 0.0,
+ "master_seed": 202,
+ "generator_card": null,
+ "learning_window": null,
+ "sealed_dates": [["2024-01-01", "2024-12-31"]],
+ "uses_blocks": true,
+ "chunk_length": 12,
+ "comparison_lengths": [6, 24],
+ "realism_limits": null,
+ "stretch_length": null,
+ "uses_opened_test_data": true,
+ "price_free": true,
+ "actor": "agent_assisted"
+}

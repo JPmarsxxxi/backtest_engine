@@ -1,0 +1,22 @@
+{
+ "task": "battery/merton_jump/price_path/fat_tails/false_alarm",
+ "seconds": 5.5,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "merton_jump",
+ "kind": "price_path",
+ "case": "fat_tails",
+ "measure": "false_alarm",
+ "events": 46,
+ "n": 891,
+ "nominal": 0.05,
+ "outcome": "pass",
+ "rate": 0.051627384960718295,
+ "se": 0.0074129439136356055,
+ "lower": 0.03441196838664895,
+ "upper": 0.07380387552198664,
+ "full_precision": false,
+ "failed_repetitions": 1009,
+ "bias": null,
+ "first_failure": "FitRefused: [negative_variance] A cumulant-matched variance is not positive. Found: {'values': {'lambda': np.float64(0.0007662930997753049), 'theta': 0.03987129005409234, 'sigma1_sq': np.float64(0.00014062804488396277), 'sigma2_sq': np.float64(-0.008913077606775349)}, 'not_positive': {'sigma2_sq': n"
+}

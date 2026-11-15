@@ -1,0 +1,22 @@
+{
+ "task": "battery/regime_switch/price_path/tidy/power",
+ "seconds": 423.4,
+ "code_hash": "2a54bd1baac9518aa05beddb430b262e5768d6a687be928b6b3c6ca332a32f74",
+ "workers": 12,
+ "generator": "regime_switch",
+ "kind": "price_path",
+ "case": "tidy",
+ "measure": "power",
+ "events": 1768,
+ "n": 1862,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.949516648764769,
+ "se": 0.0050738256795511034,
+ "lower": 0.9349858619928137,
+ "upper": 0.9616900687990363,
+ "full_precision": false,
+ "failed_repetitions": 638,
+ "bias": null,
+ "first_failure": "FitRefused: [no_convergence] Baum-Welch stopped at max_iter before the stated tolerance. Found: {'loglik': 1590.1823286672625, 'gain_on_next_sweep': 6.84639439896273e-06, 'max_iter': 2000}. Expected: 'a converged fit'."
+}

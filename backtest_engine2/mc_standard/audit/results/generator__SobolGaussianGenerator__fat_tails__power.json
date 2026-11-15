@@ -1,0 +1,19 @@
+{
+ "measure": "power",
+ "events": 2476,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.9904,
+ "se": 0.0019501630701046569,
+ "lower": 0.9841520772724931,
+ "upper": 0.9946875092653106,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null,
+ "task": "generator/SobolGaussianGenerator/fat_tails/power",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 13.877155199996196
+}

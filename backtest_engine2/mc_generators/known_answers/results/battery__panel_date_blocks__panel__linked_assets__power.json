@@ -1,0 +1,22 @@
+{
+ "task": "battery/panel_date_blocks/panel/linked_assets/power",
+ "seconds": 153.9,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "panel_date_blocks",
+ "kind": "panel",
+ "case": "linked_assets",
+ "measure": "power",
+ "events": 102,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.0408,
+ "se": 0.003956531814607334,
+ "lower": 0.03129178188193298,
+ "upper": 0.05210025750368112,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

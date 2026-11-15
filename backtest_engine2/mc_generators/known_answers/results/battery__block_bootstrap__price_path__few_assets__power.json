@@ -1,0 +1,22 @@
+{
+ "task": "battery/block_bootstrap/price_path/few_assets/power",
+ "seconds": 118.1,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "block_bootstrap",
+ "kind": "price_path",
+ "case": "few_assets",
+ "measure": "power",
+ "events": 2039,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.8156,
+ "se": 0.007756201131997545,
+ "lower": 0.7948237096030926,
+ "upper": 0.8351599064306753,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

@@ -1,0 +1,22 @@
+{
+ "task": "battery/student_t/price_path/fat_tails/power",
+ "seconds": 23.4,
+ "code_hash": "2a54bd1baac9518aa05beddb430b262e5768d6a687be928b6b3c6ca332a32f74",
+ "workers": 12,
+ "generator": "student_t",
+ "kind": "price_path",
+ "case": "fat_tails",
+ "measure": "power",
+ "events": 2462,
+ "n": 2490,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.9887550200803212,
+ "se": 0.002113119313110283,
+ "lower": 0.9820931754680066,
+ "upper": 0.9934616552911515,
+ "full_precision": false,
+ "failed_repetitions": 10,
+ "bias": null,
+ "first_failure": "FitRefused: [constraint] The multivariate t likelihood is largest at nu = 2.02, at the nu > 2 limit, so no finite covariance can be matched. Found: {'best_grid_nu': 2.02}. Expected: 'nu > 2 with an interior maximum'."
+}

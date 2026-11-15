@@ -1,0 +1,22 @@
+{
+ "task": "battery/merton_jump/price_path/tidy/false_alarm",
+ "seconds": 3.8,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "merton_jump",
+ "kind": "price_path",
+ "case": "tidy",
+ "measure": "false_alarm",
+ "events": 7,
+ "n": 196,
+ "nominal": 0.05,
+ "outcome": "pass",
+ "rate": 0.03571428571428571,
+ "se": 0.013255490874251612,
+ "lower": 0.010501335851454088,
+ "upper": 0.08517637613868309,
+ "full_precision": false,
+ "failed_repetitions": 1704,
+ "bias": null,
+ "first_failure": "FitRefused: [negative_variance] A cumulant-matched variance is not positive. Found: {'values': {'lambda': np.float64(0.016168753228202135), 'theta': -0.01142898395913667, 'sigma1_sq': np.float64(9.562579555482963e-05), 'sigma2_sq': np.float64(-0.00014420941469254215)}, 'not_positive': {'sigma2_sq': "
+}

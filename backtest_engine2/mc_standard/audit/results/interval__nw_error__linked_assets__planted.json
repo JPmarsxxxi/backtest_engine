@@ -1,0 +1,22 @@
+{
+ "measure": "coverage",
+ "events": 1798,
+ "n": 1900,
+ "nominal": 0.95,
+ "outcome": "pass",
+ "rate": 0.9463157894736842,
+ "se": 0.0051708808201353035,
+ "lower": 0.9315752534819853,
+ "upper": 0.9587647808385321,
+ "full_precision": true,
+ "truth": 0.035801215267381684,
+ "truth_se": 0.00028190532044290837,
+ "runs": 1900,
+ "completed": 1900,
+ "failed": 0,
+ "first_failure": null,
+ "task": "interval/nw_error/linked_assets/planted",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 21.232267499988666
+}

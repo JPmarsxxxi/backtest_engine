@@ -1,0 +1,19 @@
+{
+ "measure": "power",
+ "events": 1101,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.4404,
+ "se": 0.009928702634282085,
+ "lower": 0.41475962898798086,
+ "upper": 0.4662694097447239,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null,
+ "task": "null/block_resampled_null/linked_assets/power",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 673.3760505000246
+}

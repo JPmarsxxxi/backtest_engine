@@ -1,0 +1,22 @@
+{
+ "measure": "coverage",
+ "events": 1784,
+ "n": 1900,
+ "nominal": 0.95,
+ "outcome": "pass",
+ "rate": 0.9389473684210526,
+ "se": 0.005492828231154199,
+ "lower": 0.9234013038326743,
+ "upper": 0.9522430228011106,
+ "full_precision": true,
+ "truth": 0.0,
+ "truth_se": 0.0,
+ "runs": 1900,
+ "completed": 1900,
+ "failed": 0,
+ "first_failure": null,
+ "task": "interval/nw_error/tidy/no_edge",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 5.549388800020097
+}

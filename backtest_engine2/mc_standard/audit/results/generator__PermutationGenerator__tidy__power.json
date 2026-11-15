@@ -1,0 +1,19 @@
+{
+ "measure": "power",
+ "events": 2375,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.95,
+ "se": 0.004358898943540675,
+ "lower": 0.9376867716112284,
+ "upper": 0.960561126363272,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null,
+ "task": "generator/PermutationGenerator/tidy/power",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 4.8424412999884225
+}

@@ -1,0 +1,22 @@
+{
+ "task": "battery/block_bootstrap/price_path/slow_signals/false_alarm",
+ "seconds": 11.5,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "block_bootstrap",
+ "kind": "price_path",
+ "case": "slow_signals",
+ "measure": "false_alarm",
+ "events": 161,
+ "n": 1900,
+ "nominal": 0.05,
+ "outcome": "fail",
+ "rate": 0.08473684210526315,
+ "se": 0.006388991753719866,
+ "lower": 0.06907640614012966,
+ "upper": 0.10251916994562749,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

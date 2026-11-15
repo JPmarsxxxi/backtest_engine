@@ -1,0 +1,19 @@
+{
+ "measure": "power",
+ "events": 2379,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.9516,
+ "se": 0.004292199436186534,
+ "lower": 0.9394546043667013,
+ "upper": 0.961986443312876,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null,
+ "task": "generator/GaussianGenerator/tidy/power",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 4.166978900000686
+}

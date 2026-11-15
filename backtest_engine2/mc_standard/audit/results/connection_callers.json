@@ -1,0 +1,5546 @@
+[
+{
+"file": "repo:MC_DESIGN.md",
+"line": 32,
+"kind": "doc",
+"text": "\u2502   \u251c\u2500 fingerprint(strategy)  \u2192  score vector      \u2502"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 47,
+"kind": "doc",
+"text": "class PathGenerator:"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 55,
+"kind": "doc",
+"text": "| `GaussianGenerator` | \u03bc, \u03c3 only | baseline / null |"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 56,
+"kind": "doc",
+"text": "| `BlockBootstrapGenerator` | autocorr, vol clustering, tails | **cheap default** |"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 59,
+"kind": "doc",
+"text": "| `MultivariateGenerator` | empirical \u03a3 + random shocks | HRP / portfolio strategies |"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 61,
+"kind": "doc",
+"text": "| `PermutationGenerator` | marginal dist only (autocorr destroyed) | **null \u2014 always include** |"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 65,
+"kind": "doc",
+"text": "- `LambertWTailAdapter(base, delta)` \u2014 wraps a Gaussian-based generator to"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 73,
+"kind": "doc",
+"text": "fingerprint(strategy) -> dict[str, float]"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 180,
+"kind": "doc",
+"text": "class GeneratorValidator:"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 220,
+"kind": "doc",
+"text": "### LambertWTailAdapter (Goerg's framework)"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 227,
+"kind": "doc",
+"text": "class LambertWTailAdapter(PathGenerator):"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 230,
+"kind": "doc",
+"text": "def __init__(self, base: PathGenerator, delta: float = 0.0):"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 246,
+"kind": "doc",
+"text": "def fit(cls, returns: np.ndarray, base: PathGenerator) -> \"LambertWTailAdapter\":"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 252,
+"kind": "doc",
+"text": "- Wrap `GaussianGenerator` \u2192 heavy-tail Gaussian without rebuilding sampler."
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 253,
+"kind": "doc",
+"text": "- Wrap `MultivariateGenerator` per-asset \u2192 preserves marginals, **distorts"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 293,
+"kind": "doc",
+"text": "weights for all paths at once. `BatchDataView` exposes `prices` as"
+},
+{
+"file": "repo:backtest/simulation/adapters.py",
+"line": 5,
+"kind": "inside backtest/simulation",
+"text": "from backtest.simulation.base import PathGenerator"
+},
+{
+"file": "repo:backtest/simulation/adapters.py",
+"line": 11,
+"kind": "inside backtest/simulation",
+"text": "class JumpOverlayAdapter(PathGenerator):"
+},
+{
+"file": "repo:backtest/simulation/adapters.py",
+"line": 25,
+"kind": "inside backtest/simulation",
+"text": "base: PathGenerator,"
+},
+{
+"file": "repo:backtest/simulation/adapters.py",
+"line": 69,
+"kind": "inside backtest/simulation",
+"text": "class AntitheticAdapter(PathGenerator):"
+},
+{
+"file": "repo:backtest/simulation/adapters.py",
+"line": 77,
+"kind": "inside backtest/simulation",
+"text": "def __init__(self, base: PathGenerator):"
+},
+{
+"file": "repo:backtest/simulation/adapters.py",
+"line": 80,
+"kind": "inside backtest/simulation",
+"text": "\"AntitheticAdapter requires base with a .mu attribute \""
+},
+{
+"file": "repo:backtest/simulation/adapters.py",
+"line": 90,
+"kind": "inside backtest/simulation",
+"text": "f\"n_paths must be even for AntitheticAdapter, got {n_paths}\""
+},
+{
+"file": "repo:backtest/simulation/adapters.py",
+"line": 111,
+"kind": "inside backtest/simulation",
+"text": "class LambertWTailAdapter(PathGenerator):"
+},
+{
+"file": "repo:backtest/simulation/adapters.py",
+"line": 120,
+"kind": "inside backtest/simulation",
+"text": "def __init__(self, base: PathGenerator, delta: float = 0.0):"
+},
+{
+"file": "repo:backtest/simulation/adapters.py",
+"line": 167,
+"kind": "inside backtest/simulation",
+"text": "cls, real_returns: np.ndarray, base: PathGenerator"
+},
+{
+"file": "repo:backtest/simulation/adapters.py",
+"line": 168,
+"kind": "inside backtest/simulation",
+"text": ") -> \"LambertWTailAdapter\":"
+},
+{
+"file": "repo:backtest/simulation/adaptive.py",
+"line": 8,
+"kind": "inside backtest/simulation",
+"text": "from backtest.simulation.mc import MonteCarloEngine, MonteCarloResult"
+},
+{
+"file": "repo:backtest/simulation/adaptive.py",
+"line": 12,
+"kind": "inside backtest/simulation",
+"text": "class AdaptiveResult:"
+},
+{
+"file": "repo:backtest/simulation/adaptive.py",
+"line": 13,
+"kind": "inside backtest/simulation",
+"text": "result: MonteCarloResult"
+},
+{
+"file": "repo:backtest/simulation/adaptive.py",
+"line": 21,
+"kind": "inside backtest/simulation",
+"text": "def run_until_converged("
+},
+{
+"file": "repo:backtest/simulation/adaptive.py",
+"line": 22,
+"kind": "inside backtest/simulation",
+"text": "engine: MonteCarloEngine,"
+},
+{
+"file": "repo:backtest/simulation/adaptive.py",
+"line": 31,
+"kind": "inside backtest/simulation",
+"text": ") -> AdaptiveResult:"
+},
+{
+"file": "repo:backtest/simulation/adaptive.py",
+"line": 98,
+"kind": "inside backtest/simulation",
+"text": "return AdaptiveResult("
+},
+{
+"file": "repo:backtest/simulation/adaptive.py",
+"line": 109,
+"kind": "inside backtest/simulation",
+"text": "engine: MonteCarloEngine,"
+},
+{
+"file": "repo:backtest/simulation/adaptive.py",
+"line": 114,
+"kind": "inside backtest/simulation",
+"text": ") -> MonteCarloResult:"
+},
+{
+"file": "repo:backtest/simulation/adaptive.py",
+"line": 124,
+"kind": "inside backtest/simulation",
+"text": "return MonteCarloResult("
+},
+{
+"file": "repo:backtest/simulation/adaptive_test.py",
+"line": 6,
+"kind": "old test (backtest)",
+"text": "from backtest.simulation import ("
+},
+{
+"file": "repo:backtest/simulation/adaptive_test.py",
+"line": 7,
+"kind": "old test (backtest)",
+"text": "GaussianGenerator,"
+},
+{
+"file": "repo:backtest/simulation/adaptive_test.py",
+"line": 8,
+"kind": "old test (backtest)",
+"text": "HistoricalReplayGenerator,"
+},
+{
+"file": "repo:backtest/simulation/adaptive_test.py",
+"line": 9,
+"kind": "old test (backtest)",
+"text": "MonteCarloEngine,"
+},
+{
+"file": "repo:backtest/simulation/adaptive_test.py",
+"line": 11,
+"kind": "old test (backtest)",
+"text": "from backtest.simulation.adaptive import AdaptiveResult, run_until_converged"
+},
+{
+"file": "repo:backtest/simulation/adaptive_test.py",
+"line": 59,
+"kind": "old test (backtest)",
+"text": "\"gaussian\": GaussianGenerator(mu=0.0003, sigma=0.015),"
+},
+{
+"file": "repo:backtest/simulation/adaptive_test.py",
+"line": 60,
+"kind": "old test (backtest)",
+"text": "\"historical\": HistoricalReplayGenerator(real_returns),"
+},
+{
+"file": "repo:backtest/simulation/adaptive_test.py",
+"line": 62,
+"kind": "old test (backtest)",
+"text": "return MonteCarloEngine("
+},
+{
+"file": "repo:backtest/simulation/adaptive_test.py",
+"line": 72,
+"kind": "old test (backtest)",
+"text": "res = run_until_converged("
+},
+{
+"file": "repo:backtest/simulation/adaptive_test.py",
+"line": 82,
+"kind": "old test (backtest)",
+"text": "assert isinstance(res, AdaptiveResult)"
+},
+{
+"file": "repo:backtest/simulation/adaptive_test.py",
+"line": 92,
+"kind": "old test (backtest)",
+"text": "res = run_until_converged("
+},
+{
+"file": "repo:backtest/simulation/adaptive_test.py",
+"line": 107,
+"kind": "old test (backtest)",
+"text": "res = run_until_converged("
+},
+{
+"file": "repo:backtest/simulation/adaptive_test.py",
+"line": 124,
+"kind": "old test (backtest)",
+"text": "gens = {\"g\": GaussianGenerator(mu=0.0, sigma=0.01)}"
+},
+{
+"file": "repo:backtest/simulation/adaptive_test.py",
+"line": 125,
+"kind": "old test (backtest)",
+"text": "engine = MonteCarloEngine("
+},
+{
+"file": "repo:backtest/simulation/adaptive_test.py",
+"line": 133,
+"kind": "old test (backtest)",
+"text": "run_until_converged(engine, batch_size=0)"
+},
+{
+"file": "repo:backtest/simulation/adaptive_test.py",
+"line": 135,
+"kind": "old test (backtest)",
+"text": "run_until_converged(engine, batch_size=100, max_paths=10)"
+},
+{
+"file": "repo:backtest/simulation/adaptive_test.py",
+"line": 137,
+"kind": "old test (backtest)",
+"text": "run_until_converged(engine, min_paths=1)"
+},
+{
+"file": "repo:backtest/simulation/adaptive_test.py",
+"line": 139,
+"kind": "old test (backtest)",
+"text": "run_until_converged(engine, target_se=0)"
+},
+{
+"file": "repo:backtest/simulation/adaptive_test.py",
+"line": 143,
+"kind": "old test (backtest)",
+"text": "a = run_until_converged("
+},
+{
+"file": "repo:backtest/simulation/adaptive_test.py",
+"line": 152,
+"kind": "old test (backtest)",
+"text": "b = run_until_converged("
+},
+{
+"file": "repo:backtest/simulation/auto_select.py",
+"line": 5,
+"kind": "inside backtest/simulation",
+"text": "from backtest.simulation.adapters import JumpOverlayAdapter"
+},
+{
+"file": "repo:backtest/simulation/auto_select.py",
+"line": 6,
+"kind": "inside backtest/simulation",
+"text": "from backtest.simulation.base import PathGenerator"
+},
+{
+"file": "repo:backtest/simulation/auto_select.py",
+"line": 7,
+"kind": "inside backtest/simulation",
+"text": "from backtest.simulation.generators import ("
+},
+{
+"file": "repo:backtest/simulation/auto_select.py",
+"line": 8,
+"kind": "inside backtest/simulation",
+"text": "BlockBootstrapGenerator,"
+},
+{
+"file": "repo:backtest/simulation/auto_select.py",
+"line": 9,
+"kind": "inside backtest/simulation",
+"text": "GarchGenerator,"
+},
+{
+"file": "repo:backtest/simulation/auto_select.py",
+"line": 10,
+"kind": "inside backtest/simulation",
+"text": "GaussianGenerator,"
+},
+{
+"file": "repo:backtest/simulation/auto_select.py",
+"line": 11,
+"kind": "inside backtest/simulation",
+"text": "MultivariateGenerator,"
+},
+{
+"file": "repo:backtest/simulation/auto_select.py",
+"line": 12,
+"kind": "inside backtest/simulation",
+"text": "PermutationGenerator,"
+},
+{
+"file": "repo:backtest/simulation/auto_select.py",
+"line": 16,
+"kind": "inside backtest/simulation",
+"text": "def select_generators("
+},
+{
+"file": "repo:backtest/simulation/auto_select.py",
+"line": 20,
+"kind": "inside backtest/simulation",
+"text": ") -> dict[str, PathGenerator]:"
+},
+{
+"file": "repo:backtest/simulation/auto_select.py",
+"line": 21,
+"kind": "inside backtest/simulation",
+"text": "\"\"\"Translate fingerprint scores into a generators dict for MonteCarloEngine."
+},
+{
+"file": "repo:backtest/simulation/auto_select.py",
+"line": 39,
+"kind": "inside backtest/simulation",
+"text": "gens: dict[str, PathGenerator] = {"
+},
+{
+"file": "repo:backtest/simulation/auto_select.py",
+"line": 40,
+"kind": "inside backtest/simulation",
+"text": "\"gaussian\": GaussianGenerator.fit(real_returns),"
+},
+{
+"file": "repo:backtest/simulation/auto_select.py",
+"line": 41,
+"kind": "inside backtest/simulation",
+"text": "\"permutation\": PermutationGenerator(real_returns),"
+},
+{
+"file": "repo:backtest/simulation/auto_select.py",
+"line": 45,
+"kind": "inside backtest/simulation",
+"text": "gens[\"block_bootstrap\"] = BlockBootstrapGenerator.fit(real_returns)"
+},
+{
+"file": "repo:backtest/simulation/auto_select.py",
+"line": 47,
+"kind": "inside backtest/simulation",
+"text": "gens[\"block_bootstrap_jumps\"] = JumpOverlayAdapter("
+},
+{
+"file": "repo:backtest/simulation/auto_select.py",
+"line": 48,
+"kind": "inside backtest/simulation",
+"text": "BlockBootstrapGenerator.fit(real_returns),"
+},
+{
+"file": "repo:backtest/simulation/auto_select.py",
+"line": 53,
+"kind": "inside backtest/simulation",
+"text": "gens[\"garch\"] = GarchGenerator.fit(real_returns)"
+},
+{
+"file": "repo:backtest/simulation/auto_select.py",
+"line": 55,
+"kind": "inside backtest/simulation",
+"text": "gens[\"multivariate\"] = MultivariateGenerator.fit(real_returns)"
+},
+{
+"file": "repo:backtest/simulation/base.py",
+"line": 12,
+"kind": "inside backtest/simulation",
+"text": "class PathGenerator(ABC):"
+},
+{
+"file": "repo:backtest/simulation/base.py",
+"line": 16,
+"kind": "inside backtest/simulation",
+"text": "The MC engine materializes each path into a DataPanel via panel_from_returns."
+},
+{
+"file": "repo:backtest/simulation/base.py",
+"line": 32,
+"kind": "inside backtest/simulation",
+"text": "def panel_from_returns("
+},
+{
+"file": "repo:backtest/simulation/batch.py",
+"line": 9,
+"kind": "inside backtest/simulation",
+"text": "from backtest.simulation.mc import MonteCarloResult"
+},
+{
+"file": "repo:backtest/simulation/batch.py",
+"line": 13,
+"kind": "inside backtest/simulation",
+"text": "class BatchDataView:"
+},
+{
+"file": "repo:backtest/simulation/batch.py",
+"line": 34,
+"kind": "inside backtest/simulation",
+"text": "class BatchResult:"
+},
+{
+"file": "repo:backtest/simulation/batch.py",
+"line": 47,
+"kind": "inside backtest/simulation",
+"text": ") -> MonteCarloResult:"
+},
+{
+"file": "repo:backtest/simulation/batch.py",
+"line": 48,
+"kind": "inside backtest/simulation",
+"text": "\"\"\"Repackage as MonteCarloResult for downstream sensitivity_table etc.\"\"\""
+},
+{
+"file": "repo:backtest/simulation/batch.py",
+"line": 53,
+"kind": "inside backtest/simulation",
+"text": "return MonteCarloResult("
+},
+{
+"file": "repo:backtest/simulation/batch.py",
+"line": 87,
+"kind": "inside backtest/simulation",
+"text": "print(f\"BatchResult: {self.n_paths} paths \u00d7 {len(self.dates)} bars\")"
+},
+{
+"file": "repo:backtest/simulation/batch.py",
+"line": 147,
+"kind": "inside backtest/simulation",
+"text": "def run_batch("
+},
+{
+"file": "repo:backtest/simulation/batch.py",
+"line": 155,
+"kind": "inside backtest/simulation",
+"text": ") -> BatchResult:"
+},
+{
+"file": "repo:backtest/simulation/batch.py",
+"line": 162,
+"kind": "inside backtest/simulation",
+"text": "MonteCarloEngine."
+},
+{
+"file": "repo:backtest/simulation/batch.py",
+"line": 185,
+"kind": "inside backtest/simulation",
+"text": "# bar IS a rebalance \u2014 matches MonteCarloEngine's behavior under start=."
+},
+{
+"file": "repo:backtest/simulation/batch.py",
+"line": 216,
+"kind": "inside backtest/simulation",
+"text": "view = BatchDataView(prices, t, assets)"
+},
+{
+"file": "repo:backtest/simulation/batch.py",
+"line": 239,
+"kind": "inside backtest/simulation",
+"text": "return BatchResult("
+},
+{
+"file": "repo:backtest/simulation/batch_test.py",
+"line": 9,
+"kind": "old test (backtest)",
+"text": "from backtest.simulation import panel_from_returns"
+},
+{
+"file": "repo:backtest/simulation/batch_test.py",
+"line": 10,
+"kind": "old test (backtest)",
+"text": "from backtest.simulation.batch import BatchDataView, BatchResult, run_batch"
+},
+{
+"file": "repo:backtest/simulation/batch_test.py",
+"line": 92,
+"kind": "old test (backtest)",
+"text": "view = BatchDataView(prices, t=10, assets=[\"A\", \"B\", \"C\", \"D\", \"E\"])"
+},
+{
+"file": "repo:backtest/simulation/batch_test.py",
+"line": 99,
+"kind": "old test (backtest)",
+"text": "view = BatchDataView(prices, t=0, assets=[\"A\", \"B\", \"C\", \"D\", \"E\"])"
+},
+{
+"file": "repo:backtest/simulation/batch_test.py",
+"line": 104,
+"kind": "old test (backtest)",
+"text": "result = run_batch(_MomBoth(60), paths, assets, dates, warmup_bars=120)"
+},
+{
+"file": "repo:backtest/simulation/batch_test.py",
+"line": 107,
+"kind": "old test (backtest)",
+"text": "assert isinstance(result, BatchResult)"
+},
+{
+"file": "repo:backtest/simulation/batch_test.py",
+"line": 117,
+"kind": "old test (backtest)",
+"text": "run_batch(_MomNoBatch(), paths, assets, dates, warmup_bars=120)"
+},
+{
+"file": "repo:backtest/simulation/batch_test.py",
+"line": 122,
+"kind": "old test (backtest)",
+"text": "run_batch(_MomBoth(60), np.zeros((10, 5)), assets, dates)"
+},
+{
+"file": "repo:backtest/simulation/batch_test.py",
+"line": 127,
+"kind": "old test (backtest)",
+"text": "run_batch(_MomBoth(60), paths, assets, dates, warmup_bars=-1)"
+},
+{
+"file": "repo:backtest/simulation/batch_test.py",
+"line": 129,
+"kind": "old test (backtest)",
+"text": "run_batch(_MomBoth(60), paths, assets, dates, warmup_bars=10000)"
+},
+{
+"file": "repo:backtest/simulation/batch_test.py",
+"line": 134,
+"kind": "old test (backtest)",
+"text": "run_batch("
+},
+{
+"file": "repo:backtest/simulation/batch_test.py",
+"line": 141,
+"kind": "old test (backtest)",
+"text": "a = run_batch(_MomBoth(60), paths, assets, dates, warmup_bars=120)"
+},
+{
+"file": "repo:backtest/simulation/batch_test.py",
+"line": 142,
+"kind": "old test (backtest)",
+"text": "b = run_batch(_MomBoth(60), paths, assets, dates, warmup_bars=120)"
+},
+{
+"file": "repo:backtest/simulation/batch_test.py",
+"line": 153,
+"kind": "old test (backtest)",
+"text": "panel = panel_from_returns(paths[p], assets, dates)"
+},
+{
+"file": "repo:backtest/simulation/batch_test.py",
+"line": 158,
+"kind": "old test (backtest)",
+"text": "batch_result = run_batch(_MomBoth(60), paths, assets, dates, warmup_bars=120)"
+},
+{
+"file": "repo:backtest/simulation/batch_test.py",
+"line": 165,
+"kind": "old test (backtest)",
+"text": "result = run_batch(_MomBoth(60), paths, assets, dates, warmup_bars=120)"
+},
+{
+"file": "repo:backtest/simulation/batch_test.py",
+"line": 180,
+"kind": "old test (backtest)",
+"text": "panel = panel_from_returns(paths[p], assets, dates)"
+},
+{
+"file": "repo:backtest/simulation/batch_test.py",
+"line": 185,
+"kind": "old test (backtest)",
+"text": "run_batch(_MomBoth(60), paths, assets, dates, warmup_bars=120)"
+},
+{
+"file": "repo:backtest/simulation/batch_test.py",
+"line": 204,
+"kind": "old test (backtest)",
+"text": "run_batch(_BadShape(), paths, assets, dates, warmup_bars=120)"
+},
+{
+"file": "repo:backtest/simulation/batch_test.py",
+"line": 210,
+"kind": "old test (backtest)",
+"text": "result = run_batch(_MomBoth(60), paths, assets, dates, warmup_bars=120)"
+},
+{
+"file": "repo:backtest/simulation/batch_test.py",
+"line": 215,
+"kind": "old test (backtest)",
+"text": "assert \"BatchResult\" in captured.out"
+},
+{
+"file": "repo:backtest/simulation/batch_test.py",
+"line": 223,
+"kind": "old test (backtest)",
+"text": "result = run_batch(_MomBoth(60), paths, assets, dates, warmup_bars=120)"
+},
+{
+"file": "repo:backtest/simulation/cache.py",
+"line": 10,
+"kind": "inside backtest/simulation",
+"text": "from backtest.simulation.base import PathGenerator"
+},
+{
+"file": "repo:backtest/simulation/cache.py",
+"line": 13,
+"kind": "inside backtest/simulation",
+"text": "class PathTensorCache:"
+},
+{
+"file": "repo:backtest/simulation/cache.py",
+"line": 17,
+"kind": "inside backtest/simulation",
+"text": "identical paths across MonteCarloEngine runs \u2014 useful for reusing the"
+},
+{
+"file": "repo:backtest/simulation/cache.py",
+"line": 45,
+"kind": "inside backtest/simulation",
+"text": "generator: PathGenerator,"
+},
+{
+"file": "repo:backtest/simulation/cache.py",
+"line": 59,
+"kind": "inside backtest/simulation",
+"text": "generator: PathGenerator,"
+},
+{
+"file": "repo:backtest/simulation/cache_test.py",
+"line": 4,
+"kind": "old test (backtest)",
+"text": "from backtest.simulation import GaussianGenerator, PermutationGenerator"
+},
+{
+"file": "repo:backtest/simulation/cache_test.py",
+"line": 5,
+"kind": "old test (backtest)",
+"text": "from backtest.simulation.cache import PathTensorCache"
+},
+{
+"file": "repo:backtest/simulation/cache_test.py",
+"line": 10,
+"kind": "old test (backtest)",
+"text": "return PathTensorCache(tmp_path / \"path_cache\")"
+},
+{
+"file": "repo:backtest/simulation/cache_test.py",
+"line": 22,
+"kind": "old test (backtest)",
+"text": "gen = GaussianGenerator(mu=0.0, sigma=0.01)"
+},
+{
+"file": "repo:backtest/simulation/cache_test.py",
+"line": 27,
+"kind": "old test (backtest)",
+"text": "gen = GaussianGenerator(mu=0.0, sigma=0.01)"
+},
+{
+"file": "repo:backtest/simulation/cache_test.py",
+"line": 36,
+"kind": "old test (backtest)",
+"text": "gen = GaussianGenerator(mu=0.0, sigma=0.01)"
+},
+{
+"file": "repo:backtest/simulation/cache_test.py",
+"line": 47,
+"kind": "old test (backtest)",
+"text": "g1 = GaussianGenerator(mu=0.0, sigma=0.01)"
+},
+{
+"file": "repo:backtest/simulation/cache_test.py",
+"line": 48,
+"kind": "old test (backtest)",
+"text": "g2 = GaussianGenerator(mu=0.0, sigma=0.02)  # different sigma"
+},
+{
+"file": "repo:backtest/simulation/cache_test.py",
+"line": 49,
+"kind": "old test (backtest)",
+"text": "g3 = PermutationGenerator(real_returns)"
+},
+{
+"file": "repo:backtest/simulation/cache_test.py",
+"line": 58,
+"kind": "old test (backtest)",
+"text": "gen = GaussianGenerator(mu=0.0, sigma=0.01)"
+},
+{
+"file": "repo:backtest/simulation/cache_test.py",
+"line": 66,
+"kind": "old test (backtest)",
+"text": "gen = GaussianGenerator(mu=0.0, sigma=0.01)"
+},
+{
+"file": "repo:backtest/simulation/cache_test.py",
+"line": 75,
+"kind": "old test (backtest)",
+"text": "gen = GaussianGenerator(mu=0.0, sigma=0.01)"
+},
+{
+"file": "repo:backtest/simulation/cache_test.py",
+"line": 86,
+"kind": "old test (backtest)",
+"text": "gen = GaussianGenerator(mu=0.0, sigma=0.01)"
+},
+{
+"file": "repo:backtest/simulation/cache_test.py",
+"line": 95,
+"kind": "old test (backtest)",
+"text": "gen = GaussianGenerator(mu=0.0, sigma=0.01)"
+},
+{
+"file": "repo:backtest/simulation/fingerprint.py",
+"line": 14,
+"kind": "inside backtest/simulation",
+"text": "from backtest.simulation.probes import ProbeBattery"
+},
+{
+"file": "repo:backtest/simulation/fingerprint.py",
+"line": 20,
+"kind": "inside backtest/simulation",
+"text": "def fingerprint("
+},
+{
+"file": "repo:backtest/simulation/fingerprint.py",
+"line": 22,
+"kind": "inside backtest/simulation",
+"text": "battery: Optional[ProbeBattery] = None,"
+},
+{
+"file": "repo:backtest/simulation/fingerprint.py",
+"line": 24,
+"kind": "inside backtest/simulation",
+"text": "cache: Optional[\"FingerprintCache\"] = None,"
+},
+{
+"file": "repo:backtest/simulation/fingerprint.py",
+"line": 34,
+"kind": "inside backtest/simulation",
+"text": "battery = ProbeBattery()"
+},
+{
+"file": "repo:backtest/simulation/fingerprint.py",
+"line": 66,
+"kind": "inside backtest/simulation",
+"text": "class FingerprintCache:"
+},
+{
+"file": "repo:backtest/simulation/generators.py",
+"line": 7,
+"kind": "inside backtest/simulation",
+"text": "from backtest.simulation.base import PathGenerator"
+},
+{
+"file": "repo:backtest/simulation/generators.py",
+"line": 12,
+"kind": "inside backtest/simulation",
+"text": "class GaussianGenerator(PathGenerator):"
+},
+{
+"file": "repo:backtest/simulation/generators.py",
+"line": 49,
+"kind": "inside backtest/simulation",
+"text": "def fit(cls, real_returns: np.ndarray) -> \"GaussianGenerator\":"
+},
+{
+"file": "repo:backtest/simulation/generators.py",
+"line": 57,
+"kind": "inside backtest/simulation",
+"text": "class PermutationGenerator(PathGenerator):"
+},
+{
+"file": "repo:backtest/simulation/generators.py",
+"line": 95,
+"kind": "inside backtest/simulation",
+"text": "class HistoricalReplayGenerator(PathGenerator):"
+},
+{
+"file": "repo:backtest/simulation/generators.py",
+"line": 129,
+"kind": "inside backtest/simulation",
+"text": "class BlockBootstrapGenerator(PathGenerator):"
+},
+{
+"file": "repo:backtest/simulation/generators.py",
+"line": 183,
+"kind": "inside backtest/simulation",
+"text": "def fit(cls, real_returns: np.ndarray) -> \"BlockBootstrapGenerator\":"
+},
+{
+"file": "repo:backtest/simulation/generators.py",
+"line": 213,
+"kind": "inside backtest/simulation",
+"text": "class SobolGaussianGenerator(GaussianGenerator):"
+},
+{
+"file": "repo:backtest/simulation/generators.py",
+"line": 217,
+"kind": "inside backtest/simulation",
+"text": "Drop-in for GaussianGenerator. Dimension d = n_steps * n_assets per path;"
+},
+{
+"file": "repo:backtest/simulation/generators.py",
+"line": 256,
+"kind": "inside backtest/simulation",
+"text": ") -> \"SobolGaussianGenerator\":"
+},
+{
+"file": "repo:backtest/simulation/generators.py",
+"line": 268,
+"kind": "inside backtest/simulation",
+"text": "class GarchGenerator(PathGenerator):"
+},
+{
+"file": "repo:backtest/simulation/generators.py",
+"line": 355,
+"kind": "inside backtest/simulation",
+"text": ") -> \"GarchGenerator\":"
+},
+{
+"file": "repo:backtest/simulation/generators.py",
+"line": 374,
+"kind": "inside backtest/simulation",
+"text": "class MultivariateGenerator(PathGenerator):"
+},
+{
+"file": "repo:backtest/simulation/generators.py",
+"line": 429,
+"kind": "inside backtest/simulation",
+"text": ") -> \"MultivariateGenerator\":"
+},
+{
+"file": "repo:backtest/simulation/generators.py",
+"line": 439,
+"kind": "inside backtest/simulation",
+"text": "class SobolMultivariateGenerator(MultivariateGenerator):"
+},
+{
+"file": "repo:backtest/simulation/generators.py",
+"line": 442,
+"kind": "inside backtest/simulation",
+"text": "Inherits Cholesky factorization from MultivariateGenerator. Standard"
+},
+{
+"file": "repo:backtest/simulation/generators.py",
+"line": 490,
+"kind": "inside backtest/simulation",
+"text": ") -> \"SobolMultivariateGenerator\":"
+},
+{
+"file": "repo:backtest/simulation/mc.py",
+"line": 14,
+"kind": "inside backtest/simulation",
+"text": "from backtest.simulation.base import PathGenerator, panel_from_returns"
+},
+{
+"file": "repo:backtest/simulation/mc.py",
+"line": 15,
+"kind": "inside backtest/simulation",
+"text": "from backtest.simulation.cache import PathTensorCache"
+},
+{
+"file": "repo:backtest/simulation/mc.py",
+"line": 25,
+"kind": "inside backtest/simulation",
+"text": "class MonteCarloResult:"
+},
+{
+"file": "repo:backtest/simulation/mc.py",
+"line": 182,
+"kind": "inside backtest/simulation",
+"text": "class MonteCarloEngine:"
+},
+{
+"file": "repo:backtest/simulation/mc.py",
+"line": 201,
+"kind": "inside backtest/simulation",
+"text": "generators: dict[str, PathGenerator],"
+},
+{
+"file": "repo:backtest/simulation/mc.py",
+"line": 208,
+"kind": "inside backtest/simulation",
+"text": "path_cache: Optional[PathTensorCache] = None,"
+},
+{
+"file": "repo:backtest/simulation/mc.py",
+"line": 235,
+"kind": "inside backtest/simulation",
+"text": ") -> MonteCarloResult:"
+},
+{
+"file": "repo:backtest/simulation/mc.py",
+"line": 304,
+"kind": "inside backtest/simulation",
+"text": "return MonteCarloResult("
+},
+{
+"file": "repo:backtest/simulation/mc.py",
+"line": 332,
+"kind": "inside backtest/simulation",
+"text": "panel = panel_from_returns(returns, assets, dates)"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 6,
+"kind": "old test (backtest)",
+"text": "from backtest.simulation import ("
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 7,
+"kind": "old test (backtest)",
+"text": "GaussianGenerator,"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 8,
+"kind": "old test (backtest)",
+"text": "HistoricalReplayGenerator,"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 9,
+"kind": "old test (backtest)",
+"text": "MonteCarloEngine,"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 10,
+"kind": "old test (backtest)",
+"text": "PermutationGenerator,"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 61,
+"kind": "old test (backtest)",
+"text": "\"gaussian\": GaussianGenerator(mu=0.0003, sigma=0.015),"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 62,
+"kind": "old test (backtest)",
+"text": "\"historical\": HistoricalReplayGenerator(real_returns),"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 63,
+"kind": "old test (backtest)",
+"text": "\"permutation\": PermutationGenerator(real_returns),"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 65,
+"kind": "old test (backtest)",
+"text": "return MonteCarloEngine("
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 176,
+"kind": "old test (backtest)",
+"text": "gens = {\"gaussian\": GaussianGenerator(mu=0.0003, sigma=0.015)}"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 177,
+"kind": "old test (backtest)",
+"text": "engine_inst = MonteCarloEngine("
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 184,
+"kind": "old test (backtest)",
+"text": "engine_fact = MonteCarloEngine("
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 199,
+"kind": "old test (backtest)",
+"text": "gens = {\"permutation\": PermutationGenerator(real_returns)}"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 200,
+"kind": "old test (backtest)",
+"text": "engine = MonteCarloEngine("
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 217,
+"kind": "old test (backtest)",
+"text": "gens = {\"gaussian\": GaussianGenerator(mu=0.0, sigma=0.01)}"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 219,
+"kind": "old test (backtest)",
+"text": "MonteCarloEngine(_Mom(60), {}, assets, dates)"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 221,
+"kind": "old test (backtest)",
+"text": "MonteCarloEngine(_Mom(60), gens, assets, dates, initial_capital=-1)"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 223,
+"kind": "old test (backtest)",
+"text": "MonteCarloEngine(_Mom(60), gens, assets, dates, warmup_bars=-1)"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 225,
+"kind": "old test (backtest)",
+"text": "MonteCarloEngine(_Mom(60), gens, assets, dates, warmup_bars=10000)"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 229,
+"kind": "old test (backtest)",
+"text": "gens = {\"gaussian\": GaussianGenerator(mu=0.0, sigma=0.01)}"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 230,
+"kind": "old test (backtest)",
+"text": "engine = MonteCarloEngine(_Mom(60), gens, assets, dates, warmup_bars=120)"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 238,
+"kind": "old test (backtest)",
+"text": "from backtest.simulation.cache import PathTensorCache"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 239,
+"kind": "old test (backtest)",
+"text": "cache = PathTensorCache(tmp_path / \"cache\")"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 241,
+"kind": "old test (backtest)",
+"text": "\"gaussian\": GaussianGenerator(mu=0.0003, sigma=0.015),"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 242,
+"kind": "old test (backtest)",
+"text": "\"historical\": HistoricalReplayGenerator(real_returns),"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 244,
+"kind": "old test (backtest)",
+"text": "engine = MonteCarloEngine("
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 257,
+"kind": "old test (backtest)",
+"text": "from backtest.simulation.cache import PathTensorCache"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 258,
+"kind": "old test (backtest)",
+"text": "cache = PathTensorCache(tmp_path / \"cache\")"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 259,
+"kind": "old test (backtest)",
+"text": "gens = {\"gaussian\": GaussianGenerator(mu=0.0003, sigma=0.015)}"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 260,
+"kind": "old test (backtest)",
+"text": "engine = MonteCarloEngine("
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 280,
+"kind": "old test (backtest)",
+"text": "from backtest.simulation.cache import PathTensorCache"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 281,
+"kind": "old test (backtest)",
+"text": "cache = PathTensorCache(tmp_path / \"cache\")"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 282,
+"kind": "old test (backtest)",
+"text": "gens = {\"gaussian\": GaussianGenerator(mu=0.0003, sigma=0.015)}"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 283,
+"kind": "old test (backtest)",
+"text": "engine = MonteCarloEngine("
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 344,
+"kind": "old test (backtest)",
+"text": "gens = {\"gaussian\": GaussianGenerator(mu=0.0, sigma=0.01)}"
+},
+{
+"file": "repo:backtest/simulation/mc_test.py",
+"line": 345,
+"kind": "old test (backtest)",
+"text": "engine = MonteCarloEngine("
+},
+{
+"file": "repo:backtest/simulation/probes.py",
+"line": 11,
+"kind": "inside backtest/simulation",
+"text": "from backtest.simulation.adapters import JumpOverlayAdapter"
+},
+{
+"file": "repo:backtest/simulation/probes.py",
+"line": 12,
+"kind": "inside backtest/simulation",
+"text": "from backtest.simulation.base import panel_from_returns"
+},
+{
+"file": "repo:backtest/simulation/probes.py",
+"line": 13,
+"kind": "inside backtest/simulation",
+"text": "from backtest.simulation.generators import GaussianGenerator"
+},
+{
+"file": "repo:backtest/simulation/probes.py",
+"line": 24,
+"kind": "inside backtest/simulation",
+"text": "class ProbeBattery:"
+},
+{
+"file": "repo:backtest/simulation/probes.py",
+"line": 134,
+"kind": "inside backtest/simulation",
+"text": "base = GaussianGenerator(mu=0.0003, sigma=0.010)"
+},
+{
+"file": "repo:backtest/simulation/probes.py",
+"line": 135,
+"kind": "inside backtest/simulation",
+"text": "overlay = JumpOverlayAdapter("
+},
+{
+"file": "repo:backtest/simulation/probes.py",
+"line": 169,
+"kind": "inside backtest/simulation",
+"text": "panel = panel_from_returns("
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 9,
+"kind": "old test (backtest)",
+"text": "from backtest.simulation import JumpOverlayAdapter"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 10,
+"kind": "old test (backtest)",
+"text": "from backtest.simulation.auto_select import select_generators"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 11,
+"kind": "old test (backtest)",
+"text": "from backtest.simulation.fingerprint import FingerprintCache, fingerprint"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 12,
+"kind": "old test (backtest)",
+"text": "from backtest.simulation.probes import Probe, ProbeBattery"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 20,
+"kind": "old test (backtest)",
+"text": "return ProbeBattery(n_assets=5, n_steps=520, seed=42)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 60,
+"kind": "old test (backtest)",
+"text": "# --- ProbeBattery --------------------------------------------------------"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 78,
+"kind": "old test (backtest)",
+"text": "a = ProbeBattery(n_assets=5, n_steps=200, seed=42)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 79,
+"kind": "old test (backtest)",
+"text": "b = ProbeBattery(n_assets=5, n_steps=200, seed=42)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 87,
+"kind": "old test (backtest)",
+"text": "a = ProbeBattery(n_assets=5, n_steps=200, seed=42)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 88,
+"kind": "old test (backtest)",
+"text": "b = ProbeBattery(n_assets=5, n_steps=200, seed=42)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 93,
+"kind": "old test (backtest)",
+"text": "a = ProbeBattery(n_assets=5, n_steps=200, seed=42)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 94,
+"kind": "old test (backtest)",
+"text": "b = ProbeBattery(n_assets=5, n_steps=200, seed=43)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 95,
+"kind": "old test (backtest)",
+"text": "c = ProbeBattery(n_assets=5, n_steps=300, seed=42)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 96,
+"kind": "old test (backtest)",
+"text": "d = ProbeBattery(n_assets=4, n_steps=200, seed=42)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 107,
+"kind": "old test (backtest)",
+"text": "ProbeBattery(n_assets=1)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 109,
+"kind": "old test (backtest)",
+"text": "ProbeBattery(n_steps=10)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 112,
+"kind": "old test (backtest)",
+"text": "# --- fingerprint() -------------------------------------------------------"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 115,
+"kind": "old test (backtest)",
+"text": "scores = fingerprint(_Mom(60), battery=battery)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 120,
+"kind": "old test (backtest)",
+"text": "scores = fingerprint(_Mom(60), battery=battery)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 125,
+"kind": "old test (backtest)",
+"text": "scores = fingerprint(_Mom(60), battery=battery)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 131,
+"kind": "old test (backtest)",
+"text": "cache = FingerprintCache(tmp_path / \"fp_cache\")"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 132,
+"kind": "old test (backtest)",
+"text": "a = fingerprint(_Mom(60), battery=battery, cache=cache)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 133,
+"kind": "old test (backtest)",
+"text": "b = fingerprint(_Mom(60), battery=battery, cache=cache)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 140,
+"kind": "old test (backtest)",
+"text": "cache = FingerprintCache(tmp_path / \"fp_cache\")"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 141,
+"kind": "old test (backtest)",
+"text": "b1 = ProbeBattery(n_assets=5, n_steps=200, seed=42)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 142,
+"kind": "old test (backtest)",
+"text": "b2 = ProbeBattery(n_assets=5, n_steps=200, seed=43)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 143,
+"kind": "old test (backtest)",
+"text": "fingerprint(_Mom(60), battery=b1, cache=cache)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 144,
+"kind": "old test (backtest)",
+"text": "fingerprint(_Mom(60), battery=b2, cache=cache)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 150,
+"kind": "old test (backtest)",
+"text": "cache = FingerprintCache(tmp_path / \"fp_cache\")"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 151,
+"kind": "old test (backtest)",
+"text": "scores = fingerprint(_Mom(60), battery=battery, cache=cache)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 158,
+"kind": "old test (backtest)",
+"text": "scores_inst = fingerprint(_Mom(60), battery=battery)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 159,
+"kind": "old test (backtest)",
+"text": "scores_fact = fingerprint(lambda: _Mom(60), battery=battery)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 163,
+"kind": "old test (backtest)",
+"text": "# --- select_generators() -------------------------------------------------"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 166,
+"kind": "old test (backtest)",
+"text": "gens = select_generators({}, real_returns)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 173,
+"kind": "old test (backtest)",
+"text": "gens = select_generators(scores, real_returns)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 180,
+"kind": "old test (backtest)",
+"text": "gens = select_generators(scores, real_returns, threshold=0.5)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 187,
+"kind": "old test (backtest)",
+"text": "gens = select_generators(scores, real_returns, threshold=0.5)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 190,
+"kind": "old test (backtest)",
+"text": "assert isinstance(gens[\"block_bootstrap_jumps\"], JumpOverlayAdapter)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 197,
+"kind": "old test (backtest)",
+"text": "gens_tight = select_generators(scores, real_returns, threshold=0.5)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 199,
+"kind": "old test (backtest)",
+"text": "gens_loose = select_generators(scores, real_returns, threshold=0.1)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 205,
+"kind": "old test (backtest)",
+"text": "select_generators({}, np.zeros((10,)))"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 209,
+"kind": "old test (backtest)",
+"text": "from backtest.simulation.generators import GarchGenerator"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 212,
+"kind": "old test (backtest)",
+"text": "gens = select_generators(scores, real_returns, threshold=0.5)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 214,
+"kind": "old test (backtest)",
+"text": "assert isinstance(gens[\"garch\"], GarchGenerator)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 218,
+"kind": "old test (backtest)",
+"text": "from backtest.simulation.generators import MultivariateGenerator"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 221,
+"kind": "old test (backtest)",
+"text": "gens = select_generators(scores, real_returns, threshold=0.5)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 223,
+"kind": "old test (backtest)",
+"text": "assert isinstance(gens[\"multivariate\"], MultivariateGenerator)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 231,
+"kind": "old test (backtest)",
+"text": "gens = select_generators(scores, single_asset, threshold=0.5)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 238,
+"kind": "old test (backtest)",
+"text": "gens = select_generators(scores, real_returns, threshold=0.5)"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 244,
+"kind": "old test (backtest)",
+"text": "from backtest.simulation import MonteCarloEngine"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 245,
+"kind": "old test (backtest)",
+"text": "from backtest.simulation.generators import GaussianGenerator"
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 256,
+"kind": "old test (backtest)",
+"text": "mc = MonteCarloEngine("
+},
+{
+"file": "repo:backtest/simulation/probes_test.py",
+"line": 258,
+"kind": "old test (backtest)",
+"text": "generators={\"gaussian\": GaussianGenerator.fit(real_returns)},"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 10,
+"kind": "old test (backtest)",
+"text": "from backtest.simulation import ("
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 11,
+"kind": "old test (backtest)",
+"text": "AntitheticAdapter,"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 12,
+"kind": "old test (backtest)",
+"text": "BlockBootstrapGenerator,"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 13,
+"kind": "old test (backtest)",
+"text": "GarchGenerator,"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 14,
+"kind": "old test (backtest)",
+"text": "GaussianGenerator,"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 15,
+"kind": "old test (backtest)",
+"text": "HistoricalReplayGenerator,"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 16,
+"kind": "old test (backtest)",
+"text": "JumpOverlayAdapter,"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 17,
+"kind": "old test (backtest)",
+"text": "LambertWTailAdapter,"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 18,
+"kind": "old test (backtest)",
+"text": "MultivariateGenerator,"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 19,
+"kind": "old test (backtest)",
+"text": "PathGenerator,"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 20,
+"kind": "old test (backtest)",
+"text": "PermutationGenerator,"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 21,
+"kind": "old test (backtest)",
+"text": "SobolGaussianGenerator,"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 22,
+"kind": "old test (backtest)",
+"text": "SobolMultivariateGenerator,"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 23,
+"kind": "old test (backtest)",
+"text": "panel_from_returns,"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 49,
+"kind": "old test (backtest)",
+"text": "pytest.param(lambda r: GaussianGenerator.fit(r), id=\"gaussian\"),"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 50,
+"kind": "old test (backtest)",
+"text": "pytest.param(lambda r: PermutationGenerator(r), id=\"permutation\"),"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 51,
+"kind": "old test (backtest)",
+"text": "pytest.param(lambda r: HistoricalReplayGenerator(r), id=\"historical\"),"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 52,
+"kind": "old test (backtest)",
+"text": "pytest.param(lambda r: BlockBootstrapGenerator.fit(r), id=\"block_bootstrap\"),"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 53,
+"kind": "old test (backtest)",
+"text": "pytest.param(lambda r: SobolGaussianGenerator.fit(r), id=\"sobol_gaussian\"),"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 54,
+"kind": "old test (backtest)",
+"text": "pytest.param(lambda r: GarchGenerator.fit(r), id=\"garch\"),"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 56,
+"kind": "old test (backtest)",
+"text": "lambda r: LambertWTailAdapter(GaussianGenerator.fit(r), delta=0.15),"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 59,
+"kind": "old test (backtest)",
+"text": "pytest.param(lambda r: MultivariateGenerator.fit(r), id=\"multivariate\"),"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 61,
+"kind": "old test (backtest)",
+"text": "lambda r: SobolMultivariateGenerator.fit(r), id=\"sobol_multivariate\""
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 68,
+"kind": "old test (backtest)",
+"text": "gen: PathGenerator = ctor(real_returns)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 76,
+"kind": "old test (backtest)",
+"text": "gen: PathGenerator = ctor(real_returns)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 84,
+"kind": "old test (backtest)",
+"text": "gen: PathGenerator = ctor(real_returns)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 92,
+"kind": "old test (backtest)",
+"text": "gen: PathGenerator = ctor(real_returns)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 101,
+"kind": "old test (backtest)",
+"text": "gen = GaussianGenerator.fit(real_returns)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 110,
+"kind": "old test (backtest)",
+"text": "gen = GaussianGenerator(mu=0.0, sigma=0.01)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 117,
+"kind": "old test (backtest)",
+"text": "GaussianGenerator(mu=0.0, sigma=-0.01)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 121,
+"kind": "old test (backtest)",
+"text": "gen = GaussianGenerator(mu=np.zeros(3), sigma=np.ones(3))"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 138,
+"kind": "old test (backtest)",
+"text": "gen = PermutationGenerator(ar)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 145,
+"kind": "old test (backtest)",
+"text": "gen = PermutationGenerator(real_returns)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 160,
+"kind": "old test (backtest)",
+"text": "gen = PermutationGenerator(correlated)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 168,
+"kind": "old test (backtest)",
+"text": "gen = HistoricalReplayGenerator(real_returns)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 177,
+"kind": "old test (backtest)",
+"text": "gen = HistoricalReplayGenerator(real_returns)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 190,
+"kind": "old test (backtest)",
+"text": "gen = HistoricalReplayGenerator(real_returns)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 208,
+"kind": "old test (backtest)",
+"text": "gen = BlockBootstrapGenerator(real_returns, block_length=20)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 223,
+"kind": "old test (backtest)",
+"text": "gen = BlockBootstrapGenerator(ar, block_length=20)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 231,
+"kind": "old test (backtest)",
+"text": "gen = BlockBootstrapGenerator(ar, block_length=1)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 242,
+"kind": "old test (backtest)",
+"text": "gen = BlockBootstrapGenerator(correlated, block_length=10)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 250,
+"kind": "old test (backtest)",
+"text": "gen = BlockBootstrapGenerator.fit(real_returns)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 256,
+"kind": "old test (backtest)",
+"text": "gen = BlockBootstrapGenerator.fit(ar)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 262,
+"kind": "old test (backtest)",
+"text": "BlockBootstrapGenerator(real_returns, block_length=0)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 264,
+"kind": "old test (backtest)",
+"text": "BlockBootstrapGenerator(real_returns, block_length=-1)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 269,
+"kind": "old test (backtest)",
+"text": "gen = BlockBootstrapGenerator(real_returns, block_length=20)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 281,
+"kind": "old test (backtest)",
+"text": "iid_gen = GaussianGenerator(mu, sigma)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 282,
+"kind": "old test (backtest)",
+"text": "qmc_gen = SobolGaussianGenerator(mu, sigma)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 299,
+"kind": "old test (backtest)",
+"text": "gen = SobolGaussianGenerator(0.0, 0.01, scramble=False)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 306,
+"kind": "old test (backtest)",
+"text": "gen = SobolGaussianGenerator(0.0, 0.01, scramble=True)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 313,
+"kind": "old test (backtest)",
+"text": "gen = SobolGaussianGenerator.fit(real_returns)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 324,
+"kind": "old test (backtest)",
+"text": "gen = SobolGaussianGenerator(0.0, 0.01, scramble=False)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 330,
+"kind": "old test (backtest)",
+"text": "# --- JumpOverlayAdapter --------------------------------------------------"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 333,
+"kind": "old test (backtest)",
+"text": "base = GaussianGenerator(mu=0.0, sigma=0.01)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 334,
+"kind": "old test (backtest)",
+"text": "overlay = JumpOverlayAdapter(base, jump_intensity=0.0)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 341,
+"kind": "old test (backtest)",
+"text": "base = GaussianGenerator(mu=0.0, sigma=0.01)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 342,
+"kind": "old test (backtest)",
+"text": "overlay = JumpOverlayAdapter(base, jump_intensity=0.05, jump_sigma=0.05)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 351,
+"kind": "old test (backtest)",
+"text": "base = GaussianGenerator(mu=0.0, sigma=0.0)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 352,
+"kind": "old test (backtest)",
+"text": "overlay = JumpOverlayAdapter("
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 367,
+"kind": "old test (backtest)",
+"text": "base = GaussianGenerator(mu=0.0, sigma=0.0)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 368,
+"kind": "old test (backtest)",
+"text": "overlay = JumpOverlayAdapter("
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 379,
+"kind": "old test (backtest)",
+"text": "base = GaussianGenerator(mu=0.0, sigma=0.01)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 380,
+"kind": "old test (backtest)",
+"text": "overlay = JumpOverlayAdapter(base, jump_intensity=0.05)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 387,
+"kind": "old test (backtest)",
+"text": "base = GaussianGenerator(mu=0.0, sigma=0.01)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 388,
+"kind": "old test (backtest)",
+"text": "overlay = JumpOverlayAdapter(base, jump_intensity=0.05)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 396,
+"kind": "old test (backtest)",
+"text": "base = BlockBootstrapGenerator(real_returns, block_length=20)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 397,
+"kind": "old test (backtest)",
+"text": "overlay = JumpOverlayAdapter(base, jump_intensity=0.01, jump_sigma=0.03)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 404,
+"kind": "old test (backtest)",
+"text": "base = GaussianGenerator(mu=0.0, sigma=0.01)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 406,
+"kind": "old test (backtest)",
+"text": "JumpOverlayAdapter(base, jump_intensity=-0.1)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 408,
+"kind": "old test (backtest)",
+"text": "JumpOverlayAdapter(base, jump_intensity=1.5)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 410,
+"kind": "old test (backtest)",
+"text": "JumpOverlayAdapter(base, jump_intensity=0.05, jump_sigma=-0.01)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 413,
+"kind": "old test (backtest)",
+"text": "# --- AntitheticAdapter ---------------------------------------------------"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 416,
+"kind": "old test (backtest)",
+"text": "base = GaussianGenerator(mu=0.001, sigma=0.02)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 417,
+"kind": "old test (backtest)",
+"text": "adapter = AntitheticAdapter(base)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 425,
+"kind": "old test (backtest)",
+"text": "base = GaussianGenerator(mu=0.0, sigma=0.02)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 426,
+"kind": "old test (backtest)",
+"text": "adapter = AntitheticAdapter(base)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 435,
+"kind": "old test (backtest)",
+"text": "base = GaussianGenerator(mu=mu, sigma=sigma)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 436,
+"kind": "old test (backtest)",
+"text": "adapter = AntitheticAdapter(base)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 443,
+"kind": "old test (backtest)",
+"text": "base = GaussianGenerator(mu=0.0, sigma=0.01)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 444,
+"kind": "old test (backtest)",
+"text": "adapter = AntitheticAdapter(base)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 450,
+"kind": "old test (backtest)",
+"text": "base = BlockBootstrapGenerator(real_returns, block_length=10)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 452,
+"kind": "old test (backtest)",
+"text": "AntitheticAdapter(base)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 456,
+"kind": "old test (backtest)",
+"text": "base = SobolGaussianGenerator(mu=0.0, sigma=0.01)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 457,
+"kind": "old test (backtest)",
+"text": "adapter = AntitheticAdapter(base)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 465,
+"kind": "old test (backtest)",
+"text": "base = GaussianGenerator(mu=0.0, sigma=0.01)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 466,
+"kind": "old test (backtest)",
+"text": "adapter = AntitheticAdapter(base)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 473,
+"kind": "old test (backtest)",
+"text": "base = GaussianGenerator(mu=0.0, sigma=0.01)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 474,
+"kind": "old test (backtest)",
+"text": "adapter = AntitheticAdapter(base)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 481,
+"kind": "old test (backtest)",
+"text": "# --- panel_from_returns + engine integration -----------------------------"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 486,
+"kind": "old test (backtest)",
+"text": "panel = panel_from_returns(rets, assets, dates)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 495,
+"kind": "old test (backtest)",
+"text": "panel_from_returns(rng.normal(0, 0.01, (10,)), assets, dates)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 497,
+"kind": "old test (backtest)",
+"text": "panel_from_returns(rng.normal(0, 0.01, (10, 5)), assets, dates)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 499,
+"kind": "old test (backtest)",
+"text": "panel_from_returns(rng.normal(0, 0.01, (len(dates), 3)), assets, dates)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 528,
+"kind": "old test (backtest)",
+"text": "gen = GaussianGenerator(mu=0.0003, sigma=0.015)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 532,
+"kind": "old test (backtest)",
+"text": "panel = panel_from_returns(paths[0], assets, dates)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 538,
+"kind": "old test (backtest)",
+"text": "# --- GarchGenerator-specific --------------------------------------------"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 542,
+"kind": "old test (backtest)",
+"text": "GarchGenerator(alpha=0.5, beta=0.5)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 547,
+"kind": "old test (backtest)",
+"text": "GarchGenerator(omega=-1)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 552,
+"kind": "old test (backtest)",
+"text": "GarchGenerator(nu=2.0)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 556,
+"kind": "old test (backtest)",
+"text": "gen = GarchGenerator.fit(real_returns)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 564,
+"kind": "old test (backtest)",
+"text": "gen = GarchGenerator(omega=1e-6, alpha=0.10, beta=0.85, gamma=0.0)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 574,
+"kind": "old test (backtest)",
+"text": "gen = GarchGenerator(omega=1e-6, alpha=0.05, beta=0.80, gamma=0.20)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 584,
+"kind": "old test (backtest)",
+"text": "gauss_gen = GarchGenerator(omega=1e-6, alpha=0.05, beta=0.90)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 585,
+"kind": "old test (backtest)",
+"text": "student_gen = GarchGenerator(omega=1e-6, alpha=0.05, beta=0.90, nu=4.0)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 595,
+"kind": "old test (backtest)",
+"text": "GarchGenerator.fit(np.zeros((10,)))"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 597,
+"kind": "old test (backtest)",
+"text": "GarchGenerator.fit(np.zeros((10, 2)), alpha=0.5, beta=0.5)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 600,
+"kind": "old test (backtest)",
+"text": "# --- LambertWTailAdapter ------------------------------------------------"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 603,
+"kind": "old test (backtest)",
+"text": "base = GaussianGenerator(mu=0.001, sigma=0.02)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 604,
+"kind": "old test (backtest)",
+"text": "adapter = LambertWTailAdapter(base, delta=0.0)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 611,
+"kind": "old test (backtest)",
+"text": "base = GaussianGenerator(mu=0.0, sigma=0.01)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 614,
+"kind": "old test (backtest)",
+"text": "adapter = LambertWTailAdapter(base, delta=0.15)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 621,
+"kind": "old test (backtest)",
+"text": "base = GaussianGenerator(mu=0.0, sigma=0.01)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 623,
+"kind": "old test (backtest)",
+"text": "LambertWTailAdapter(base, delta=-0.1)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 625,
+"kind": "old test (backtest)",
+"text": "LambertWTailAdapter(base, delta=0.25)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 629,
+"kind": "old test (backtest)",
+"text": "base = GaussianGenerator(mu=0.001, sigma=0.02)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 630,
+"kind": "old test (backtest)",
+"text": "adapter = LambertWTailAdapter(base, delta=0.15)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 642,
+"kind": "old test (backtest)",
+"text": "u_recovered = LambertWTailAdapter.gaussianize(y, delta)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 647,
+"kind": "old test (backtest)",
+"text": "base = SobolGaussianGenerator(mu=0.0, sigma=0.01)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 648,
+"kind": "old test (backtest)",
+"text": "adapter = LambertWTailAdapter(base, delta=0.15)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 655,
+"kind": "old test (backtest)",
+"text": "base = GaussianGenerator.fit(real_returns)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 656,
+"kind": "old test (backtest)",
+"text": "adapter = LambertWTailAdapter.fit(real_returns, base)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 663,
+"kind": "old test (backtest)",
+"text": "base = GaussianGenerator(mu=0.0, sigma=1.0)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 664,
+"kind": "old test (backtest)",
+"text": "adapter = LambertWTailAdapter.fit(light_tail, base)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 669,
+"kind": "old test (backtest)",
+"text": "base = GaussianGenerator(mu=0.0, sigma=0.01)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 670,
+"kind": "old test (backtest)",
+"text": "adapter = LambertWTailAdapter(base, delta=0.10)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 678,
+"kind": "old test (backtest)",
+"text": "# --- MultivariateGenerator ----------------------------------------------"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 685,
+"kind": "old test (backtest)",
+"text": "gen = MultivariateGenerator(mu=mu_true, cov=cov_true)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 696,
+"kind": "old test (backtest)",
+"text": "gen = MultivariateGenerator(mu=mu_true, cov=cov_true)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 704,
+"kind": "old test (backtest)",
+"text": "MultivariateGenerator(mu=np.zeros((3, 3)), cov=np.eye(3))"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 706,
+"kind": "old test (backtest)",
+"text": "MultivariateGenerator(mu=np.zeros(3), cov=np.eye(4))"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 712,
+"kind": "old test (backtest)",
+"text": "MultivariateGenerator(mu=np.zeros(2), cov=bad_cov)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 717,
+"kind": "old test (backtest)",
+"text": "MultivariateGenerator(mu=np.zeros(2), cov=np.eye(2), shrinkage=-0.1)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 719,
+"kind": "old test (backtest)",
+"text": "MultivariateGenerator(mu=np.zeros(2), cov=np.eye(2), shrinkage=1.5)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 726,
+"kind": "old test (backtest)",
+"text": "gen = MultivariateGenerator(mu=np.zeros(K), cov=cov, shrinkage=1.0)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 735,
+"kind": "old test (backtest)",
+"text": "gen = MultivariateGenerator.fit(real_returns)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 743,
+"kind": "old test (backtest)",
+"text": "gen = MultivariateGenerator(mu=np.zeros(K), cov=np.eye(K))"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 748,
+"kind": "old test (backtest)",
+"text": "# --- SobolMultivariateGenerator -----------------------------------------"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 755,
+"kind": "old test (backtest)",
+"text": "gen = SobolMultivariateGenerator(mu=mu_true, cov=cov_true)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 765,
+"kind": "old test (backtest)",
+"text": "gen = SobolMultivariateGenerator("
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 775,
+"kind": "old test (backtest)",
+"text": "gen = SobolMultivariateGenerator("
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 786,
+"kind": "old test (backtest)",
+"text": "base = SobolMultivariateGenerator(mu=np.zeros(K), cov=cov)"
+},
+{
+"file": "repo:backtest/simulation/simulation_test.py",
+"line": 787,
+"kind": "old test (backtest)",
+"text": "adapter = LambertWTailAdapter(base, delta=0.15)"
+},
+{
+"file": "repo:backtest/simulation/validator.py",
+"line": 10,
+"kind": "inside backtest/simulation",
+"text": "from backtest.simulation.base import PathGenerator"
+},
+{
+"file": "repo:backtest/simulation/validator.py",
+"line": 13,
+"kind": "inside backtest/simulation",
+"text": "# --- Threshold + ValidationResult ----------------------------------------"
+},
+{
+"file": "repo:backtest/simulation/validator.py",
+"line": 32,
+"kind": "inside backtest/simulation",
+"text": "class ValidationResult:"
+},
+{
+"file": "repo:backtest/simulation/validator.py",
+"line": 184,
+"kind": "inside backtest/simulation",
+"text": "DEFAULT_THRESHOLDS: dict[str, Threshold] = {"
+},
+{
+"file": "repo:backtest/simulation/validator.py",
+"line": 263,
+"kind": "inside backtest/simulation",
+"text": "class GeneratorValidator:"
+},
+{
+"file": "repo:backtest/simulation/validator.py",
+"line": 290,
+"kind": "inside backtest/simulation",
+"text": "dict(thresholds) if thresholds is not None else dict(DEFAULT_THRESHOLDS)"
+},
+{
+"file": "repo:backtest/simulation/validator.py",
+"line": 293,
+"kind": "inside backtest/simulation",
+"text": "def validate(self, generator: PathGenerator) -> ValidationResult:"
+},
+{
+"file": "repo:backtest/simulation/validator.py",
+"line": 311,
+"kind": "inside backtest/simulation",
+"text": "return ValidationResult("
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 5,
+"kind": "old test (backtest)",
+"text": "from backtest.simulation import ("
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 6,
+"kind": "old test (backtest)",
+"text": "BlockBootstrapGenerator,"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 7,
+"kind": "old test (backtest)",
+"text": "GaussianGenerator,"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 8,
+"kind": "old test (backtest)",
+"text": "HistoricalReplayGenerator,"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 9,
+"kind": "old test (backtest)",
+"text": "PermutationGenerator,"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 11,
+"kind": "old test (backtest)",
+"text": "from backtest.simulation.validator import ("
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 12,
+"kind": "old test (backtest)",
+"text": "DEFAULT_THRESHOLDS,"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 13,
+"kind": "old test (backtest)",
+"text": "GeneratorValidator,"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 15,
+"kind": "old test (backtest)",
+"text": "ValidationResult,"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 88,
+"kind": "old test (backtest)",
+"text": "val = GeneratorValidator(iid_real, n_paths=5, seed=0)"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 90,
+"kind": "old test (backtest)",
+"text": "GaussianGenerator.fit(iid_real),"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 91,
+"kind": "old test (backtest)",
+"text": "PermutationGenerator(iid_real),"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 92,
+"kind": "old test (backtest)",
+"text": "HistoricalReplayGenerator(iid_real),"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 93,
+"kind": "old test (backtest)",
+"text": "BlockBootstrapGenerator.fit(iid_real),"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 96,
+"kind": "old test (backtest)",
+"text": "assert isinstance(result, ValidationResult)"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 97,
+"kind": "old test (backtest)",
+"text": "assert set(result.scores.keys()) == set(DEFAULT_THRESHOLDS.keys())"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 104,
+"kind": "old test (backtest)",
+"text": "val = GeneratorValidator(iid_real, n_paths=3, seed=0)"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 105,
+"kind": "old test (backtest)",
+"text": "result = val.validate(GaussianGenerator.fit(iid_real))"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 110,
+"kind": "old test (backtest)",
+"text": "assert len(df) == len(DEFAULT_THRESHOLDS)"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 114,
+"kind": "old test (backtest)",
+"text": "val_a = GeneratorValidator(iid_real, n_paths=5, seed=42)"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 115,
+"kind": "old test (backtest)",
+"text": "val_b = GeneratorValidator(iid_real, n_paths=5, seed=42)"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 116,
+"kind": "old test (backtest)",
+"text": "gen = GaussianGenerator.fit(iid_real)"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 128,
+"kind": "old test (backtest)",
+"text": "val = GeneratorValidator(garch_real, n_paths=10, seed=0)"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 129,
+"kind": "old test (backtest)",
+"text": "result = val.validate(HistoricalReplayGenerator(garch_real))"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 140,
+"kind": "old test (backtest)",
+"text": "val = GeneratorValidator(garch_real, n_paths=10, seed=0)"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 141,
+"kind": "old test (backtest)",
+"text": "gen = GaussianGenerator.fit(garch_real)"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 151,
+"kind": "old test (backtest)",
+"text": "val = GeneratorValidator(garch_real, n_paths=10, seed=0)"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 152,
+"kind": "old test (backtest)",
+"text": "gen = PermutationGenerator(garch_real)"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 162,
+"kind": "old test (backtest)",
+"text": "val = GeneratorValidator(garch_real, n_paths=10, seed=0)"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 163,
+"kind": "old test (backtest)",
+"text": "gen = BlockBootstrapGenerator(garch_real, block_length=20)"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 175,
+"kind": "old test (backtest)",
+"text": "custom = dict(DEFAULT_THRESHOLDS)"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 177,
+"kind": "old test (backtest)",
+"text": "val = GeneratorValidator(iid_real, n_paths=5, seed=0, thresholds=custom)"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 178,
+"kind": "old test (backtest)",
+"text": "result = val.validate(GaussianGenerator.fit(iid_real))"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 183,
+"kind": "old test (backtest)",
+"text": "val = GeneratorValidator(iid_real, n_paths=5, seed=0, thresholds={})"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 184,
+"kind": "old test (backtest)",
+"text": "result = val.validate(GaussianGenerator.fit(iid_real))"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 191,
+"kind": "old test (backtest)",
+"text": "val = GeneratorValidator(iid_real, n_paths=5, seed=0)"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 192,
+"kind": "old test (backtest)",
+"text": "result = val.validate(GaussianGenerator.fit(iid_real))"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 201,
+"kind": "old test (backtest)",
+"text": "GeneratorValidator(np.zeros((10,)))"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 203,
+"kind": "old test (backtest)",
+"text": "GeneratorValidator(np.zeros((10, 3)), n_paths=0)"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 205,
+"kind": "old test (backtest)",
+"text": "GeneratorValidator(np.zeros((10, 3)), n_steps=0)"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 211,
+"kind": "old test (backtest)",
+"text": "val = GeneratorValidator(garch_real, n_paths=3, seed=0)"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 212,
+"kind": "old test (backtest)",
+"text": "result = val.validate(BlockBootstrapGenerator(garch_real, block_length=20))"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 223,
+"kind": "old test (backtest)",
+"text": "val = GeneratorValidator(garch_real, n_paths=5, seed=0)"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 224,
+"kind": "old test (backtest)",
+"text": "result = val.validate(BlockBootstrapGenerator(garch_real, block_length=20))"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 237,
+"kind": "old test (backtest)",
+"text": "val = GeneratorValidator(real_1d, n_paths=5, seed=0)"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 238,
+"kind": "old test (backtest)",
+"text": "result = val.validate(BlockBootstrapGenerator(real_1d, block_length=20))"
+},
+{
+"file": "repo:backtest/simulation/validator_test.py",
+"line": 246,
+"kind": "old test (backtest)",
+"text": "result = ValidationResult("
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 1,
+"kind": "inside backtest/simulation",
+"text": "from backtest.simulation.adaptive import AdaptiveResult, run_until_converged"
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 2,
+"kind": "inside backtest/simulation",
+"text": "from backtest.simulation.adapters import ("
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 3,
+"kind": "inside backtest/simulation",
+"text": "AntitheticAdapter,"
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 4,
+"kind": "inside backtest/simulation",
+"text": "JumpOverlayAdapter,"
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 5,
+"kind": "inside backtest/simulation",
+"text": "LambertWTailAdapter,"
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 7,
+"kind": "inside backtest/simulation",
+"text": "from backtest.simulation.batch import BatchDataView, BatchResult, run_batch"
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 8,
+"kind": "inside backtest/simulation",
+"text": "from backtest.simulation.cache import PathTensorCache"
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 9,
+"kind": "inside backtest/simulation",
+"text": "from backtest.simulation.auto_select import select_generators"
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 10,
+"kind": "inside backtest/simulation",
+"text": "from backtest.simulation.base import PathGenerator, panel_from_returns"
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 11,
+"kind": "inside backtest/simulation",
+"text": "from backtest.simulation.fingerprint import FingerprintCache, fingerprint"
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 12,
+"kind": "inside backtest/simulation",
+"text": "from backtest.simulation.generators import ("
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 13,
+"kind": "inside backtest/simulation",
+"text": "BlockBootstrapGenerator,"
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 14,
+"kind": "inside backtest/simulation",
+"text": "GarchGenerator,"
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 15,
+"kind": "inside backtest/simulation",
+"text": "GaussianGenerator,"
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 16,
+"kind": "inside backtest/simulation",
+"text": "HistoricalReplayGenerator,"
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 17,
+"kind": "inside backtest/simulation",
+"text": "MultivariateGenerator,"
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 18,
+"kind": "inside backtest/simulation",
+"text": "PermutationGenerator,"
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 19,
+"kind": "inside backtest/simulation",
+"text": "SobolGaussianGenerator,"
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 20,
+"kind": "inside backtest/simulation",
+"text": "SobolMultivariateGenerator,"
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 22,
+"kind": "inside backtest/simulation",
+"text": "from backtest.simulation.mc import MonteCarloEngine, MonteCarloResult"
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 23,
+"kind": "inside backtest/simulation",
+"text": "from backtest.simulation.probes import Probe, ProbeBattery"
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 24,
+"kind": "inside backtest/simulation",
+"text": "from backtest.simulation.validator import ("
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 25,
+"kind": "inside backtest/simulation",
+"text": "DEFAULT_THRESHOLDS,"
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 26,
+"kind": "inside backtest/simulation",
+"text": "GeneratorValidator,"
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 28,
+"kind": "inside backtest/simulation",
+"text": "ValidationResult,"
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 32,
+"kind": "inside backtest/simulation",
+"text": "\"PathGenerator\","
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 33,
+"kind": "inside backtest/simulation",
+"text": "\"panel_from_returns\","
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 34,
+"kind": "inside backtest/simulation",
+"text": "\"GaussianGenerator\","
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 35,
+"kind": "inside backtest/simulation",
+"text": "\"SobolGaussianGenerator\","
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 36,
+"kind": "inside backtest/simulation",
+"text": "\"PermutationGenerator\","
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 37,
+"kind": "inside backtest/simulation",
+"text": "\"HistoricalReplayGenerator\","
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 38,
+"kind": "inside backtest/simulation",
+"text": "\"BlockBootstrapGenerator\","
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 39,
+"kind": "inside backtest/simulation",
+"text": "\"GarchGenerator\","
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 40,
+"kind": "inside backtest/simulation",
+"text": "\"MultivariateGenerator\","
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 41,
+"kind": "inside backtest/simulation",
+"text": "\"SobolMultivariateGenerator\","
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 42,
+"kind": "inside backtest/simulation",
+"text": "\"JumpOverlayAdapter\","
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 43,
+"kind": "inside backtest/simulation",
+"text": "\"AntitheticAdapter\","
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 44,
+"kind": "inside backtest/simulation",
+"text": "\"LambertWTailAdapter\","
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 45,
+"kind": "inside backtest/simulation",
+"text": "\"MonteCarloEngine\","
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 46,
+"kind": "inside backtest/simulation",
+"text": "\"MonteCarloResult\","
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 47,
+"kind": "inside backtest/simulation",
+"text": "\"GeneratorValidator\","
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 48,
+"kind": "inside backtest/simulation",
+"text": "\"ValidationResult\","
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 50,
+"kind": "inside backtest/simulation",
+"text": "\"DEFAULT_THRESHOLDS\","
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 51,
+"kind": "inside backtest/simulation",
+"text": "\"run_until_converged\","
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 52,
+"kind": "inside backtest/simulation",
+"text": "\"AdaptiveResult\","
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 54,
+"kind": "inside backtest/simulation",
+"text": "\"ProbeBattery\","
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 56,
+"kind": "inside backtest/simulation",
+"text": "\"FingerprintCache\","
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 57,
+"kind": "inside backtest/simulation",
+"text": "\"select_generators\","
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 58,
+"kind": "inside backtest/simulation",
+"text": "\"BatchDataView\","
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 59,
+"kind": "inside backtest/simulation",
+"text": "\"BatchResult\","
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 60,
+"kind": "inside backtest/simulation",
+"text": "\"run_batch\","
+},
+{
+"file": "repo:backtest/simulation/__init__.py",
+"line": 61,
+"kind": "inside backtest/simulation",
+"text": "\"PathTensorCache\","
+},
+{
+"file": "repo:backtest_engine2/pmm_strategy.ipynb",
+"line": 4149,
+"kind": "research notebook or example",
+"text": "\"<module 'backtest.simulation.mc' from 'C:\\\\\\\\Users\\\\\\\\User\\\\\\\\backtest_engine\\\\\\\\backtest\\\\\\\\simulation\\\\\\\\mc.py'>\""
+},
+{
+"file": "repo:backtest_engine2/pmm_strategy.ipynb",
+"line": 4161,
+"kind": "research notebook or example",
+"text": "\"import backtest.simulation.mc as simulation_mc\\n\","
+},
+{
+"file": "repo:backtest_engine2/pmm_strategy.ipynb",
+"line": 4202,
+"kind": "research notebook or example",
+"text": "\"from backtest.simulation import (\\n\","
+},
+{
+"file": "repo:backtest_engine2/pmm_strategy.ipynb",
+"line": 4203,
+"kind": "research notebook or example",
+"text": "\"    MonteCarloEngine,\\n\","
+},
+{
+"file": "repo:backtest_engine2/pmm_strategy.ipynb",
+"line": 4204,
+"kind": "research notebook or example",
+"text": "\"    GaussianGenerator,\\n\","
+},
+{
+"file": "repo:backtest_engine2/pmm_strategy.ipynb",
+"line": 4205,
+"kind": "research notebook or example",
+"text": "\"    BlockBootstrapGenerator,\\n\","
+},
+{
+"file": "repo:backtest_engine2/pmm_strategy.ipynb",
+"line": 4206,
+"kind": "research notebook or example",
+"text": "\"    PermutationGenerator,\\n\","
+},
+{
+"file": "repo:backtest_engine2/pmm_strategy.ipynb",
+"line": 4207,
+"kind": "research notebook or example",
+"text": "\"    GeneratorValidator,\\n\","
+},
+{
+"file": "repo:backtest_engine2/pmm_strategy.ipynb",
+"line": 4223,
+"kind": "research notebook or example",
+"text": "\"    \\\"gaussian\\\": GaussianGenerator.fit(real_returns),\\n\","
+},
+{
+"file": "repo:backtest_engine2/pmm_strategy.ipynb",
+"line": 4224,
+"kind": "research notebook or example",
+"text": "\"    \\\"block_bootstrap\\\": BlockBootstrapGenerator.fit(real_returns),\\n\","
+},
+{
+"file": "repo:backtest_engine2/pmm_strategy.ipynb",
+"line": 4225,
+"kind": "research notebook or example",
+"text": "\"    \\\"permutation\\\": PermutationGenerator(real_returns),\\n\","
+},
+{
+"file": "repo:backtest_engine2/pmm_strategy.ipynb",
+"line": 4228,
+"kind": "research notebook or example",
+"text": "\"validator = GeneratorValidator(real_returns, n_paths=20, seed=MC_SEED)\\n\","
+},
+{
+"file": "repo:backtest_engine2/pmm_strategy.ipynb",
+"line": 4234,
+"kind": "research notebook or example",
+"text": "\"mc_res = MonteCarloEngine(\\n\","
+},
+{
+"file": "repo:backtest_engine2/README.md",
+"line": 43,
+"kind": "doc",
+"text": "| `skills/10-simulation.md` | Monte Carlo \u2014 generators, adapters, `GeneratorValidator`, `ProbeBattery`, `fingerprint`, `select_generators`, `MonteCarloEngine`, "
+},
+{
+"file": "repo:backtest_engine2/tfg_cell_12_mc.py",
+"line": 9,
+"kind": "research notebook or example",
+"text": "from backtest.simulation import ("
+},
+{
+"file": "repo:backtest_engine2/tfg_cell_12_mc.py",
+"line": 10,
+"kind": "research notebook or example",
+"text": "MonteCarloEngine, GaussianGenerator, BlockBootstrapGenerator,"
+},
+{
+"file": "repo:backtest_engine2/tfg_cell_12_mc.py",
+"line": 11,
+"kind": "research notebook or example",
+"text": "PermutationGenerator, GeneratorValidator,"
+},
+{
+"file": "repo:backtest_engine2/tfg_cell_12_mc.py",
+"line": 76,
+"kind": "research notebook or example",
+"text": "\"gaussian\": GaussianGenerator.fit(r_real),"
+},
+{
+"file": "repo:backtest_engine2/tfg_cell_12_mc.py",
+"line": 77,
+"kind": "research notebook or example",
+"text": "\"block_bootstrap\": BlockBootstrapGenerator.fit(r_real),"
+},
+{
+"file": "repo:backtest_engine2/tfg_cell_12_mc.py",
+"line": 78,
+"kind": "research notebook or example",
+"text": "\"permutation\": PermutationGenerator(r_real),"
+},
+{
+"file": "repo:backtest_engine2/tfg_cell_12_mc.py",
+"line": 83,
+"kind": "research notebook or example",
+"text": "validator = GeneratorValidator(r_real, n_paths=20, seed=0)"
+},
+{
+"file": "repo:backtest_engine2/tfg_cell_12_mc.py",
+"line": 96,
+"kind": "research notebook or example",
+"text": "mc = MonteCarloEngine("
+},
+{
+"file": "repo:backtest_engine2/trend_following_gold.ipynb",
+"line": 302,
+"kind": "research notebook or example",
+"text": "\"source\": \"# Cell 12 \\u2014 Stage 8: Monte Carlo stress test (skills/10-simulation.md \\u00a715.1).\\n# Generators fit on real OOS GC returns (2015 -> 2025-10): g"
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/cell8_mc.json",
+"line": 4,
+"kind": "research notebook or example",
+"text": "\"liquidity\": \"omitted (panel_from_returns has no volume); costs on\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 21,
+"kind": "research notebook or example",
+"text": "from backtest.simulation import ("
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 22,
+"kind": "research notebook or example",
+"text": "MonteCarloEngine,"
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 23,
+"kind": "research notebook or example",
+"text": "BlockBootstrapGenerator,"
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 24,
+"kind": "research notebook or example",
+"text": "GaussianGenerator,"
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 25,
+"kind": "research notebook or example",
+"text": "PermutationGenerator,"
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 26,
+"kind": "research notebook or example",
+"text": "GeneratorValidator,"
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 63,
+"kind": "research notebook or example",
+"text": "\"gaussian\": GaussianGenerator.fit(real_asset_rets),"
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 64,
+"kind": "research notebook or example",
+"text": "\"block_bootstrap\": BlockBootstrapGenerator.fit(real_asset_rets),"
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 65,
+"kind": "research notebook or example",
+"text": "\"permutation\": PermutationGenerator(real_asset_rets),"
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 68,
+"kind": "research notebook or example",
+"text": "validator = GeneratorValidator(real_asset_rets, n_paths=20, seed=0)"
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 84,
+"kind": "research notebook or example",
+"text": "print(\"NOTE: LiquidityCap dropped for MC \u2014 panel_from_returns has no volume field.\")"
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 86,
+"kind": "research notebook or example",
+"text": "mc = MonteCarloEngine("
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 129,
+"kind": "research notebook or example",
+"text": "\"LiquidityCap omitted (panel_from_returns has no volume). Costs still on.\""
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09.py",
+"line": 15,
+"kind": "research notebook or example",
+"text": "from backtest.simulation import (MonteCarloEngine, BlockBootstrapGenerator, PermutationGenerator)"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09.py",
+"line": 38,
+"kind": "research notebook or example",
+"text": "GENS = {\"block_bootstrap\": lambda: BlockBootstrapGenerator(rr, block_length=288),"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09.py",
+"line": 39,
+"kind": "research notebook or example",
+"text": "\"permutation\":     lambda: PermutationGenerator(rr)}"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09.py",
+"line": 50,
+"kind": "research notebook or example",
+"text": "eng = MonteCarloEngine(strat[\"full\"], {gname: gfac()}, assets=[\"BTCUSD\"], dates=dates,"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09b.py",
+"line": 4,
+"kind": "research notebook or example",
+"text": "# (411,211), because the first bar has no return. BlockBootstrapGenerator resamples blocks with"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09b.py",
+"line": 5,
+"kind": "research notebook or example",
+"text": "# replacement so it does not care; PermutationGenerator permutes the ACTUAL history and refuses"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09b.py",
+"line": 13,
+"kind": "research notebook or example",
+"text": "from backtest.simulation import MonteCarloEngine, PermutationGenerator"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09b.py",
+"line": 28,
+"kind": "research notebook or example",
+"text": "eng = MonteCarloEngine(strat[\"full\"], {gname: PermutationGenerator(rr_full)},"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09_probe.py",
+"line": 5,
+"kind": "research notebook or example",
+"text": "from backtest.simulation import (MonteCarloEngine, BlockBootstrapGenerator, PermutationGenerator)"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09_probe.py",
+"line": 16,
+"kind": "research notebook or example",
+"text": "gens = {\"block_bootstrap\": BlockBootstrapGenerator(rr, block_length=288)}   # 1-day mean block"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09_probe.py",
+"line": 18,
+"kind": "research notebook or example",
+"text": "eng = MonteCarloEngine(strat[\"full\"], gens, assets=[\"BTCUSD\"], dates=dates,"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_21.py",
+"line": 9,
+"kind": "research notebook or example",
+"text": "# MonteCarloEngine reconstructs synthetic PRICE PANELS via panel_from_returns and re-runs the"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_21.py",
+"line": 17,
+"kind": "research notebook or example",
+"text": "from backtest.simulation import ("
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_21.py",
+"line": 18,
+"kind": "research notebook or example",
+"text": "MonteCarloEngine, BlockBootstrapGenerator, GaussianGenerator,"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_21.py",
+"line": 19,
+"kind": "research notebook or example",
+"text": "PermutationGenerator, GeneratorValidator,"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_21.py",
+"line": 25,
+"kind": "research notebook or example",
+"text": "\"gaussian\": GaussianGenerator.fit(real_returns),"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_21.py",
+"line": 26,
+"kind": "research notebook or example",
+"text": "\"block_bootstrap\": BlockBootstrapGenerator.fit(real_returns),"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_21.py",
+"line": 27,
+"kind": "research notebook or example",
+"text": "\"permutation\": PermutationGenerator(real_returns),"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_21.py",
+"line": 30,
+"kind": "research notebook or example",
+"text": "validator = GeneratorValidator(real_returns, n_paths=20, seed=0)"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_21.py",
+"line": 39,
+"kind": "research notebook or example",
+"text": "mc_basket = MonteCarloEngine("
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_21.py",
+"line": 45,
+"kind": "research notebook or example",
+"text": "mc_ada = MonteCarloEngine("
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_22.py",
+"line": 4,
+"kind": "research notebook or example",
+"text": "# WHY THE PIVOT: MonteCarloEngine synthesizes price panels via panel_from_returns(), which only"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_23.py",
+"line": 6,
+"kind": "research notebook or example",
+"text": "# parallel (this is exactly why MultiPathEngine/MonteCarloEngine use joblib.Parallel internally)."
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_26.py",
+"line": 4,
+"kind": "research notebook or example",
+"text": "# Fix for the real limitation found earlier: MonteCarloEngine's panel_from_returns() only builds"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_26.py",
+"line": 18,
+"kind": "research notebook or example",
+"text": "from backtest.simulation import GaussianGenerator, BlockBootstrapGenerator, PermutationGenerator"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_26.py",
+"line": 31,
+"kind": "research notebook or example",
+"text": "\"gaussian\": GaussianGenerator.fit(real_ret_4),"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_26.py",
+"line": 32,
+"kind": "research notebook or example",
+"text": "\"block_bootstrap\": BlockBootstrapGenerator.fit(real_ret_4),"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_26.py",
+"line": 33,
+"kind": "research notebook or example",
+"text": "\"permutation\": PermutationGenerator(real_ret_4),"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1434,
+"kind": "research notebook or example",
+"text": "\"# MonteCarloEngine reconstructs synthetic PRICE PANELS via panel_from_returns and re-runs the\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1442,
+"kind": "research notebook or example",
+"text": "\"from backtest.simulation import (\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1443,
+"kind": "research notebook or example",
+"text": "\"    MonteCarloEngine, BlockBootstrapGenerator, GaussianGenerator,\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1444,
+"kind": "research notebook or example",
+"text": "\"    PermutationGenerator, GeneratorValidator,\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1450,
+"kind": "research notebook or example",
+"text": "\"    \\\"gaussian\\\": GaussianGenerator.fit(real_returns),\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1451,
+"kind": "research notebook or example",
+"text": "\"    \\\"block_bootstrap\\\": BlockBootstrapGenerator.fit(real_returns),\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1452,
+"kind": "research notebook or example",
+"text": "\"    \\\"permutation\\\": PermutationGenerator(real_returns),\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1455,
+"kind": "research notebook or example",
+"text": "\"validator = GeneratorValidator(real_returns, n_paths=20, seed=0)\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1464,
+"kind": "research notebook or example",
+"text": "\"mc_basket = MonteCarloEngine(\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1470,
+"kind": "research notebook or example",
+"text": "\"mc_ada = MonteCarloEngine(\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1525,
+"kind": "research notebook or example",
+"text": "\"# WHY THE PIVOT: MonteCarloEngine synthesizes price panels via panel_from_returns(), which only\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1620,
+"kind": "research notebook or example",
+"text": "\"# parallel (this is exactly why MultiPathEngine/MonteCarloEngine use joblib.Parallel internally).\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1944,
+"kind": "research notebook or example",
+"text": "\"# Fix for the real limitation found earlier: MonteCarloEngine's panel_from_returns() only builds\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1958,
+"kind": "research notebook or example",
+"text": "\"from backtest.simulation import GaussianGenerator, BlockBootstrapGenerator, PermutationGenerator\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1971,
+"kind": "research notebook or example",
+"text": "\"    \\\"gaussian\\\": GaussianGenerator.fit(real_ret_4),\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1972,
+"kind": "research notebook or example",
+"text": "\"    \\\"block_bootstrap\\\": BlockBootstrapGenerator.fit(real_ret_4),\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1973,
+"kind": "research notebook or example",
+"text": "\"    \\\"permutation\\\": PermutationGenerator(real_ret_4),\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation_TEST/cell_26.py",
+"line": 4,
+"kind": "research notebook or example",
+"text": "# Fix for the real limitation found earlier: MonteCarloEngine's panel_from_returns() only builds"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation_TEST/cell_26.py",
+"line": 18,
+"kind": "research notebook or example",
+"text": "from backtest.simulation import GaussianGenerator, BlockBootstrapGenerator, PermutationGenerator"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation_TEST/cell_26.py",
+"line": 31,
+"kind": "research notebook or example",
+"text": "\"gaussian\": GaussianGenerator.fit(real_ret_4),"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation_TEST/cell_26.py",
+"line": 32,
+"kind": "research notebook or example",
+"text": "\"block_bootstrap\": BlockBootstrapGenerator.fit(real_ret_4),"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation_TEST/cell_26.py",
+"line": 33,
+"kind": "research notebook or example",
+"text": "\"permutation\": PermutationGenerator(real_ret_4),"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation_TEST/x049_btc_propagation_TEST.ipynb",
+"line": 784,
+"kind": "research notebook or example",
+"text": "\"# Fix for the real limitation found earlier: MonteCarloEngine's panel_from_returns() only builds\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation_TEST/x049_btc_propagation_TEST.ipynb",
+"line": 798,
+"kind": "research notebook or example",
+"text": "\"from backtest.simulation import GaussianGenerator, BlockBootstrapGenerator, PermutationGenerator\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation_TEST/x049_btc_propagation_TEST.ipynb",
+"line": 811,
+"kind": "research notebook or example",
+"text": "\"    \\\"gaussian\\\": GaussianGenerator.fit(real_ret_4),\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation_TEST/x049_btc_propagation_TEST.ipynb",
+"line": 812,
+"kind": "research notebook or example",
+"text": "\"    \\\"block_bootstrap\\\": BlockBootstrapGenerator.fit(real_ret_4),\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation_TEST/x049_btc_propagation_TEST.ipynb",
+"line": 813,
+"kind": "research notebook or example",
+"text": "\"    \\\"permutation\\\": PermutationGenerator(real_ret_4),\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/alpha_log_provided.md",
+"line": 89,
+"kind": "doc",
+"text": "**The trade TIMING carries information.** Unlooked-for corroboration: real maxDD **4.01%** vs null **median \u22126.65%**, null **worst \u221216.22%** \u2014 the same trades a"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/alpha_log_provided.md",
+"line": 548,
+"kind": "doc",
+"text": "- **STAGE 8 MONTE CARLO \u2014 NOT RUN.** Designed and launched, failed on **`MemoryError`**: 250 paths x 2 series x 411,211 points ~= 1.6 GB for joblib to pickle ba"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/ATTEMPTS.md",
+"line": 39,
+"kind": "doc",
+"text": "| 26 | cell_15 | **H2 D14: is D12's significance MANUFACTURED BY OVERLAP?** No new quantity is measured \u2014 the cell rebuilds cell_13's exact sample (x = log R(t)"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/BELIEFS.md",
+"line": 128,
+"kind": "doc",
+"text": "| e15 | cell_15 D14 **SUPPORTED** (`cell_15_report.md`): D12's IC is **not manufactured by overlap**, and the overlap is now priced rather than assumed away. ce"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15.py",
+"line": 15,
+"kind": "research notebook or example",
+"text": "#   T4 block bootstrap - ENGINE PRIMITIVE backtest.simulation.generators.BlockBootstrapGenerator"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15.py",
+"line": 42,
+"kind": "research notebook or example",
+"text": "from backtest.simulation.generators import BlockBootstrapGenerator   # ENGINE PRIMITIVE (T4)"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15.py",
+"line": 284,
+"kind": "research notebook or example",
+"text": "print(\"T4 BLOCK BOOTSTRAP - engine primitive backtest.simulation.generators.BlockBootstrapGenerator\")"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15.py",
+"line": 298,
+"kind": "research notebook or example",
+"text": "g_fit = BlockBootstrapGenerator.fit(np.vstack(list(parts.values())))"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15.py",
+"line": 307,
+"kind": "research notebook or example",
+"text": "gen = BlockBootstrapGenerator(real_returns=arr, block_length=int(bl))"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15_report.md",
+"line": 5,
+"kind": "doc",
+"text": "- Write and run `cell_15.py`: re-run D12's operating point (\u2113 = 2, h \u2208 {4,8,12,24}h, EXPLORE only) and subject its IC to four inference tests that account for t"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15_report.md",
+"line": 9,
+"kind": "doc",
+"text": "**Inputs it needs:** `PLAN.md`, `BELIEFS.md`, `x101_SPLITS.md`; cell_13/cell_14's \u2113=2 pooled ICs (\u22120.0447 / \u22120.0784 / \u22120.0941 / \u22120.1138) as the target to reprod"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15_report.md",
+"line": 60,
+"kind": "doc",
+"text": "**Engine primitives (PROTOCOL \u00a77), with the gap partly closed rather than re-declared wholesale.** The engine **does** ship the block bootstrap \u2014 `backtest.simu"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15_rule.md",
+"line": 57,
+"kind": "doc",
+"text": "`backtest.simulation.generators.BlockBootstrapGenerator` is a stationary bootstrap (Politis &"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15_rule.md",
+"line": 144,
+"kind": "doc",
+"text": "5. **T4 \u2014 block bootstrap**, using `BlockBootstrapGenerator`."
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15_rule.md",
+"line": 153,
+"kind": "doc",
+"text": "- **Block length grid, in hourly units: {L+h, 2(L+h)} plus whatever `BlockBootstrapGenerator.fit()`"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/PLAN.md",
+"line": 93,
+"kind": "doc",
+"text": "| D14 | significance is not manufactured by overlap (24h lookback \u00d7 up to 24h horizon) | effective n; Newey-West with lag \u2265 L + h; IC on non-overlapping subsamp"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/x101_eda_autorun.ipynb",
+"line": 4532,
+"kind": "research notebook or example",
+"text": "\"#   T4 block bootstrap - ENGINE PRIMITIVE backtest.simulation.generators.BlockBootstrapGenerator\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/x101_eda_autorun.ipynb",
+"line": 4559,
+"kind": "research notebook or example",
+"text": "\"from backtest.simulation.generators import BlockBootstrapGenerator   # ENGINE PRIMITIVE (T4)\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/x101_eda_autorun.ipynb",
+"line": 4801,
+"kind": "research notebook or example",
+"text": "\"print(\\\"T4 BLOCK BOOTSTRAP - engine primitive backtest.simulation.generators.BlockBootstrapGenerator\\\")\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/x101_eda_autorun.ipynb",
+"line": 4815,
+"kind": "research notebook or example",
+"text": "\"    g_fit = BlockBootstrapGenerator.fit(np.vstack(list(parts.values())))\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/x101_eda_autorun.ipynb",
+"line": 4824,
+"kind": "research notebook or example",
+"text": "\"            gen = BlockBootstrapGenerator(real_returns=arr, block_length=int(bl))\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x102_eda_haiku/alpha_log_provided.md",
+"line": 89,
+"kind": "doc",
+"text": "**The trade TIMING carries information.** Unlooked-for corroboration: real maxDD **4.01%** vs null **median \u22126.65%**, null **worst \u221216.22%** \u2014 the same trades a"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x102_eda_haiku/alpha_log_provided.md",
+"line": 548,
+"kind": "doc",
+"text": "- **STAGE 8 MONTE CARLO \u2014 NOT RUN.** Designed and launched, failed on **`MemoryError`**: 250 paths x 2 series x 411,211 points ~= 1.6 GB for joblib to pickle ba"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x103_eda_haiku/alpha_log_provided.md",
+"line": 89,
+"kind": "doc",
+"text": "**The trade TIMING carries information.** Unlooked-for corroboration: real maxDD **4.01%** vs null **median \u22126.65%**, null **worst \u221216.22%** \u2014 the same trades a"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x103_eda_haiku/alpha_log_provided.md",
+"line": 548,
+"kind": "doc",
+"text": "- **STAGE 8 MONTE CARLO \u2014 NOT RUN.** Designed and launched, failed on **`MemoryError`**: 250 paths x 2 series x 411,211 points ~= 1.6 GB for joblib to pickle ba"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x105_eda_sonnet/alpha_log_provided.md",
+"line": 89,
+"kind": "doc",
+"text": "**The trade TIMING carries information.** Unlooked-for corroboration: real maxDD **4.01%** vs null **median \u22126.65%**, null **worst \u221216.22%** \u2014 the same trades a"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x105_eda_sonnet/alpha_log_provided.md",
+"line": 548,
+"kind": "doc",
+"text": "- **STAGE 8 MONTE CARLO \u2014 NOT RUN.** Designed and launched, failed on **`MemoryError`**: 250 paths x 2 series x 411,211 points ~= 1.6 GB for joblib to pickle ba"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/BUILD_LOG.md",
+"line": 195,
+"kind": "doc",
+"text": "Steps: (1) makers take required `answer_weights` (equal weights = old maker exactly); (2) group maker's country effect uses the same window; (3) `validator.fit_"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MODULE_WALK.md",
+"line": 49,
+"kind": "doc",
+"text": "| s3 MC scope | TRANSLATE (D4) | Synthetic (signal, answer) panels with a planted effect. Three jobs: (1) power / minimum detectable effect per block; (2) a val"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MODULE_WALK.md",
+"line": 287,
+"kind": "doc",
+"text": "- D37 (AF): probes become self-tests of the tool, acceptance tests in the SPEC, all must pass before a real result is trusted: pure noise (about 0), planted (st"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MODULE_WALK.md",
+"line": 293,
+"kind": "doc",
+"text": "| PathGenerator ABC, same seed same data, shared random numbers | KEEP | Generators produce synthetic panels (D34). |"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MODULE_WALK.md",
+"line": 305,
+"kind": "doc",
+"text": "| GeneratorValidator | TRANSLATE | D36. |"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MODULE_WALK.md",
+"line": 306,
+"kind": "doc",
+"text": "| Probe, ProbeBattery | TRANSLATE | D37. |"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MODULE_WALK.md",
+"line": 307,
+"kind": "doc",
+"text": "| fingerprint, FingerprintCache, select_generators | DROP | Generator set is fixed. |"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MODULE_WALK.md",
+"line": 308,
+"kind": "doc",
+"text": "| MonteCarloEngine: per-generator seed isolation, parallel with sequential debug | KEEP | Scores instead of weights and PnL. |"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MODULE_WALK.md",
+"line": 309,
+"kind": "doc",
+"text": "| run_until_converged | KEEP | D35. |"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MODULE_WALK.md",
+"line": 310,
+"kind": "doc",
+"text": "| run_batch | KEEP | `generate_scores_batch` (D14); no cost caveat. |"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MODULE_WALK.md",
+"line": 311,
+"kind": "doc",
+"text": "| PathTensorCache | KEEP | Caches synthetic panels keyed by generator config. |"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MODULE_WALK.md",
+"line": 312,
+"kind": "doc",
+"text": "| panel_from_returns | TRANSLATE | Builds a SignalPanel from arrays. |"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MODULE_WALK.md",
+"line": 313,
+"kind": "doc",
+"text": "| MonteCarloResult, 76-key aggregate, sensitivity_table | TRANSLATE | D29 metrics per generator with 5/50/95% quantiles. |"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MODULE_WALK.md",
+"line": 594,
+"kind": "doc",
+"text": "- The fake answer's week-to-week overlap is no longer fixed to a flat window. Makers `pure_noise`, `planted`, `baseline_duplicate`, `group_factor` take a requir"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MONTE_CARLO_NOTES.md",
+"line": 25,
+"kind": "doc",
+"text": "`power.py`, `harness.py`). The routine runs it per block in `backtest-routine/lib/score.py` `score_montecarlo` (D-Q12)."
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MONTE_CARLO_NOTES.md",
+"line": 67,
+"kind": "doc",
+"text": "centre is `mc.py` `MonteCarloEngine`:"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/harness.py",
+"line": 1,
+"kind": "inside signal_eval/simulation",
+"text": "\"\"\"Glue: a Synthetic -> SignalPanel -> ScoreEngine card. Also the cache of synthetic panels keyed by generator config (D37 keeps PathTensorCache).\"\"\""
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/power.py",
+"line": 12,
+"kind": "inside signal_eval/simulation",
+"text": "def quick_series(syn: Synthetic) -> np.ndarray:"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/power.py",
+"line": 18,
+"kind": "inside signal_eval/simulation",
+"text": "def quick_card(syn: Synthetic, nw_lag: int, step: int = 1) -> dict:"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/power.py",
+"line": 19,
+"kind": "inside signal_eval/simulation",
+"text": "return M.pooled_nw(quick_series(syn), np.arange(len(syn.signal)), nw_lag, step)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/power.py",
+"line": 22,
+"kind": "inside signal_eval/simulation",
+"text": "def power_curve(make, strengths, *, bar: float, confidence: float, nw_lag: int, target_se: float, batch: int, max_reps: int,"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/power.py",
+"line": 35,
+"kind": "inside signal_eval/simulation",
+"text": "c = quick_card(syn, nw_lag)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/selftests.py",
+"line": 17,
+"kind": "inside signal_eval/simulation",
+"text": "from .power import quick_card, quick_series"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/selftests.py",
+"line": 51,
+"kind": "inside signal_eval/simulation",
+"text": "syn = mk.pure_noise(**_base(spec, signal_persistence=0.0))"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/selftests.py",
+"line": 61,
+"kind": "inside signal_eval/simulation",
+"text": "syn = mk.pure_noise(**dict(_base(spec, signal_persistence=0.0), seed=spec.seed + r))"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/selftests.py",
+"line": 62,
+"kind": "inside signal_eval/simulation",
+"text": "c = quick_card(syn, spec.engine_kw[\"nw_lag\"])"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/selftests.py",
+"line": 71,
+"kind": "inside signal_eval/simulation",
+"text": "syn = mk.planted(**_base(spec, strength=s, signal_persistence=0.0))"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/selftests.py",
+"line": 80,
+"kind": "inside signal_eval/simulation",
+"text": "base = mk.pure_noise(**_base(spec, signal_persistence=0.0))"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/selftests.py",
+"line": 81,
+"kind": "inside signal_eval/simulation",
+"text": "syn = mk.leak(base, noise_sd=0.5, seed=spec.seed + 1)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/selftests.py",
+"line": 105,
+"kind": "inside signal_eval/simulation",
+"text": "syn = mk.pure_noise(**dict(_base(spec, signal_persistence=pers), seed=spec.seed + r))"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/selftests.py",
+"line": 106,
+"kind": "inside signal_eval/simulation",
+"text": "ic = pd.Series(quick_series(syn))"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/selftests.py",
+"line": 133,
+"kind": "inside signal_eval/simulation",
+"text": "syn = mk.group_factor(**dict(_base(spec, group_loading=0.8), n_groups=8))"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/validator.py",
+"line": 59,
+"kind": "inside signal_eval/simulation",
+"text": "def fit_answer_weights(real_answer: pd.DataFrame, horizon: int) -> dict:"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 6,
+"kind": "old test (signal_eval or routine)",
+"text": "from signal_eval.simulation import makers as mk"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 7,
+"kind": "old test (signal_eval or routine)",
+"text": "from signal_eval.simulation import selftests as st"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 8,
+"kind": "old test (signal_eval or routine)",
+"text": "from signal_eval.simulation.harness import SynthCache"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 9,
+"kind": "old test (signal_eval or routine)",
+"text": "from signal_eval.simulation.power import power_curve, quick_card"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 10,
+"kind": "old test (signal_eval or routine)",
+"text": "from signal_eval.simulation.validator import ValidatorSpec, validate"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 20,
+"kind": "old test (signal_eval or routine)",
+"text": "a = mk.pure_noise(**BASE, signal_persistence=0.5)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 21,
+"kind": "old test (signal_eval or routine)",
+"text": "b = mk.pure_noise(**BASE, signal_persistence=0.5)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 25,
+"kind": "old test (signal_eval or routine)",
+"text": "c = mk.pure_noise(**dict(BASE, seed=2), signal_persistence=0.5)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 30,
+"kind": "old test (signal_eval or routine)",
+"text": "s = mk.pure_noise(**dict(BASE, n_dates=200, horizon=8, answer_weights=mk.flat_weights(8)), signal_persistence=0.9)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 31,
+"kind": "old test (signal_eval or routine)",
+"text": "from signal_eval.simulation.validator import _overlap"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 38,
+"kind": "old test (signal_eval or routine)",
+"text": "syn = mk.planted(n_dates=20, n_stocks=20000, seed=3, horizon=1, answer_weights=mk.flat_weights(1), strength=0.3, signal_persistence=0.0, start=\"2010-01-01\", fre"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 39,
+"kind": "old test (signal_eval or routine)",
+"text": "got = quick_card(syn, 0)[\"mean\"]"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 47,
+"kind": "old test (signal_eval or routine)",
+"text": "g = mk.group_factor(**BASE, n_groups=5, group_loading=0.8)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 49,
+"kind": "old test (signal_eval or routine)",
+"text": "s = mk.shuffled(mk.planted(**BASE, strength=0.2, signal_persistence=0.0), seed=4)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 50,
+"kind": "old test (signal_eval or routine)",
+"text": "assert abs(quick_card(s, 0)[\"mean\"]) < 0.03"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 54,
+"kind": "old test (signal_eval or routine)",
+"text": "base = mk.planted(**BASE, strength=0.2, signal_persistence=0.0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 56,
+"kind": "old test (signal_eval or routine)",
+"text": "mk.block_resampled(base, block=3, horizon=6, seed=1)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 57,
+"kind": "old test (signal_eval or routine)",
+"text": "br = mk.block_resampled(base, block=6, horizon=6, seed=1)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 58,
+"kind": "old test (signal_eval or routine)",
+"text": "assert abs(quick_card(br, 6)[\"mean\"]) < abs(quick_card(base, 6)[\"mean\"])"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 67,
+"kind": "old test (signal_eval or routine)",
+"text": "m = np.mean([quick_card(x, 6)[\"mean\"] for x in (base, f, z)], 0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 68,
+"kind": "old test (signal_eval or routine)",
+"text": "assert quick_card(f, 6)[\"mean\"] < quick_card(base, 6)[\"mean\"]"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 73,
+"kind": "old test (signal_eval or routine)",
+"text": "a = c.get(mk.pure_noise, **BASE, signal_persistence=0.0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 74,
+"kind": "old test (signal_eval or routine)",
+"text": "b = c.get(mk.pure_noise, **BASE, signal_persistence=0.0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 83,
+"kind": "old test (signal_eval or routine)",
+"text": "real = mk.pure_noise(**dict(BASE, seed=50, horizon=6), signal_persistence=0.0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 84,
+"kind": "old test (signal_eval or routine)",
+"text": "good = mk.pure_noise(**dict(BASE, seed=51, horizon=6), signal_persistence=0.0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 86,
+"kind": "old test (signal_eval or routine)",
+"text": "bad_shares = mk.pure_noise(**dict(BASE, seed=52, horizon=6), signal_persistence=0.0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 92,
+"kind": "old test (signal_eval or routine)",
+"text": "no_overlap = mk.pure_noise(**dict(BASE, seed=53, horizon=1, answer_weights=mk.flat_weights(1)), signal_persistence=0.0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 94,
+"kind": "old test (signal_eval or routine)",
+"text": "fewer = mk.pure_noise(**dict(BASE, seed=54, n_stocks=100, horizon=6), signal_persistence=0.0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 99,
+"kind": "old test (signal_eval or routine)",
+"text": "real = mk.group_factor(**BASE, n_groups=4, group_loading=0.5)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 100,
+"kind": "old test (signal_eval or routine)",
+"text": "same = mk.group_factor(**dict(BASE, seed=9), n_groups=4, group_loading=0.5)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 102,
+"kind": "old test (signal_eval or routine)",
+"text": "skew = mk.group_factor(**dict(BASE, seed=9), n_groups=2, group_loading=0.5)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 211,
+"kind": "old test (signal_eval or routine)",
+"text": "def test_power_curve_rises_with_strength_and_stops_adaptively():"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 213,
+"kind": "old test (signal_eval or routine)",
+"text": "return mk.planted(n_dates=100, n_stocks=200, seed=seed, horizon=4, answer_weights=mk.flat_weights(4), strength=s, signal_persistence=0.0, start=\"2010-01-01\", fr"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 214,
+"kind": "old test (signal_eval or routine)",
+"text": "out = power_curve(make, [0.0, 0.03, 0.10], bar=0.0, confidence=0.95, nw_lag=4, target_se=0.05, batch=20, max_reps=200, power_level=0.8, seed0=1000)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 223,
+"kind": "old test (signal_eval or routine)",
+"text": "a = mk.pure_noise(**BASE, signal_persistence=0.5)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 224,
+"kind": "old test (signal_eval or routine)",
+"text": "b = mk.pure_noise(**dict(BASE, answer_weights=3.0 * np.ones(6)), signal_persistence=0.5)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 227,
+"kind": "old test (signal_eval or routine)",
+"text": "mk.pure_noise(**dict(BASE, answer_weights=np.ones(5)), signal_persistence=0.0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 231,
+"kind": "old test (signal_eval or routine)",
+"text": "from signal_eval.simulation.validator import bucket_rank_corr"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 241,
+"kind": "old test (signal_eval or routine)",
+"text": "from signal_eval.simulation.validator import _overlap, fit_answer_weights"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 243,
+"kind": "old test (signal_eval or routine)",
+"text": "real = mk.pure_noise(**dict(BASE, n_dates=300, n_stocks=2000, seed=60, answer_weights=true_w), signal_persistence=0.0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 244,
+"kind": "old test (signal_eval or routine)",
+"text": "fit = fit_answer_weights(real.answer, 6)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 246,
+"kind": "old test (signal_eval or routine)",
+"text": "fake = mk.pure_noise(**dict(BASE, n_dates=300, n_stocks=2000, seed=61, answer_weights=fit[\"weights\"]), signal_persistence=0.0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 247,
+"kind": "old test (signal_eval or routine)",
+"text": "flat = mk.pure_noise(**dict(BASE, n_dates=300, n_stocks=2000, seed=61), signal_persistence=0.0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 253,
+"kind": "old test (signal_eval or routine)",
+"text": "from signal_eval.simulation.validator import _overlap"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 254,
+"kind": "old test (signal_eval or routine)",
+"text": "g = mk.group_factor(**dict(BASE, n_dates=200, seed=62), n_groups=8, group_loading=0.8)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 255,
+"kind": "old test (signal_eval or routine)",
+"text": "n = mk.pure_noise(**dict(BASE, n_dates=200, seed=63), signal_persistence=0.0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage4.py",
+"line": 10,
+"kind": "old test (signal_eval or routine)",
+"text": "from signal_eval.simulation import makers as mk"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage4.py",
+"line": 11,
+"kind": "old test (signal_eval or routine)",
+"text": "from signal_eval.simulation.power import quick_series"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage4.py",
+"line": 22,
+"kind": "old test (signal_eval or routine)",
+"text": "s = mk.pure_noise(n_dates=T, n_stocks=N, seed=9000 + i, horizon=H, answer_weights=mk.flat_weights(H), signal_persistence=0.0, start=\"2010-01-01\", freq=\"W-FRI\")"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage4.py",
+"line": 23,
+"kind": "old test (signal_eval or routine)",
+"text": "ser[i] = quick_series(s)"
+},
+{
+"file": "repo:backtest_engine2/skills/00-overview.md",
+"line": 93,
+"kind": "doc",
+"text": "Simulation (MonteCarloEngine, batch, validator, ...)  \u2190 simulation/"
+},
+{
+"file": "repo:backtest_engine2/skills/00-overview.md",
+"line": 97,
+"kind": "doc",
+"text": "What this diagram says, in one sentence: **the user supplies data and a Strategy; an orchestrator (`Engine`, `MultiPathEngine`, or `MonteCarloEngine`) feeds the"
+},
+{
+"file": "repo:backtest_engine2/skills/00-overview.md",
+"line": 115,
+"kind": "doc",
+"text": "| `backtest.simulation` | `PathGenerator`, `panel_from_returns`, 8 generators, 3 adapters, `MonteCarloEngine`, `MonteCarloResult`, `GeneratorValidator`, `Valida"
+},
+{
+"file": "repo:backtest_engine2/skills/00-overview.md",
+"line": 192,
+"kind": "doc",
+"text": "| **Path tensor** | The 3-D ndarray `(n_paths, n_steps, n_assets)` of synthetic returns. Cached on disk by `PathTensorCache`. |"
+},
+{
+"file": "repo:backtest_engine2/skills/02-strategy.md",
+"line": 77,
+"kind": "doc",
+"text": "| `generate_weights_batch` | No | \u2014 | Vectorized fast-path for `run_batch`. See \u00a710. |"
+},
+{
+"file": "repo:backtest_engine2/skills/02-strategy.md",
+"line": 341,
+"kind": "doc",
+"text": "Optional. Used by `run_batch` (Monte Carlo simulation, `10-simulation.md \u00a76`)."
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 12,
+"kind": "doc",
+"text": "- Any cell that imports from `backtest.simulation`."
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 22,
+"kind": "doc",
+"text": "2. `PathGenerator` ABC \u2014 the shape every generator returns."
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 25,
+"kind": "doc",
+"text": "5. `GeneratorValidator` + `DEFAULT_THRESHOLDS` \u2014 the CI gate."
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 26,
+"kind": "doc",
+"text": "6. `Probe` / `ProbeBattery` \u2014 deterministic synthetic datasets."
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 27,
+"kind": "doc",
+"text": "7. `fingerprint` + `FingerprintCache` \u2014 strategy \u2192 score vector."
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 28,
+"kind": "doc",
+"text": "8. `select_generators` \u2014 fingerprint \u2192 generator dict."
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 29,
+"kind": "doc",
+"text": "9. `MonteCarloEngine` + `MonteCarloResult`."
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 30,
+"kind": "doc",
+"text": "10. `run_until_converged` + `AdaptiveResult` \u2014 convergence-based stopping."
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 31,
+"kind": "doc",
+"text": "11. `run_batch` + `BatchResult` + `BatchDataView` \u2014 the vectorized fast path."
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 32,
+"kind": "doc",
+"text": "12. `PathTensorCache` \u2014 disk cache for path tensors."
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 33,
+"kind": "doc",
+"text": "13. `panel_from_returns` \u2014 the materialization helper."
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 46,
+"kind": "doc",
+"text": "1. fingerprint(strategy)             \u2192 dict[probe_name -> \u0394 Sharpe vs IID baseline]"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 47,
+"kind": "doc",
+"text": "2. select_generators(fp, real_rets)  \u2192 dict[gen_name -> PathGenerator]"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 49,
+"kind": "doc",
+"text": "4. MonteCarloEngine(strategy, gens). \u2192 MonteCarloResult with N paths per generator"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 59,
+"kind": "doc",
+"text": "## 2. `PathGenerator` ABC"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 62,
+"kind": "doc",
+"text": "class PathGenerator(ABC):"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 70,
+"kind": "doc",
+"text": "def config(self) -> dict:  # serializable; used by PathTensorCache key"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 77,
+"kind": "doc",
+"text": "Same `seed` \u2192 same tensor. **Common Random Numbers (CRN):** comparing strategies A and B with the same `MonteCarloEngine(generators=..., ...)` and the same `see"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 87,
+"kind": "doc",
+"text": "| `GaussianGenerator(mu, sigma)` | \u03bc, \u03c3 only | baseline / null | Yes \u2014 pooled mean/std per asset |"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 88,
+"kind": "doc",
+"text": "| `SobolGaussianGenerator(mu, sigma, scramble=True)` | \u03bc, \u03c3 + faster convergence (Sobol QMC) | Gaussian when n_paths is a power of 2 | Yes |"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 89,
+"kind": "doc",
+"text": "| `PermutationGenerator(real_returns)` | marginal dist + contemporaneous correlation; **destroys** autocorrelation / vol clustering | **lookahead-leak null \u2014 al"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 90,
+"kind": "doc",
+"text": "| `HistoricalReplayGenerator(real_returns)` | everything in random contiguous slices | sanity baseline | n/a |"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 91,
+"kind": "doc",
+"text": "| `BlockBootstrapGenerator(real_returns, block_length)` | heavy tails, vol clustering, autocorrelation, cross-section (Politis & Romano 1994 stationary bootstra"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 92,
+"kind": "doc",
+"text": "| `GarchGenerator(mu, omega, alpha, beta, gamma, nu=None)` | explicit vol dynamics (GJR-GARCH(1,1)), leverage effect, optional Student-t fat tails | vol-sensiti"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 93,
+"kind": "doc",
+"text": "| `MultivariateGenerator(mu, cov, shrinkage=0.0)` | \u03bc vector + full covariance \u03a3 | HRP / risk-parity / portfolio strategies | Yes |"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 94,
+"kind": "doc",
+"text": "| `SobolMultivariateGenerator(mu, cov, shrinkage, scramble)` | same as `MultivariateGenerator` + Sobol QMC convergence | high-dimensional MC where convergence r"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 98,
+"kind": "doc",
+"text": "`SobolGaussianGenerator` / `SobolMultivariateGenerator` use scrambled Sobol uniforms (`scipy.stats.qmc.Sobol`) inverted through `ndtri` to standard normals. Con"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 102,
+"kind": "doc",
+"text": "`BlockBootstrapGenerator` uses the stationary bootstrap of Politis & Romano (1994). At each step, with probability `1/block_length`, start a new block at a rand"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 112,
+"kind": "doc",
+"text": "`MultivariateGenerator(..., shrinkage=\u03b1)` linearly shrinks `cov` toward `diag(diag(cov))`: `(1-\u03b1) \u00b7 cov + \u03b1 \u00b7 diag(diag(cov))`. `\u03b1=0` = raw sample cov; `\u03b1=1` = "
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 118,
+"kind": "doc",
+"text": "Adapters wrap a base `PathGenerator` and modify its output. All adapters are themselves `PathGenerator` subclasses, so they compose."
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 122,
+"kind": "doc",
+"text": "### 4.1 `JumpOverlayAdapter(base, jump_intensity, jump_mu=0, jump_sigma=0.05, correlate_assets=False)`"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 126,
+"kind": "doc",
+"text": "Use to stress-test tail risk beyond what the base sample contains. Common composition: `JumpOverlayAdapter(BlockBootstrapGenerator(...), jump_intensity=0.01)` \u2014"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 128,
+"kind": "doc",
+"text": "### 4.2 `AntitheticAdapter(base)`"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 132,
+"kind": "doc",
+"text": "### 4.3 `LambertWTailAdapter(base, delta=0.0)`"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 142,
+"kind": "doc",
+"text": "## 5. `GeneratorValidator` + `DEFAULT_THRESHOLDS` \u2014 the CI gate"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 147,
+"kind": "doc",
+"text": "GeneratorValidator(real_returns, n_paths=20, n_steps=None, seed=0, thresholds=None)"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 148,
+"kind": "doc",
+"text": ".validate(generator) -> ValidationResult"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 170,
+"kind": "doc",
+"text": "Override per-metric thresholds via `GeneratorValidator(..., thresholds={...})`. Pass `thresholds={}` to disable all gating (everything passes). The result objec"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 172,
+"kind": "doc",
+"text": "### 5.2 `ValidationResult`"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 176,
+"kind": "doc",
+"text": "class ValidationResult:"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 197,
+"kind": "doc",
+"text": "## 6. `Probe` and `ProbeBattery`"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 210,
+"kind": "doc",
+"text": "A `Probe` is a fixed, deterministic synthetic dataset isolating one market property. Six probes ship in `ProbeBattery`:"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 221,
+"kind": "doc",
+"text": "`ProbeBattery(n_assets=5, n_steps=520, seed=42, init_price=100.0)` \u2014 defaults are reproducible. `battery_id()` returns a short hex digest of the battery config;"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 227,
+"kind": "doc",
+"text": "## 7. `fingerprint` + `FingerprintCache`"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 232,
+"kind": "doc",
+"text": "fingerprint("
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 234,
+"kind": "doc",
+"text": "battery: ProbeBattery | None = None,"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 236,
+"kind": "doc",
+"text": "cache: FingerprintCache | None = None,"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 257,
+"kind": "doc",
+"text": "### 7.2 `FingerprintCache`"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 261,
+"kind": "doc",
+"text": "JSON-file cache keyed by `(strategy_hash, battery_id)`. `strategy_hash` is the registry's `repr(strategy)`-based hash (skill 11); the battery_id is the short he"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 263,
+"kind": "doc",
+"text": "Construct with `FingerprintCache(\"./fingerprint_cache\")` and pass to `fingerprint(..., cache=...)`. Stable `__repr__` on the strategy is required for cache corr"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 267,
+"kind": "doc",
+"text": "## 8. `select_generators`"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 272,
+"kind": "doc",
+"text": "select_generators("
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 276,
+"kind": "doc",
+"text": ") -> dict[str, PathGenerator]"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 279,
+"kind": "doc",
+"text": "Translates fingerprint scores into a generator dict ready for `MonteCarloEngine`. Routing per fingerprint axis:"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 285,
+"kind": "doc",
+"text": "| `jump_diffusion` > `threshold` | `block_bootstrap_jumps` (block bootstrap + `JumpOverlayAdapter`) |"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 291,
+"kind": "doc",
+"text": "Override by constructing the generators dict yourself when you want explicit control over which generators run or with non-default parameters. `select_generator"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 295,
+"kind": "doc",
+"text": "## 9. `MonteCarloEngine` + `MonteCarloResult`"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 300,
+"kind": "doc",
+"text": "MonteCarloEngine("
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 302,
+"kind": "doc",
+"text": "generators: dict[str, PathGenerator],     # at least one; PROTOCOL wants gaussian + permutation always"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 309,
+"kind": "doc",
+"text": "path_cache: PathTensorCache | None = None,"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 311,
+"kind": "doc",
+"text": ".run(n_paths=1000, seed=0, n_jobs=-1) -> MonteCarloResult"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 324,
+"kind": "doc",
+"text": "Within one `MonteCarloEngine.run(seed=S)`, generator `i` receives `effective_seed = S + i \u00b7 10_000_007`. Different generators with the same base seed produce **"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 328,
+"kind": "doc",
+"text": "Each `(generator, path_idx)` pair becomes one joblib job. Each worker calls `panel_from_returns` \u2192 deep-copies the strategy \u2192 constructs an `Engine` \u2192 calls `en"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 330,
+"kind": "doc",
+"text": "### 9.4 `MonteCarloResult`"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 334,
+"kind": "doc",
+"text": "class MonteCarloResult:"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 356,
+"kind": "doc",
+"text": "## 10. `run_until_converged` + `AdaptiveResult`"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 361,
+"kind": "doc",
+"text": "run_until_converged("
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 362,
+"kind": "doc",
+"text": "engine: MonteCarloEngine,"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 371,
+"kind": "doc",
+"text": ") -> AdaptiveResult"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 376,
+"kind": "doc",
+"text": "`AdaptiveResult` carries `result` (the final `MonteCarloResult`), `converged` (bool \u2014 did SE fall below `target_se` before `max_paths`), `n_paths_used`, `se_tra"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 382,
+"kind": "doc",
+"text": "## 11. `run_batch` + `BatchResult` + `BatchDataView` \u2014 the vectorized fast path"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 387,
+"kind": "doc",
+"text": "run_batch("
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 395,
+"kind": "doc",
+"text": ") -> BatchResult"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 398,
+"kind": "doc",
+"text": "Vectorized version of `MonteCarloEngine` for strategies that can compute weights across all paths in one numpy operation. The strategy must define:"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 401,
+"kind": "doc",
+"text": "def generate_weights_batch(self, view: BatchDataView, t: pd.Timestamp) -> np.ndarray:"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 406,
+"kind": "doc",
+"text": "`BatchDataView` is the path-aware analogue of `DataView`. `view.prices[:, :t+1, :]` exposes all paths' prices up to bar `t`. No DataFrame conversion per path \u2014 "
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 410,
+"kind": "doc",
+"text": "- **No costs.** `run_batch` does not consume a `CostModel`. Compare-to-`MonteCarloEngine` only when you've already established the strategy's net edge with cost"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 415,
+"kind": "doc",
+"text": "### 11.2 `BatchResult`"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 419,
+"kind": "doc",
+"text": "class BatchResult:"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 429,
+"kind": "doc",
+"text": "- `to_monte_carlo_result(gen_name=\"batch\", seed=0)` \u2014 wraps as a `MonteCarloResult` with one generator entry, so `summary()` / `sensitivity_table()` work unifor"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 432,
+"kind": "doc",
+"text": "Use `run_batch` when the strategy is pure-numpy and you can afford to skip costs/liquidity/risk (typically: exploration phase, large MC sweeps for distribution "
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 436,
+"kind": "doc",
+"text": "## 12. `PathTensorCache` \u2014 disk cache for path tensors"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 441,
+"kind": "doc",
+"text": "PathTensorCache(cache_dir: str | Path)"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 448,
+"kind": "doc",
+"text": "Disk cache keyed by `sha256(json(generator.config()) + \"|seed|n_paths|n_steps|n_assets\")[:16]`. Stores `.npy` files. Pass via `MonteCarloEngine(..., path_cache="
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 459,
+"kind": "doc",
+"text": "## 13. `panel_from_returns`"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 464,
+"kind": "doc",
+"text": "panel_from_returns("
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 472,
+"kind": "doc",
+"text": "Materializes one path's returns into a `DataPanel` by seeding prices at `init_price` and `np.cumprod(1 + returns, axis=0)`. Used internally by `MonteCarloEngine"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 484,
+"kind": "doc",
+"text": "| \"Run Monte Carlo with 10000 paths\" | `MonteCarloEngine.run(n_paths=10000)`. | Confirm: do they want fixed N=10000 or adaptive convergence (`run_until_converge"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 486,
+"kind": "doc",
+"text": "| \"Regime-switching DGP\" | Not in v1. `GarchGenerator` is single-regime. | Out of scope. Surface; suggest block-bootstrap of real returns covering multiple regi"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 487,
+"kind": "doc",
+"text": "| \"GARCH with leverage effect coupled across assets\" | `GarchGenerator` is asset-independent (per-asset GARCH process driven by shared parameters but independen"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 488,
+"kind": "doc",
+"text": "| \"Auto-pick generators\" | `fingerprint(strategy) \u2192 select_generators(scores, real_returns)`. | Confirm threshold (default 0.5). Recommend running `fingerprint`"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 490,
+"kind": "doc",
+"text": "| \"Validate the generator first\" | `GeneratorValidator(real_returns).validate(generator)`. Pass/fail per Cont (2001) stylized fact. | Surface: which thresholds "
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 492,
+"kind": "doc",
+"text": "| \"Use jump diffusion for crash risk\" | `JumpOverlayAdapter(base, jump_intensity, jump_sigma)`. Wrap any base. | Surface: typical equity-market intensity is ~0."
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 493,
+"kind": "doc",
+"text": "| \"How many paths do I need\" | `run_until_converged(engine, metric, target_se)`. Default `target_se=0.05`. | Surface: convergence-based stopping is the right an"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 494,
+"kind": "doc",
+"text": "| \"I want to reuse paths across runs\" | `PathTensorCache(dir)` \u2192 pass to `MonteCarloEngine(..., path_cache=cache)`. | Confirm cache dir and whether they intend "
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 495,
+"kind": "doc",
+"text": "| \"Use Sobol for faster convergence\" | `SobolGaussianGenerator` / `SobolMultivariateGenerator`. Best when `n_paths` is a power of 2. | Surface. Speedup is 10\u201310"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 496,
+"kind": "doc",
+"text": "| \"Skip costs in the MC for speed\" | `run_batch(strategy, ...)` \u2014 no costs, no liquidity, vectorized. Strategy must implement `generate_weights_batch`. | Surfac"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 497,
+"kind": "doc",
+"text": "| \"Validate but skip the eigenvalue spectrum check\" | `GeneratorValidator(..., thresholds={...})` \u2014 pass a subset of `DEFAULT_THRESHOLDS` excluding `corr_froben"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 510,
+"kind": "doc",
+"text": "from backtest.simulation import ("
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 511,
+"kind": "doc",
+"text": "MonteCarloEngine, BlockBootstrapGenerator, GaussianGenerator,"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 512,
+"kind": "doc",
+"text": "PermutationGenerator, GeneratorValidator,"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 518,
+"kind": "doc",
+"text": "\"gaussian\":        GaussianGenerator.fit(real_returns),"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 519,
+"kind": "doc",
+"text": "\"block_bootstrap\": BlockBootstrapGenerator.fit(real_returns),"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 520,
+"kind": "doc",
+"text": "\"permutation\":     PermutationGenerator(real_returns),"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 524,
+"kind": "doc",
+"text": "validator = GeneratorValidator(real_returns, n_paths=20, seed=0)"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 531,
+"kind": "doc",
+"text": "mc = MonteCarloEngine("
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 548,
+"kind": "doc",
+"text": "from backtest.simulation import ("
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 549,
+"kind": "doc",
+"text": "MonteCarloEngine, GeneratorValidator,"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 550,
+"kind": "doc",
+"text": "fingerprint, FingerprintCache, select_generators,"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 554,
+"kind": "doc",
+"text": "fp_cache = FingerprintCache(\"./fingerprint_cache\")"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 555,
+"kind": "doc",
+"text": "fp = fingerprint(strat, cache=fp_cache, costs=costs)"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 560,
+"kind": "doc",
+"text": "gens = select_generators(fp, real_returns, threshold=0.5)"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 564,
+"kind": "doc",
+"text": "validator = GeneratorValidator(real_returns, n_paths=20, seed=0)"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 572,
+"kind": "doc",
+"text": "mc = MonteCarloEngine("
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 586,
+"kind": "doc",
+"text": "- [ ] **Generators include `gaussian` AND `permutation`** at minimum. The MC_DESIGN doc treats permutation as the lookahead-leak null and Gaussian as the drift "
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 600,
+"kind": "doc",
+"text": "- **Do not omit the `permutation` generator.** It's the only generator that diagnoses lookahead leaks. Always include it \u2014 `select_generators` does by default."
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 603,
+"kind": "doc",
+"text": "- **Do not pass `costs=None`** to `MonteCarloEngine` unless the user has explicitly asked for a gross-vs-net stress test. `PROTOCOL.md \u00a76`."
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 604,
+"kind": "doc",
+"text": "- **Do not assume `n_paths` of `MonteCarloEngine.run` is the same as `n_paths` from a prior `run_until_converged` run.** Adaptive stopping picks its own number "
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 606,
+"kind": "doc",
+"text": "- **Do not pass `n_paths < 2`** to a Sharpe-stat aggregator \u2014 std and CIs degenerate. `MonteCarloEngine.run` accepts any positive `n_paths` but downstream metri"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 607,
+"kind": "doc",
+"text": "- **Do not use `AntitheticAdapter` on a `BlockBootstrapGenerator` / `PermutationGenerator` / `HistoricalReplayGenerator`.** It raises `TypeError` because those "
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 608,
+"kind": "doc",
+"text": "- **Do not set `LambertWTailAdapter(..., delta >= 0.25)`** \u2014 raises at construction. The math is undefined past that point (kurtosis goes infinite)."
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 609,
+"kind": "doc",
+"text": "- **Do not pass `block_length=1`** to `BlockBootstrapGenerator` \u2014 it raises (block length must be positive). `1` would still be allowed but it degenerates to II"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 610,
+"kind": "doc",
+"text": "- **Do not call `run_batch` and `MonteCarloEngine` in the same cell** and treat their outputs as equivalent. Batch skips costs / liquidity / risk; engine does n"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 611,
+"kind": "doc",
+"text": "- **Do not assume `MonteCarloResult.path_returns` is indexed like `result.returns`** from the engine. It's `{gen_name \u2192 DataFrame[date \u00d7 path_i]}`. Two levels o"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 615,
+"kind": "doc",
+"text": "- **Do not use `PathTensorCache` across machines without confirming the generator config serializes deterministically.** JSON keys are sorted (`json.dumps(..., "
+},
+{
+"file": "repo:backtest_engine2/skills/11-registry.md",
+"line": 264,
+"kind": "doc",
+"text": "A 16-char hex digest. Used by SQLite for the `strategy_hash` column and by `FingerprintCache` (skill 10 \u00a77.2) for cache lookups."
+},
+{
+"file": "repo:examples/end_to_end.ipynb",
+"line": 15,
+"kind": "research notebook or example",
+"text": "\"source\": \"import warnings\\nwarnings.filterwarnings(\\\"ignore\\\")\\n\\nfrom pathlib import Path\\nimport time\\n\\nimport numpy as np\\nimport pandas as pd\\nimport matp"
+},
+{
+"file": "repo:examples/end_to_end.ipynb",
+"line": 37,
+"kind": "research notebook or example",
+"text": "\"source\": \"## 2. Strategy\\n\\nCross-sectional momentum: rank assets by past return, go long the top half\\nand short the bottom half. Implements both `generate_we"
+},
+{
+"file": "repo:examples/end_to_end.ipynb",
+"line": 177,
+"kind": "research notebook or example",
+"text": "\"source\": \"real_returns = panel._prices.pct_change().dropna().values  # (T, K)\\nK = real_returns.shape[1]\\n\\ngenerators = {\\n    \\\"Gaussian\\\":          Gaussian"
+},
+{
+"file": "repo:examples/end_to_end.ipynb",
+"line": 185,
+"kind": "research notebook or example",
+"text": "\"source\": \"# Adapters: same Gaussian base, different tail behavior\\nbase = GaussianGenerator.fit(real_returns)\\nadapters = {\\n    \\\"Plain Gaussian\\\":          b"
+},
+{
+"file": "repo:examples/end_to_end.ipynb",
+"line": 191,
+"kind": "research notebook or example",
+"text": "\"source\": \"### 8.2 Generator Validation\\n\\n`GeneratorValidator` scores each generator on 10 stylized-facts metrics:\\nmean_z, std_ratio, skew_diff, kurt_ratio, k"
+},
+{
+"file": "repo:examples/end_to_end.ipynb",
+"line": 199,
+"kind": "research notebook or example",
+"text": "\"source\": \"val = GeneratorValidator(real_returns, n_paths=10, seed=0)\\n\\nval_results = {}\\nfor name, gen in generators.items():\\n    val_results[name] = val.val"
+},
+{
+"file": "repo:examples/end_to_end.ipynb",
+"line": 229,
+"kind": "research notebook or example",
+"text": "\"source\": \"battery = ProbeBattery(n_assets=5, n_steps=520, seed=42)\\nprobes = battery.probes()\\n\\nfig, axes = plt.subplots(2, 3, figsize=(13, 6))\\nfor ax, probe"
+},
+{
+"file": "repo:examples/end_to_end.ipynb",
+"line": 237,
+"kind": "research notebook or example",
+"text": "\"source\": \"scores = fingerprint(XSMomentum(60), battery=battery)\\n\\nfig, ax = plt.subplots(figsize=(10, 4))\\nnames = list(scores.keys())\\nvals = list(scores.val"
+},
+{
+"file": "repo:examples/end_to_end.ipynb",
+"line": 245,
+"kind": "research notebook or example",
+"text": "\"source\": \"auto_gens = select_generators(scores, real_returns, threshold=0.5)\\nprint(f\\\"Auto-selected: {list(auto_gens.keys())}\\\")\""
+},
+{
+"file": "repo:examples/end_to_end.ipynb",
+"line": 251,
+"kind": "research notebook or example",
+"text": "\"source\": \"### 8.4 MonteCarloEngine + Path Cache\\n\\nRun the strategy on N synthetic paths from multiple generators.\\n`PathTensorCache` memoizes path tensors key"
+},
+{
+"file": "repo:examples/end_to_end.ipynb",
+"line": 259,
+"kind": "research notebook or example",
+"text": "\"source\": \"cache = PathTensorCache(Path(\\\"./mc_cache\\\"))\\ncache.clear()\\n\\n# Use a date slice shorter than the real-returns history so HistoricalReplay\\n# has m"
+},
+{
+"file": "repo:examples/end_to_end.ipynb",
+"line": 289,
+"kind": "research notebook or example",
+"text": "\"source\": \"adaptive = run_until_converged(\\n    mc_engine,\\n    metric=\\\"sharpe\\\",\\n    target_se=0.10,\\n    batch_size=20,\\n    min_paths=40,\\n    max_paths=20"
+},
+{
+"file": "repo:examples/end_to_end.ipynb",
+"line": 295,
+"kind": "research notebook or example",
+"text": "\"source\": \"### 8.6 Batch Fast Path\\n\\nFor strategies that implement `generate_weights_batch`, `run_batch` runs all\\npaths in vectorized matrix operations. Bit-e"
+},
+{
+"file": "repo:examples/end_to_end.ipynb",
+"line": 303,
+"kind": "research notebook or example",
+"text": "\"source\": \"gen = BlockBootstrapGenerator.fit(real_returns)\\npaths_tensor = gen.sample(\\n    n_paths=20, n_steps=len(mc_dates), n_assets=K, seed=0,\\n)\\n\\nt0 = ti"
+},
+{
+"file": "repo:examples/end_to_end.ipynb",
+"line": 355,
+"kind": "research notebook or example",
+"text": "\"source\": \"## 10. Takeaways\\n\\nYou've now seen every category of the engine + the full Monte Carlo\\nsimulation layer end-to-end:\\n\\n- **Data**: `DataPanel` with"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 71,
+"kind": "research notebook or example",
+"text": "from backtest.simulation import ("
+},
+{
+"file": "repo:examples/_build.py",
+"line": 72,
+"kind": "research notebook or example",
+"text": "GaussianGenerator, SobolGaussianGenerator, PermutationGenerator,"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 73,
+"kind": "research notebook or example",
+"text": "HistoricalReplayGenerator, BlockBootstrapGenerator, GarchGenerator,"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 74,
+"kind": "research notebook or example",
+"text": "MultivariateGenerator, SobolMultivariateGenerator,"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 75,
+"kind": "research notebook or example",
+"text": "JumpOverlayAdapter, AntitheticAdapter, LambertWTailAdapter,"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 76,
+"kind": "research notebook or example",
+"text": "MonteCarloEngine, PathTensorCache,"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 77,
+"kind": "research notebook or example",
+"text": "GeneratorValidator, ProbeBattery, fingerprint,"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 78,
+"kind": "research notebook or example",
+"text": "select_generators, run_until_converged, run_batch,"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 114,
+"kind": "research notebook or example",
+"text": "`run_batch`).\"\"\")"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 291,
+"kind": "research notebook or example",
+"text": "\"Gaussian\":          GaussianGenerator.fit(real_returns),"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 292,
+"kind": "research notebook or example",
+"text": "\"SobolGaussian\":     SobolGaussianGenerator.fit(real_returns),"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 293,
+"kind": "research notebook or example",
+"text": "\"Permutation\":       PermutationGenerator(real_returns),"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 294,
+"kind": "research notebook or example",
+"text": "\"HistoricalReplay\":  HistoricalReplayGenerator(real_returns),"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 295,
+"kind": "research notebook or example",
+"text": "\"BlockBootstrap\":    BlockBootstrapGenerator.fit(real_returns),"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 296,
+"kind": "research notebook or example",
+"text": "\"Garch\":             GarchGenerator.fit(real_returns),"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 297,
+"kind": "research notebook or example",
+"text": "\"Multivariate\":      MultivariateGenerator.fit(real_returns),"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 298,
+"kind": "research notebook or example",
+"text": "\"SobolMultivariate\": SobolMultivariateGenerator.fit(real_returns),"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 313,
+"kind": "research notebook or example",
+"text": "base = GaussianGenerator.fit(real_returns)"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 316,
+"kind": "research notebook or example",
+"text": "\"+ JumpOverlay\":           JumpOverlayAdapter(base, jump_intensity=0.02, jump_sigma=0.05).sample(2, 500, K, seed=0)[0, :, 0],"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 317,
+"kind": "research notebook or example",
+"text": "\"+ LambertWTail (delta=0.18)\": LambertWTailAdapter(base, delta=0.18).sample(2, 500, K, seed=0)[0, :, 0],"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 318,
+"kind": "research notebook or example",
+"text": "\"+ Antithetic\":            AntitheticAdapter(base).sample(2, 500, K, seed=0)[0, :, 0],"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 333,
+"kind": "research notebook or example",
+"text": "`GeneratorValidator` scores each generator on 10 stylized-facts metrics:"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 338,
+"kind": "research notebook or example",
+"text": "code(\"\"\"val = GeneratorValidator(real_returns, n_paths=10, seed=0)"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 365,
+"kind": "research notebook or example",
+"text": "code(\"\"\"battery = ProbeBattery(n_assets=5, n_steps=520, seed=42)"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 379,
+"kind": "research notebook or example",
+"text": "code(\"\"\"scores = fingerprint(XSMomentum(60), battery=battery)"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 393,
+"kind": "research notebook or example",
+"text": "code(\"\"\"auto_gens = select_generators(scores, real_returns, threshold=0.5)"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 397,
+"kind": "research notebook or example",
+"text": "md(\"\"\"### 8.4 MonteCarloEngine + Path Cache"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 400,
+"kind": "research notebook or example",
+"text": "`PathTensorCache` memoizes path tensors keyed by (generator config, seed,"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 403,
+"kind": "research notebook or example",
+"text": "code(\"\"\"cache = PathTensorCache(Path(\"./mc_cache\"))"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 412,
+"kind": "research notebook or example",
+"text": "\"gaussian\":        GaussianGenerator.fit(real_returns),"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 413,
+"kind": "research notebook or example",
+"text": "\"historical\":      HistoricalReplayGenerator(real_returns),"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 414,
+"kind": "research notebook or example",
+"text": "\"block_bootstrap\": BlockBootstrapGenerator.fit(real_returns),"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 416,
+"kind": "research notebook or example",
+"text": "mc_engine = MonteCarloEngine("
+},
+{
+"file": "repo:examples/_build.py",
+"line": 439,
+"kind": "research notebook or example",
+"text": "code(\"\"\"adaptive = run_until_converged("
+},
+{
+"file": "repo:examples/_build.py",
+"line": 465,
+"kind": "research notebook or example",
+"text": "For strategies that implement `generate_weights_batch`, `run_batch` runs all"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 469,
+"kind": "research notebook or example",
+"text": "code(\"\"\"gen = BlockBootstrapGenerator.fit(real_returns)"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 475,
+"kind": "research notebook or example",
+"text": "batch_result = run_batch("
+},
+{
+"file": "repo:examples/_build.py",
+"line": 570,
+"kind": "research notebook or example",
+"text": "- **MC layer**: 8 generators \u00d7 3 adapters, `GeneratorValidator`"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 571,
+"kind": "research notebook or example",
+"text": "(10 stylized facts), `ProbeBattery` + `fingerprint` + `select_generators`,"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 572,
+"kind": "research notebook or example",
+"text": "`MonteCarloEngine` + `PathTensorCache`, `run_until_converged`,"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 573,
+"kind": "research notebook or example",
+"text": "`run_batch` (bit-equivalent vectorized fast path)."
+},
+{
+"file": "routine:BUILD_LOG.md",
+"line": 164,
+"kind": "doc",
+"text": "Steps: score_montecarlo loops blocks (size, persistence, fitted overlap per block; validator, self-tests, power per block);"
+},
+{
+"file": "routine:RUNBOOK.md",
+"line": 117,
+"kind": "doc",
+"text": "| 7 | Test the tool on fake data shaped like this data | `mc = score_montecarlo(spec, panel, guard, blocks, res, run_dir)`; `for t in mc_tables(mc): display(t)`"
+},
+{
+"file": "routine:SPEC.md",
+"line": 46,
+"kind": "doc",
+"text": "| `simulation.power.power_curve` | no | piped (APPROVED strengths and stopping) |"
+},
+{
+"file": "routine:SPEC.md",
+"line": 77,
+"kind": "doc",
+"text": "| `lib/score.py` | v1 functions kept; extended or added: `score_panel` (quality, universe), `score_signals` (pipelines), `score_run` (deflated score, report met"
+},
+{
+"file": "routine:SPEC.md",
+"line": 144,
+"kind": "doc",
+"text": "`fit_answer_weights` on that block's own answers. The validator, self-tests A1-A7 and the power curve run per block"
+},
+{
+"file": "routine:lib/score.py",
+"line": 21,
+"kind": "engine or routine code",
+"text": "\"score_run\", \"score_folds\", \"score_montecarlo\", \"score_handoff\", \"score_promote\", \"score_table\", \"fold_table\","
+},
+{
+"file": "routine:lib/score.py",
+"line": 482,
+"kind": "engine or routine code",
+"text": "from signal_eval.simulation.makers import planted_population_ic"
+},
+{
+"file": "routine:lib/score.py",
+"line": 495,
+"kind": "engine or routine code",
+"text": "def score_montecarlo(spec, panel, guard, blocks, results, run_dir):"
+},
+{
+"file": "routine:lib/score.py",
+"line": 500,
+"kind": "engine or routine code",
+"text": "from signal_eval.simulation import makers as mk"
+},
+{
+"file": "routine:lib/score.py",
+"line": 501,
+"kind": "engine or routine code",
+"text": "from signal_eval.simulation.power import power_curve, quick_series"
+},
+{
+"file": "routine:lib/score.py",
+"line": 502,
+"kind": "engine or routine code",
+"text": "from signal_eval.simulation.selftests import RunSpec, run_all"
+},
+{
+"file": "routine:lib/score.py",
+"line": 503,
+"kind": "engine or routine code",
+"text": "from signal_eval.simulation.validator import ValidatorSpec, fit_answer_weights, validate"
+},
+{
+"file": "routine:lib/score.py",
+"line": 522,
+"kind": "engine or routine code",
+"text": "fit = fit_answer_weights(answer.loc[d], h)"
+},
+{
+"file": "routine:lib/score.py",
+"line": 528,
+"kind": "engine or routine code",
+"text": "syn = mk.pure_noise(**base, signal_persistence=0.0)"
+},
+{
+"file": "routine:lib/score.py",
+"line": 530,
+"kind": "engine or routine code",
+"text": "syn_g = mk.group_factor(**base, n_groups=8, group_loading=0.8)"
+},
+{
+"file": "routine:lib/score.py",
+"line": 538,
+"kind": "engine or routine code",
+"text": "return mk.planted(**dict(base, seed=seed), strength=strength, signal_persistence=rho)"
+},
+{
+"file": "routine:lib/score.py",
+"line": 540,
+"kind": "engine or routine code",
+"text": "pc = power_curve(make, loadings, bar=float(mc[\"found_bar\"]), confidence=float(mc[\"found_confidence\"]), nw_lag=int(eng[\"nw_lag\"]),"
+},
+{
+"file": "routine:lib/score.py",
+"line": 556,
+"kind": "engine or routine code",
+"text": "real = float(np.nanmean(quick_series(base)))"
+},
+{
+"file": "routine:lib/score.py",
+"line": 557,
+"kind": "engine or routine code",
+"text": "draws = np.array([np.nanmean(quick_series(mk.block_resampled(base, block=h, horizon=h, seed=int(eng[\"seed\"]) + i)))"
+},
+{
+"file": "routine:specs/_smoke-score/make_data.py",
+"line": 22,
+"kind": "engine or routine code",
+"text": "from signal_eval.simulation import makers as mk  # noqa: E402"
+},
+{
+"file": "routine:specs/_smoke-score/make_data.py",
+"line": 26,
+"kind": "engine or routine code",
+"text": "syn = mk.planted(n_dates=n_dates, n_stocks=n_stocks, seed=seed, horizon=4, answer_weights=mk.flat_weights(4), strength=strength, signal_persistence=0.0,"
+},
+{
+"file": "routine:tests/test_score.py",
+"line": 78,
+"kind": "old test (signal_eval or routine)",
+"text": "mc = S.score_montecarlo(sp, panel, guard, blocks, res, str(run))"
+},
+{
+"file": "routine:tests/test_score.py",
+"line": 278,
+"kind": "old test (signal_eval or routine)",
+"text": "from signal_eval.simulation.makers import planted_population_ic"
+},
+{
+"file": "routine:tests/test_score.py",
+"line": 303,
+"kind": "old test (signal_eval or routine)",
+"text": "mc = S.score_montecarlo(spec, full[\"panel\"], _prepare(smoke, tmp_path)[4], [\"EXPLORE\"], {\"planted\": full[\"res\"][\"planted\"]}, str(tmp_path))"
+}
+]

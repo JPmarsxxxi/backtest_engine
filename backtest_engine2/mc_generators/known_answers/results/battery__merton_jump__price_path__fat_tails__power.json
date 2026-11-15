@@ -1,0 +1,22 @@
+{
+ "task": "battery/merton_jump/price_path/fat_tails/power",
+ "seconds": 6.3,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "merton_jump",
+ "kind": "price_path",
+ "case": "fat_tails",
+ "measure": "power",
+ "events": 1146,
+ "n": 1159,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.9887834339948232,
+ "se": 0.0030934195866006856,
+ "lower": 0.9781196204037408,
+ "upper": 0.9951720048229735,
+ "full_precision": false,
+ "failed_repetitions": 1341,
+ "bias": null,
+ "first_failure": "FitRefused: [negative_variance] A cumulant-matched variance is not positive. Found: {'values': {'lambda': np.float64(5.836591658736319), 'theta': -7.4552721809554564e-06, 'sigma1_sq': np.float64(0.00035953688884012556), 'sigma2_sq': np.float64(-4.4209014673616295e-05)}, 'not_positive': {'sigma2_sq':"
+}

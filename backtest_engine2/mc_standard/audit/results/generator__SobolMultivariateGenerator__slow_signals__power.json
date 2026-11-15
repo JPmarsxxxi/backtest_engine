@@ -1,0 +1,19 @@
+{
+ "measure": "power",
+ "events": 0,
+ "n": 1,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.0,
+ "se": 1.0,
+ "lower": 0.0,
+ "upper": 0.995,
+ "full_precision": false,
+ "failed_repetitions": 2500,
+ "bias": null,
+ "first_failure": "ValueError: cov must be (1, 1) to match mu, got ()",
+ "task": "generator/SobolMultivariateGenerator/slow_signals/power",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 3.584133099997416
+}

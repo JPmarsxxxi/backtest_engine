@@ -1,0 +1,22 @@
+{
+ "task": "battery/regime_switch/price_path/slow_signals/power",
+ "seconds": 365.4,
+ "code_hash": "47a60d01b36748f187a63380e2b507aa00b4311746871368de6a4fb33da7ada9",
+ "workers": 12,
+ "generator": "regime_switch",
+ "kind": "price_path",
+ "case": "slow_signals",
+ "measure": "power",
+ "events": 1761,
+ "n": 2461,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.7155627793579845,
+ "se": 0.00909413249838577,
+ "lower": 0.6915299071650496,
+ "upper": 0.7387531795196143,
+ "full_precision": false,
+ "failed_repetitions": 39,
+ "bias": null,
+ "first_failure": "FitRefused: [constraint] A transition probability lies on its edge (a state never left or never entered in the fit), so the transition matrix is not an interior maximum. Found: {'edges': ['G_10 at its lower limit 0', 'G_11 at its upper limit 1'], 'G': [[0.9973707873440912, 0.0026292126559087953], [1"
+}

@@ -1,0 +1,197 @@
+{
+ "task": "recovery/regime_switch",
+ "seconds": 998.9,
+ "code_hash": "47a60d01b36748f187a63380e2b507aa00b4311746871368de6a4fb33da7ada9",
+ "workers": 12,
+ "truth": "regime-switch sim.markov_switching_gaussian benchmark (mu .0006/-.0008, sd .007/.018, stay .996/.985)",
+ "results": {
+  "n=250": {
+   "state_accuracy": {
+    "kind": "mean",
+    "value": 0.7055352006056018,
+    "se": 0.010156835153284721,
+    "lower": 0.6793729269864555,
+    "upper": 0.7316974742247482,
+    "confidence": 0.99,
+    "n": 1321,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "stay0_error": {
+    "kind": "mean",
+    "value": -0.2592223512324334,
+    "se": 0.009873199604868366,
+    "lower": -0.2846540280944408,
+    "upper": -0.23379067437042605,
+    "confidence": 0.99,
+    "n": 1321,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "stay1_error": {
+    "kind": "mean",
+    "value": -0.13232346945755055,
+    "se": 0.006219889664544179,
+    "lower": -0.1483448435203244,
+    "upper": -0.11630209539477672,
+    "confidence": 0.99,
+    "n": 1321,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "mu0_error": {
+    "kind": "mean",
+    "value": -0.00039022697406438674,
+    "se": 0.00014579204776375132,
+    "lower": -0.0007657624029186583,
+    "upper": -1.4691545210115172e-05,
+    "confidence": 0.99,
+    "n": 1321,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "mu1_error": {
+    "kind": "mean",
+    "value": 0.00048591738699880186,
+    "se": 9.088930680007284e-05,
+    "lower": 0.0002518020471639279,
+    "upper": 0.0007200327268336758,
+    "confidence": 0.99,
+    "n": 1321,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "sd0_error": {
+    "kind": "mean",
+    "value": -0.0009495263336961457,
+    "se": 5.073525504344044e-05,
+    "lower": -0.0010802116903600668,
+    "upper": -0.0008188409770322247,
+    "confidence": 0.99,
+    "n": 1321,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "sd1_error": {
+    "kind": "mean",
+    "value": -0.004444658607904432,
+    "se": 0.00015531809130443333,
+    "lower": -0.004844731498857675,
+    "upper": -0.004044585716951189,
+    "confidence": 0.99,
+    "n": 1321,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "refused": 579,
+   "attempted": 1900,
+   "by_reason": {
+    "constraint": 579
+   },
+   "refused_share": {
+    "kind": "rate",
+    "value": 0.30473684210526314,
+    "se": 0.010559911761218638,
+    "lower": 0.2777934106313117,
+    "upper": 0.3326698011774285,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "exact"
+   }
+  },
+  "n=2500": {
+   "state_accuracy": {
+    "kind": "mean",
+    "value": 0.987258947368421,
+    "se": 0.00013596451586024054,
+    "lower": 0.9869087259842254,
+    "upper": 0.9876091687526166,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "stay0_error": {
+    "kind": "mean",
+    "value": -0.00013735828153040378,
+    "se": 3.5694398097041085e-05,
+    "lower": -0.0002293009581213023,
+    "upper": -4.541560493950524e-05,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "stay1_error": {
+    "kind": "mean",
+    "value": -0.0023235922707917603,
+    "se": 0.00020213425098040332,
+    "lower": -0.002844255597717991,
+    "upper": -0.0018029289438655294,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "mu0_error": {
+    "kind": "mean",
+    "value": 1.0347856071392688e-05,
+    "se": 3.645430218849254e-06,
+    "lower": 9.578500896380982e-07,
+    "upper": 1.9737862053147278e-05,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "mu1_error": {
+    "kind": "mean",
+    "value": 1.962370518614681e-05,
+    "se": 2.0302420613233126e-05,
+    "lower": -3.2671864762394315e-05,
+    "upper": 7.191927513468793e-05,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "sd0_error": {
+    "kind": "mean",
+    "value": -7.708673472455652e-07,
+    "se": 2.6304608174993455e-06,
+    "lower": -7.546485402797575e-06,
+    "upper": 6.0047507083064455e-06,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "sd1_error": {
+    "kind": "mean",
+    "value": -3.774115721835605e-05,
+    "se": 1.5163269599257426e-05,
+    "lower": -7.679915138973551e-05,
+    "upper": 1.3168369530234191e-06,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "refused": 0,
+   "attempted": 1900,
+   "by_reason": {},
+   "refused_share": {
+    "kind": "rate",
+    "value": 0.0,
+    "se": null,
+    "lower": 0.0,
+    "upper": 0.0024208388141372383,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "too_few_runs",
+    "method": "exact"
+   }
+  }
+ }
+}

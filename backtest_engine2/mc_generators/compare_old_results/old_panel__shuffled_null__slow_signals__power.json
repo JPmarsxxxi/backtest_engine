@@ -1,0 +1,19 @@
+{
+ "task": "old_panel/shuffled_null/slow_signals/power",
+ "kind": "panel",
+ "seed": 20261109,
+ "mc_standard_code_hash": "236242b93020bc50eabf8ebf710758b38ddf6741ad2248d261504d8dc062d45c",
+ "measure": "power",
+ "events": 2300,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.92,
+ "se": 0.0054258639865002135,
+ "lower": 0.9050081372376662,
+ "upper": 0.9333639276181364,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

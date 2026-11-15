@@ -1,0 +1,21 @@
+{
+ "check_type": "luck_test",
+ "plain_question": "Could a made-up random-walk world with no edge produce a score as good as my made-up strategy's?",
+ "randomised": "the price path, redrawn from the made-up random walk; the strategy is rerun with its rules frozen on each path",
+ "kept": "the strategy's rules and settings",
+ "estimand": "the Monte Carlo p-value of the observed score under the random-walk null, judged at 5%",
+ "run_count": {"mode": "pilot_fixed", "pilot_size": 200, "target_error": 0.002},
+ "max_failed_share": 0.01,
+ "master_seed": 404,
+ "generator_card": {"name": "made-up random walk", "measure": "real_world", "time_step": "1 day", "discretization": "exact", "keeps": "average return and spread", "breaks": "volatility clusters and fat tails", "known_bias": "none known", "learning_window": ["2015-01-01", "2019-12-31"]},
+ "learning_window": ["2015-01-01", "2019-12-31"],
+ "sealed_dates": [["2024-01-01", "2024-12-31"]],
+ "uses_blocks": false,
+ "chunk_length": null,
+ "comparison_lengths": null,
+ "realism_limits": {"abs_return_autocorr_lag1": [0.05, 0.35]},
+ "stretch_length": 250,
+ "uses_opened_test_data": false,
+ "price_free": false,
+ "actor": "agent_assisted"
+}

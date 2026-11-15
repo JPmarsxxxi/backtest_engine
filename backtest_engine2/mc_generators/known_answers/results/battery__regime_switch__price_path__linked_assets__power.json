@@ -1,0 +1,22 @@
+{
+ "task": "battery/regime_switch/price_path/linked_assets/power",
+ "seconds": 4.0,
+ "code_hash": "2a54bd1baac9518aa05beddb430b262e5768d6a687be928b6b3c6ca332a32f74",
+ "workers": 12,
+ "generator": "regime_switch",
+ "kind": "price_path",
+ "case": "linked_assets",
+ "measure": "power",
+ "events": 0,
+ "n": 1,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.0,
+ "se": 1.0,
+ "lower": 0.0,
+ "upper": 0.995,
+ "full_precision": false,
+ "failed_repetitions": 2500,
+ "bias": null,
+ "first_failure": "FitRefused: [too_many_assets] regime_switch fits one series (the repo's HMM is univariate). Found: 200. Expected: 1."
+}

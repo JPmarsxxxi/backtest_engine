@@ -1,0 +1,19 @@
+{
+ "measure": "false_alarm",
+ "events": 782,
+ "n": 1900,
+ "nominal": 0.05,
+ "outcome": "fail",
+ "rate": 0.41157894736842104,
+ "se": 0.011289998308972031,
+ "lower": 0.3824879137461196,
+ "upper": 0.4411176954272409,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null,
+ "task": "generator/AntitheticAdapter/slow_signals/false_alarm",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 4.1392686999897705
+}

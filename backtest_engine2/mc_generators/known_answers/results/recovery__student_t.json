@@ -1,0 +1,160 @@
+{
+ "task": "recovery/student_t",
+ "seconds": 41.9,
+ "code_hash": "2a54bd1baac9518aa05beddb430b262e5768d6a687be928b6b3c6ca332a32f74",
+ "workers": 12,
+ "truth": {
+  "nu": 5.0,
+  "mu": 0.0,
+  "scale": 0.01
+ },
+ "note": "refusals include nu at the grid's top (not identified) and nu at the 2.02 limit (nu <= 2, M4)",
+ "results": {
+  "n=250": {
+   "nu_bias": {
+    "kind": "bias",
+    "value": 1.5665844093828758,
+    "se": 0.2287228140977472,
+    "lower": 0.9774334824397313,
+    "upper": 2.1557353363260203,
+    "confidence": 0.99,
+    "n": 1888,
+    "status": "ok",
+    "method": "sqrt(var/n_sim)"
+   },
+   "nu_median": 5.193392113155473,
+   "mu_se_coverage_95": {
+    "kind": "rate",
+    "value": 0.948093220338983,
+    "se": 0.005105479872439137,
+    "lower": 0.9335060831825803,
+    "upper": 0.9603639703621776,
+    "confidence": 0.99,
+    "n": 1888,
+    "status": "ok",
+    "method": "exact"
+   },
+   "more_than_one_profile_maximum": {
+    "kind": "rate",
+    "value": 0.0,
+    "se": null,
+    "lower": 0.0,
+    "upper": 0.002436206743748781,
+    "confidence": 0.99,
+    "n": 1888,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "psi_se_coverage_95": {
+    "kind": "rate",
+    "value": 0.941207627118644,
+    "se": 0.005413800132156751,
+    "lower": 0.9258488921498211,
+    "upper": 0.9542888723532023,
+    "confidence": 0.99,
+    "n": 1888,
+    "status": "ok",
+    "method": "exact"
+   },
+   "nu_se_coverage_95": {
+    "kind": "rate",
+    "value": 0.9364406779661016,
+    "se": 0.0056147285983661,
+    "lower": 0.920579589088503,
+    "upper": 0.9500508272947418,
+    "confidence": 0.99,
+    "n": 1888,
+    "status": "ok",
+    "method": "exact"
+   },
+   "refused": 12,
+   "attempted": 1900,
+   "by_reason": {
+    "not_identified": 12
+   },
+   "refused_share": {
+    "kind": "rate",
+    "value": 0.00631578947368421,
+    "se": 0.00181744474715237,
+    "lower": 0.0026057983000603267,
+    "upper": 0.012667274817076217,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "exact"
+   }
+  },
+  "n=2500": {
+   "nu_bias": {
+    "kind": "bias",
+    "value": 0.08161069741335059,
+    "se": 0.011812716944954355,
+    "lower": 0.051183154952008536,
+    "upper": 0.11203823987469264,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sqrt(var/n_sim)"
+   },
+   "nu_median": 5.012544257658292,
+   "mu_se_coverage_95": {
+    "kind": "rate",
+    "value": 0.9557894736842105,
+    "se": 0.004715927975805441,
+    "lower": 0.9421887424503133,
+    "upper": 0.9670444116328699,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "exact"
+   },
+   "more_than_one_profile_maximum": {
+    "kind": "rate",
+    "value": 0.0,
+    "se": null,
+    "lower": 0.0,
+    "upper": 0.0024208388141372383,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "psi_se_coverage_95": {
+    "kind": "rate",
+    "value": 0.9494736842105264,
+    "se": 0.005024854394445361,
+    "lower": 0.9350988186257332,
+    "upper": 0.9615391209221062,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "exact"
+   },
+   "nu_se_coverage_95": {
+    "kind": "rate",
+    "value": 0.9563157894736842,
+    "se": 0.004689063439032097,
+    "lower": 0.9427824086422901,
+    "upper": 0.9675003042892688,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "exact"
+   },
+   "refused": 0,
+   "attempted": 1900,
+   "by_reason": {},
+   "refused_share": {
+    "kind": "rate",
+    "value": 0.0,
+    "se": null,
+    "lower": 0.0,
+    "upper": 0.0024208388141372383,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "too_few_runs",
+    "method": "exact"
+   }
+  }
+ }
+}

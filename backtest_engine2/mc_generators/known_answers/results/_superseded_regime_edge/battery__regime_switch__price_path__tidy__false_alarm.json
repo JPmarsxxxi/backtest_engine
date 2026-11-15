@@ -1,0 +1,22 @@
+{
+ "task": "battery/regime_switch/price_path/tidy/false_alarm",
+ "seconds": 351.4,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "regime_switch",
+ "kind": "price_path",
+ "case": "tidy",
+ "measure": "false_alarm",
+ "events": 96,
+ "n": 1875,
+ "nominal": 0.05,
+ "outcome": "pass",
+ "rate": 0.0512,
+ "se": 0.0050900457103383,
+ "lower": 0.03897683719399673,
+ "upper": 0.06575986210284118,
+ "full_precision": false,
+ "failed_repetitions": 25,
+ "bias": null,
+ "first_failure": "FitRefused: [constraint] A state's variance collapsed to the repo's floor: a degenerate state. Found: [1.0672460868915939e-16, 0.00010580953201619187]. Expected: '> 1.06725e-16'."
+}

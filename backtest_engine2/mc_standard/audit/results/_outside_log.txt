@@ -1,0 +1,388 @@
+﻿2026-11-09 08:59:17 [free RAM 6.0 GB] LAUNCHER started, pid 5128, 8 audit workers
+2026-11-09 08:59:17 [free RAM 6.0 GB] START structure_checks
+{
+ "engine_agrees_with_tensor": {
+  "paths": 60,
+  "correlation": 0.9061198260967324,
+  "note": "Weights set at t earn the return of t+1 in Engine, so the tensor score uses the signal lagged one row.",
+  "risk_config_used": "<class 'backtest.risk.config.RiskConfig'"
+ },
+ "engine_reproducibility": {
+  "same_seed_identical": true,
+  "one_and_two_jobs_identical": true,
+  "result_fields": [
+   "path_returns",
+   "path_equity",
+   "initial_capital",
+   "n_paths",
+   "seed",
+   "generator_configs"
+  ],
+  "note": "The result stores one seed and no per-path state, failures or plan."
+ },
+ "nonfinite_paths_are_dropped_silently": {
+  "paths": 5,
+  "paths_with_no_data": 1,
+  "raised": false,
+  "sharpe_mean": 0.1289513481649714,
+  "fields_reporting_a_failed_count": [
+   "max_drawdown_mean",
+   "max_drawdown_std",
+   "max_drawdown_min",
+   "max_drawdown_max",
+   "ann_return_mean",
+   "ann_return_std",
+   "ann_return_min",
+   "ann_return_max",
+   "ann_vol_mean",
+   "ann_vol_std",
+   "ann_vol_min",
+   "ann_vol_max",
+   "total_return_mean",
+   "total_return_std",
+   "total_return_min",
+   "total_return_max",
+   "information_ratio_mean",
+   "information_ratio_std",
+   "information_ratio_min",
+   "information_ratio_max"
+  ],
+  "table_columns": [
+   "sharpe_mean",
+   "sharpe_q05",
+   "sharpe_q50",
+   "sharpe_q95"
+  ]
+ },
+ "cache_key_collision": {
+  "different_inputs": true,
+  "same_config": true,
+  "cache_hit": true,
+  "served_wrong_paths": true
+ },
+ "replay_is_degenerate_at_full_length": {
+  "n_steps_equals_history": true,
+  "all_paths_identical_to_real": true
+ },
+ "sobol_and_multivariate_limits": {
+  "sobol_250_steps_200_assets": "ValueError: Maximum supported dimensionality is 21201.",
+  "multivariate_fit_one_asset": "ValueError: cov must be (1, 1) to match mu, got ()"
+ },
+ "antithetic_error_if_treated_as_independent": {
+  "even_metric_plain_se": 0.010121193796388338,
+  "even_metric_pair_se": 0.014313887403810819,
+  "understated_by": 1.4142489208060227,
+  "odd_metric_plain_se": 0.007061031336713645,
+  "odd_metric_pair_se": 0.0
+ },
+ "lambert_w_forces_sample_moments": {
+  "tensor_mean_equals_base_mean": true,
+  "tensor_std_equals_base_std": true,
+  "note": "Rescaled across the whole tensor, so paths depend on each other (B4, O6)."
+ },
+ "permutation_preserves_assets": {
+  "cross_section_kept_by_row": true
+ },
+ "_block_lengths": {
+  "tidy": {
+   "old_fit_median": 2.0,
+   "corrected_median": 0.8887538063689744
+  },
+  "fat_tails": {
+   "old_fit_median": 2.0,
+   "corrected_median": 1.3490514982404922
+  },
+  "slow_signals": {
+   "old_fit_median": 100.0,
+   "corrected_median": 35.54416273831252
+  }
+ },
+ "fingerprint_noise": {
+  "runs": 300,
+  "failed": 0,
+  "threshold": 0.5,
+  "share_above_threshold": {
+   "momentum": 0.13,
+   "mean_reversion": 0.09666666666666666,
+   "vol_clustering": 0.1,
+   "jump_diffusion": 0.38,
+   "cross_section": 0.11333333333333333
+  },
+  "sd_of_score_across_seeds": {
+   "momentum": 1.0702418570621461,
+   "mean_reversion": 0.7693515587791665,
+   "vol_clustering": 1.0717373841312503,
+   "jump_diffusion": 1.0189036733647565,
+   "cross_section": 1.009625904581033
+  },
+  "any_axis_routes": 0.4533333333333333,
+  "select_generators_default_threshold": 0.5
+ }
+}
+2026-11-09 09:05:16 [free RAM 6.6 GB] END structure_checks (exit code 0)
+2026-11-09 09:05:16 [free RAM 6.6 GB] START connection_scan
+924 lines in 68 files; 4 sealed files not opened
+2026-11-09 09:05:19 [free RAM 6.6 GB] END connection_scan (exit code 0)
+2026-11-09 09:05:19 [free RAM 6.6 GB] START run_old_tests
+{
+ "backtest/simulation": {
+  "command": "python -m pytest backtest/simulation -q",
+  "exit_code": 0,
+  "summary": "202 passed in 60.35s (0:01:00)",
+  "failures": []
+ },
+ "signal_eval/tests": {
+  "command": "python -m pytest signal_eval/tests -q",
+  "exit_code": 0,
+  "summary": "126 passed, 2 xfailed in 351.85s (0:05:51)",
+  "failures": []
+ }
+}
+2026-11-09 09:12:19 [free RAM 6.7 GB] END run_old_tests (exit code 0)
+2026-11-09 09:12:19 [free RAM 6.7 GB] START run_audit
+[2/224] generator/GaussianGenerator/tidy/power: 4s
+[3/224] generator/GaussianGenerator/fat_tails/false_alarm: 4s
+[4/224] generator/GaussianGenerator/fat_tails/power: 5s
+[5/224] generator/GaussianGenerator/slow_signals/false_alarm: 4s
+[6/224] generator/GaussianGenerator/slow_signals/power: 4s
+[7/224] generator/GaussianGenerator/few_assets/false_alarm: 8s
+[8/224] generator/GaussianGenerator/few_assets/power: 10s
+[9/224] generator/GaussianGenerator/linked_assets/false_alarm: 222s
+[10/224] generator/GaussianGenerator/linked_assets/power: 291s
+[11/224] generator/SobolGaussianGenerator/tidy/false_alarm: 11s
+[12/224] generator/SobolGaussianGenerator/tidy/power: 13s
+[13/224] generator/SobolGaussianGenerator/fat_tails/false_alarm: 12s
+[14/224] generator/SobolGaussianGenerator/fat_tails/power: 14s
+[15/224] generator/SobolGaussianGenerator/slow_signals/false_alarm: 11s
+[16/224] generator/SobolGaussianGenerator/slow_signals/power: 14s
+[17/224] generator/SobolGaussianGenerator/few_assets/false_alarm: 24s
+[18/224] generator/SobolGaussianGenerator/few_assets/power: 31s
+[19/224] generator/SobolGaussianGenerator/linked_assets/false_alarm: 4s
+[20/224] generator/SobolGaussianGenerator/linked_assets/power: 4s
+[21/224] generator/PermutationGenerator/tidy/false_alarm: 5s
+[22/224] generator/PermutationGenerator/tidy/power: 5s
+[23/224] generator/PermutationGenerator/fat_tails/false_alarm: 5s
+[24/224] generator/PermutationGenerator/fat_tails/power: 5s
+[25/224] generator/PermutationGenerator/slow_signals/false_alarm: 5s
+[26/224] generator/PermutationGenerator/slow_signals/power: 5s
+[27/224] generator/PermutationGenerator/few_assets/false_alarm: 6s
+[28/224] generator/PermutationGenerator/few_assets/power: 7s
+[29/224] generator/PermutationGenerator/linked_assets/false_alarm: 130s
+[30/224] generator/PermutationGenerator/linked_assets/power: 170s
+[31/224] generator/HistoricalReplayGenerator/tidy/false_alarm: 4s
+[32/224] generator/HistoricalReplayGenerator/tidy/power: 4s
+[33/224] generator/HistoricalReplayGenerator/fat_tails/false_alarm: 4s
+[34/224] generator/HistoricalReplayGenerator/fat_tails/power: 4s
+[35/224] generator/HistoricalReplayGenerator/slow_signals/false_alarm: 4s
+[36/224] generator/HistoricalReplayGenerator/slow_signals/power: 4s
+[37/224] generator/HistoricalReplayGenerator/few_assets/false_alarm: 7s
+[38/224] generator/HistoricalReplayGenerator/few_assets/power: 8s
+[39/224] generator/HistoricalReplayGenerator/linked_assets/false_alarm: 129s
+[40/224] generator/HistoricalReplayGenerator/linked_assets/power: 170s
+[41/224] generator/BlockBootstrapGenerator/tidy/false_alarm: 16s
+[42/224] generator/BlockBootstrapGenerator/tidy/power: 20s
+[43/224] generator/BlockBootstrapGenerator/fat_tails/false_alarm: 16s
+[44/224] generator/BlockBootstrapGenerator/fat_tails/power: 21s
+[45/224] generator/BlockBootstrapGenerator/slow_signals/false_alarm: 14s
+[46/224] generator/BlockBootstrapGenerator/slow_signals/power: 18s
+[47/224] generator/BlockBootstrapGenerator/few_assets/false_alarm: 11s
+[48/224] generator/BlockBootstrapGenerator/few_assets/power: 14s
+[49/224] generator/BlockBootstrapGenerator/linked_assets/false_alarm: 130s
+[50/224] generator/BlockBootstrapGenerator/linked_assets/power: 169s
+[51/224] generator/GarchGenerator/tidy/false_alarm: 8s
+[52/224] generator/GarchGenerator/tidy/power: 10s
+[53/224] generator/GarchGenerator/fat_tails/false_alarm: 9s
+[54/224] generator/GarchGenerator/fat_tails/power: 10s
+[55/224] generator/GarchGenerator/slow_signals/false_alarm: 9s
+[56/224] generator/GarchGenerator/slow_signals/power: 10s
+[57/224] generator/GarchGenerator/few_assets/false_alarm: 10s
+[58/224] generator/GarchGenerator/few_assets/power: 13s
+[59/224] generator/GarchGenerator/linked_assets/false_alarm: 256s
+[60/224] generator/GarchGenerator/linked_assets/power: 341s
+[61/224] generator/MultivariateGenerator/tidy/false_alarm: 3s
+[62/224] generator/MultivariateGenerator/tidy/power: 3s
+[63/224] generator/MultivariateGenerator/fat_tails/false_alarm: 4s
+[64/224] generator/MultivariateGenerator/fat_tails/power: 4s
+[65/224] generator/MultivariateGenerator/slow_signals/false_alarm: 4s
+[66/224] generator/MultivariateGenerator/slow_signals/power: 4s
+[67/224] generator/MultivariateGenerator/few_assets/false_alarm: 9s
+[68/224] generator/MultivariateGenerator/few_assets/power: 10s
+[69/224] generator/MultivariateGenerator/linked_assets/false_alarm: 229s
+[70/224] generator/MultivariateGenerator/linked_assets/power: 306s
+[71/224] generator/SobolMultivariateGenerator/tidy/false_alarm: 3s
+[72/224] generator/SobolMultivariateGenerator/tidy/power: 3s
+[73/224] generator/SobolMultivariateGenerator/fat_tails/false_alarm: 4s
+[74/224] generator/SobolMultivariateGenerator/fat_tails/power: 4s
+[75/224] generator/SobolMultivariateGenerator/slow_signals/false_alarm: 4s
+[76/224] generator/SobolMultivariateGenerator/slow_signals/power: 4s
+[77/224] generator/SobolMultivariateGenerator/few_assets/false_alarm: 25s
+[78/224] generator/SobolMultivariateGenerator/few_assets/power: 31s
+[79/224] generator/SobolMultivariateGenerator/linked_assets/false_alarm: 4s
+[80/224] generator/SobolMultivariateGenerator/linked_assets/power: 5s
+[81/224] generator/JumpOverlayAdapter/tidy/false_alarm: 18s
+[82/224] generator/JumpOverlayAdapter/tidy/power: 22s
+[83/224] generator/JumpOverlayAdapter/fat_tails/false_alarm: 18s
+[84/224] generator/JumpOverlayAdapter/fat_tails/power: 22s
+[85/224] generator/JumpOverlayAdapter/slow_signals/false_alarm: 15s
+[86/224] generator/JumpOverlayAdapter/slow_signals/power: 19s
+[87/224] generator/JumpOverlayAdapter/few_assets/false_alarm: 14s
+[88/224] generator/JumpOverlayAdapter/few_assets/power: 18s
+[89/224] generator/JumpOverlayAdapter/linked_assets/false_alarm: 306s
+[90/224] generator/JumpOverlayAdapter/linked_assets/power: 436s
+[91/224] generator/AntitheticAdapter/tidy/false_alarm: 4s
+[92/224] generator/AntitheticAdapter/tidy/power: 4s
+[93/224] generator/AntitheticAdapter/fat_tails/false_alarm: 4s
+[94/224] generator/AntitheticAdapter/fat_tails/power: 4s
+[95/224] generator/AntitheticAdapter/slow_signals/false_alarm: 4s
+[96/224] generator/AntitheticAdapter/slow_signals/power: 4s
+[97/224] generator/AntitheticAdapter/few_assets/false_alarm: 9s
+[98/224] generator/AntitheticAdapter/few_assets/power: 10s
+[99/224] generator/AntitheticAdapter/linked_assets/false_alarm: 226s
+[100/224] generator/AntitheticAdapter/linked_assets/power: 319s
+[101/224] generator/LambertWTailAdapter/tidy/false_alarm: 5s
+[102/224] generator/LambertWTailAdapter/tidy/power: 6s
+[103/224] generator/LambertWTailAdapter/fat_tails/false_alarm: 6s
+[104/224] generator/LambertWTailAdapter/fat_tails/power: 7s
+[105/224] generator/LambertWTailAdapter/slow_signals/false_alarm: 5s
+[106/224] generator/LambertWTailAdapter/slow_signals/power: 5s
+[107/224] generator/LambertWTailAdapter/few_assets/false_alarm: 11s
+[108/224] generator/LambertWTailAdapter/few_assets/power: 15s
+[109/224] generator/LambertWTailAdapter/linked_assets/false_alarm: 940s
+[110/224] generator/LambertWTailAdapter/linked_assets/power: 1303s
+[111/224] null/block_resampled_null/tidy/false_alarm: 111s
+[112/224] null/block_resampled_null/tidy/power: 142s
+[113/224] null/block_resampled_null/fat_tails/false_alarm: 110s
+[114/224] null/block_resampled_null/fat_tails/power: 144s
+[115/224] null/block_resampled_null/slow_signals/false_alarm: 109s
+[116/224] null/block_resampled_null/slow_signals/power: 143s
+[117/224] null/block_resampled_null/few_assets/false_alarm: 45s
+[118/224] null/block_resampled_null/few_assets/power: 59s
+[119/224] null/block_resampled_null/linked_assets/false_alarm: 558s
+[120/224] null/block_resampled_null/linked_assets/power: 673s
+[121/224] null/shuffled_null/tidy/false_alarm: 329s
+[122/224] null/shuffled_null/tidy/power: 438s
+[123/224] null/shuffled_null/fat_tails/false_alarm: 333s
+[124/224] null/shuffled_null/fat_tails/power: 446s
+[125/224] null/shuffled_null/slow_signals/false_alarm: 360s
+[126/224] null/shuffled_null/slow_signals/power: 481s
+[127/224] null/shuffled_null/few_assets/false_alarm: 263s
+[128/224] null/shuffled_null/few_assets/power: 328s
+[129/224] null/shuffled_null/linked_assets/false_alarm: 779s
+[130/224] null/shuffled_null/linked_assets/power: 1033s
+[131/224] null/nw_t_test/tidy/false_alarm: 5s
+[132/224] null/nw_t_test/tidy/power: 6s
+[133/224] null/nw_t_test/fat_tails/false_alarm: 6s
+[134/224] null/nw_t_test/fat_tails/power: 7s
+[135/224] null/nw_t_test/slow_signals/false_alarm: 6s
+[136/224] null/nw_t_test/slow_signals/power: 7s
+[137/224] null/nw_t_test/few_assets/false_alarm: 6s
+[138/224] null/nw_t_test/few_assets/power: 6s
+[139/224] null/nw_t_test/linked_assets/false_alarm: 8s
+[140/224] null/nw_t_test/linked_assets/power: 9s
+[141/224] null/naive_t_test/tidy/false_alarm: 6s
+[142/224] null/naive_t_test/tidy/power: 6s
+[143/224] null/naive_t_test/fat_tails/false_alarm: 6s
+[144/224] null/naive_t_test/fat_tails/power: 7s
+[145/224] null/naive_t_test/slow_signals/false_alarm: 6s
+[146/224] null/naive_t_test/slow_signals/power: 8s
+[147/224] null/naive_t_test/few_assets/false_alarm: 5s
+[148/224] null/naive_t_test/few_assets/power: 6s
+[149/224] null/naive_t_test/linked_assets/false_alarm: 8s
+[150/224] null/naive_t_test/linked_assets/power: 10s
+[151/224] null/fixed_b_test/tidy/false_alarm: 8s
+[152/224] null/fixed_b_test/tidy/power: 8s
+[153/224] null/fixed_b_test/fat_tails/false_alarm: 8s
+[154/224] null/fixed_b_test/fat_tails/power: 9s
+[155/224] null/fixed_b_test/slow_signals/false_alarm: 8s
+[156/224] null/fixed_b_test/slow_signals/power: 9s
+[157/224] null/fixed_b_test/few_assets/false_alarm: 7s
+[158/224] null/fixed_b_test/few_assets/power: 7s
+[159/224] null/fixed_b_test/linked_assets/false_alarm: 10s
+[160/224] null/fixed_b_test/linked_assets/power: 11s
+[161/224] null/signflip_test/tidy/false_alarm: 31s
+[162/224] null/signflip_test/tidy/power: 38s
+[163/224] null/signflip_test/fat_tails/false_alarm: 30s
+[164/224] null/signflip_test/fat_tails/power: 39s
+[165/224] null/signflip_test/slow_signals/false_alarm: 31s
+[166/224] null/signflip_test/slow_signals/power: 39s
+[167/224] null/signflip_test/few_assets/false_alarm: 29s
+[168/224] null/signflip_test/few_assets/power: 38s
+[169/224] null/signflip_test/linked_assets/false_alarm: 32s
+[170/224] null/signflip_test/linked_assets/power: 41s
+[171/224] interval/block_bootstrap_fit_heuristic/tidy/no_edge: 30s
+[172/224] interval/block_bootstrap_fit_heuristic/tidy/planted: 30s
+[173/224] interval/block_bootstrap_fit_heuristic/fat_tails/no_edge: 30s
+[174/224] interval/block_bootstrap_fit_heuristic/fat_tails/planted: 30s
+[175/224] interval/block_bootstrap_fit_heuristic/slow_signals/no_edge: 25s
+[176/224] interval/block_bootstrap_fit_heuristic/slow_signals/planted: 26s
+[177/224] interval/block_bootstrap_fit_heuristic/few_assets/no_edge: 17s
+[178/224] interval/block_bootstrap_fit_heuristic/few_assets/planted: 17s
+[179/224] interval/block_bootstrap_fit_heuristic/linked_assets/no_edge: 17s
+[180/224] interval/block_bootstrap_fit_heuristic/linked_assets/planted: 17s
+[181/224] interval/block_bootstrap_length_12/tidy/no_edge: 26s
+[182/224] interval/block_bootstrap_length_12/tidy/planted: 26s
+[183/224] interval/block_bootstrap_length_12/fat_tails/no_edge: 26s
+[184/224] interval/block_bootstrap_length_12/fat_tails/planted: 26s
+[185/224] interval/block_bootstrap_length_12/slow_signals/no_edge: 26s
+[186/224] interval/block_bootstrap_length_12/slow_signals/planted: 26s
+[187/224] interval/block_bootstrap_length_12/few_assets/no_edge: 15s
+[188/224] interval/block_bootstrap_length_12/few_assets/planted: 15s
+[189/224] interval/block_bootstrap_length_12/linked_assets/no_edge: 15s
+[190/224] interval/block_bootstrap_length_12/linked_assets/planted: 15s
+[191/224] interval/nw_error/tidy/no_edge: 6s
+[192/224] interval/nw_error/tidy/planted: 13s
+[193/224] validator/backtest/tidy: 11s
+[194/224] stop_rule/power_curve/tidy: 402s
+[195/224] stop_rule/run_until_converged/tidy: 866s
+[196/224] interval/nw_error/fat_tails/no_edge: 7s
+[197/224] interval/nw_error/fat_tails/planted: 16s
+[198/224] validator/backtest/fat_tails: 19s
+[199/224] stop_rule/power_curve/fat_tails: 183s
+[200/224] stop_rule/run_until_converged/fat_tails: 948s
+[201/224] interval/nw_error/slow_signals/no_edge: 6s
+[202/224] interval/nw_error/slow_signals/planted: 16s
+[203/224] validator/backtest/slow_signals: 17s
+[204/224] stop_rule/power_curve/slow_signals: 933s
+[205/224] interval/nw_error/few_assets/no_edge: 6s
+[206/224] interval/nw_error/few_assets/planted: 13s
+[207/224] validator/backtest/few_assets: 28s
+[208/224] stop_rule/power_curve/few_assets: 1072s
+[209/224] stop_rule/run_until_converged/few_assets: 1302s
+[210/224] interval/nw_error/linked_assets/no_edge: 8s
+[211/224] interval/nw_error/linked_assets/planted: 21s
+[212/224] validator/backtest/linked_assets: 858s
+[213/224] stop_rule/power_curve/linked_assets: 2652s
+[214/224] stop_rule/run_until_converged/linked_assets: 1489s
+[215/224] selftest/A1: 46s
+[216/224] selftest/A2: 144s
+[217/224] selftest/A3: 23s
+[218/224] selftest/A5: 120s
+[219/224] selftest/A6: 150s
+[220/224] selftest/A7: 15s
+[221/224] selftest/A1_coverage: 8s
+[222/224] selftest/A4_overlap: 248s
+[223/224] validator/signal_eval: 21s
+[224/224] stop_rule/run_until_converged/slow_signals: 34033s
+audit complete
+2026-11-10 02:01:06 [free RAM 4.0 GB] END run_audit (exit code 0)
+2026-11-10 02:01:06 [free RAM 3.9 GB] ALL STEPS FINISHED
+2026-11-11 06:47:38 [free RAM 4.1 GB] LAUNCHER started, pid 26804, 8 audit workers
+2026-11-11 06:47:38 [free RAM 4.2 GB] SKIP structure_checks (already has a result)
+2026-11-11 06:47:38 [free RAM 4.2 GB] SKIP connection_scan (already has a result)
+2026-11-11 06:47:38 [free RAM 4.2 GB] SKIP run_old_tests (already has a result)
+2026-11-11 06:47:38 [free RAM 4.2 GB] START run_audit
+[193/224] validator/backtest/tidy: 11s
+[198/224] validator/backtest/fat_tails: 20s
+[203/224] validator/backtest/slow_signals: 19s
+[207/224] validator/backtest/few_assets: 29s
+[212/224] validator/backtest/linked_assets: 896s
+[215/224] selftest/A1: 47s
+[216/224] selftest/A2: 148s
+[217/224] selftest/A3: 24s
+[218/224] selftest/A5: 124s
+[219/224] selftest/A6: 153s
+[220/224] selftest/A7: 16s
+[223/224] validator/signal_eval: 23s
+audit complete
+2026-11-11 07:12:50 [free RAM 4.1 GB] END run_audit (exit code 0)
+2026-11-11 07:12:50 [free RAM 4.1 GB] ALL STEPS FINISHED

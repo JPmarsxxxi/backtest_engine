@@ -1,0 +1,19 @@
+{
+ "task": "old_path/GaussianGenerator/tidy/power",
+ "kind": "price_path",
+ "seed": 20261109,
+ "mc_standard_code_hash": "236242b93020bc50eabf8ebf710758b38ddf6741ad2248d261504d8dc062d45c",
+ "measure": "power",
+ "events": 2379,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.9516,
+ "se": 0.004292199436186534,
+ "lower": 0.9394546043667013,
+ "upper": 0.961986443312876,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

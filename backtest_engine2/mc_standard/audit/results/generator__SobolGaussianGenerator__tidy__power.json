@@ -1,0 +1,19 @@
+{
+ "measure": "power",
+ "events": 2387,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.9548,
+ "se": 0.004154850659169353,
+ "lower": 0.9430003202943857,
+ "upper": 0.9648269158293123,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null,
+ "task": "generator/SobolGaussianGenerator/tidy/power",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 13.424077600007877
+}

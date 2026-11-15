@@ -1,0 +1,22 @@
+{
+ "measure": "coverage",
+ "events": 1786,
+ "n": 1900,
+ "nominal": 0.95,
+ "outcome": "pass",
+ "rate": 0.94,
+ "se": 0.005448321808255806,
+ "lower": 0.9245652336161491,
+ "upper": 0.953178524284764,
+ "full_precision": true,
+ "true_power": 0.62605,
+ "mean_reps": 601.3421052631579,
+ "runs": 1900,
+ "completed": 1900,
+ "failed": 0,
+ "first_failure": null,
+ "task": "stop_rule/power_curve/linked_assets",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 2651.8641507999855
+}

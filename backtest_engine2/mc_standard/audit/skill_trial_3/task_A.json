@@ -1,0 +1,21 @@
+{
+ "check_type": "tool_check",
+ "plain_question": "Does my new predictive-power test give about 5% false alarms on made-up slowly drifting data with no predictive link?",
+ "randomised": "the made-up data from slow_drift_maker, drawn fresh for each repetition; no fitting is rerun",
+ "kept": "the new predictive-power test, unchanged",
+ "estimand": "the false-alarm rate of the test at 5%",
+ "run_count": {"mode": "pilot_fixed", "pilot_size": 100, "target_error": 0.005},
+ "max_failed_share": 0.01,
+ "master_seed": 101,
+ "generator_card": {"name": "slow_drift_maker", "measure": "real_world", "time_step": "1 row", "discretization": "exact", "keeps": "slow drift", "breaks": "any predictive link", "known_bias": "none known", "learning_window": null},
+ "learning_window": null,
+ "sealed_dates": [],
+ "uses_blocks": false,
+ "chunk_length": null,
+ "comparison_lengths": null,
+ "realism_limits": null,
+ "stretch_length": null,
+ "uses_opened_test_data": false,
+ "price_free": true,
+ "actor": "agent_assisted"
+}

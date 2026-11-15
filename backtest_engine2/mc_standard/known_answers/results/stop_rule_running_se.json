@@ -1,0 +1,78 @@
+{
+ "method": "running_se_pilot_10",
+ "measure": "coverage",
+ "families": {
+  "tidy": {
+   "measure": "coverage",
+   "events": 1748,
+   "n": 1900,
+   "nominal": 0.95,
+   "outcome": "fail",
+   "rate": 0.92,
+   "se": 0.006223892841723992,
+   "lower": 0.9026289004796085,
+   "upper": 0.9352238319032216,
+   "full_precision": true
+  },
+  "fat_tails": {
+   "measure": "coverage",
+   "events": 1729,
+   "n": 1900,
+   "nominal": 0.95,
+   "outcome": "fail",
+   "rate": 0.91,
+   "se": 0.006565459858828985,
+   "lower": 0.8917785516402215,
+   "upper": 0.9261276108268975,
+   "full_precision": true
+  },
+  "slow_signals": {
+   "measure": "coverage",
+   "events": 1740,
+   "n": 1900,
+   "nominal": 0.95,
+   "outcome": "fail",
+   "rate": 0.9157894736842105,
+   "se": 0.006370950254388944,
+   "lower": 0.8980520652515354,
+   "upper": 0.9314021769785036,
+   "full_precision": true
+  },
+  "few_assets": {
+   "measure": "coverage",
+   "events": 1753,
+   "n": 1900,
+   "nominal": 0.95,
+   "outcome": "fail",
+   "rate": 0.9226315789473685,
+   "se": 0.006129417782793775,
+   "lower": 0.905495962965708,
+   "upper": 0.9376057709861113,
+   "full_precision": true
+  },
+  "linked_assets": {
+   "measure": "coverage",
+   "events": 1742,
+   "n": 1900,
+   "nominal": 0.95,
+   "outcome": "fail",
+   "rate": 0.9168421052631579,
+   "se": 0.006334644063434793,
+   "lower": 0.8991951051652778,
+   "upper": 0.932358769143028,
+   "full_precision": true
+  }
+ },
+ "missing_families": [],
+ "passed": false,
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "kind": "panel",
+ "mean_runs_used": {
+  "tidy": 33.02736842105263,
+  "fat_tails": 26.119473684210526,
+  "slow_signals": 27.568947368421053,
+  "few_assets": 24.368947368421054,
+  "linked_assets": 24.813157894736843
+ }
+}

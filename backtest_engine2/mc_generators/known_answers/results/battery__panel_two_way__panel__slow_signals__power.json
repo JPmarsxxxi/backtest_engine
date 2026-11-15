@@ -1,0 +1,22 @@
+{
+ "task": "battery/panel_two_way/panel/slow_signals/power",
+ "seconds": 34.9,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "panel_two_way",
+ "kind": "panel",
+ "case": "slow_signals",
+ "measure": "power",
+ "events": 1248,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.4992,
+ "se": 0.009999987199991808,
+ "lower": 0.47326331121170423,
+ "upper": 0.5251397629034439,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

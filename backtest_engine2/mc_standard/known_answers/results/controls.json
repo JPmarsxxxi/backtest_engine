@@ -1,0 +1,140 @@
+{
+ "suite_valid": true,
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "runs": 1900,
+ "controls": [
+  {
+   "control": "correct method on tidy data",
+   "kind": "price_path",
+   "case": "tidy",
+   "expected": [
+    "pass"
+   ],
+   "outcome": "pass",
+   "as_expected": true,
+   "measure": "false_alarm",
+   "events": 95,
+   "n": 1900,
+   "nominal": 0.05,
+   "rate": 0.05,
+   "se": 0.005,
+   "lower": 0.037999817661951395,
+   "upper": 0.06431260942476794,
+   "full_precision": true,
+   "failed_repetitions": 0,
+   "bias": null,
+   "first_failure": null
+  },
+  {
+   "control": "date shuffling on autocorrelated data (flawed, M3)",
+   "kind": "price_path",
+   "case": "slow_signals",
+   "expected": [
+    "fail"
+   ],
+   "outcome": "fail",
+   "as_expected": true,
+   "measure": "false_alarm",
+   "events": 807,
+   "n": 1900,
+   "nominal": 0.05,
+   "rate": 0.42473684210526313,
+   "se": 0.011340088579058853,
+   "lower": 0.39548372369521295,
+   "upper": 0.454371030441711,
+   "full_precision": true,
+   "failed_repetitions": 0,
+   "bias": null,
+   "first_failure": null
+  },
+  {
+   "control": "pooled test on date-linked assets (flawed, H3)",
+   "kind": "price_path",
+   "case": "linked_assets",
+   "expected": [
+    "fail"
+   ],
+   "outcome": "fail",
+   "as_expected": true,
+   "measure": "false_alarm",
+   "events": 672,
+   "n": 1900,
+   "nominal": 0.05,
+   "rate": 0.35368421052631577,
+   "se": 0.010968656055244835,
+   "lower": 0.32556591211327573,
+   "upper": 0.38254363182409223,
+   "full_precision": true,
+   "failed_repetitions": 0,
+   "bias": null,
+   "first_failure": null
+  },
+  {
+   "control": "correct method on tidy data",
+   "kind": "panel",
+   "case": "tidy",
+   "expected": [
+    "pass"
+   ],
+   "outcome": "pass",
+   "as_expected": true,
+   "measure": "false_alarm",
+   "events": 93,
+   "n": 1900,
+   "nominal": 0.05,
+   "rate": 0.04894736842105263,
+   "se": 0.004949828468357388,
+   "lower": 0.037078884758793965,
+   "upper": 0.0631342917645138,
+   "full_precision": true,
+   "failed_repetitions": 0,
+   "bias": null,
+   "first_failure": null
+  },
+  {
+   "control": "date shuffling on autocorrelated data (flawed, M3)",
+   "kind": "panel",
+   "case": "slow_signals",
+   "expected": [
+    "fail"
+   ],
+   "outcome": "fail",
+   "as_expected": true,
+   "measure": "false_alarm",
+   "events": 747,
+   "n": 1900,
+   "nominal": 0.05,
+   "rate": 0.3931578947368421,
+   "se": 0.011205843507153247,
+   "lower": 0.364329850375765,
+   "upper": 0.4225269764526322,
+   "full_precision": true,
+   "failed_repetitions": 0,
+   "bias": null,
+   "first_failure": null
+  },
+  {
+   "control": "pooled test on date-linked assets (flawed, H3)",
+   "kind": "panel",
+   "case": "linked_assets",
+   "expected": [
+    "fail"
+   ],
+   "outcome": "fail",
+   "as_expected": true,
+   "measure": "false_alarm",
+   "events": 677,
+   "n": 1900,
+   "nominal": 0.05,
+   "rate": 0.3563157894736842,
+   "se": 0.010986950337018946,
+   "lower": 0.32814379282660977,
+   "upper": 0.3852155644072546,
+   "full_precision": true,
+   "failed_repetitions": 0,
+   "bias": null,
+   "first_failure": null
+  }
+ ]
+}

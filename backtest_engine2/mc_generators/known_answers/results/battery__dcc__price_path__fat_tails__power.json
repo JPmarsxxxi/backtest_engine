@@ -1,0 +1,22 @@
+{
+ "task": "battery/dcc/price_path/fat_tails/power",
+ "seconds": 3.9,
+ "code_hash": "2a54bd1baac9518aa05beddb430b262e5768d6a687be928b6b3c6ca332a32f74",
+ "workers": 12,
+ "generator": "dcc",
+ "kind": "price_path",
+ "case": "fat_tails",
+ "measure": "power",
+ "events": 0,
+ "n": 1,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.0,
+ "se": 1.0,
+ "lower": 0.0,
+ "upper": 0.995,
+ "full_precision": false,
+ "failed_repetitions": 2500,
+ "bias": null,
+ "first_failure": "FitRefused: [too_few_assets] DCC models correlation, so it needs at least two assets. Found: 1. Expected: '>= 2'."
+}

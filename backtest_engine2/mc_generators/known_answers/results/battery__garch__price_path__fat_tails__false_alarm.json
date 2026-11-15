@@ -1,0 +1,22 @@
+{
+ "task": "battery/garch/price_path/fat_tails/false_alarm",
+ "seconds": 7.3,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "garch",
+ "kind": "price_path",
+ "case": "fat_tails",
+ "measure": "false_alarm",
+ "events": 74,
+ "n": 1836,
+ "nominal": 0.05,
+ "outcome": "pass",
+ "rate": 0.04030501089324619,
+ "se": 0.004589969467371874,
+ "lower": 0.029415221279033524,
+ "upper": 0.053647245709898345,
+ "full_precision": false,
+ "failed_repetitions": 64,
+ "bias": null,
+ "first_failure": "FitRefused: [constraint] Asset 0: The likelihood's maximum lies on a constraint's edge, so the unconstrained fit breaks it (alpha, beta >= 0, omega > 0, alpha + gamma >= 0 for positive variance, |phi| < 1). Found: {'on_bound': ['omega at its lower limit 1e-08'], 'values': {'c': -0.07578283041540988,"
+}

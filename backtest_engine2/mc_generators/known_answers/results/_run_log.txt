@@ -1,0 +1,541 @@
+﻿start claims
+done  claims in 593.6 s
+start laws/gbm
+done  laws/gbm in 2.5 s
+start laws/merton_jump
+done  laws/merton_jump in 2.8 s
+start laws/student_t
+done  laws/student_t in 2.8 s
+start laws/garch
+done  laws/garch in 3.2 s
+start laws/dcc
+done  laws/dcc in 9.4 s
+start laws/regime_switch
+done  laws/regime_switch in 4.1 s
+start recovery/gbm
+done  recovery/gbm in 7.5 s
+start recovery/student_t
+done  recovery/student_t in 37.7 s
+start recovery/merton_jump
+done  recovery/merton_jump in 8.3 s
+start recovery/garch
+done  recovery/garch in 96.6 s
+start recovery/dcc
+done  recovery/dcc in 171.5 s
+start recovery/regime_switch
+start recovery/regime_switch
+python : C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero 
+encountered in scalar divide
+At C:\Users\User\backtest_engine\backtest_engine2\mc_generators\known_answers\run_outside_claude.ps1:9 char:1
++ python -m mc_generators.known_answers.run_record run $results $worker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\User\b...n scalar divide:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+done  recovery/regime_switch in 982.2 s
+start linked_assets_investigation
+done  linked_assets_investigation in 573.1 s
+start burn_in/garch
+done  burn_in/garch in 1.9 s
+start burn_in/dcc
+done  burn_in/dcc in 2.8 s
+start battery/iid_resample/price_path/tidy/false_alarm
+done  battery/iid_resample/price_path/tidy/false_alarm in 4.6 s
+start battery/iid_resample/price_path/tidy/power
+done  battery/iid_resample/price_path/tidy/power in 4.8 s
+start battery/iid_resample/price_path/fat_tails/false_alarm
+done  battery/iid_resample/price_path/fat_tails/false_alarm in 4.6 s
+start battery/iid_resample/price_path/fat_tails/power
+done  battery/iid_resample/price_path/fat_tails/power in 5.1 s
+start battery/iid_resample/price_path/slow_signals/false_alarm
+done  battery/iid_resample/price_path/slow_signals/false_alarm in 4.4 s
+start battery/iid_resample/price_path/slow_signals/power
+done  battery/iid_resample/price_path/slow_signals/power in 5.0 s
+start battery/iid_resample/price_path/few_assets/false_alarm
+done  battery/iid_resample/price_path/few_assets/false_alarm in 5.5 s
+start battery/iid_resample/price_path/few_assets/power
+done  battery/iid_resample/price_path/few_assets/power in 6.5 s
+start battery/iid_resample/price_path/linked_assets/false_alarm
+done  battery/iid_resample/price_path/linked_assets/false_alarm in 89.0 s
+start battery/iid_resample/price_path/linked_assets/power
+done  battery/iid_resample/price_path/linked_assets/power in 115.4 s
+start battery/permutation/price_path/tidy/false_alarm
+done  battery/permutation/price_path/tidy/false_alarm in 4.6 s
+start battery/permutation/price_path/tidy/power
+done  battery/permutation/price_path/tidy/power in 5.0 s
+start battery/permutation/price_path/fat_tails/false_alarm
+done  battery/permutation/price_path/fat_tails/false_alarm in 4.7 s
+start battery/permutation/price_path/fat_tails/power
+done  battery/permutation/price_path/fat_tails/power in 5.3 s
+start battery/permutation/price_path/slow_signals/false_alarm
+done  battery/permutation/price_path/slow_signals/false_alarm in 4.7 s
+start battery/permutation/price_path/slow_signals/power
+done  battery/permutation/price_path/slow_signals/power in 5.2 s
+start battery/permutation/price_path/few_assets/false_alarm
+done  battery/permutation/price_path/few_assets/false_alarm in 5.6 s
+start battery/permutation/price_path/few_assets/power
+done  battery/permutation/price_path/few_assets/power in 6.8 s
+start battery/permutation/price_path/linked_assets/false_alarm
+done  battery/permutation/price_path/linked_assets/false_alarm in 88.2 s
+start battery/permutation/price_path/linked_assets/power
+done  battery/permutation/price_path/linked_assets/power in 114.9 s
+start battery/block_bootstrap/price_path/tidy/false_alarm
+done  battery/block_bootstrap/price_path/tidy/false_alarm in 172.0 s
+start battery/block_bootstrap/price_path/tidy/power
+done  battery/block_bootstrap/price_path/tidy/power in 230.6 s
+start battery/block_bootstrap/price_path/fat_tails/false_alarm
+done  battery/block_bootstrap/price_path/fat_tails/false_alarm in 160.3 s
+start battery/block_bootstrap/price_path/fat_tails/power
+done  battery/block_bootstrap/price_path/fat_tails/power in 205.8 s
+start battery/block_bootstrap/price_path/slow_signals/false_alarm
+done  battery/block_bootstrap/price_path/slow_signals/false_alarm in 11.5 s
+start battery/block_bootstrap/price_path/slow_signals/power
+done  battery/block_bootstrap/price_path/slow_signals/power in 15.1 s
+start battery/block_bootstrap/price_path/few_assets/false_alarm
+done  battery/block_bootstrap/price_path/few_assets/false_alarm in 90.2 s
+start battery/block_bootstrap/price_path/few_assets/power
+done  battery/block_bootstrap/price_path/few_assets/power in 118.1 s
+start battery/block_bootstrap/price_path/linked_assets/false_alarm
+done  battery/block_bootstrap/price_path/linked_assets/false_alarm in 142.7 s
+start battery/block_bootstrap/price_path/linked_assets/power
+done  battery/block_bootstrap/price_path/linked_assets/power in 184.3 s
+start battery/gbm/price_path/tidy/false_alarm
+done  battery/gbm/price_path/tidy/false_alarm in 4.5 s
+start battery/gbm/price_path/tidy/power
+done  battery/gbm/price_path/tidy/power in 4.9 s
+start battery/gbm/price_path/fat_tails/false_alarm
+done  battery/gbm/price_path/fat_tails/false_alarm in 4.6 s
+start battery/gbm/price_path/fat_tails/power
+done  battery/gbm/price_path/fat_tails/power in 5.3 s
+start battery/gbm/price_path/slow_signals/false_alarm
+done  battery/gbm/price_path/slow_signals/false_alarm in 4.7 s
+start battery/gbm/price_path/slow_signals/power
+done  battery/gbm/price_path/slow_signals/power in 5.3 s
+start battery/gbm/price_path/few_assets/false_alarm
+done  battery/gbm/price_path/few_assets/false_alarm in 5.9 s
+start battery/gbm/price_path/few_assets/power
+done  battery/gbm/price_path/few_assets/power in 7.1 s
+start battery/gbm/price_path/linked_assets/false_alarm
+done  battery/gbm/price_path/linked_assets/false_alarm in 126.3 s
+start battery/gbm/price_path/linked_assets/power
+done  battery/gbm/price_path/linked_assets/power in 163.8 s
+start battery/student_t/price_path/tidy/false_alarm
+done  battery/student_t/price_path/tidy/false_alarm in 13.3 s
+start battery/student_t/price_path/tidy/power
+done  battery/student_t/price_path/tidy/power in 16.3 s
+start battery/student_t/price_path/fat_tails/false_alarm
+done  battery/student_t/price_path/fat_tails/false_alarm in 17.0 s
+start battery/student_t/price_path/fat_tails/power
+done  battery/student_t/price_path/fat_tails/power in 22.1 s
+start battery/student_t/price_path/slow_signals/false_alarm
+done  battery/student_t/price_path/slow_signals/false_alarm in 12.7 s
+start battery/student_t/price_path/slow_signals/power
+done  battery/student_t/price_path/slow_signals/power in 15.7 s
+start battery/student_t/price_path/few_assets/false_alarm
+done  battery/student_t/price_path/few_assets/false_alarm in 17.6 s
+start battery/student_t/price_path/few_assets/power
+done  battery/student_t/price_path/few_assets/power in 22.1 s
+start battery/student_t/price_path/linked_assets/false_alarm
+done  battery/student_t/price_path/linked_assets/false_alarm in 780.4 s
+start battery/student_t/price_path/linked_assets/power
+done  battery/student_t/price_path/linked_assets/power in 1026.7 s
+start battery/merton_jump/price_path/tidy/false_alarm
+done  battery/merton_jump/price_path/tidy/false_alarm in 3.8 s
+start battery/merton_jump/price_path/tidy/power
+done  battery/merton_jump/price_path/tidy/power in 4.3 s
+start battery/merton_jump/price_path/fat_tails/false_alarm
+done  battery/merton_jump/price_path/fat_tails/false_alarm in 5.5 s
+start battery/merton_jump/price_path/fat_tails/power
+done  battery/merton_jump/price_path/fat_tails/power in 6.3 s
+start battery/merton_jump/price_path/slow_signals/false_alarm
+done  battery/merton_jump/price_path/slow_signals/false_alarm in 3.6 s
+start battery/merton_jump/price_path/slow_signals/power
+done  battery/merton_jump/price_path/slow_signals/power in 3.9 s
+start battery/merton_jump/price_path/few_assets/false_alarm
+done  battery/merton_jump/price_path/few_assets/false_alarm in 3.3 s
+start battery/merton_jump/price_path/few_assets/power
+done  battery/merton_jump/price_path/few_assets/power in 3.2 s
+start battery/merton_jump/price_path/linked_assets/false_alarm
+done  battery/merton_jump/price_path/linked_assets/false_alarm in 3.5 s
+start battery/merton_jump/price_path/linked_assets/power
+done  battery/merton_jump/price_path/linked_assets/power in 3.7 s
+start battery/garch/price_path/tidy/false_alarm
+done  battery/garch/price_path/tidy/false_alarm in 6.2 s
+start battery/garch/price_path/tidy/power
+done  battery/garch/price_path/tidy/power in 7.2 s
+start battery/garch/price_path/fat_tails/false_alarm
+done  battery/garch/price_path/fat_tails/false_alarm in 7.3 s
+start battery/garch/price_path/fat_tails/power
+done  battery/garch/price_path/fat_tails/power in 8.4 s
+start battery/garch/price_path/slow_signals/false_alarm
+done  battery/garch/price_path/slow_signals/false_alarm in 5.8 s
+start battery/garch/price_path/slow_signals/power
+done  battery/garch/price_path/slow_signals/power in 6.5 s
+start battery/garch/price_path/few_assets/false_alarm
+done  battery/garch/price_path/few_assets/false_alarm in 5.2 s
+start battery/garch/price_path/few_assets/power
+done  battery/garch/price_path/few_assets/power in 5.7 s
+start battery/garch/price_path/linked_assets/false_alarm
+done  battery/garch/price_path/linked_assets/false_alarm in 5.5 s
+start battery/garch/price_path/linked_assets/power
+done  battery/garch/price_path/linked_assets/power in 6.1 s
+start battery/dcc/price_path/tidy/false_alarm
+done  battery/dcc/price_path/tidy/false_alarm in 3.4 s
+start battery/dcc/price_path/tidy/power
+done  battery/dcc/price_path/tidy/power in 3.8 s
+start battery/dcc/price_path/fat_tails/false_alarm
+done  battery/dcc/price_path/fat_tails/false_alarm in 3.8 s
+start battery/dcc/price_path/fat_tails/power
+done  battery/dcc/price_path/fat_tails/power in 3.9 s
+start battery/dcc/price_path/slow_signals/false_alarm
+done  battery/dcc/price_path/slow_signals/false_alarm in 3.5 s
+start battery/dcc/price_path/slow_signals/power
+done  battery/dcc/price_path/slow_signals/power in 3.7 s
+start battery/dcc/price_path/few_assets/false_alarm
+done  battery/dcc/price_path/few_assets/false_alarm in 5.2 s
+start battery/dcc/price_path/few_assets/power
+done  battery/dcc/price_path/few_assets/power in 5.5 s
+start battery/regime_switch/price_path/tidy/false_alarm
+done  battery/regime_switch/price_path/tidy/false_alarm in 351.4 s
+start battery/regime_switch/price_path/tidy/power
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:80: RuntimeWarning: invalid value encountered 
+in divide
+  a[t] = u / c
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:81: RuntimeWarning: divide by zero encountered 
+in log
+  out[t] = np.log(c) + m[t]
+done  battery/regime_switch/price_path/tidy/power in 456.7 s
+start battery/regime_switch/price_path/fat_tails/false_alarm
+done  battery/regime_switch/price_path/fat_tails/false_alarm in 252.5 s
+start battery/regime_switch/price_path/fat_tails/power
+done  battery/regime_switch/price_path/fat_tails/power in 334.7 s
+start battery/regime_switch/price_path/slow_signals/false_alarm
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+done  battery/regime_switch/price_path/slow_signals/false_alarm in 243.7 s
+start battery/regime_switch/price_path/slow_signals/power
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:151: RuntimeWarning: divide by zero encountered 
+in scalar divide
+  parts = [f"state {i}: sd {np.sqrt(v):.3g}, stay {p:.3f} (mean sojourn {1 / (1 - p):.3g} rows), share {s:.2f}"
+done  battery/regime_switch/price_path/slow_signals/power in 320.5 s
+start battery/regime_switch/price_path/few_assets/false_alarm
+done  battery/regime_switch/price_path/few_assets/false_alarm in 3.0 s
+start battery/regime_switch/price_path/few_assets/power
+done  battery/regime_switch/price_path/few_assets/power in 3.1 s
+start battery/regime_switch/price_path/linked_assets/false_alarm
+done  battery/regime_switch/price_path/linked_assets/false_alarm in 3.3 s
+start battery/regime_switch/price_path/linked_assets/power
+done  battery/regime_switch/price_path/linked_assets/power in 3.5 s
+start battery/panel_date_blocks/panel/tidy/false_alarm
+done  battery/panel_date_blocks/panel/tidy/false_alarm in 69.4 s
+start battery/panel_date_blocks/panel/tidy/power
+done  battery/panel_date_blocks/panel/tidy/power in 89.2 s
+start battery/panel_date_blocks/panel/fat_tails/false_alarm
+done  battery/panel_date_blocks/panel/fat_tails/false_alarm in 77.4 s
+start battery/panel_date_blocks/panel/fat_tails/power
+done  battery/panel_date_blocks/panel/fat_tails/power in 102.5 s
+start battery/panel_date_blocks/panel/slow_signals/false_alarm
+done  battery/panel_date_blocks/panel/slow_signals/false_alarm in 28.2 s
+start battery/panel_date_blocks/panel/slow_signals/power
+done  battery/panel_date_blocks/panel/slow_signals/power in 37.1 s
+start battery/panel_date_blocks/panel/few_assets/false_alarm
+done  battery/panel_date_blocks/panel/few_assets/false_alarm in 70.7 s
+start battery/panel_date_blocks/panel/few_assets/power
+done  battery/panel_date_blocks/panel/few_assets/power in 90.1 s
+start battery/panel_date_blocks/panel/linked_assets/false_alarm
+done  battery/panel_date_blocks/panel/linked_assets/false_alarm in 118.7 s
+start battery/panel_date_blocks/panel/linked_assets/power
+done  battery/panel_date_blocks/panel/linked_assets/power in 153.9 s
+start battery/panel_stock_resample/panel/tidy/false_alarm
+done  battery/panel_stock_resample/panel/tidy/false_alarm in 27.0 s
+start battery/panel_stock_resample/panel/tidy/power
+done  battery/panel_stock_resample/panel/tidy/power in 34.6 s
+start battery/panel_stock_resample/panel/fat_tails/false_alarm
+done  battery/panel_stock_resample/panel/fat_tails/false_alarm in 27.1 s
+start battery/panel_stock_resample/panel/fat_tails/power
+done  battery/panel_stock_resample/panel/fat_tails/power in 34.8 s
+start battery/panel_stock_resample/panel/slow_signals/false_alarm
+done  battery/panel_stock_resample/panel/slow_signals/false_alarm in 27.0 s
+start battery/panel_stock_resample/panel/slow_signals/power
+done  battery/panel_stock_resample/panel/slow_signals/power in 35.3 s
+start battery/panel_stock_resample/panel/few_assets/false_alarm
+done  battery/panel_stock_resample/panel/few_assets/false_alarm in 6.4 s
+start battery/panel_stock_resample/panel/few_assets/power
+done  battery/panel_stock_resample/panel/few_assets/power in 6.8 s
+start battery/panel_stock_resample/panel/linked_assets/false_alarm
+done  battery/panel_stock_resample/panel/linked_assets/false_alarm in 93.2 s
+start battery/panel_stock_resample/panel/linked_assets/power
+done  battery/panel_stock_resample/panel/linked_assets/power in 121.1 s
+start battery/panel_two_way/panel/tidy/false_alarm
+done  battery/panel_two_way/panel/tidy/false_alarm in 27.7 s
+start battery/panel_two_way/panel/tidy/power
+done  battery/panel_two_way/panel/tidy/power in 33.9 s
+start battery/panel_two_way/panel/fat_tails/false_alarm
+done  battery/panel_two_way/panel/fat_tails/false_alarm in 27.0 s
+start battery/panel_two_way/panel/fat_tails/power
+done  battery/panel_two_way/panel/fat_tails/power in 34.2 s
+start battery/panel_two_way/panel/slow_signals/false_alarm
+done  battery/panel_two_way/panel/slow_signals/false_alarm in 26.9 s
+start battery/panel_two_way/panel/slow_signals/power
+done  battery/panel_two_way/panel/slow_signals/power in 34.9 s
+start battery/panel_two_way/panel/few_assets/false_alarm
+done  battery/panel_two_way/panel/few_assets/false_alarm in 7.1 s
+start battery/panel_two_way/panel/few_assets/power
+done  battery/panel_two_way/panel/few_assets/power in 8.6 s
+start battery/panel_two_way/panel/linked_assets/false_alarm
+done  battery/panel_two_way/panel/linked_assets/false_alarm in 93.5 s
+start battery/panel_two_way/panel/linked_assets/power
+done  battery/panel_two_way/panel/linked_assets/power in 120.2 s
+record run complete
+start claims
+done  claims in 603.1 s
+start recovery/regime_switch
+done  recovery/regime_switch in 998.9 s
+start battery/regime_switch/price_path/tidy/false_alarm
+done  battery/regime_switch/price_path/tidy/false_alarm in 327.7 s
+start battery/regime_switch/price_path/tidy/power
+python : C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:80: RuntimeWarning: invalid value 
+encountered in divide
+At C:\Users\User\backtest_engine\backtest_engine2\mc_generators\known_answers\run_outside_claude.ps1:9 char:1
++ python -m mc_generators.known_answers.run_record run $results $worker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\User\b...tered in divide:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  a[t] = u / c
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:81: RuntimeWarning: divide by zero encountered 
+in log
+  out[t] = np.log(c) + m[t]
+done  battery/regime_switch/price_path/tidy/power in 432.6 s
+start battery/regime_switch/price_path/fat_tails/false_alarm
+done  battery/regime_switch/price_path/fat_tails/false_alarm in 301.9 s
+start battery/regime_switch/price_path/fat_tails/power
+done  battery/regime_switch/price_path/fat_tails/power in 390.4 s
+start battery/regime_switch/price_path/slow_signals/false_alarm
+done  battery/regime_switch/price_path/slow_signals/false_alarm in 277.9 s
+start battery/regime_switch/price_path/slow_signals/power
+done  battery/regime_switch/price_path/slow_signals/power in 365.4 s
+start battery/regime_switch/price_path/few_assets/false_alarm
+done  battery/regime_switch/price_path/few_assets/false_alarm in 3.0 s
+start battery/regime_switch/price_path/few_assets/power
+done  battery/regime_switch/price_path/few_assets/power in 3.1 s
+start battery/regime_switch/price_path/linked_assets/false_alarm
+done  battery/regime_switch/price_path/linked_assets/false_alarm in 3.3 s
+start battery/regime_switch/price_path/linked_assets/power
+done  battery/regime_switch/price_path/linked_assets/power in 3.6 s
+record run complete
+start claims
+done  claims in 713.8 s
+start laws/dcc
+done  laws/dcc in 10.3 s
+start recovery/student_t
+done  recovery/student_t in 41.9 s
+start recovery/dcc
+done  recovery/dcc in 207.8 s
+start recovery/regime_switch
+done  recovery/regime_switch in 1082.0 s
+start burn_in/dcc
+done  burn_in/dcc in 2.7 s
+start battery/student_t/price_path/tidy/false_alarm
+done  battery/student_t/price_path/tidy/false_alarm in 14.2 s
+start battery/student_t/price_path/tidy/power
+done  battery/student_t/price_path/tidy/power in 17.6 s
+start battery/student_t/price_path/fat_tails/false_alarm
+done  battery/student_t/price_path/fat_tails/false_alarm in 18.8 s
+start battery/student_t/price_path/fat_tails/power
+done  battery/student_t/price_path/fat_tails/power in 23.4 s
+start battery/student_t/price_path/slow_signals/false_alarm
+done  battery/student_t/price_path/slow_signals/false_alarm in 13.3 s
+start battery/student_t/price_path/slow_signals/power
+done  battery/student_t/price_path/slow_signals/power in 16.8 s
+start battery/student_t/price_path/few_assets/false_alarm
+done  battery/student_t/price_path/few_assets/false_alarm in 18.8 s
+start battery/student_t/price_path/few_assets/power
+done  battery/student_t/price_path/few_assets/power in 24.4 s
+start battery/student_t/price_path/linked_assets/false_alarm
+done  battery/student_t/price_path/linked_assets/false_alarm in 821.7 s
+start battery/student_t/price_path/linked_assets/power
+done  battery/student_t/price_path/linked_assets/power in 1177.5 s
+start battery/dcc/price_path/tidy/false_alarm
+done  battery/dcc/price_path/tidy/false_alarm in 3.3 s
+start battery/dcc/price_path/tidy/power
+done  battery/dcc/price_path/tidy/power in 3.6 s
+start battery/dcc/price_path/fat_tails/false_alarm
+done  battery/dcc/price_path/fat_tails/false_alarm in 3.6 s
+start battery/dcc/price_path/fat_tails/power
+done  battery/dcc/price_path/fat_tails/power in 3.9 s
+start battery/dcc/price_path/slow_signals/false_alarm
+done  battery/dcc/price_path/slow_signals/false_alarm in 3.5 s
+start battery/dcc/price_path/slow_signals/power
+done  battery/dcc/price_path/slow_signals/power in 3.7 s
+start battery/dcc/price_path/few_assets/false_alarm
+done  battery/dcc/price_path/few_assets/false_alarm in 5.3 s
+start battery/dcc/price_path/few_assets/power
+done  battery/dcc/price_path/few_assets/power in 5.9 s
+start battery/regime_switch/price_path/tidy/false_alarm
+done  battery/regime_switch/price_path/tidy/false_alarm in 323.4 s
+start battery/regime_switch/price_path/tidy/power
+python : C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:80: RuntimeWarning: invalid value 
+encountered in divide
+At C:\Users\User\backtest_engine\backtest_engine2\mc_generators\known_answers\run_outside_claude.ps1:9 char:1
++ python -m mc_generators.known_answers.run_record run $results $worker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\User\b...tered in divide:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  a[t] = u / c
+C:\Users\User\backtest_engine\backtest_engine2\mc_generators\regime.py:81: RuntimeWarning: divide by zero encountered 
+in log
+  out[t] = np.log(c) + m[t]
+done  battery/regime_switch/price_path/tidy/power in 423.4 s
+start battery/regime_switch/price_path/fat_tails/false_alarm
+done  battery/regime_switch/price_path/fat_tails/false_alarm in 297.6 s
+start battery/regime_switch/price_path/fat_tails/power
+done  battery/regime_switch/price_path/fat_tails/power in 387.7 s
+start battery/regime_switch/price_path/slow_signals/false_alarm
+done  battery/regime_switch/price_path/slow_signals/false_alarm in 289.5 s
+start battery/regime_switch/price_path/slow_signals/power
+done  battery/regime_switch/price_path/slow_signals/power in 396.8 s
+start battery/regime_switch/price_path/few_assets/false_alarm
+done  battery/regime_switch/price_path/few_assets/false_alarm in 3.3 s
+start battery/regime_switch/price_path/few_assets/power
+done  battery/regime_switch/price_path/few_assets/power in 3.4 s
+start battery/regime_switch/price_path/linked_assets/false_alarm
+done  battery/regime_switch/price_path/linked_assets/false_alarm in 3.8 s
+start battery/regime_switch/price_path/linked_assets/power
+done  battery/regime_switch/price_path/linked_assets/power in 4.0 s
+record run complete
+=== second /verify fixes rerun 2026-11-15T11:09:19
+start claims
+done  claims in 664.6 s
+start recovery/garch
+done  recovery/garch in 143.3 s
+start recovery/dcc
+done  recovery/dcc in 1089.1 s
+start recovery/regime_switch
+done  recovery/regime_switch in 1065.7 s
+start battery/dcc/price_path/linked_assets/false_alarm
+done  battery/dcc/price_path/linked_assets/false_alarm in 5.4 s
+start battery/dcc/price_path/linked_assets/power
+done  battery/dcc/price_path/linked_assets/power in 6.2 s
+record run complete
+=== regime recovery rerun (NO_SE fix) 2026-11-15T11:59:44
+start recovery/regime_switch
+done  recovery/regime_switch in 1068.9 s
+record run complete

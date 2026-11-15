@@ -1,0 +1,22 @@
+{
+ "task": "battery/student_t/price_path/slow_signals/false_alarm",
+ "seconds": 13.3,
+ "code_hash": "2a54bd1baac9518aa05beddb430b262e5768d6a687be928b6b3c6ca332a32f74",
+ "workers": 12,
+ "generator": "student_t",
+ "kind": "price_path",
+ "case": "slow_signals",
+ "measure": "false_alarm",
+ "events": 161,
+ "n": 383,
+ "nominal": 0.05,
+ "outcome": "fail",
+ "rate": 0.42036553524804177,
+ "se": 0.025222681989548065,
+ "lower": 0.3554351425823565,
+ "upper": 0.48731598281816335,
+ "full_precision": false,
+ "failed_repetitions": 1517,
+ "bias": null,
+ "first_failure": "FitRefused: [not_identified] The multivariate t likelihood still rises at nu = 400: the data show no tails heavier than the normal. Found: {'best_grid_nu': 400.0}. Expected: 'an interior maximum in nu'."
+}

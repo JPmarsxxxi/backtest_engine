@@ -1,0 +1,22 @@
+{
+ "task": "battery/dcc/price_path/few_assets/false_alarm",
+ "seconds": 5.3,
+ "code_hash": "2a54bd1baac9518aa05beddb430b262e5768d6a687be928b6b3c6ca332a32f74",
+ "workers": 12,
+ "generator": "dcc",
+ "kind": "price_path",
+ "case": "few_assets",
+ "measure": "false_alarm",
+ "events": 0,
+ "n": 1,
+ "nominal": 0.05,
+ "outcome": "pass",
+ "rate": 0.0,
+ "se": 1.0,
+ "lower": 0.0,
+ "upper": 0.995,
+ "full_precision": false,
+ "failed_repetitions": 1900,
+ "bias": null,
+ "first_failure": "FitRefused: [constraint] Asset 0: The likelihood's maximum lies on a constraint's edge, so the unconstrained fit breaks it (alpha, beta >= 0, omega > 0, alpha + gamma >= 0 for positive variance, |phi| < 1). Found: {'on_bound': ['a_free at its lower limit 0'], 'values': {'c': -0.06657189789790742, 'o"
+}

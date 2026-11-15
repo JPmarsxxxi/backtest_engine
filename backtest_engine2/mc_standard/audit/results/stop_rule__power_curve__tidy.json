@@ -1,0 +1,22 @@
+{
+ "measure": "coverage",
+ "events": 1598,
+ "n": 1900,
+ "nominal": 0.95,
+ "outcome": "fail",
+ "rate": 0.8410526315789474,
+ "se": 0.008388058632838357,
+ "lower": 0.8183290951270628,
+ "upper": 0.8620420934899371,
+ "full_precision": true,
+ "true_power": 0.93,
+ "mean_reps": 166.6315789473684,
+ "runs": 1900,
+ "completed": 1900,
+ "failed": 0,
+ "first_failure": null,
+ "task": "stop_rule/power_curve/tidy",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 402.33600770001067
+}

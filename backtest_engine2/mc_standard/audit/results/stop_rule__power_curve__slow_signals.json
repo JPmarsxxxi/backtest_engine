@@ -1,0 +1,22 @@
+{
+ "measure": "coverage",
+ "events": 1775,
+ "n": 1900,
+ "nominal": 0.95,
+ "outcome": "fail",
+ "rate": 0.9342105263157895,
+ "se": 0.005687531091254062,
+ "lower": 0.918177804777944,
+ "upper": 0.9480189255006123,
+ "full_precision": true,
+ "true_power": 0.87195,
+ "mean_reps": 308.1578947368421,
+ "runs": 1900,
+ "completed": 1900,
+ "failed": 0,
+ "first_failure": null,
+ "task": "stop_rule/power_curve/slow_signals",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 932.9777094000019
+}

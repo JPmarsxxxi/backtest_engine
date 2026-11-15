@@ -1,0 +1,22 @@
+{
+ "task": "battery/iid_resample/price_path/tidy/false_alarm",
+ "seconds": 4.6,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "iid_resample",
+ "kind": "price_path",
+ "case": "tidy",
+ "measure": "false_alarm",
+ "events": 95,
+ "n": 1900,
+ "nominal": 0.05,
+ "outcome": "pass",
+ "rate": 0.05,
+ "se": 0.005,
+ "lower": 0.037999817661951395,
+ "upper": 0.06431260942476794,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

@@ -1,0 +1,22 @@
+{
+ "task": "battery/permutation/price_path/few_assets/power",
+ "seconds": 6.8,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "permutation",
+ "kind": "price_path",
+ "case": "few_assets",
+ "measure": "power",
+ "events": 2043,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.8172,
+ "se": 0.00773004941769456,
+ "lower": 0.7964878408001093,
+ "upper": 0.8366895535074028,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

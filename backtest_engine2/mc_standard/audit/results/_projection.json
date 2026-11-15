@@ -1,0 +1,25 @@
+{
+ "workers": 15,
+ "projected_hours": 8.966122304446033,
+ "limit_hours": 8.0,
+ "local": true,
+ "slowest": {
+  "stop_rule/run_until_converged/slow_signals": 6.232617551604971,
+  "stop_rule/run_until_converged/linked_assets": 0.2756226555554967,
+  "stop_rule/power_curve/linked_assets": 0.26646703641982405,
+  "stop_rule/run_until_converged/few_assets": 0.25107057290123874,
+  "stop_rule/run_until_converged/fat_tails": 0.18735879944448963,
+  "stop_rule/run_until_converged/tidy": 0.14087811777779413,
+  "null/shuffled_null/linked_assets/power": 0.12222028240743114,
+  "stop_rule/power_curve/few_assets": 0.1066413363580697,
+  "validator/backtest/linked_assets": 0.09738022851862624,
+  "null/shuffled_null/linked_assets/false_alarm": 0.0911456060493947,
+  "stop_rule/power_curve/slow_signals": 0.08412476240743143,
+  "null/block_resampled_null/linked_assets/power": 0.07314667746902193,
+  "null/block_resampled_null/linked_assets/false_alarm": 0.05589549246918371,
+  "null/shuffled_null/fat_tails/power": 0.05289373148161197,
+  "null/shuffled_null/slow_signals/power": 0.05261623302475876
+ },
+ "longest_test_hours": 6.232617551604971,
+ "note": "Timed while other checks shared the CPU, before the adapter's duplicate Sharpe work was removed."
+}

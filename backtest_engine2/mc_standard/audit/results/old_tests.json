@@ -1,0 +1,14 @@
+{
+ "backtest/simulation": {
+  "command": "python -m pytest backtest/simulation -q",
+  "exit_code": 0,
+  "summary": "202 passed in 60.35s (0:01:00)",
+  "failures": []
+ },
+ "signal_eval/tests": {
+  "command": "python -m pytest signal_eval/tests -q",
+  "exit_code": 0,
+  "summary": "126 passed, 2 xfailed in 351.85s (0:05:51)",
+  "failures": []
+ }
+}

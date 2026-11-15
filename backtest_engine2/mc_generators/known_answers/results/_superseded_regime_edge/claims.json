@@ -1,0 +1,2322 @@
+{
+ "task": "claims",
+ "seconds": 593.6,
+ "code_hash": "889c91d2370be9405bdb1ca3ff515365b2895b60f11d175ece513017f775ce89",
+ "workers": 12,
+ "claims": [
+  {
+   "claim": "iid_resample:keeps:cross_section",
+   "text": "each date's whole cross-section",
+   "measures": [
+    "cross_section"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "iid_resample:keeps:cross_section",
+     "text": "each date's whole cross-section",
+     "measure": "cross_section",
+     "statistic": "share of generated rows that are whole observed rows",
+     "side": "keeps",
+     "value": 1.0,
+     "holds": true,
+     "rule": "every row must be an observed date's whole cross-section"
+    }
+   ]
+  },
+  {
+   "claim": "iid_resample:keeps:marginal",
+   "text": "each asset's marginal distribution, drift and volatility",
+   "measures": [
+    "marginal"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "iid_resample:keeps:marginal",
+     "text": "each asset's marginal distribution, drift and volatility",
+     "measure": "marginal",
+     "statistic": "two-sample KS p-value, generated vs observed marginal",
+     "side": "keeps",
+     "value": 0.9999999999999416,
+     "holds": true,
+     "rule": "KS p above 0.01 (the generated draws come from the observed values)"
+    }
+   ]
+  },
+  {
+   "claim": "iid_resample:breaks:time_order_broken",
+   "text": "all time order: autocorrelation and slow signals",
+   "measures": [
+    "time_order_broken"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "iid_resample:breaks:time_order_broken",
+     "text": "all time order: autocorrelation and slow signals",
+     "measure": "time_order_broken",
+     "statistic": "lag-1 autocorrelation of returns",
+     "side": "breaks",
+     "real_range_95": [
+      0.8542503007100485,
+      0.9262027886403708
+     ],
+     "real_median": 0.890794764496216,
+     "fitted_dataset_value": 0.8931645377428672,
+     "generated": {
+      "kind": "mean",
+      "value": -0.0032952306971692677,
+      "se": 0.008473719099328475,
+      "lower": -0.02512208466326155,
+      "upper": 0.018531623268923016,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+    }
+   ]
+  },
+  {
+   "claim": "iid_resample:breaks:clustering_broken",
+   "text": "volatility clustering",
+   "measures": [
+    "clustering_broken"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "iid_resample:breaks:clustering_broken",
+     "text": "volatility clustering",
+     "measure": "clustering_broken",
+     "statistic": "lag-1 autocorrelation of |r|",
+     "side": "breaks",
+     "real_range_95": [
+      0.08485830456416461,
+      0.20298888893966302
+     ],
+     "real_median": 0.13346185940708466,
+     "fitted_dataset_value": 0.152549424127568,
+     "generated": {
+      "kind": "mean",
+      "value": 0.0013543767480858997,
+      "se": 0.003666695749499756,
+      "lower": -0.00809040561067377,
+      "upper": 0.01079915910684557,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+    }
+   ]
+  },
+  {
+   "claim": "permutation:keeps:cross_section",
+   "text": "each date's whole cross-section",
+   "measures": [
+    "cross_section"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "permutation:keeps:cross_section",
+     "text": "each date's whole cross-section",
+     "measure": "cross_section",
+     "statistic": "share of generated rows that are whole observed rows",
+     "side": "keeps",
+     "value": 1.0,
+     "holds": true,
+     "rule": "every row must be an observed date's whole cross-section"
+    }
+   ]
+  },
+  {
+   "claim": "permutation:keeps:exact_values",
+   "text": "the exact set of observed rows (dates shuffled without replacement)",
+   "measures": [
+    "exact_values"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "permutation:keeps:exact_values",
+     "text": "the exact set of observed rows (dates shuffled without replacement)",
+     "measure": "exact_values",
+     "statistic": "generated rows equal the observed rows as a set",
+     "side": "keeps",
+     "value": true,
+     "holds": true,
+     "rule": "exact multiset equality"
+    }
+   ]
+  },
+  {
+   "claim": "permutation:breaks:time_order_broken",
+   "text": "time order: autocorrelation and slow signals",
+   "measures": [
+    "time_order_broken"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "permutation:breaks:time_order_broken",
+     "text": "time order: autocorrelation and slow signals",
+     "measure": "time_order_broken",
+     "statistic": "lag-1 autocorrelation of returns",
+     "side": "breaks",
+     "real_range_95": [
+      0.8474616942762955,
+      0.9191321973230356
+     ],
+     "real_median": 0.8927823966870281,
+     "fitted_dataset_value": 0.9163454421605064,
+     "generated": {
+      "kind": "mean",
+      "value": -0.013328051723120082,
+      "se": 0.00708196627640173,
+      "lower": -0.031569987984620754,
+      "upper": 0.004913884538380587,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+    }
+   ]
+  },
+  {
+   "claim": "permutation:breaks:clustering_broken",
+   "text": "volatility clustering",
+   "measures": [
+    "clustering_broken"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "permutation:breaks:clustering_broken",
+     "text": "volatility clustering",
+     "measure": "clustering_broken",
+     "statistic": "lag-1 autocorrelation of |r|",
+     "side": "breaks",
+     "real_range_95": [
+      0.06961658239648753,
+      0.23741079485323524
+     ],
+     "real_median": 0.14721550661525254,
+     "fitted_dataset_value": 0.17701148312701623,
+     "generated": {
+      "kind": "mean",
+      "value": 0.0014225759215896166,
+      "se": 0.004172786083321844,
+      "lower": -0.009325808749271832,
+      "upper": 0.012170960592451064,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+    }
+   ]
+  },
+  {
+   "claim": "block_bootstrap:keeps:cross_section",
+   "text": "each date's whole cross-section",
+   "measures": [
+    "cross_section"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "block_bootstrap:keeps:cross_section",
+     "text": "each date's whole cross-section",
+     "measure": "cross_section",
+     "statistic": "share of generated rows that are whole observed rows",
+     "side": "keeps",
+     "value": 1.0,
+     "holds": true,
+     "rule": "every row must be an observed date's whole cross-section"
+    }
+   ]
+  },
+  {
+   "claim": "block_bootstrap:keeps:within_block_dependence",
+   "text": "dependence within blocks, at lags well below the block length",
+   "measures": [
+    "within_block_dependence"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "block_bootstrap:keeps:within_block_dependence",
+     "text": "dependence within blocks, at lags well below the block length",
+     "measure": "within_block_dependence",
+     "statistic": "lag-1 autocorrelation (block 50)",
+     "side": "keeps",
+     "real_range_95": [
+      0.44788000705969,
+      0.533766792469084
+     ],
+     "real_median": 0.49591599805145065,
+     "fitted_dataset_value": 0.5213634810859689,
+     "generated": {
+      "kind": "mean",
+      "value": 0.5047080922686324,
+      "se": 0.00453012691883055,
+      "lower": 0.493039258602313,
+      "upper": 0.5163769259349519,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+    }
+   ]
+  },
+  {
+   "claim": "block_bootstrap:breaks:across_block_dependence_broken",
+   "text": "dependence across block joins, at lags beyond the block length",
+   "measures": [
+    "across_block_dependence_broken"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "block_bootstrap:breaks:across_block_dependence_broken",
+     "text": "dependence across block joins, at lags beyond the block length",
+     "measure": "across_block_dependence_broken",
+     "statistic": "lag-30 autocorrelation (mean block 10)",
+     "side": "breaks",
+     "real_range_95": [
+      0.2718562087325978,
+      0.7949745660754425
+     ],
+     "real_median": 0.582273091109814,
+     "fitted_dataset_value": 0.5693477195783712,
+     "generated": {
+      "kind": "mean",
+      "value": 0.001090204223772108,
+      "se": 0.015044989257716634,
+      "lower": -0.03766311997783282,
+      "upper": 0.039843528425377035,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+    }
+   ]
+  },
+  {
+   "claim": "gbm:keeps:mean_cov",
+   "text": "the mean, variance and correlation of log returns",
+   "measures": [
+    "mean_cov"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "gbm:keeps:mean_cov",
+     "text": "the mean, variance and correlation of log returns",
+     "measure": "mean_cov",
+     "statistic": "mean, variance and correlation",
+     "side": "keeps",
+     "parts": [
+      {
+       "statistic": "correlation of the two assets",
+       "side": "keeps",
+       "real_range_95": [
+        0.36427654431953727,
+        0.4684536602672259
+       ],
+       "real_median": 0.43104911560904824,
+       "fitted_dataset_value": 0.38857257655783983,
+       "generated": {
+        "kind": "mean",
+        "value": 0.3765877602427715,
+        "se": 0.004512866010435982,
+        "lower": 0.3649633877301007,
+        "upper": 0.38821213275544236,
+        "confidence": 0.99,
+        "n": 40,
+        "status": "ok",
+        "method": "sd/sqrt(n)"
+       },
+       "refused_datasets": [],
+       "holds": true,
+       "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+      },
+      {
+       "statistic": "variance of asset 0",
+       "side": "keeps",
+       "real_range_95": [
+        9.171428582216091e-05,
+        0.00010695082918322032
+       ],
+       "real_median": 9.880127871885014e-05,
+       "fitted_dataset_value": 9.459607995719568e-05,
+       "generated": {
+        "kind": "mean",
+        "value": 9.44282743345488e-05,
+        "se": 6.057775425025141e-07,
+        "lower": 9.286789478913899e-05,
+        "upper": 9.59886538799586e-05,
+        "confidence": 0.99,
+        "n": 40,
+        "status": "ok",
+        "method": "sd/sqrt(n)"
+       },
+       "refused_datasets": [],
+       "holds": true,
+       "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+      },
+      {
+       "statistic": "mean of asset 1",
+       "side": "keeps",
+       "real_range_95": [
+        -0.0013339325464591925,
+        0.0005061159223233196
+       ],
+       "real_median": -0.00017520629025013034,
+       "fitted_dataset_value": -0.0002747475047029455,
+       "generated": {
+        "kind": "mean",
+        "value": -0.0002444103339349204,
+        "se": 7.369575646396698e-05,
+        "lower": -0.00043423802298200983,
+        "upper": -5.458264488783095e-05,
+        "confidence": 0.99,
+        "n": 40,
+        "status": "ok",
+        "method": "sd/sqrt(n)"
+       },
+       "refused_datasets": [],
+       "holds": true,
+       "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+      }
+     ],
+     "holds": true,
+     "rule": "all three parts hold"
+    }
+   ]
+  },
+  {
+   "claim": "gbm:breaks:fat_tails_broken",
+   "text": "fat tails",
+   "measures": [
+    "fat_tails_broken"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "gbm:breaks:fat_tails_broken",
+     "text": "fat tails",
+     "measure": "fat_tails_broken",
+     "statistic": "tail ratio q99/q50 of |r|",
+     "side": "breaks",
+     "real_range_95": [
+      5.2921913078835985,
+      7.248723331252634
+     ],
+     "real_median": 5.991728609020836,
+     "fitted_dataset_value": 5.888389899037021,
+     "generated": {
+      "kind": "mean",
+      "value": 3.761018696178131,
+      "se": 0.030913830589702717,
+      "lower": 3.6813899454602286,
+      "upper": 3.8406474468960337,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+    }
+   ]
+  },
+  {
+   "claim": "gbm:breaks:clustering_broken",
+   "text": "volatility clustering",
+   "measures": [
+    "clustering_broken"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "gbm:breaks:clustering_broken",
+     "text": "volatility clustering",
+     "measure": "clustering_broken",
+     "statistic": "lag-1 autocorrelation of |r|",
+     "side": "breaks",
+     "real_range_95": [
+      0.05937091196161971,
+      0.20741660761495836
+     ],
+     "real_median": 0.13277607990562157,
+     "fitted_dataset_value": 0.1719369706826188,
+     "generated": {
+      "kind": "mean",
+      "value": -0.006091177184324263,
+      "se": 0.0042167832541559576,
+      "lower": -0.01695289105709347,
+      "upper": 0.004770536688444943,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+    }
+   ]
+  },
+  {
+   "claim": "gbm:breaks:skew_broken",
+   "text": "asymmetry (skew)",
+   "measures": [
+    "skew_broken"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "gbm:breaks:skew_broken",
+     "text": "asymmetry (skew)",
+     "measure": "skew_broken",
+     "statistic": "skewness",
+     "side": "breaks",
+     "real_range_95": [
+      -3.172510685772266,
+      -2.691019419102681
+     ],
+     "real_median": -2.9227180111376896,
+     "fitted_dataset_value": -2.9977152994076532,
+     "generated": {
+      "kind": "mean",
+      "value": -0.0009574082088426805,
+      "se": 0.006253437628912859,
+      "lower": -0.017065196101311776,
+      "upper": 0.015150379683626416,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+    }
+   ]
+  },
+  {
+   "claim": "gbm:breaks:drift_uncertainty",
+   "text": "any certainty about the drift: the data barely pin it down (P11)",
+   "measures": [
+    "drift_uncertainty"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "gbm:breaks:drift_uncertainty",
+     "text": "any certainty about the drift: the data barely pin it down (P11)",
+     "measure": "drift_uncertainty",
+     "statistic": "coverage of drift +/- 1.96 SE; SE as a multiple of the drift",
+     "side": "breaks",
+     "coverage": {
+      "kind": "rate",
+      "value": 1.0,
+      "se": null,
+      "lower": 0.8912509381337456,
+      "upper": 1.0,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "too_few_runs",
+      "method": "exact"
+     },
+     "se_over_drift": 1.0543823737046771,
+     "holds": true,
+     "rule": "SEs are honest (coverage interval holds 95%) and large (SE above half the drift over 4 years of daily data), so the drift is barely pinned down (P11)"
+    }
+   ]
+  },
+  {
+   "claim": "student_t:keeps:mean_cov",
+   "text": "the mean and covariance",
+   "measures": [
+    "mean_cov"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "student_t:keeps:mean_cov",
+     "text": "the mean and covariance",
+     "measure": "mean_cov",
+     "statistic": "mean, variance and correlation",
+     "side": "keeps",
+     "parts": [
+      {
+       "statistic": "correlation of the two assets",
+       "side": "keeps",
+       "real_range_95": [
+        0.3525408197587832,
+        0.49546057538615756
+       ],
+       "real_median": 0.43860039011578345,
+       "fitted_dataset_value": 0.3209563541666843,
+       "generated": {
+        "kind": "mean",
+        "value": 0.369772781629213,
+        "se": 0.009100204242134655,
+        "lower": 0.34633220887404254,
+        "upper": 0.3932133543843835,
+        "confidence": 0.99,
+        "n": 40,
+        "status": "ok",
+        "method": "sd/sqrt(n)"
+       },
+       "refused_datasets": [],
+       "holds": true,
+       "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+      },
+      {
+       "statistic": "variance of asset 0",
+       "side": "keeps",
+       "real_range_95": [
+        8.927296172563902e-05,
+        0.00010899914124729511
+       ],
+       "real_median": 0.00010013898057284002,
+       "fitted_dataset_value": 0.00011193451874169794,
+       "generated": {
+        "kind": "mean",
+        "value": 0.00010386708955225244,
+        "se": 1.3341437262846127e-06,
+        "lower": 0.0001004305630469426,
+        "upper": 0.00010730361605756228,
+        "confidence": 0.99,
+        "n": 40,
+        "status": "ok",
+        "method": "sd/sqrt(n)"
+       },
+       "refused_datasets": [],
+       "holds": true,
+       "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+      },
+      {
+       "statistic": "mean of asset 1",
+       "side": "keeps",
+       "real_range_95": [
+        -0.0008476126703178555,
+        0.0005113456013440812
+       ],
+       "real_median": -5.593748296663016e-05,
+       "fitted_dataset_value": 3.054273198161808e-05,
+       "generated": {
+        "kind": "mean",
+        "value": -0.00013393270798143692,
+        "se": 7.703827901024572e-05,
+        "lower": -0.000332370164551004,
+        "upper": 6.450474858813018e-05,
+        "confidence": 0.99,
+        "n": 40,
+        "status": "ok",
+        "method": "sd/sqrt(n)"
+       },
+       "refused_datasets": [],
+       "holds": true,
+       "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+      }
+     ],
+     "holds": true,
+     "rule": "all three parts hold"
+    }
+   ]
+  },
+  {
+   "claim": "student_t:keeps:heavy_tails",
+   "text": "heavy tails",
+   "measures": [
+    "heavy_tails"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "student_t:keeps:heavy_tails",
+     "text": "heavy tails",
+     "measure": "heavy_tails",
+     "statistic": "tail ratio q99/q50 of |r|",
+     "side": "keeps",
+     "real_range_95": [
+      4.65657843640535,
+      5.805185628292501
+     ],
+     "real_median": 5.281836279218096,
+     "fitted_dataset_value": 5.252072710616771,
+     "generated": {
+      "kind": "mean",
+      "value": 5.277591323871783,
+      "se": 0.05600597343666606,
+      "lower": 5.1333294963198375,
+      "upper": 5.421853151423728,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+    }
+   ]
+  },
+  {
+   "claim": "student_t:keeps:tail_dependence",
+   "text": "tail dependence between assets",
+   "measures": [
+    "tail_dependence"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "student_t:keeps:tail_dependence",
+     "text": "tail dependence between assets",
+     "measure": "tail_dependence",
+     "statistic": "P(both below their 2% quantile) / 0.02",
+     "side": "keeps",
+     "real_range_95": [
+      0.2746875,
+      0.41343749999999996
+     ],
+     "real_median": 0.33749999999999997,
+     "fitted_dataset_value": 0.4,
+     "generated": {
+      "kind": "mean",
+      "value": 0.34124999999999994,
+      "se": 0.0070795615900769125,
+      "lower": 0.3230142578000006,
+      "upper": 0.3594857421999993,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+    }
+   ]
+  },
+  {
+   "claim": "student_t:breaks:clustering_broken",
+   "text": "volatility clustering (days are i.i.d.)",
+   "measures": [
+    "clustering_broken"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "student_t:breaks:clustering_broken",
+     "text": "volatility clustering (days are i.i.d.)",
+     "measure": "clustering_broken",
+     "statistic": "lag-1 autocorrelation of |r|",
+     "side": "breaks",
+     "real_range_95": [
+      0.057328179608925764,
+      0.23888579734940918
+     ],
+     "real_median": 0.13733656373594277,
+     "fitted_dataset_value": 0.14374038295174982,
+     "generated": {
+      "kind": "mean",
+      "value": -0.003577446420809376,
+      "se": 0.003932398348563305,
+      "lower": -0.013706633320266039,
+      "upper": 0.006551740478647288,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+    }
+   ]
+  },
+  {
+   "claim": "student_t:breaks:one_tail_index",
+   "text": "different tail weights per asset: one tail index for all",
+   "measures": [
+    "one_tail_index"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "student_t:breaks:one_tail_index",
+     "text": "different tail weights per asset: one tail index for all",
+     "measure": "one_tail_index",
+     "statistic": "tail ratio q99/q50 of the normal asset",
+     "side": "breaks",
+     "real_range_95": [
+      3.5788184676033468,
+      4.018076177220197
+     ],
+     "real_median": 3.8053672033945802,
+     "fitted_dataset_value": 3.6883701945712017,
+     "generated": {
+      "kind": "mean",
+      "value": 5.389296056099037,
+      "se": 0.04770085115605938,
+      "lower": 5.266426805887035,
+      "upper": 5.512165306311039,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+    }
+   ]
+  },
+  {
+   "claim": "student_t:breaks:skew_broken",
+   "text": "asymmetry (skew)",
+   "measures": [
+    "skew_broken"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "student_t:breaks:skew_broken",
+     "text": "asymmetry (skew)",
+     "measure": "skew_broken",
+     "statistic": "skewness",
+     "side": "breaks",
+     "real_range_95": [
+      -1.2280629501643183,
+      -0.845409717059353
+     ],
+     "real_median": -0.982290968949564,
+     "fitted_dataset_value": -0.7551275633433093,
+     "generated": {
+      "kind": "mean",
+      "value": 0.013444745609612035,
+      "se": 0.02826939313424308,
+      "lower": -0.059372385619115384,
+      "upper": 0.08626187683833945,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+    }
+   ]
+  },
+  {
+   "claim": "merton_jump:keeps:jump_counts_poisson",
+   "text": "jumps: a Poisson number per step",
+   "measures": [
+    "jump_counts_poisson"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "merton_jump:keeps:jump_counts_poisson",
+     "text": "jumps: a Poisson number per step",
+     "measure": "jump_counts_poisson",
+     "statistic": "KS rejection rate at 5% against the Poisson-mixture law",
+     "side": "keeps",
+     "rate": {
+      "kind": "rate",
+      "value": 0.075,
+      "se": 0.04164582812239421,
+      "lower": 0.008627788841722737,
+      "upper": 0.24837227476949525,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "exact"
+     },
+     "holds": true,
+     "rule": "rejection rate's 99% interval contains 5%"
+    }
+   ]
+  },
+  {
+   "claim": "merton_jump:keeps:heavy_tails",
+   "text": "heavy tails",
+   "measures": [
+    "heavy_tails"
+   ],
+   "held": 12,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 0.6,
+    "se": 0.10954451150103323,
+    "lower": 0.2990947247576272,
+    "upper": 0.8540156227508903,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "ok",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "merton_jump:keeps:heavy_tails",
+     "text": "heavy tails",
+     "measure": "heavy_tails",
+     "statistic": "tail ratio q99/q50 of |r|",
+     "side": "keeps",
+     "real_range_95": [
+      10.262798595007611,
+      11.69579272788476
+     ],
+     "real_median": 10.93175493667681,
+     "fitted_dataset_value": 10.123497190356748,
+     "generated": {
+      "kind": "mean",
+      "value": 10.999571459091474,
+      "se": 0.05919628459553375,
+      "lower": 10.847091934569077,
+      "upper": 11.15205098361387,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+    }
+   ]
+  },
+  {
+   "claim": "merton_jump:keeps:skew_kept",
+   "text": "skew with the sign of the mean jump",
+   "measures": [
+    "skew_kept"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "merton_jump:keeps:skew_kept",
+     "text": "skew with the sign of the mean jump",
+     "measure": "skew_kept",
+     "statistic": "skewness",
+     "side": "keeps",
+     "real_range_95": [
+      -3.1622431637489887,
+      -2.6898448985566974
+     ],
+     "real_median": -2.916760984447013,
+     "fitted_dataset_value": -3.010455535447354,
+     "generated": {
+      "kind": "mean",
+      "value": -3.000974097278776,
+      "se": 0.021018180932568565,
+      "lower": -3.0551133436321787,
+      "upper": -2.9468348509253732,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+    }
+   ]
+  },
+  {
+   "claim": "merton_jump:breaks:clustering_broken",
+   "text": "volatility clustering",
+   "measures": [
+    "clustering_broken"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "merton_jump:breaks:clustering_broken",
+     "text": "volatility clustering",
+     "measure": "clustering_broken",
+     "statistic": "lag-1 autocorrelation of |r|",
+     "side": "breaks",
+     "real_range_95": [
+      0.050301715599845316,
+      0.21723998793278604
+     ],
+     "generated": {
+      "kind": "mean",
+      "value": 0.003738729893134168,
+      "se": 0.004333899335694205,
+      "lower": -0.0074246550143780765,
+      "upper": 0.014902114800646411,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [
+      "negative_variance"
+     ],
+     "holds": true,
+     "rule": "fitted to jump data; generated mean outside the range of GARCH-clustered data"
+    }
+   ]
+  },
+  {
+   "claim": "merton_jump:breaks:jump_rate_spread",
+   "text": "any certainty about the jump rate: it is poorly pinned down (P12)",
+   "measures": [
+    "jump_rate_spread"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "merton_jump:breaks:jump_rate_spread",
+     "text": "any certainty about the jump rate: it is poorly pinned down (P12)",
+     "measure": "jump_rate_spread",
+     "statistic": "10-90% range of fitted lambda (truth 0.5) at 360 rows; share refused",
+     "side": "breaks",
+     "range_10_90": [
+      0.18438217312875452,
+      0.706007855065983
+     ],
+     "refused": 11,
+     "fits": 40,
+     "holds": true,
+     "rule": "the 10-90% range spans at least a factor of 2, like Press's GM rates (11.5 to 27.9)"
+    }
+   ]
+  },
+  {
+   "claim": "garch:keeps:clustering_kept",
+   "text": "volatility clustering",
+   "measures": [
+    "clustering_kept"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "garch:keeps:clustering_kept",
+     "text": "volatility clustering",
+     "measure": "clustering_kept",
+     "statistic": "lag-1 autocorrelation of |r| (first asset)",
+     "side": "keeps",
+     "real_range_95": [
+      0.061405806547914256,
+      0.2674818700113078
+     ],
+     "real_median": 0.13927635092327167,
+     "fitted_dataset_value": 0.10653879643217268,
+     "generated": {
+      "kind": "mean",
+      "value": 0.09153026532412131,
+      "se": 0.005904592490463912,
+      "lower": 0.07632104296166958,
+      "upper": 0.10673948768657304,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+    }
+   ]
+  },
+  {
+   "claim": "garch:keeps:conditional_tails",
+   "text": "fat conditional tails, from the stated innovation law",
+   "measures": [
+    "conditional_tails"
+   ],
+   "held": 18,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 0.9,
+    "se": 0.06708203932499368,
+    "lower": 0.6128747429324737,
+    "upper": 0.9947048505252282,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "ok",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "garch:keeps:conditional_tails",
+     "text": "fat conditional tails, from the stated innovation law",
+     "measure": "conditional_tails",
+     "statistic": "tail ratio with fat-tailed laws",
+     "side": "keeps",
+     "parts": [
+      {
+       "statistic": "tail ratio q99/q50 of |r| (student_t law)",
+       "side": "keeps",
+       "real_range_95": [
+        5.299073090486223,
+        8.32608772064626
+       ],
+       "real_median": 6.200831610345823,
+       "fitted_dataset_value": 8.577153823996495,
+       "generated": {
+        "kind": "mean",
+        "value": 7.045956186548802,
+        "se": 0.12181794775130218,
+        "lower": 6.732173947032809,
+        "upper": 7.359738426064794,
+        "confidence": 0.99,
+        "n": 40,
+        "status": "ok",
+        "method": "sd/sqrt(n)"
+       },
+       "refused_datasets": [],
+       "holds": true,
+       "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+      },
+      {
+       "statistic": "tail ratio q99/q50 of |r| (resampled law)",
+       "side": "keeps",
+       "real_range_95": [
+        5.560396161354513,
+        7.5578741722575735
+       ],
+       "real_median": 6.24197151306552,
+       "fitted_dataset_value": 5.9422964982185595,
+       "generated": {
+        "kind": "mean",
+        "value": 5.872385030186651,
+        "se": 0.07057130579631786,
+        "lower": 5.690605392726785,
+        "upper": 6.054164667646517,
+        "confidence": 0.99,
+        "n": 40,
+        "status": "ok",
+        "method": "sd/sqrt(n)"
+       },
+       "refused_datasets": [],
+       "holds": true,
+       "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+      }
+     ],
+     "holds": true,
+     "rule": "both laws hold"
+    }
+   ]
+  },
+  {
+   "claim": "garch:keeps:asymmetry_kept",
+   "text": "asymmetry: shocks of one sign raise later volatility more",
+   "measures": [
+    "asymmetry_kept"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "garch:keeps:asymmetry_kept",
+     "text": "asymmetry: shocks of one sign raise later volatility more",
+     "measure": "asymmetry_kept",
+     "statistic": "corr(r_t, r_{t+1}^2) (leverage)",
+     "side": "keeps",
+     "real_range_95": [
+      -0.1360147126062314,
+      -0.011776768247646357
+     ],
+     "real_median": -0.053682870797344504,
+     "fitted_dataset_value": -0.07731272985278147,
+     "generated": {
+      "kind": "mean",
+      "value": -0.04464071116276402,
+      "se": 0.004973079616336335,
+      "lower": -0.05745051536740487,
+      "upper": -0.03183090695812316,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+    }
+   ]
+  },
+  {
+   "claim": "garch:keeps:same_date_shocks_kept",
+   "text": "same-date dependence between assets' shocks (whole residual rows are redrawn)",
+   "measures": [
+    "same_date_shocks_kept"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "garch:keeps:same_date_shocks_kept",
+     "text": "same-date dependence between assets' shocks (whole residual rows are redrawn)",
+     "measure": "same_date_shocks_kept",
+     "statistic": "correlation of the two assets",
+     "side": "keeps",
+     "real_range_95": [
+      0.6594379171059003,
+      0.707022393079212
+     ],
+     "real_median": 0.6826533989739544,
+     "fitted_dataset_value": 0.7241859885728115,
+     "generated": {
+      "kind": "mean",
+      "value": 0.7163518897926062,
+      "se": 0.001903425778394815,
+      "lower": 0.7114489898954864,
+      "upper": 0.721254789689726,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+    }
+   ]
+  },
+  {
+   "claim": "garch:breaks:cross_asset_broken",
+   "text": "links between assets (each asset is its own model)",
+   "measures": [
+    "cross_asset_broken"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "garch:breaks:cross_asset_broken",
+     "text": "links between assets (each asset is its own model)",
+     "measure": "cross_asset_broken",
+     "statistic": "correlation of the two assets",
+     "side": "breaks",
+     "real_range_95": [
+      0.6509878853291774,
+      0.7078835449128034
+     ],
+     "real_median": 0.6790644224501348,
+     "fitted_dataset_value": 0.6906843952078463,
+     "generated": {
+      "kind": "mean",
+      "value": 0.002480567435510321,
+      "se": 0.004041237870676746,
+      "lower": -0.007928971494390404,
+      "upper": 0.012890106365411044,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+    }
+   ]
+  },
+  {
+   "claim": "garch:breaks:persistence_bias",
+   "text": "some persistence: fits are biased slightly below the data's (V9)",
+   "measures": [
+    "persistence_bias"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "garch:breaks:persistence_bias",
+     "text": "some persistence: fits are biased slightly below the data's (V9)",
+     "measure": "persistence_bias",
+     "statistic": "fitted persistence minus 0.95 (t(5) errors, 500 rows)",
+     "side": "breaks",
+     "bias": {
+      "kind": "mean",
+      "value": -0.04280887345618183,
+      "se": 0.008034600601791647,
+      "lower": -0.0635046331285884,
+      "upper": -0.022113113783775278,
+      "confidence": 0.99,
+      "n": 194,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused": 6,
+     "holds": true,
+     "rule": "the 99% interval of the bias lies below 0 (V9)"
+    }
+   ]
+  },
+  {
+   "claim": "dcc:keeps:clustering_kept",
+   "text": "volatility clustering per asset",
+   "measures": [
+    "clustering_kept"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "dcc:keeps:clustering_kept",
+     "text": "volatility clustering per asset",
+     "measure": "clustering_kept",
+     "statistic": "lag-1 autocorrelation of |r| (first asset)",
+     "side": "keeps",
+     "real_range_95": [
+      0.042496567884943014,
+      0.20793430138495564
+     ],
+     "real_median": 0.11422083127710256,
+     "fitted_dataset_value": 0.06497699542060022,
+     "generated": {
+      "kind": "mean",
+      "value": 0.07997974690447336,
+      "se": 0.006119806972501718,
+      "lower": 0.06421616877264055,
+      "upper": 0.09574332503630617,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+    }
+   ]
+  },
+  {
+   "claim": "dcc:keeps:time_varying_correlation",
+   "text": "time-varying correlation",
+   "measures": [
+    "time_varying_correlation"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "dcc:keeps:time_varying_correlation",
+     "text": "time-varying correlation",
+     "measure": "time_varying_correlation",
+     "statistic": "sd of 100-row correlations within a path",
+     "side": "keeps",
+     "real_range_95": [
+      0.050741696600971456,
+      0.1345506371655488
+     ],
+     "real_median": 0.07713297183866039,
+     "fitted_dataset_value": 0.08777496046008786,
+     "generated": {
+      "kind": "mean",
+      "value": 0.27509409218753994,
+      "se": 0.01330545678549535,
+      "lower": 0.24082150670235747,
+      "upper": 0.3093666776727224,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "the generated within-path spread of correlation is above the spread a constant correlation gives (DCC moves correlation over time); the real sine path's range is shown for reading",
+     "constant_correlation_mean": 0.07433338625809278
+    }
+   ]
+  },
+  {
+   "claim": "dcc:breaks:correlation_break_missed",
+   "text": "structural breaks in correlation, and anything else outside the model",
+   "measures": [
+    "correlation_break_missed"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "dcc:breaks:correlation_break_missed",
+     "text": "structural breaks in correlation, and anything else outside the model",
+     "measure": "correlation_break_missed",
+     "statistic": "first-half minus second-half correlation (step 0.9 to 0.4)",
+     "side": "breaks",
+     "real_range_95": [
+      0.41602139821956086,
+      0.564025928784901
+     ],
+     "real_median": 0.4964083249136684,
+     "fitted_dataset_value": 0.4521132064539485,
+     "generated": {
+      "kind": "mean",
+      "value": 0.025536390419606057,
+      "se": 0.041765408701927104,
+      "lower": -0.08204417318951401,
+      "upper": 0.13311695402872614,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+    }
+   ]
+  },
+  {
+   "claim": "regime_switch:keeps:regime_persistence",
+   "text": "regime persistence: calm and wild periods that last",
+   "measures": [
+    "regime_persistence"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "regime_switch:keeps:regime_persistence",
+     "text": "regime persistence: calm and wild periods that last",
+     "measure": "regime_persistence",
+     "statistic": "lag-5 autocorrelation of |r|",
+     "side": "keeps",
+     "real_range_95": [
+      0.17378893945994428,
+      0.27380674165419183
+     ],
+     "real_median": 0.2216903292054586,
+     "fitted_dataset_value": 0.22847848780251248,
+     "generated": {
+      "kind": "mean",
+      "value": 0.2220356501863902,
+      "se": 0.003984613141260278,
+      "lower": 0.21177196689382596,
+      "upper": 0.23229933347895446,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+    }
+   ]
+  },
+  {
+   "claim": "regime_switch:keeps:heavy_tails",
+   "text": "fat tails from mixing regimes",
+   "measures": [
+    "heavy_tails"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "regime_switch:keeps:heavy_tails",
+     "text": "fat tails from mixing regimes",
+     "measure": "heavy_tails",
+     "statistic": "tail ratio q99/q50 of |r|",
+     "side": "keeps",
+     "real_range_95": [
+      6.585636866149252,
+      7.606018795028254
+     ],
+     "real_median": 7.077925458279569,
+     "fitted_dataset_value": 6.694555179493076,
+     "generated": {
+      "kind": "mean",
+      "value": 7.090657432938647,
+      "se": 0.04140352377185327,
+      "lower": 6.984009023136924,
+      "upper": 7.19730584274037,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+    }
+   ]
+  },
+  {
+   "claim": "regime_switch:breaks:within_regime_clustering_broken",
+   "text": "volatility clustering inside a regime",
+   "measures": [
+    "within_regime_clustering_broken"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "regime_switch:breaks:within_regime_clustering_broken",
+     "text": "volatility clustering inside a regime",
+     "measure": "within_regime_clustering_broken",
+     "statistic": "lag-1 autocorrelation of |standardized r| within regimes",
+     "side": "breaks",
+     "real_range_95": [
+      0.15383251385915112,
+      0.3292834922955129
+     ],
+     "generated": {
+      "kind": "mean",
+      "value": -0.0018295969950879773,
+      "se": 0.0028160425809862686,
+      "lower": -0.009083241995233885,
+      "upper": 0.0054240480050579305,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "holds": true,
+     "rule": "generated mean outside the real range"
+    }
+   ]
+  },
+  {
+   "claim": "regime_switch:breaks:exponential_acf_decay",
+   "text": "slow decay of absolute-return autocorrelation: it decays exponentially",
+   "measures": [
+    "exponential_acf_decay"
+   ],
+   "held": 19,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 0.95,
+    "se": 0.04873397172404484,
+    "lower": 0.6828582652429047,
+    "upper": 0.9997494043131685,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "ok",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "regime_switch:breaks:exponential_acf_decay",
+     "text": "slow decay of absolute-return autocorrelation: it decays exponentially",
+     "measure": "exponential_acf_decay",
+     "statistic": "ACF(|r|) at lags 10 and 30 over ACF at lag 1",
+     "side": "breaks",
+     "observed": [
+      {
+       "kind": "mean",
+       "value": 0.6932854845713983,
+       "se": 0.005815244002826201,
+       "lower": 0.6783064086616315,
+       "upper": 0.708264560481165,
+       "confidence": 0.99,
+       "n": 40,
+       "status": "ok",
+       "method": "sd/sqrt(n)"
+      },
+      {
+       "kind": "mean",
+       "value": 0.29816240503445657,
+       "se": 0.008675432831681153,
+       "lower": 0.27581597092564203,
+       "upper": 0.3205088391432711,
+       "confidence": 0.99,
+       "n": 40,
+       "status": "ok",
+       "method": "sd/sqrt(n)"
+      }
+     ],
+     "theory": [
+      0.69253399582448,
+      0.3061017116986515
+     ],
+     "holds": true,
+     "rule": "both ratios' 99% intervals contain lambda2^(k-1): decay is exponential, so slow decay is broken"
+    }
+   ]
+  },
+  {
+   "claim": "regime_switch:breaks:geometric_sojourns",
+   "text": "any memory in how long a regime lasts: stays are geometric",
+   "measures": [
+    "geometric_sojourns"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "regime_switch:breaks:geometric_sojourns",
+     "text": "any memory in how long a regime lasts: stays are geometric",
+     "measure": "geometric_sojourns",
+     "statistic": "chi-square rejection rate at 5%: state-0 stays against geometric(0.05)",
+     "side": "breaks",
+     "rate": {
+      "kind": "rate",
+      "value": 0.075,
+      "se": 0.04164582812239421,
+      "lower": 0.008627788841722737,
+      "upper": 0.24837227476949525,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "exact"
+     },
+     "holds": true,
+     "rule": "stays are geometric (memoryless) at the stated rate"
+    }
+   ]
+  },
+  {
+   "claim": "panel_date_blocks:keeps:same_date_links",
+   "text": "same-date links between stocks",
+   "measures": [
+    "same_date_links"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "panel_date_blocks:keeps:same_date_links",
+     "text": "same-date links between stocks",
+     "measure": "same_date_links",
+     "statistic": "sd of the panel's grand mean across draws",
+     "side": "keeps",
+     "sd_ratio_generated_over_real": 0.8318376849017627,
+     "holds": true,
+     "rule": "keeps: sd ratio within (0.6666666666666666, 1.5); breaks: below 0.5 (stated test tolerances)"
+    }
+   ]
+  },
+  {
+   "claim": "panel_date_blocks:keeps:within_block_dependence",
+   "text": "time structure inside a block",
+   "measures": [
+    "within_block_dependence"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "panel_date_blocks:keeps:within_block_dependence",
+     "text": "time structure inside a block",
+     "measure": "within_block_dependence",
+     "statistic": "lag-1 autocorrelation of the date means",
+     "side": "keeps",
+     "real_range_95": [
+      0.7051382729315083,
+      0.8342107553154364
+     ],
+     "real_median": 0.7801559243625034,
+     "fitted_dataset_value": 0.799356939903049,
+     "generated": {
+      "kind": "mean",
+      "value": 0.7632641560447043,
+      "se": 0.007281207351062435,
+      "lower": 0.744509008784622,
+      "upper": 0.7820193033047866,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+    }
+   ]
+  },
+  {
+   "claim": "panel_date_blocks:breaks:across_block_dependence_broken",
+   "text": "links across block joins",
+   "measures": [
+    "across_block_dependence_broken"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "panel_date_blocks:breaks:across_block_dependence_broken",
+     "text": "links across block joins",
+     "measure": "across_block_dependence_broken",
+     "statistic": "lag-30 autocorrelation of date means (block 10)",
+     "side": "breaks",
+     "real_range_95": [
+      0.33368636150212716,
+      0.7502013092021438
+     ],
+     "real_median": 0.577054747667088,
+     "fitted_dataset_value": 0.6414106910915476,
+     "generated": {
+      "kind": "mean",
+      "value": -0.012780682190446455,
+      "se": 0.018938945524260745,
+      "lower": -0.061564173050153576,
+      "upper": 0.03600280866926066,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+    }
+   ]
+  },
+  {
+   "claim": "panel_stock_resample:keeps:stock_history",
+   "text": "each stock's own history",
+   "measures": [
+    "stock_history"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "panel_stock_resample:keeps:stock_history",
+     "text": "each stock's own history",
+     "measure": "stock_history",
+     "statistic": "share of generated stocks that are whole observed histories",
+     "side": "keeps",
+     "value": 1.0,
+     "holds": true,
+     "rule": "every column is an observed stock's whole history"
+    }
+   ]
+  },
+  {
+   "claim": "panel_stock_resample:breaks:same_date_links_broken",
+   "text": "stocks' shared exposure to dates; bands may be too narrow (H3)",
+   "measures": [
+    "same_date_links_broken"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "panel_stock_resample:breaks:same_date_links_broken",
+     "text": "stocks' shared exposure to dates; bands may be too narrow (H3)",
+     "measure": "same_date_links_broken",
+     "statistic": "sd of the panel's grand mean across draws",
+     "side": "breaks",
+     "sd_ratio_generated_over_real": 0.19412764491018486,
+     "holds": true,
+     "rule": "keeps: sd ratio within (0.6666666666666666, 1.5); breaks: below 0.5 (stated test tolerances)"
+    }
+   ]
+  },
+  {
+   "claim": "panel_two_way:keeps:two_way_effects",
+   "text": "clustering by stock and by date, under Menzel's additive model",
+   "measures": [
+    "two_way_effects"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "panel_two_way:keeps:two_way_effects",
+     "text": "clustering by stock and by date, under Menzel's additive model",
+     "measure": "two_way_effects",
+     "statistic": "sd of the panel's grand mean across draws",
+     "side": "keeps",
+     "sd_ratio_generated_over_real": 0.9056999454899373,
+     "holds": true,
+     "rule": "keeps: sd ratio within (0.6666666666666666, 1.5); breaks: below 0.5 (stated test tolerances)"
+    }
+   ]
+  },
+  {
+   "claim": "panel_two_way:breaks:time_order_broken",
+   "text": "time order: dates are treated as exchangeable (K4)",
+   "measures": [
+    "time_order_broken"
+   ],
+   "held": 20,
+   "seeds": 20,
+   "share_holding": {
+    "kind": "rate",
+    "value": 1.0,
+    "se": null,
+    "lower": 0.7943282347242815,
+    "upper": 1.0,
+    "confidence": 0.99,
+    "n": 20,
+    "status": "too_few_runs",
+    "method": "exact"
+   },
+   "first_seed_detail": [
+    {
+     "claim": "panel_two_way:breaks:time_order_broken",
+     "text": "time order: dates are treated as exchangeable (K4)",
+     "measure": "time_order_broken",
+     "statistic": "mean per-stock lag-1 autocorrelation",
+     "side": "breaks",
+     "real_range_95": [
+      0.5790812347626189,
+      0.8500899982624435
+     ],
+     "real_median": 0.7617602249158872,
+     "fitted_dataset_value": 0.772642444184889,
+     "generated": {
+      "kind": "mean",
+      "value": -0.016041338464239406,
+      "se": 0.014590582085846142,
+      "lower": -0.05362418735679754,
+      "upper": 0.021541510428318728,
+      "confidence": 0.99,
+      "n": 40,
+      "status": "ok",
+      "method": "sd/sqrt(n)"
+     },
+     "refused_datasets": [],
+     "holds": true,
+     "rule": "keeps: generated mean within the width of the real 95% range of the value on the dataset it was fitted to; breaks: generated mean outside the real 95% range. "
+    }
+   ]
+  }
+ ],
+ "size_per_measure": 40
+}

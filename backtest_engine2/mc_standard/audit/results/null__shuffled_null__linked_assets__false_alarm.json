@@ -1,0 +1,19 @@
+{
+ "measure": "false_alarm",
+ "events": 634,
+ "n": 1900,
+ "nominal": 0.05,
+ "outcome": "fail",
+ "rate": 0.3336842105263158,
+ "se": 0.01081760402919692,
+ "lower": 0.3060049172956695,
+ "upper": 0.36220607725836584,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null,
+ "task": "null/shuffled_null/linked_assets/false_alarm",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 779.4547904999927
+}

@@ -1,0 +1,22 @@
+{
+ "task": "battery/merton_jump/price_path/linked_assets/power",
+ "seconds": 3.7,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "merton_jump",
+ "kind": "price_path",
+ "case": "linked_assets",
+ "measure": "power",
+ "events": 0,
+ "n": 1,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.0,
+ "se": 1.0,
+ "lower": 0.0,
+ "upper": 0.995,
+ "full_precision": false,
+ "failed_repetitions": 2500,
+ "bias": null,
+ "first_failure": "FitRefused: [negative_variance] A cumulant-matched variance is not positive. Found: {'values': {'lambda': np.float64(9.238147900796195), 'theta': -0.00018383874041185853, 'sigma1_sq': np.float64(-4.336944410108178e-05), 'sigma2_sq': np.float64(2.2765722607169037e-05)}, 'not_positive': {'sigma1_sq': "
+}

@@ -1,0 +1,22 @@
+{
+ "task": "battery/permutation/price_path/fat_tails/false_alarm",
+ "seconds": 4.7,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "permutation",
+ "kind": "price_path",
+ "case": "fat_tails",
+ "measure": "false_alarm",
+ "events": 97,
+ "n": 1900,
+ "nominal": 0.05,
+ "outcome": "pass",
+ "rate": 0.05105263157894737,
+ "se": 0.0050495575829035515,
+ "lower": 0.03892232931959233,
+ "upper": 0.06548936970737095,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

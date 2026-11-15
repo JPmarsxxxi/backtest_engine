@@ -1,0 +1,22 @@
+{
+ "task": "battery/gbm/price_path/tidy/power",
+ "seconds": 4.9,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "gbm",
+ "kind": "price_path",
+ "case": "tidy",
+ "measure": "power",
+ "events": 2382,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.9528,
+ "se": 0.004241328093887575,
+ "lower": 0.9407826338051802,
+ "upper": 0.9630532527101602,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

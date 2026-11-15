@@ -1,0 +1,19 @@
+{
+ "task": "old_panel/shuffled_null/linked_assets/power",
+ "kind": "panel",
+ "seed": 20261109,
+ "mc_standard_code_hash": "236242b93020bc50eabf8ebf710758b38ddf6741ad2248d261504d8dc062d45c",
+ "measure": "power",
+ "events": 2334,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.9336,
+ "se": 0.004979599983934453,
+ "lower": 0.9197269351846343,
+ "upper": 0.9457896212322596,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

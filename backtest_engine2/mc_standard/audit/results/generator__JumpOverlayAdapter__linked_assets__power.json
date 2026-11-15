@@ -1,0 +1,19 @@
+{
+ "measure": "power",
+ "events": 94,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.0376,
+ "se": 0.0038045362398063712,
+ "lower": 0.02848898806257321,
+ "upper": 0.048517323715932564,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null,
+ "task": "generator/JumpOverlayAdapter/linked_assets/power",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 435.5294942000037
+}

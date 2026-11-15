@@ -1,0 +1,22 @@
+{
+ "measure": "coverage",
+ "events": 1800,
+ "n": 1900,
+ "nominal": 0.95,
+ "outcome": "pass",
+ "rate": 0.9473684210526315,
+ "se": 0.00512278171991882,
+ "lower": 0.9327483122102016,
+ "upper": 0.9596910430498299,
+ "full_precision": true,
+ "truth": 0.0,
+ "truth_se": 0.0,
+ "runs": 1900,
+ "completed": 1900,
+ "failed": 0,
+ "first_failure": null,
+ "task": "interval/nw_error/few_assets/no_edge",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 5.67527209999389
+}
