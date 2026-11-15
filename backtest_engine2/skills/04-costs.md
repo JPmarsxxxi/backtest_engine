@@ -20,7 +20,7 @@
 2. When the engine charges trade-cost vs holding-cost.
 3. `Commission` — bps or per-share, with formulas.
 4. `Spread` — scalar / dict / Series of per-asset half-bps (constant in time).
-4b. `RealizedSpread` + `spread_source` — TIME-VARYING per-bar half-spread from real bid/ask or an OHLC estimate. **Mandatory user choice: measured vs estimated.**
+4b. `RealizedSpread` + `spread_source` — TIME-VARYING per-bar half-spread. Source order: real bid/ask → trade-rebuilt (trades with taker side) → missing. OHLC estimators are opt-in only.
 5. `MarketImpact` — sqrt or linear, ADV-based.
 6. `ShortBorrow` — annualized rate on shorts, charged every bar.
 7. `CompositeCostModel` — additive composition.
@@ -143,38 +143,52 @@ cost  = (|trades| * rates).sum()
 
 ## 4b. `RealizedSpread` + `spread_source` — time-varying spread
 
-`Spread` (§4) is **constant** per asset. `RealizedSpread` charges a **per-bar, per-asset** half-spread — the point-in-time analogue — sourced from real quotes or an OHLC estimate. Build the input frame with `spread_source`, then feed it to the model.
+`Spread` (§4) is **constant** per asset. `RealizedSpread` charges a **per-bar, per-asset** half-spread — the point-in-time analogue. Build the input frame with `spread_source`, then feed it to the model.
+
+### Source order (user decision 2026-11-15, crypto cost trial)
+
+1. **Real bid/ask quotes** — `from_bidask(bid, ask)`. Always first: get them if they can be had.
+2. **No quotes, but trade prints with the taker side** — `from_trades(trades, tick)` (one asset) or `from_trades_panel({asset: trades}, tick)`. The trade-rebuilt spread.
+3. **Neither** — the cost is **missing** (NaN, labelled). Never filled (data-hygiene rule 9), never a silent OHLC fallback.
+
+`resolve(quoted=..., trade_rebuilt=...)` applies this order per cell and returns `(half_bps, label)`, label ∈ `quoted` / `trade_rebuilt` / `missing`.
 
 ```python
 from backtest.costs import RealizedSpread, spread_source as ss
 
-# 1) source a per-bar half-spread frame (date x asset, in bps):
-half_bp = ss.from_bidask(bid, ask)                                    # MEASURED (real quotes)
-half_bp = ss.estimate(high, low, close, open_, method="abdi_ranaldo", window=21)  # ESTIMATED (OHLC)
+q_half = ss.from_bidask(bid, ask)                                     # 1. MEASURED
+t_half, n_orders = ss.from_trades_panel(trades_by_asset, tick=ticks)  # 2. TRADE-REBUILT (hourly, labelled by bar END)
+half_bp, label = ss.resolve(quoted=q_half, trade_rebuilt=t_half)      # 3. missing stays NaN
 
-# 2) consume it EITHER as a panel feature named 'spread' (attach in Stage 1) ...
-rs = RealizedSpread(field="spread")
-# ... OR pass the frame directly:
-rs = RealizedSpread(half_bps=half_bp)
+rs = RealizedSpread(half_bps=half_bp)       # or attach as a panel feature 'spread' and use RealizedSpread(field="spread")
 ```
-`cost = |trades| * half_bp(t) / 1e4` per bar (half-spread convention); reads PIT (last row ≤ `view.t`). `source: backtest/costs/components.py:RealizedSpread`, `source: backtest/costs/spread_source.py:from_bidask`, `…/spread_source.py:estimate`
+`cost = |trades| * half_bp(t) / 1e4` per bar (half-spread convention); reads PIT (last row ≤ `view.t`). `source: backtest/costs/components.py:RealizedSpread`, `source: backtest/costs/spread_source.py:from_bidask`, `…:from_trades`, `…:resolve`
 
-### ⚠️ MANDATORY DECISION — always ask which spread source, and state pros/cons
+**⚠️ `RealizedSpread` charges a NaN cell as ZERO** (`fillna(0)`). A "missing" cell fed straight in means free trading there. Decide first and say it in the announcement: don't trade missing cells, or charge an explicit conservative constant for them (e.g. the venue's p75-p90 of real costs).
 
-Whenever spread matters, **stop and ask the user which of the two sources to use** in the cell announcement (per PROTOCOL §3–4). Never silently default. Present both with their trade-offs:
+### The trade-rebuilt rule (`trade_orders`; validated in `C:\Users\User\crypto-cost-trial\TRIAL.md`)
 
-| Source | Pros | Cons |
+Input per asset: trades with `t` (ms, UTC), `price`, `qty`, and `taker_buy` (or Binance `is_buyer_maker`, True = seller took), time-ordered; `tick` as a scalar or a time-indexed Series.
+- **Order** = consecutive prints with the same ms and taker side. Touch = best price (min for buys, max for sells); VWAP and notional over the prints.
+- **Own side** = the touch (a buy shows the ask, a sell the bid).
+- **Other side** = touch of the latest *strictly earlier* opposite-side order the same UTC day, put at exactly 1 tick away when it is closer or on the wrong side. None that day → NaN.
+- **Half-spread** = |VWAP − mid| / mid × 1e4 with mid = (own + other)/2. Per bar: the notional-weighted mean, plus the order count and notional. Bars are labelled by their END and cover `[end − bar, end)`, so a value at t uses only trades before t. A bar with no priced order is NaN.
+
+**Accuracy** (fresh 2021-23 Binance spot days, against real quotes, nothing fitted): smaller coins 0.97-1.06× the real cost on average, 90% of hours within 0.74-1.36×, typical miss 0.3-0.8 bp; BTC/ETH 0.85×, typical miss 0.25-0.38 bp. The error grows in volatile hours, so use a high percentile as the backtest buffer. **Validated on Binance spot only**: other venues, perps, and order sizes larger than those that traded are untested. It measures the cost of the orders that happened. Add fees separately (they dominate for BTC/ETH: ~10 bp taker against ~0.1-0.5 bp spread).
+
+### Which of our sources can use which rule (checked 2026-11-15)
+
+| Source | What we hold | Rule |
 |---|---|---|
-| **1. Measured** — `from_bidask(bid, ask)` | Exact, true point-in-time spread; captures real session / rollover / vol flares (this is why #016's flat assumption was 2–7× too low). | Needs real bid/ask: **have it for FX (Dukascopy / MT5 ticks) and crypto**; for equities only via a **paid** quote feed (Polygon / Databento / TAQ). |
-| **2. Estimated** — `estimate(OHLC, method=…)` | Works from OHLC you already have (e.g. yfinance equities); no quote feed. | An *estimate*: noisy per name/day → use a rolling `window`; and **daily only** — there is no accurate intraday equity spread estimate. |
+| Binance crypto | 1-min klines + aggTrades (`is_buyer_maker`); Tardis quotes on the 1st of each month | 2 (trades); 1 on Tardis days. The monthly aggTrades pull on D: is incomplete (208/527) |
+| Dukascopy / FTMO / MT5 | bid/ask ticks | 1 |
+| Alpaca equities | NBBO quotes (open/close snapshots on D:, full pull running) | 1. US stock trades carry no taker flag, so rule 2 can't run |
+| Coinbase / Bitstamp / Upbit | 1-h candles only | missing until trades with the taker side are pulled |
 
-If **Estimated**, ask a **second** question — which estimator (accuracy vs dependency):
-- `edge` — Ardia, Guidotti & Kroencke (2024). Most accurate from OHLC. **Requires `pip install bidask`** (lazy-imported; only needed for this method).
-- `abdi_ranaldo` — robust, few negatives, **zero-dependency default**.
-- `corwin_schultz` — classic two-day high-low.
-- `roll` — close-only, noisy; fallback.
+### OHLC estimators — opt-in only
 
-Do not choose for the user. Surface the fork, state pros/cons, wait for go-ahead.
+`estimate(high, low, close, open_, method=..., window=...)` (`edge`, `abdi_ranaldo`, `corwin_schultz`, `roll`) stays available **only when the user asks for it by name**. It gets the level wrong where it was tested: on Binance spot 2020-21, EDGE was ~3× too high for BTC/ETH with hourly correlation 0.3-0.65, and CS/AR were worse. A daily-bar test on US stocks failed every cell (e.g. EDGE 19.6× too high on big-stock closes). If passed to `resolve(estimated=...)`, it is labelled `ohlc_estimate`.
+**Look-ahead fixed 2026-11-15:** CS and AR used to read bar t+1 (`shift(-1)`) at bar t. They now use the pair (t−1, t). Any result built on the old CS/AR costs had future information in its costs.
 
 ### Attaching as a panel feature
 For `RealizedSpread(field="spread")`, attach the frame in Stage 1: `DataPanel(prices, volume=vol, features={"spread": half_bp})`. Or skip the feature and pass `RealizedSpread(half_bps=half_bp)` directly.
@@ -322,8 +336,8 @@ Use the question shape from `PROTOCOL.md §3`. Engine-faithful default first.
 | Tiered commissions (cheaper above N shares) | Not supported. | Single rate average, **or** custom `CostModel` (subclass; ask before writing). |
 | Per-asset borrow tiers | `ShortBorrow` is uniform. | One blended rate, **or** compose multiple `ShortBorrow` instances at the cost of complexity, **or** custom `CostModel`. |
 | Bid-ask in absolute cents / dollars | `Spread.half_bps` is bps only. | Convert to bps at the typical price (caveat: bps drifts with price), **or** custom `CostModel`. |
-| Per-asset **time-varying** half-spread (real bid-ask feed, or per-bar) | **`RealizedSpread` + `spread_source`** (§4b) — per-bar, PIT. Supersedes the old "constant per asset" limitation. | Ask MEASURED (`from_bidask`) vs ESTIMATED (`estimate`) per §4b's mandatory decision. |
-| Spread for equities with no quotes (yfinance) | `spread_source.estimate(OHLC, method=…)` — EDGE / Abdi-Ranaldo / Corwin-Schultz / Roll. | Which estimator? (accuracy vs `bidask` dependency, §4b). Note: daily only. |
+| Per-asset **time-varying** half-spread (real bid-ask feed, or per-bar) | **`RealizedSpread` + `spread_source`** (§4b) — per-bar, PIT. Supersedes the old "constant per asset" limitation. | Follow §4b's source order: quotes → trade-rebuilt → missing. State what is done with missing cells. |
+| Spread with no quotes and no trades (e.g. yfinance equities, candle-only venues) | Cost is **missing** by default. `spread_source.estimate(OHLC, method=…)` only if the user asks for it by name. | Surface it: get quotes or taker-side trades, use an explicit conservative constant, or (user's call) an OHLC estimate, which gets the level wrong (§4b). |
 | Linear impact (no sqrt) | `MarketImpact(kind="linear")`. | Use `kind="linear"`. |
 | Almgren-Chriss impact with permanent + temporary components | Single-term sqrt or linear only. | Single-term approximation, **or** custom `CostModel`. |
 | Stock-borrow rebate (positive cash on hard-to-borrow shorts) | Not modeled. | Drop, **or** approximate as negative `annual_bps` (which becomes cash income — verify this is what the user wants). |
@@ -401,5 +415,6 @@ The real validation of cost magnitude happens after Stage 4 (the engine run). At
 - **Do not interpret cost components per-asset.** They return a single float — total dollar cost for the bar.
 - **Do not double-count trades.** `trade_cost` is called on the *executed* trades after liquidity throttling, so partial fills are already accounted for. Don't model an extra "missed-trade slippage" cost unless explicitly asked.
 - **Do not subclass `CostModel` without asking.** New cost types are an engine extension; propose via the `PROTOCOL §7` three-option pattern.
-- **Do not silently pick a spread source.** If using `RealizedSpread`, always ask the user MEASURED vs ESTIMATED (and which estimator) with pros/cons in the announcement — §4b's mandatory decision.
-- **Do not use `RealizedSpread` with an OHLC estimate at intraday frequency for equities.** The estimators are daily; intraday needs real quotes. Surface this.
+- **Do not silently pick a spread source.** Follow §4b's order (quotes → trade-rebuilt → missing), say which cells use which source (`resolve` labels), and never fall back to an OHLC estimate without the user asking for it by name.
+- **Do not feed missing cells to `RealizedSpread` unhandled.** It charges NaN as zero.
+- **Do not use `RealizedSpread` with an OHLC estimate at intraday frequency.** It gets the level wrong; intraday needs real quotes or the trade-rebuilt spread. Surface this.
