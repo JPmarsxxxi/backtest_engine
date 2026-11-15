@@ -164,7 +164,20 @@ rs = RealizedSpread(half_bps=half_bp)       # or attach as a panel feature 'spre
 ```
 `cost = |trades| * half_bp(t) / 1e4` per bar (half-spread convention); reads PIT (last row ≤ `view.t`). `source: backtest/costs/components.py:RealizedSpread`, `source: backtest/costs/spread_source.py:from_bidask`, `…:from_trades`, `…:resolve`
 
-**⚠️ `RealizedSpread` charges a NaN cell as ZERO** (`fillna(0)`). A "missing" cell fed straight in means free trading there. Decide first and say it in the announcement: don't trade missing cells, or charge an explicit conservative constant for them (e.g. the venue's p75-p90 of real costs).
+**⚠️ `RealizedSpread` charges a NaN cell as ZERO** (`fillna(0)`), so a "missing" cell on its own means free trading. **Always pass the same frame to `CostCoverage`** (user decision 2026-11-15: skip, report loudly, prompt to fetch):
+
+```python
+from backtest.costs.coverage import CostCoverage
+eng = Engine(panel, strat, costs=CompositeCostModel([RealizedSpread(half_bps=half_bp), ...]),
+             coverage=CostCoverage(half_bp))          # same frame, same point-in-time read
+res = eng.run()
+res.skipped                                           # date x asset: trades NOT executed for a missing cost
+res.metadata["cost_coverage"]                         # counts, shares, per asset, missing ranges
+```
+- A trade in a cell with no cost is **skipped**: not executed, not charged, recorded in `res.skipped`. Entries and exits alike, so a held position can be **stuck** through a gap. The report counts stuck bars and the longest stretch per asset.
+- Every run prints `COST COVERAGE: skipped n of N trades ...`, with a per-asset breakdown and the date ranges with no cost.
+- Above a threshold (default: 1% of trades, 1% of notional, or 5% of any one asset's trades), the report is also raised as a `FETCH DATA` warning listing the ranges to fetch. `fetch_hint(asset, start, end)` can name the exact files. Fetch, then rerun. Don't switch to an OHLC estimate to make the warning go away.
+- Nothing is filled: the cost frame and the prices are never changed.
 
 ### The trade-rebuilt rule (`trade_orders`; validated in `C:\Users\User\crypto-cost-trial\TRIAL.md`)
 
@@ -416,5 +429,5 @@ The real validation of cost magnitude happens after Stage 4 (the engine run). At
 - **Do not double-count trades.** `trade_cost` is called on the *executed* trades after liquidity throttling, so partial fills are already accounted for. Don't model an extra "missed-trade slippage" cost unless explicitly asked.
 - **Do not subclass `CostModel` without asking.** New cost types are an engine extension; propose via the `PROTOCOL §7` three-option pattern.
 - **Do not silently pick a spread source.** Follow §4b's order (quotes → trade-rebuilt → missing), say which cells use which source (`resolve` labels), and never fall back to an OHLC estimate without the user asking for it by name.
-- **Do not feed missing cells to `RealizedSpread` unhandled.** It charges NaN as zero.
+- **Do not run `RealizedSpread` without `CostCoverage` on the same frame.** `RealizedSpread` charges NaN as zero. A `FETCH DATA` warning means fetching the data, not silencing the warning.
 - **Do not use `RealizedSpread` with an OHLC estimate at intraday frequency.** It gets the level wrong; intraday needs real quotes or the trade-rebuilt spread. Surface this.
