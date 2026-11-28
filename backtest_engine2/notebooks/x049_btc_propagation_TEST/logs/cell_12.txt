@@ -1,0 +1,12 @@
+Cost components: ['Commission', 'Spread', 'Swap']
+Panel has volume: False
+  DOGEUSD: round-trip (comm+spread) = 17.520 bp
+  ADAUSD: round-trip (comm+spread) = 21.610 bp
+  XRPUSD: round-trip (comm+spread) = 17.620 bp
+
+Swap, 48h continuous accrual, per asset: 16.427 bp (expect ~0.164bp = 2 days worth of 30%/yr)
+
+Total expected round-trip cost per asset (comm+spread+swap, 48h hold): {'DOGEUSD': 33.95, 'ADAUSD': 38.04, 'XRPUSD': 34.05}
+<Figure size 880x440 with 1 Axes>
+[plot] plots\cell_12_cost_stack.png
+'plots\\cell_12_cost_stack.png'

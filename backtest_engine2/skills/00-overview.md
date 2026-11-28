@@ -90,11 +90,12 @@ There are no implementation details here. Those live in the per-subsystem skills
 
 Selection (DSR, effective-K) → consumes MetricsReport(s)   ← selection/
 Registry (TrialRegistry)     → consumes Engine + causal-graph artifact   ← registry/
-Simulation (MonteCarloEngine, batch, validator, ...)  ← simulation/
-   ↳ alternate orchestrators that consume a Strategy and produce paths
+Monte Carlo nulls (mc_generators.MonteCarloEngine, selection)  ← backtest_engine2/mc_generators/
+Batch fast path (run_batch)                                     ← engine/batch.py
+   ↳ alternate orchestrators that consume a Strategy (or its positions) and generated paths
 ```
 
-What this diagram says, in one sentence: **the user supplies data and a Strategy; an orchestrator (`Engine`, `MultiPathEngine`, or `MonteCarloEngine`) feeds the strategy point-in-time slices via `DataView`, collects weights, applies costs and risk, and produces a result you measure with `compute_metrics`.**
+What this diagram says, in one sentence: **the user supplies data and a Strategy; an orchestrator (`Engine`, `MultiPathEngine`, or `mc_generators.MonteCarloEngine` for no-edge nulls) feeds the strategy point-in-time slices via `DataView`, collects weights, applies costs and risk, and produces a result you measure with `compute_metrics`.**
 
 ---
 
@@ -112,7 +113,8 @@ Every subsystem is one Python package under `backtest/`. Each row's "Skill" colu
 | `backtest.splitters` | `Splitter`, `WalkForward`, `CombinatorialPurgedCV` | Train/test fold generation with purge and embargo. `source: backtest/splitters/__init__.py:1–7` | `06-splitters.md` |
 | `backtest.metrics` | `sharpe_ratio`, `sortino_ratio`, `calmar_ratio`, `value_at_risk`, `conditional_value_at_risk`, `modified_sharpe`, `psr`, `min_trl`, `sharpe_distribution`, `sharpe_var_term`, `hit_rate`, `turnover`, `information_ratio`, `beta`, `max_drawdown`, `time_under_water`, `MetricsReport`, `compute_metrics`, `calendar_year_returns`, `median_calendar_year_return`, `median_arith_annual_return`, `yearly_metrics` | Scalar performance metrics (paper-faithful + practitioner extras), the `MetricsReport`, path-level drawdown stats, and calendar-year breakdown helpers. `source: backtest/metrics/__init__.py` | `08-metrics.md` |
 | `backtest.selection` | `sidak_alpha`, `sidak_pvalue`, `bonferroni_alpha`, `bonferroni_pvalue`, `expected_max_sr`, `dsr`, `effective_k`, `EULER_MASCHERONI` | Multiple-testing corrections and Deflated Sharpe. `source: backtest/selection/__init__.py:1–19` | `09-selection.md` |
-| `backtest.simulation` | `PathGenerator`, `panel_from_returns`, 8 generators, 3 adapters, `MonteCarloEngine`, `MonteCarloResult`, `GeneratorValidator`, `ValidationResult`, `Threshold`, `DEFAULT_THRESHOLDS`, `run_until_converged`, `AdaptiveResult`, `Probe`, `ProbeBattery`, `fingerprint`, `FingerprintCache`, `select_generators`, `BatchDataView`, `BatchResult`, `run_batch`, `PathTensorCache` | Monte Carlo layer: synthetic path generation, validation, fingerprinting, adaptive convergence, vectorized batch fast-path, on-disk path cache. `source: backtest/simulation/__init__.py:1–62` | `10-simulation.md` |
+| `backtest.engine.batch` | `run_batch`, `BatchDataView`, `BatchResult`, `MonteCarloResult`, `panel_from_returns` | Vectorized batch fast path over many paths (moved here from the removed `backtest/simulation`, unchanged). `source: backtest/engine/batch.py` | `10-simulation.md` |
+| `mc_generators` (backtest_engine2) | generators (gbm, student_t, merton_jump, garch, dcc, regime_switch, iid_resample, permutation, block_bootstrap, panel nulls), `sample_paths`, `selection` (diagnose, select, freeze, walk_forward_nulls), `MonteCarloEngine` | Monte Carlo nulls: generators chosen from the known-answer record, refitted walk forward, sequential p-values, tail realism. Replaces the old `backtest/simulation` package was removed on 2026-11-21 (SPEC_ENGINE Part D); a read-only copy is kept for the audit only (`backtest_engine2/mc_standard/audit/old_simulation`). `source: backtest_engine2/mc_generators/engine.py` | `10-simulation.md`, `mc_generators/SKILL.md`, `mc_standard/SKILL.md` |
 | `backtest.registry` | `TrialRegistry`, `strategy_hash`, `dataset_id_for` | Persistent trial registry. Requires a causal-graph artifact at run time. `source: backtest/registry/__init__.py:1–4` | `11-registry.md` |
 
 ---
@@ -187,7 +189,7 @@ Terms you'll meet in the spec, in source comments, or in cell announcements.
 | **Sidak / Bonferroni** | Family-wise error corrections on `alpha` or `p-value` given `K` trials. |
 | **Probe** | One of 6 deterministic synthetic datasets isolating a single market property (momentum, mean-reversion, vol clustering, jump diffusion, cross-section, IID baseline). |
 | **Fingerprint** | A strategy's delta-Sharpe vector across the probe battery; tells you what kind of edge it has. |
-| **Generator** | An object producing synthetic return paths `(n_paths, n_steps, n_assets)`. 8 are exported; choose by the strategy's fingerprint. |
+| **Generator** | A fitted `mc_generators` spec producing log-return paths `(n_paths, n_steps, n_assets)` via `sample_paths`. Which ones may serve as a null is decided by `mc_generators.selection` from the known-answer record, never by hand. |
 | **Adapter** | A wrapper around a generator that modifies tails / introduces jumps / antithetic-pairs the output. |
 | **Path tensor** | The 3-D ndarray `(n_paths, n_steps, n_assets)` of synthetic returns. Cached on disk by `PathTensorCache`. |
 

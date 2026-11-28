@@ -40,7 +40,7 @@ Each skill is a plain markdown file under `skills/`. You load one when its trigg
 | `skills/07-multipath.md` | Running `MultiPathEngine` to produce multiple equity paths from CPCV folds. |
 | `skills/08-metrics.md` | Computing or interpreting `MetricsReport`, `sharpe_ratio`, `psr`, drawdown stats, or any individual metric. |
 | `skills/09-selection.md` | Multiple-testing correction — `dsr`, PSR vs DSR, effective-K via clustering. **Required even for a single trial, because the user will iterate.** |
-| `skills/10-simulation.md` | Monte Carlo — generators, adapters, `GeneratorValidator`, `ProbeBattery`, `fingerprint`, `select_generators`, `MonteCarloEngine`, `PathTensorCache`, `run_until_converged`, `run_batch`. |
+| `skills/10-simulation.md` | Monte Carlo — no-edge nulls on a strategy's book with `mc_generators.MonteCarloEngine` (generators chosen by `mc_generators.selection` from the known-answer record, walk-forward fits, sequential p-values, tail realism); generated paths via `mc_generators.sample_paths`; `backtest.engine.batch.run_batch`. The old `backtest/simulation` was removed 2026-11-21. |
 | `skills/11-registry.md` | Persisting trials via `TrialRegistry` (requires causal-graph artifact). |
 
 ---

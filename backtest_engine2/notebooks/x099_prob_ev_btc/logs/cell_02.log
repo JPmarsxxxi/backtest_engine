@@ -1,0 +1,87 @@
+====================================================================================================
+cell 2  |  source nb_cell_02.py  |  run 2026-09-05 13:46:08 -> 13:46:09 (0.8s)
+====================================================================================================
+  1h: 48,829 bars   cost  7.81 bp   med|move|   29.57 bp   up 43.11% side 15.54% down 41.35%
+  6h:  8,153 bars   cost  9.52 bp   med|move|   74.44 bp   up 48.09% side  7.83% down 44.08%
+ 12h:  4,078 bars   cost 11.58 bp   med|move|  111.02 bp   up 48.65% side  7.14% down 44.21%
+ 24h:  2,039 bars   cost 15.69 bp   med|move|  173.50 bp   up 49.04% side  5.30% down 45.66%
+
+look-ahead audit PASSED: forecast for bar 500 uses bars 410..499, never bar 500
+
+BRIER SKILL vs a hindsight constant  (>0 = beats a benchmark that was allowed to peek)
+lookback      1mo      3mo      1yr  expanding
+horizon                                       
+1h        0.01033  0.00557 -0.00081   -0.00175
+6h       -0.00285  0.00002 -0.00010   -0.00140
+12h      -0.00855 -0.00178 -0.00025   -0.00090
+24h      -0.02580 -0.00405 -0.00363   -0.00177
+
+FULL SCORES
+                   n_obs  L_bars   SE_pp   skill   Brier  Pup_sd_pp   slope  slope_se  slope_sig
+horizon lookback                                                                                
+1h      1mo        40069     720  1.8634  0.0103  0.6184     4.3510  0.7447    0.0566       True
+        3mo        40069    2160  1.0758  0.0056  0.6214     3.5055  0.7171    0.0704       True
+        1yr        40069    8760  0.5342 -0.0008  0.6254     2.0371  0.4287    0.1212       True
+        expanding  40069   48829  0.2263 -0.0017  0.6260     0.6095 -1.7444    0.4051       True
+6h      1mo         6693     120  4.5644 -0.0028  0.5755     5.2441  0.3047    0.1163       True
+        3mo         6693     360  2.6352  0.0000  0.5738     3.6755  0.4051    0.1660       True
+        1yr         6693    1460  1.3086 -0.0001  0.5739     1.8880  0.3533    0.3232      False
+        expanding   6693    8153  0.5537 -0.0014  0.5746     0.7336 -0.9883    0.8319      False
+12h     1mo         3348      60  6.4550 -0.0086  0.5712     6.6767  0.2400    0.1293      False
+        3mo         3348     180  3.7268 -0.0018  0.5673     4.7532  0.3950    0.1817       True
+        1yr         3348     730  1.8506 -0.0003  0.5665     2.3017  0.4086    0.3753      False
+        expanding   3348    4078  0.7830 -0.0009  0.5668     0.4591 -1.3876    1.8817      False
+24h     1mo         1674      30  9.1287 -0.0258  0.5683     8.2534  0.0692    0.1481      False
+        3mo         1674      90  5.2705 -0.0041  0.5562     6.0848  0.4169    0.2006       True
+        1yr         1674     365  2.6171 -0.0036  0.5560     2.8761  0.0029    0.4250      False
+        expanding   1674    2039  1.1073 -0.0018  0.5550     0.7063 -1.4083    1.7302      False
+
+combos beating the constant: 3 of 16   of which calibration slope also significant: 3
+
+RELIABILITY — forecast vs what actually happened
+
+  1h / 1mo
+     forecast%   actual%            95% CI       n
+         35.91     37.96   [ 36.9, 39.0]    8287   MISS
+         40.46     40.48   [ 39.4, 41.6]    7924   ok
+         43.10     42.39   [ 41.3, 43.5]    8240   ok
+         45.37     45.68   [ 44.6, 46.8]    8242   ok
+         47.93     46.20   [ 45.1, 47.3]    7376   MISS
+
+  1h / 3mo
+     forecast%   actual%            95% CI       n
+         37.57     39.47   [ 38.4, 40.5]    8140   MISS
+         40.14     39.73   [ 38.7, 40.8]    8012   ok
+         42.88     43.05   [ 42.0, 44.1]    7955   ok
+         44.86     44.10   [ 43.0, 45.2]    8147   ok
+         47.25     46.14   [ 45.0, 47.2]    7815   ok
+
+  6h / 3mo
+     forecast%   actual%            95% CI       n
+         41.75     44.12   [ 41.6, 46.7]    1437   ok
+         45.58     47.68   [ 45.0, 50.4]    1336   ok
+         47.67     47.69   [ 45.1, 50.3]    1405   ok
+         49.59     48.64   [ 45.8, 51.5]    1217   ok
+         52.05     48.54   [ 45.8, 51.3]    1298   MISS
+
+  24h / 1yr
+     forecast%   actual%            95% CI       n
+         45.42     50.00   [ 44.9, 55.1]     360   ok
+         47.41     47.84   [ 42.5, 53.3]     324   ok
+         48.61     45.56   [ 40.4, 50.8]     349   ok
+         50.71     49.11   [ 43.8, 54.4]     338   ok
+         53.57     49.83   [ 44.2, 55.4]     303   ok
+
+--- pre-committed decision rule ---
+  combos beating constant WITH significant slope .. 3 of 16  (need >2 to clear chance)
+  all forecasts effectively flat (sd < 1.0pp) .... False
+  VERDICT: SUPPORTED
+
+[descriptive, not the test] acting on the forecast every bar, net of cost, bp/bar:
+    1h: 1mo  -6.63 (Sh -8.03)   3mo  -7.01 (Sh -8.49)   1yr  -7.19 (Sh -8.70)   expanding  -7.05 (Sh -8.54)
+    6h: 1mo  -8.41 (Sh -1.76)   3mo  -5.92 (Sh -1.24)   1yr  -5.42 (Sh -1.13)   expanding  -5.56 (Sh -1.16)
+   12h: 1mo  -2.23 (Sh -0.23)   3mo  -4.28 (Sh -0.45)   1yr  -6.83 (Sh -0.71)   expanding  -3.68 (Sh -0.38)
+   24h: 1mo  -4.78 (Sh -0.24)   3mo  +4.71 (Sh +0.24)   1yr  -9.63 (Sh -0.49)   expanding  +0.39 (Sh +0.02)
+[figure rendered inline]
+[plot] plots\cell_02_walkforward_two_axes.png
+'plots\\cell_02_walkforward_two_axes.png'

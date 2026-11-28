@@ -25,6 +25,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
+from . import old_code  # noqa: F401  (backtest.simulation = the audit's read-only copy; the live package is gone)
 from backtest.simulation import (AntitheticAdapter, BlockBootstrapGenerator, GarchGenerator, GaussianGenerator,
                                  HistoricalReplayGenerator, JumpOverlayAdapter, LambertWTailAdapter,
                                  MultivariateGenerator, PathGenerator, PermutationGenerator,

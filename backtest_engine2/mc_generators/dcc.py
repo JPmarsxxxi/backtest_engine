@@ -12,6 +12,10 @@ Innovations (stated): `normal`; `student_t` (a multivariate t with one nu, scale
 fitted by profile likelihood on the de-correlated residuals or stated); `resampled` (whole dates of the
 de-correlated residuals u_t = L_t^-1 eps_t, L_t the Cholesky factor of R_t, redrawn and re-correlated by
 the simulated L_t). The last two are INFERENCE: Engle states only the normal and t(4) variants.
+
+Weighted (S10): both steps maximise weighted log-likelihoods sum w_t l_t (step 1 through `garch`, step 2
+eq. 29 weighted); S is the weighted correlation of eps; eq. 33's scores and Hessians are the weighted ones;
+resampled de-correlated shocks are drawn with probability proportional to the row's weight.
 """
 from __future__ import annotations
 
@@ -20,7 +24,8 @@ import math
 import numpy as np
 from scipy import special
 
-from .base import FitRefused, ModelFitted, make_card, prepare
+from .base import (FitRefused, ModelFitted, check_weights, draw_rows, make_card, prepare, row_probabilities,
+                   weights_record, weights_text)
 from .fitting import (at_bounds, checked_minimize, dcc_loglik, dcc_simulate, factor_covariance, fit_nu_profile,
                       garch_loglik, numeric_jacobian, two_step_covariance)
 from . import garch as G
@@ -46,7 +51,7 @@ def _mvt_std_logpdf(u: np.ndarray, nu: float) -> np.ndarray:
             - (nu + k) / 2 * np.log1p(np.sum(u**2, axis=1) / (nu - 2)))
 
 
-def _second_step(eps: np.ndarray, s: np.ndarray) -> dict:
+def _second_step(eps: np.ndarray, s: np.ndarray, omega: np.ndarray | None = None) -> dict:
     """Maximize eq. 29 over (a, b). Searched as p = a + b in [0, 1] and w = a / p in [0, 1], so every edge of
     the model (a = 0, b = 0, a + b = 1) is a box bound and a maximum on one is refused with its values (SPEC
     section 6); at p = 1 eq. 23 is still computable, so the optimizer is not stopped by an invisible wall."""
@@ -58,7 +63,10 @@ def _second_step(eps: np.ndarray, s: np.ndarray) -> dict:
 
     def value(x):
         ll, ok = dcc_loglik(eps, s, *ab(x))
-        return (-ll.sum() / n) if ok else None
+        if not ok:
+            return None
+        value_ = -ll.sum() / n if omega is None else -(omega * ll).sum() / omega.sum()
+        return value_ if np.isfinite(value_) else None  # An overflowed trial point backs off (user, 2026-11-15).
 
     def objective(x):
         # Central-difference gradient taken here, so a trial point where R_t is singular (for example a = 1,
@@ -92,7 +100,8 @@ def _second_step(eps: np.ndarray, s: np.ndarray) -> dict:
     if a + b >= 1:
         raise FitRefused("constraint", "a + b >= 1: correlation is not mean reverting (Engle 2002 sec. 3).",
                          {"a": a, "b": b, "a_plus_b": a + b}, "a + b < 1")
-    return {"a": a, "b": b, "loglik": float(dcc_loglik(eps, s, a, b)[0].sum()), "iterations": int(result.nit)}
+    ll = dcc_loglik(eps, s, a, b)[0]
+    return {"a": a, "b": b, "loglik": float(ll.sum() if omega is None else (omega * ll).sum()), "iterations": int(result.nit)}
 
 
 def _first_step_pieces(values: np.ndarray, fits: list[dict], settings: dict):
@@ -116,10 +125,12 @@ def _first_step_pieces(values: np.ndarray, fits: list[dict], settings: dict):
 
 
 def two_step_errors(values: np.ndarray, fits: list[dict], settings: dict, eps: np.ndarray, s: np.ndarray,
-                    a: float, b: float) -> dict:
+                    a: float, b: float, omega: np.ndarray | None = None) -> dict:
     """Engle (2002) eq. 33 for (a, b), by numerical derivatives. A's are sums of Hessians, B's sums of
-    score outer products; the first step is block-diagonal across assets."""
+    score outer products; the first step is block-diagonal across assets. With row weights every score is
+    the weighted one and every Hessian that of the weighted sum (S10)."""
     phi = np.array([a, b])
+    ones = np.ones(eps.shape[0]) if omega is None else omega
     thetas, evaluate = _first_step_pieces(values, fits, settings)
 
     class _Step(Exception):
@@ -129,10 +140,14 @@ def two_step_errors(values: np.ndarray, fits: list[dict], settings: dict, eps: n
         ll, ok = dcc_loglik(eps_, s, phi_[0], phi_[1])
         if not ok:
             raise _Step(phi_.tolist())
-        return ll
+        return ones * ll
+
+    def weighted(i, t):
+        z, scores, ok = evaluate(i, t)
+        return z, ones[:, None] * scores, ok
 
     try:
-        return _two_step(values, eps, phi, thetas, evaluate, l2_vector)
+        return _two_step(values, eps, phi, thetas, weighted, l2_vector)
     except _Step as step:
         # The fit stands; only its errors are unavailable (as in regime_switch). Near a + b = 1 a derivative
         # step can leave the region where R_t is positive definite.
@@ -174,32 +189,45 @@ def _two_step(values, eps, phi, thetas, evaluate, l2_vector) -> dict:
             "covariance": cov.tolist(), "note": "two-step corrected (Engle 2002 eq. 33); S held at its estimate"}
 
 
-def _estimate(values: np.ndarray, settings: dict, *, with_errors: bool) -> dict:
+def weighted_correlation(x: np.ndarray, omega: np.ndarray) -> np.ndarray:
+    mean = omega @ x / omega.sum()
+    centred = x - mean
+    cov = (centred * omega[:, None]).T @ centred
+    d = 1 / np.sqrt(np.diag(cov))
+    return cov * np.outer(d, d)
+
+
+def _estimate(values: np.ndarray, settings: dict, *, with_errors: bool, row_weights: np.ndarray | None = None) -> dict:
     n, k = values.shape
     if k < 2:
         raise FitRefused("too_few_assets", "DCC models correlation, so it needs at least two assets.", k, ">= 2")
-    fits = G.fit_assets(values, settings, with_errors=with_errors)
+    fits = G.fit_assets(values, settings, with_errors=with_errors, row_weights=row_weights)
     eps = G.residual_matrix(fits)
-    s = np.corrcoef(eps, rowvar=False)
+    omega = fits[0]["row_weights"]  # Weights of the residual rows (the first row dropped under an AR(1) mean).
+    # Equal weights: the weighted correlation is the sample correlation, computed the plain way.
+    s = np.corrcoef(eps, rowvar=False) if row_probabilities(omega) is None else weighted_correlation(eps, omega)
     factor_covariance(s, singular_route="refuse", what="unconditional correlation S of the standardized residuals")
-    step2 = _second_step(eps, s)
+    step2 = _second_step(eps, s, omega)
     q_next, u = _q_path(eps, s, step2["a"], step2["b"])
     params = {"fits": fits, "s": s, "a": step2["a"], "b": step2["b"], "q_next": q_next, "u": u, "eps": eps,
-              "loglik_correlation": step2["loglik"]}
+              "loglik_correlation": step2["loglik"], "u_probabilities": row_probabilities(omega)}
     if settings["innovation"] == "student_t":
         if settings["nu_rule"] == "fixed":
             params["nu"], params["nu_profile"] = float(settings["nu"]), None
-        else:
+        elif omega is None:
             profile = fit_nu_profile(lambda nu: float(np.sum(_mvt_std_logpdf(u, nu))), what="DCC innovation t")
             params["nu"], params["nu_profile"] = profile["nu_hat"], profile
+        else:
+            profile = fit_nu_profile(lambda nu: float(np.sum(omega * _mvt_std_logpdf(u, nu))), what="DCC innovation t")
+            params["nu"], params["nu_profile"] = profile["nu_hat"], profile
     if with_errors:
-        params["errors"] = two_step_errors(values, fits, settings, eps, s, step2["a"], step2["b"])
+        params["errors"] = two_step_errors(values, fits, settings, eps, s, step2["a"], step2["b"], omega)
         if settings["innovation"] == "student_t" and settings["nu_rule"] == "fit":
-            params["nu_se"] = _nu_errors(values, fits, settings, s, step2["a"], step2["b"], params["nu"])
+            params["nu_se"] = _nu_errors(values, fits, settings, s, step2["a"], step2["b"], params["nu"], omega)
     return params
 
 
-def _nu_errors(values, fits, settings, s, a, b, nu) -> dict:
+def _nu_errors(values, fits, settings, s, a, b, nu, omega=None) -> dict:
     """Error of nu, fitted on the de-correlated residuals u with every earlier step held fixed. Eq. 33's
     structure with the earlier steps stacked as one first step (theta_1..theta_k, a, b), whose moments are the
     per-asset GARCH scores and the per-row (a, b) scores of eq. 29. INFERENCE: Engle states eq. 33 for two
@@ -209,6 +237,7 @@ def _nu_errors(values, fits, settings, s, a, b, nu) -> dict:
     sizes = [t.size for t in thetas]
     full = np.concatenate(thetas + [np.array([a, b])])
     rows = G.residual_matrix(fits).shape[0]
+    ones = np.ones(rows) if omega is None else omega
 
     def split(p):
         cuts = np.cumsum(sizes)
@@ -232,7 +261,7 @@ def _nu_errors(values, fits, settings, s, a, b, nu) -> dict:
             ll, ok = dcc_loglik(e, s, q[0], q[1])
             return ll if ok else np.full(rows, np.nan)
         garch_scores = [evaluate(i, t)[1] for i, t in enumerate(parts)]
-        return np.column_stack(garch_scores + [numeric_jacobian(l2, phi, relative=1e-4)])
+        return ones[:, None] * np.column_stack(garch_scores + [numeric_jacobian(l2, phi, relative=1e-4)])
 
     def u_of(p):
         e = eps_of(p)
@@ -245,7 +274,7 @@ def _nu_errors(values, fits, settings, s, a, b, nu) -> dict:
             return np.full_like(e, np.nan)
 
     def s2(u, v):
-        return numeric_jacobian(lambda w: _mvt_std_logpdf(u, w[0]), np.array([v]), relative=1e-5)
+        return ones[:, None] * numeric_jacobian(lambda w: _mvt_std_logpdf(u, w[0]), np.array([v]), relative=1e-5)
 
     u = u_of(full)
     out = two_step_covariance(first_moments(full),
@@ -264,7 +293,7 @@ def _draw_u(params: dict, settings: dict, rng: np.random.Generator, steps: int) 
     if law == "student_t":
         nu = params["nu"]
         return rng.standard_normal((steps, k)) * np.sqrt((nu - 2) / rng.chisquare(nu, steps))[:, None]
-    return params["u"][rng.integers(0, params["u"].shape[0], steps)]
+    return params["u"][draw_rows(rng, params["u"].shape[0], steps, params.get("u_probabilities"))]
 
 
 def simulate(params: dict, settings: dict, rng: np.random.Generator, n_steps: int) -> np.ndarray:
@@ -293,14 +322,15 @@ class Dcc:
                                          nu=nu, start=start, burn_in=burn_in,
                                          parameter_uncertainty=parameter_uncertainty)
 
-    def fit(self, returns, *, dates, learning_window, sealed_dates) -> "FittedDcc":
+    def fit(self, returns, *, weights, dates, learning_window, sealed_dates) -> "FittedDcc":
         data = prepare(returns, dates=dates, learning_window=learning_window, sealed_dates=sealed_dates, min_dates=30)
-        params = _estimate(data.values, self.settings, with_errors=True)
+        w = check_weights(weights, data.values.shape[0])
+        params = _estimate(data.values, self.settings, with_errors=True, row_weights=w)
         disc, bias = G.card_parts(params["fits"], self.settings)
         disc += (f"; correlation by DCC(1,1) from {'S' if self.settings['start'] == 'unconditional' else 'the last Q'}"
                  f" (a = {params['a']:.3g}, b = {params['b']:.3g})")
         bias += (" Real data are more complicated than DCC: structural breaks in correlation are missed (Engle 2002, "
-                 "7.3-7.4); tail dependence beyond the innovation law is not modelled.")
+                 "7.3-7.4); tail dependence beyond the innovation law is not modelled." + weights_text(w))
         card = make_card(self.name, self.settings, time_step=data.time_step, discretization=disc, known_bias=bias,
                          learning_window=data.learning_window)
         record = {"method": "two-step DCC (Engle 2002 eqs. 31-32): per-asset Gaussian QML GARCH, then (a, b)",
@@ -308,8 +338,9 @@ class Dcc:
                   "two_step_errors": params["errors"], "loglik_correlation": params["loglik_correlation"],
                   "S": params["s"].tolist(), "nu": params.get("nu"), "nu_profile": params.get("nu_profile"),
                   "nu_se": params.get("nu_se"),
-                  "assets": [G.asset_record(f) for f in params["fits"]], "n_dates": data.values.shape[0]}
-        return FittedDcc(params=params, n_fit_dates=data.values.shape[0], card=card, fit_record=record,
+                  "assets": [G.asset_record(f) for f in params["fits"]], "n_dates": data.values.shape[0],
+                  "weights": weights_record(w, data.values.shape[0])}
+        return FittedDcc(params=params, n_fit_dates=data.values.shape[0], weights=w, card=card, fit_record=record,
                          n_assets=data.values.shape[1], settings=self.settings)
 
 
@@ -320,7 +351,7 @@ class FittedDcc(ModelFitted):
         return simulate(params, self.settings, rng, n_steps)
 
     def _refit(self, values):
-        return _estimate(values, self.settings, with_errors=False)
+        return _estimate(values, self.settings, with_errors=False, row_weights=self.weights)
 
     def with_burn_in_check(self, *, master_seed: int, n_paths: int, n_steps: int) -> "FittedDcc":
         return G.burn_in_check(self, master_seed=master_seed, n_paths=n_paths, n_steps=n_steps)

@@ -1,0 +1,23 @@
+{
+  "components": [
+    "Spread"
+  ],
+  "spread_half_bps_per_side": {
+    "BZ=F": 5.8,
+    "CL=F": 20.24,
+    "SHANGHAI_CRUDE_FUTURES": 53.71
+  },
+  "commission": null,
+  "short_borrow": null,
+  "market_impact": null,
+  "unmodelled_costs": [
+    "futures margin interest (engine has no margin model)",
+    "roll cost of the continuous series (embedded in the price data)"
+  ],
+  "cap_pct": 0.1,
+  "adv_lookback": 20,
+  "one_way_cost_bps_of_capital": 22.285294435899935,
+  "round_trip_cost_bps_of_capital": 44.57058887179987,
+  "est_annual_cost_pct": 0.12792737044206887,
+  "cap_binds_any_leg": false
+}

@@ -1,0 +1,268 @@
+[
+  {
+    "arm": "0_baseline",
+    "change": "Prior run exactly as written. Target: reproduce Sharpe 1.221.",
+    "sharpe": 1.2213966015929991,
+    "ann_return": 0.05931279275542467,
+    "ann_vol": 0.051865008488744604,
+    "total_return": 0.26517978862172775,
+    "max_drawdown": 0.05086231142410787,
+    "psr": 0.9940019105415573,
+    "turnover": 144.06958812768264,
+    "total_costs": 430380.14815726876,
+    "n_obs": 956,
+    "max_position_weight": 0.20031950961784054,
+    "mean_gross_in_position": 0.5571394979528175,
+    "bars_in_position": 276,
+    "unfilled_usd": 649995.4762807006,
+    "risk_max_position": 0.2,
+    "lambda": [
+      -0.9794796432883723,
+      1.0,
+      -0.42153328725700695,
+      -0.6163304537832348
+    ],
+    "ar_regimes": [
+      [
+        -0.5198478720832623,
+        0.37093945124984185,
+        1.005890443953467
+      ],
+      [
+        30.225695247405923,
+        0.999,
+        1.005890443953467
+      ]
+    ],
+    "raw_alpha": null,
+    "johansen_rank": null,
+    "johansen_trace": null,
+    "johansen_cv95": null,
+    "n_boundary_solves": 1,
+    "elapsed_s": 5.063202857971191
+  },
+  {
+    "arm": "1_weekly_johansen",
+    "change": "",
+    "sharpe": 0.905599004143978,
+    "ann_return": 0.0252889760882693,
+    "ann_vol": 0.03017699327155401,
+    "total_return": 0.10732732513784127,
+    "max_drawdown": 0.04328948599046068,
+    "psr": 0.9707272482658099,
+    "turnover": 58.64670266483566,
+    "total_costs": 138042.61581710173,
+    "n_obs": 956,
+    "max_position_weight": 0.20025538239250226,
+    "mean_gross_in_position": 0.5184706423215885,
+    "bars_in_position": 142,
+    "unfilled_usd": 50709.2169201473,
+    "risk_max_position": 0.2,
+    "lambda": [
+      -0.5214683462496159,
+      1.0,
+      -0.2491076359849509,
+      -0.8066886540263046
+    ],
+    "ar_regimes": [
+      [
+        -0.23781410258484775,
+        0.24506361337304394,
+        1.6312114543500287
+      ],
+      [
+        0.07594693072867327,
+        NaN,
+        1.6312114543500287
+      ]
+    ],
+    "raw_alpha": null,
+    "johansen_rank": null,
+    "johansen_trace": null,
+    "johansen_cv95": null,
+    "n_boundary_solves": 1,
+    "elapsed_s": 3.897134304046631
+  },
+  {
+    "arm": "2_rank_gate",
+    "change": "Base takes j.evec[:,0] unconditionally. Here: test rank first; if the",
+    "sharpe": 1.2213966015929991,
+    "ann_return": 0.05931279275542467,
+    "ann_vol": 0.051865008488744604,
+    "total_return": 0.26517978862172775,
+    "max_drawdown": 0.05086231142410787,
+    "psr": 0.9940019105415573,
+    "turnover": 144.06958812768264,
+    "total_costs": 430380.14815726876,
+    "n_obs": 956,
+    "max_position_weight": 0.20031950961784054,
+    "mean_gross_in_position": 0.5571394979528175,
+    "bars_in_position": 276,
+    "unfilled_usd": 649995.4762807006,
+    "risk_max_position": 0.2,
+    "lambda": [
+      -0.9794796432883723,
+      1.0,
+      -0.42153328725700695,
+      -0.6163304537832348
+    ],
+    "ar_regimes": [
+      [
+        -0.5198478720832623,
+        0.37093945124984185,
+        1.005890443953467
+      ],
+      [
+        30.225695247405923,
+        0.999,
+        1.005890443953467
+      ]
+    ],
+    "raw_alpha": null,
+    "johansen_rank": 2,
+    "johansen_trace": [
+      87.1251237413414,
+      17.143223184390575,
+      0.5259817920144622
+    ],
+    "johansen_cv95": [
+      29.7961,
+      15.4943,
+      3.8415
+    ],
+    "n_boundary_solves": 1,
+    "elapsed_s": 5.10977029800415
+  },
+  {
+    "arm": "3_no_alpha_clamp",
+    "change": "Base does np.clip(a, 1e-4, 0.999). If the raw fit is at/above 1 the",
+    "sharpe": 1.2213966015929991,
+    "ann_return": 0.05931279275542467,
+    "ann_vol": 0.051865008488744604,
+    "total_return": 0.26517978862172775,
+    "max_drawdown": 0.05086231142410787,
+    "psr": 0.9940019105415573,
+    "turnover": 144.06958812768264,
+    "total_costs": 430380.14815726876,
+    "n_obs": 956,
+    "max_position_weight": 0.20031950961784054,
+    "mean_gross_in_position": 0.5571394979528175,
+    "bars_in_position": 276,
+    "unfilled_usd": 649995.4762807006,
+    "risk_max_position": 0.2,
+    "lambda": [
+      -0.9794796432883723,
+      1.0,
+      -0.42153328725700695,
+      -0.6163304537832348
+    ],
+    "ar_regimes": [
+      [
+        -0.5198478720832623,
+        0.37093945124984185,
+        1.005890443953467
+      ],
+      [
+        30.225695247405923,
+        0.99999,
+        1.005890443953467
+      ]
+    ],
+    "raw_alpha": [
+      0.37093945124984185,
+      0.9999929494826623
+    ],
+    "johansen_rank": null,
+    "johansen_trace": null,
+    "johansen_cv95": null,
+    "n_boundary_solves": 1,
+    "elapsed_s": 5.034153699874878
+  },
+  {
+    "arm": "5_switching_variance",
+    "change": "Base passes switching_ar=True but NOT switching_variance=True, so both",
+    "sharpe": -0.7891626280774792,
+    "ann_return": -0.037219923876549155,
+    "ann_vol": 0.05012687500075216,
+    "total_return": -0.14344477880474793,
+    "max_drawdown": 0.16746706194820324,
+    "psr": 0.06739073568766936,
+    "turnover": 224.7977193287675,
+    "total_costs": 562701.6745287161,
+    "n_obs": 956,
+    "max_position_weight": 0.20031950961784054,
+    "mean_gross_in_position": 0.5831406507168788,
+    "bars_in_position": 318,
+    "unfilled_usd": 129588.75270491361,
+    "risk_max_position": 0.2,
+    "lambda": [
+      -0.9794796432883723,
+      1.0,
+      -0.42153328725700695,
+      -0.6163304537832348
+    ],
+    "ar_regimes": [
+      [
+        -1.0137613848742282,
+        0.04075542061166146,
+        0.6882226672215438
+      ],
+      [
+        1.6575727815796522,
+        0.886547686045535,
+        1.6270679880123893
+      ]
+    ],
+    "raw_alpha": [
+      0.04075542061166146,
+      0.886547686045535
+    ],
+    "johansen_rank": null,
+    "johansen_trace": null,
+    "johansen_cv95": null,
+    "n_boundary_solves": 2,
+    "elapsed_s": 5.1499292850494385
+  },
+  {
+    "arm": "4_no_position_clip",
+    "change": "RiskConfig.max_position 0.20 -> None (stop squashing the hedge ratio)",
+    "sharpe": 0.9759712050478393,
+    "ann_return": 0.06254324718967164,
+    "ann_vol": 0.06933196309937925,
+    "total_return": 0.2810039098197785,
+    "max_drawdown": 0.047240008164768706,
+    "psr": 0.9810991683043608,
+    "turnover": 195.6921780690494,
+    "total_costs": 519933.48886632733,
+    "n_obs": 956,
+    "max_position_weight": 0.5246836108000923,
+    "mean_gross_in_position": 0.721076740853407,
+    "bars_in_position": 337,
+    "unfilled_usd": 44265923.52586545,
+    "risk_max_position": null,
+    "lambda": [
+      -0.9794796432883723,
+      1.0,
+      -0.42153328725700695,
+      -0.6163304537832348
+    ],
+    "ar_regimes": [
+      [
+        -0.5198478720832623,
+        0.37093945124984185,
+        1.005890443953467
+      ],
+      [
+        30.225695247405923,
+        0.999,
+        1.005890443953467
+      ]
+    ],
+    "raw_alpha": null,
+    "johansen_rank": null,
+    "johansen_trace": null,
+    "johansen_cv95": null,
+    "n_boundary_solves": 1,
+    "elapsed_s": 4.851944208145142
+  }
+]

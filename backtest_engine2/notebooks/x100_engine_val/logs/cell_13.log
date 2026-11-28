@@ -1,0 +1,59 @@
+====================================================================================================
+cell 13  |  source nb_cell_13.py  |  run 2026-09-08 05:28:42 -> 05:28:51 (8.7s)
+====================================================================================================
+C:\Users\User\AppData\Local\Temp\ipykernel_15888\3017269254.py:59: RuntimeWarning: Mean of empty slice
+  ebar = np.nanmean(EKb, axis=1)
+C:\Users\User\AppData\Local\Temp\ipykernel_15888\3017269254.py:60: RuntimeWarning: Mean of empty slice
+  zbar = np.nanmean(ZSb, axis=1)
+C:\Users\User\AppData\Roaming\Python\Python313\site-packages\numpy\lib\_nanfunctions_impl.py:2015: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+C:\Users\User\AppData\Local\Temp\ipykernel_15888\3017269254.py:73: RuntimeWarning: Mean of empty slice
+  "disagreement":      np.nanstd(YKb, axis=1) / np.maximum(np.nanmean(np.abs(YKb), axis=1), 1e-6),
+========================================================================================================
+CORRELATION WITH THE TARGET — n = 1,292 non-overlapping bars
+========================================================================================================
+             candidate    spearman vs lam*    |rho|        t      
+      resid_ac_NONOVER             -0.2657   0.2657    -9.90<-- usable
+      resid_ac_OVERLAP             -0.0950   0.0950    -3.43      
+       roll_bias_resid              0.0689   0.0689     2.48      
+                  b_sd              0.0674   0.0674     2.43      
+      b_spread_filters              0.0666   0.0666     2.40      
+               b_level             -0.0633   0.0633    -2.28      
+           abs_z_resid              0.0419   0.0419     1.51      
+         roll_hit_1000             -0.0400   0.0400    -1.44      
+      DRIFT_over_NOISE              0.0300   0.0300     1.08      
+          disagreement             -0.0266   0.0266    -0.96      
+           calib_drift             -0.0245   0.0245    -0.88      
+            feat_abs_z              0.0243   0.0243     0.87      
+         roll_sd_resid              0.0198   0.0198     0.71      
+              rv_ratio              0.0185   0.0185     0.66      
+         roll_pnl_1000             -0.0166   0.0166    -0.60      
+                rv_24h             -0.0048   0.0048    -0.17      
+
+  candidates clearing |rho| >= 0.10 : 1 of 16   ['resid_ac_NONOVER']
+
+========================================================================================================
+CROSS-CORRELATION — are the usable ones saying the same thing?
+========================================================================================================
+                        resid_ac_  resid_ac_  roll_bias       b_sd  b_spread_    b_level  abs_z_res  roll_hit_
+      resid_ac_NONOVER       1.00       0.12      -0.15      -0.17      -0.04       0.20      -0.00       0.02
+      resid_ac_OVERLAP       0.12       1.00       0.05      -0.05       0.08      -0.00      -0.02       0.17
+       roll_bias_resid      -0.15       0.05       1.00      -0.09      -0.21       0.07      -0.05       0.51
+                  b_sd      -0.17      -0.05      -0.09       1.00       0.10      -0.98       0.11       0.26
+      b_spread_filters      -0.04       0.08      -0.21       0.10       1.00      -0.06       0.02      -0.31
+               b_level       0.20      -0.00       0.07      -0.98      -0.06       1.00      -0.10      -0.34
+           abs_z_resid      -0.00      -0.02      -0.05       0.11       0.02      -0.10       1.00       0.01
+         roll_hit_1000       0.02       0.17       0.51       0.26      -0.31      -0.34       0.01       1.00
+
+========================================================================================================
+--- what this says ---
+  1 candidate(s) carry something. Cross-correlations above say whether they
+  are separate information or one variable wearing several names.
+
+  the sampling repair: overlapping -0.0950 -> non-overlapping -0.2657
+  the theory-derived candidate (drift/noise): +0.0300  (t +1.08)
+  TRAIN only, no fitting, no holdout touched.
+========================================================================================================
+[figure rendered inline]
+[plot] plots\cell_13_candidate_correlations.png
+'plots\\cell_13_candidate_correlations.png'

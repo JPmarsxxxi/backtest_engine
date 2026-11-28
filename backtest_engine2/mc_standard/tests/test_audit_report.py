@@ -19,7 +19,8 @@ AUDIT = PACKAGE / "AUDIT.md"
 
 
 def _public_names() -> list[str]:
-    tree = ast.parse((REPO / "backtest" / "simulation" / "__init__.py").read_text(encoding="utf-8"))
+    # backtest/simulation was removed 2026-11-21 (SPEC_ENGINE Part D); the audit's read-only copy holds its __all__
+    tree = ast.parse((ENGINE2 / "mc_standard" / "audit" / "old_simulation" / "__init__.py").read_text(encoding="utf-8"))
     for node in ast.walk(tree):
         if isinstance(node, ast.Assign) and any(getattr(t, "id", "") == "__all__" for t in node.targets):
             return sorted(ast.literal_eval(node.value))

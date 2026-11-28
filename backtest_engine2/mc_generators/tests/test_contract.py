@@ -80,10 +80,10 @@ def test_a3_sealed_and_outside_window_raise(name):
     data = case.make_data(stream(77, "contract", 0))
     dates = business_dates(data.shape[0])
     with pytest.raises(CheckFailure) as caught:
-        case.make_spec().fit(data, dates=dates, learning_window=[dates[0], dates[-1]], sealed_dates=[dates[3]])
+        case.make_spec().fit(data, weights=None, dates=dates, learning_window=[dates[0], dates[-1]], sealed_dates=[dates[3]])
     assert caught.value.rule_id == "Q6"
     with pytest.raises(CheckFailure) as caught:
-        case.make_spec().fit(data, dates=dates, learning_window=[dates[2], dates[-1]], sealed_dates=[])
+        case.make_spec().fit(data, weights=None, dates=dates, learning_window=[dates[2], dates[-1]], sealed_dates=[])
     assert caught.value.rule_id == "B3"
 
 

@@ -1,0 +1,233 @@
+########################################################################
+# CELL 0 — setup: install eda-auto wheel + vLLM
+# Needs: dataset "eda-auto-wheel"     (Add Input -> Your Datasets)
+#        dataset "crypto-eda-data"    (the 6 parquets)
+#        dataset "ea01-seed"          (CLAIMS.md + SUBCLAIMS.md from the Claude run)
+#        Accelerator -> GPU T4 x2      Internet -> On
+#
+# Upload the three datasets once:
+#   eda-auto-wheel  <- backtest_engine2/eda_auto/dist/eda_auto-0.1.0-py3-none-any.whl
+#   crypto-eda-data <- data/{btcusdt,ethusdt}_metrics_5m.parquet,
+#                      data/binance_btcusdtperp_5m.parquet, data/ethusdt_5m.parquet,
+#                      data/{btcusdt,ethusdt}_funding_8h.parquet
+#   ea01-seed       <- notebooks/ea01_crypto/{CLAIMS.md,SUBCLAIMS.md,DATA_CARD.md,CONFIRM_POLICY.md}
+########################################################################
+
+import os, sys, subprocess, time, json, glob
+
+# Kaggle mounts datasets at /kaggle/input/datasets/<user>/<slug>/ on your account
+# (older accounts use /kaggle/input/<slug>/). Find them rather than guessing.
+def find_input(slug):
+    hits = glob.glob(f"/kaggle/input/**/{slug}", recursive=True)
+    hits = [h for h in hits if os.path.isdir(h)]
+    if not hits:
+        raise SystemExit(f"dataset '{slug}' not attached — Add Input -> Your Datasets -> {slug}")
+    return hits[0]
+
+WHEEL_DIR = find_input("eda-auto-wheel")
+DATA_DIR  = find_input("crypto-eda-data")
+SEED_DIR  = find_input("ea01-seed")
+print("wheel:", WHEEL_DIR); print("data: ", DATA_DIR); print("seed: ", SEED_DIR)
+
+WHEEL = glob.glob(f"{WHEEL_DIR}/*.whl")[0]
+!pip install -q {WHEEL}
+!pip install -q vllm openai
+
+# guard.py reads this instead of the Windows path it was written against
+os.environ["EDA_DATA"] = DATA_DIR
+
+AGENTS = glob.glob("/kaggle/**/eda_auto_agents", recursive=True)[0]
+os.environ["EDA_AGENTS"] = AGENTS
+print("agents:", os.listdir(AGENTS))
+
+import guard as G, state as S, runner as R
+print("seal:", G.SEAL.date())
+print(G.check_card().to_string(index=False))
+
+
+########################################################################
+# CELL 1 — start vLLM
+# 14B-AWQ on ONE T4 (~9GB) is the reliable default; the second T4 stays free.
+# To trade speed for quality once this works, swap MODEL for the 30B MoE line
+# below and add --tensor-parallel-size 2.  T4 is Turing: --dtype half, no bf16,
+# no flash-attn — AWQ + xformers is the combination that actually runs.
+########################################################################
+
+MODEL = "Qwen/Qwen2.5-Coder-14B-Instruct-AWQ"
+# MODEL = "Qwen/Qwen3-Coder-30B-A3B-Instruct-AWQ"   # MoE, ~3B active, needs TP=2
+
+cmd = [
+    sys.executable, "-m", "vllm.entrypoints.openai.api_server",
+    "--model", MODEL, "--served-model-name", "eda",
+    "--dtype", "half", "--quantization", "awq",
+    "--max-model-len", "16384",
+    "--gpu-memory-utilization", "0.92",
+    "--disable-log-requests",
+    # Without these two, vLLM returns tool calls as plain text: the loop sees
+    # "no tool call", treats it as finished after one step, and writes nothing.
+    "--enable-auto-tool-choice", "--tool-call-parser", "hermes",
+    # "--tensor-parallel-size", "2",                # uncomment for the 30B
+]
+srv = subprocess.Popen(cmd, stdout=open("/kaggle/working/vllm.log", "w"),
+                       stderr=subprocess.STDOUT)
+
+import urllib.request
+for i in range(120):                                # first load pulls weights; be patient
+    try:
+        urllib.request.urlopen("http://127.0.0.1:8000/v1/models", timeout=3)
+        print(f"vLLM up after {i*10}s"); break
+    except Exception:
+        if srv.poll() is not None:
+            print(open("/kaggle/working/vllm.log").read()[-3000:]); raise SystemExit("vLLM died")
+        time.sleep(10)
+else:
+    print(open("/kaggle/working/vllm.log").read()[-3000:]); raise SystemExit("vLLM timeout")
+
+client = R.Client(base_url="http://127.0.0.1:8000/v1", model="eda",
+                  temperature=0.2, max_tokens=4096)
+
+# The one check that matters before spending hours: does the model emit a STRUCTURED tool call?
+# If this fails, every analyst will "finish" after one step having done nothing.
+r = client.chat([{"role": "user", "content": "List the files in the current directory."}],
+                tools=R.TOOLS).choices[0].message
+if not getattr(r, "tool_calls", None):
+    raise SystemExit("MODEL DID NOT EMIT A STRUCTURED TOOL CALL — check --tool-call-parser. "
+                     f"It replied in text instead: {str(r.content)[:200]!r}")
+print("tool calling works:", r.tool_calls[0].function.name, r.tool_calls[0].function.arguments)
+
+
+########################################################################
+# CELL 2 — prove the guard still refuses what it promises to refuse
+# If any of these fail, stop. The whole point of running a smaller model is
+# that the harness does the enforcing, so the harness has to be intact.
+########################################################################
+
+import pandas as pd, numpy as np
+RUN = "/kaggle/working/ea01_crypto"
+os.makedirs(f"{RUN}/plots", exist_ok=True)
+
+df = G.load("metrics", "btcusdt", RUN, "smoke", cols=["count_long_short_ratio", "c"])
+assert df.index.max() < G.SEAL,        "SEAL BREACH"
+assert len(df) == 267339,              f"expected 267,339 rows, got {len(df):,}"
+print(f"seal holds, {len(df):,} BTC rows to {df.index.max()}")
+
+bad = 0
+for label, fn in [
+    ("no positioning coin",     lambda: G.panel("solusdt", RUN, "smoke")),
+    ("return from a ratio",     lambda: G.forward_return(df, "count_long_short_ratio",
+                                                         "ratio_headcount_all", 12, RUN, "smoke")),
+    ("entry_lag=0",             lambda: G.forward_return(df, "c", "bar_close", 12, RUN,
+                                                         "smoke", entry_lag=0)),
+]:
+    try:
+        fn(); print(f"  FAIL  {label} did not raise"); bad += 1
+    except G.GuardError as e:
+        print(f"  ok    {label} -> {str(e)[:60]}")
+if bad:
+    raise SystemExit(f"{bad} guard check(s) failed — the harness is not enforcing, do not run")
+
+t = G.posterior(0.25, [("paper", 4, 1.6), ("tracker", 3, 1.4),
+                       ("tracker", 3, 1.5), ("framing", 3, 1.2)])
+print(f"  ok    posterior: odds {t.odds.iloc[-1]:.4f} = {t.prob_pct.iloc[-1]:.1f}%  (must be ~37%)")
+
+
+########################################################################
+# CELL 3 — seed the run from the Claude planning pass
+# CLAIMS.md and SUBCLAIMS.md were written once by a frontier model. That is the
+# one judgement call worth paying for; everything below it is mechanical.
+# To re-plan locally instead: R.run_agent(client, "ea-planner", ..., workdir=RUN)
+########################################################################
+
+import shutil
+SEED = SEED_DIR
+for f in ["CLAIMS.md", "SUBCLAIMS.md", "DATA_CARD.md", "CONFIRM_POLICY.md"]:
+    shutil.copy(f"{SEED}/{f}", f"{RUN}/{f}")
+
+open(f"{RUN}/ATTEMPTS.md", "a").write(
+    "# ATTEMPTS\n\n| # | cell | what was tried | outcome | new look? |\n|---|---|---|---|---|\n")
+
+S.ingest_subclaims(RUN)
+print(S.summary(RUN))
+print("stuck:", S.stuck(RUN) or "none")
+
+
+########################################################################
+# CELL 4 — the loop
+# Sequential, because one GPU serves one model. state.py survives the 12h
+# session cap: re-run this cell in a fresh session and it picks up where it
+# stopped. Save RUN_STATE.json + the run folder out at the end (CELL 5).
+########################################################################
+
+CARD = f"{RUN}/DATA_CARD.md"
+BUDGET_MIN = 600                                   # stop before Kaggle kills the session
+MAX_ATTEMPTS = 3                                   # one broken sub-claim must not eat the session
+t_start = time.time()
+
+while (time.time() - t_start) / 60 < BUDGET_MIN:
+    ready = [v for v in S.ready(RUN) if v["attempts"] < MAX_ATTEMPTS]
+    if not ready:
+        print("nothing ready —", S.summary(RUN)); break
+    sid = ready[0]["id"]
+    prior = S.load(RUN)["subclaims"][sid].get("issues") or []
+
+    print(f"\n=== {sid} analyst (attempt {ready[0]['attempts'] + 1})", flush=True)
+    S.mark(RUN, sid, S.RUNNING)
+    notes = ""
+    if prior:                                      # a REVISE comes back with its fix list attached
+        notes = "A reviewer returned this cell for these fixes. Make exactly these, nothing else:\n" + \
+                "\n".join(f"- {i['what']}\n  REQUIRED FIX: {i['fix']}" for i in prior)
+    out = R.run_agent(client, "ea-analyst", R.analyst_task(sid, RUN, CARD, notes=notes), workdir=RUN)
+    print(f"  {out['steps']} steps, {out['tool_calls']} tool calls, {out['seconds']}s")
+
+    if out["tool_calls"] == 0:
+        raise SystemExit(f"{sid}: analyst made ZERO tool calls — tool calling is broken, stopping "
+                         f"rather than burning the session. Reply was: {out['text'][:200]!r}")
+
+    if not os.path.exists(f"{RUN}/cell_{sid}_report.md"):
+        st = S.load(RUN)["subclaims"][sid]
+        if st["attempts"] >= MAX_ATTEMPTS:
+            print(f"  {sid}: no report after {st['attempts']} attempts — BLOCKED")
+            S.mark(RUN, sid, S.BLOCKED, verdict="analyst never produced a report")
+        else:
+            print(f"  {sid}: no report written — will retry")
+            S.mark(RUN, sid, S.PENDING)
+        continue
+
+    S.stamp_times(RUN)
+    print(f"--- {sid} reviewer", flush=True)
+    rev = R.run_agent(client, "ea-reviewer", R.reviewer_task(sid), workdir=RUN)
+    p = S.parse_review(rev["text"])
+    print(f"  verdict={p['verdict']}  checks reported={p['n_checks_reported']}/12  "
+          f"issues={len(p['issues'])}")
+
+    if not p["parsed"] or p["n_checks_reported"] < 10:
+        print("  review unusable (short or unparsed) — re-running once")
+        rev = R.run_agent(client, "ea-reviewer", R.reviewer_task(sid), workdir=RUN)
+        p = S.parse_review(rev["text"])
+
+    if p["verdict"] == "APPROVE":
+        S.mark(RUN, sid, S.DONE, verdict="reviewed")
+    elif p["verdict"] == "REVISE":
+        S.mark(RUN, sid, S.PENDING, issues=p["issues"])     # auto re-dispatch next pass
+        print("  REVISE:", [i["what"][:70] for i in p["issues"]])
+    else:
+        S.mark(RUN, sid, S.BLOCKED, verdict=str(p["verdict"]), issues=p["issues"])
+        print("  BLOCKED — needs a human")
+
+    print(S.summary(RUN), flush=True)
+
+
+########################################################################
+# CELL 5 — save the run out before the session dies
+# /kaggle/working survives as notebook output; download it, or push it to a
+# dataset to resume in the next session.
+########################################################################
+
+!cd /kaggle/working && tar -czf ea01_run.tar.gz ea01_crypto
+print(S.summary(RUN))
+import pandas as pd
+st = S.load(RUN)
+print(pd.DataFrame([
+    {"id": k, "state": v["state"], "verdict": v["verdict"], "attempts": v["attempts"]}
+    for k, v in sorted(st["subclaims"].items())
+]).to_string(index=False))

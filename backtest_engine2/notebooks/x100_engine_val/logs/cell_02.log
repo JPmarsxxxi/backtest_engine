@@ -1,0 +1,24 @@
+====================================================================================================
+cell 2  |  source nb_cell_02.py  |  run 2026-09-06 15:09:14 -> 15:09:31 (17.1s)
+====================================================================================================
+========================================================================================================
+STRATEGY
+========================================================================================================
+  CrowdFadeStrategy(HF=12, q_in=0.9, q_out=0.5, MAXH=48, LAMBDA=1.0, MIN_OBS=200, SIZE=1.0)
+  rebalance_frequency .... callable -> every bar (28,325 of 28,325)
+  required_data() ........ ['retail_z', 'half_bp']
+  belief observations .... 27,656 folded in (first trade allowed after 200)
+  final belief ........... b = -18.6523  sd(b) = 1.1158   a = +14.5065
+  sign of b .............. NEGATIVE — fades the crowd, as specified
+
+  bars in a position ..... 20,079  (70.9% of bars)
+    long .................. 15,481
+    short ................. 4,598
+  entries ................ 1,072   weight changes 2,144
+  TRAIN entries .......... 870
+  VAL entries ............ 202
+  weights seen ........... [np.float64(-1.0), np.float64(0.0), np.float64(1.0)]   (must be a subset of [-1, 0, +1])
+  no-trade warmup bars ... 212  (all inside TRAIN: True)
+[figure rendered inline]
+[plot] plots\cell_02_strategy_belief.png
+'plots\\cell_02_strategy_belief.png'

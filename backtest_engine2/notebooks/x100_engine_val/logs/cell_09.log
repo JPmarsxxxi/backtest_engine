@@ -1,0 +1,43 @@
+====================================================================================================
+cell 9  |  source nb_cell_09.py  |  run 2026-09-08 04:05:16 -> 04:05:18 (2.1s)
+====================================================================================================
+================================================================================================================
+THE TWO PANELS — same construction, same window
+================================================================================================================
+  window ......... 2021-12-01 00:00:00+00:00 -> 2023-03-19 23:00:00+00:00   (11,376 hourly bars)
+  BTC  price NaN     0   z NaN   561
+  ETH  price NaN     0   z NaN   644
+  (ETH sealed from 2024-08-01 per _SEALED_HOLDOUT.md; this window ends 2023-03-19)
+
+================================================================================================================
+THE MEASUREMENT — non-overlapping 12h observations
+================================================================================================================
+  paired observations .............. 894
+
+  correlation of 12h RETURNS  (BTC vs ETH) ......... +0.8874
+  correlation of the CROWD SIGNAL itself ........... +0.8248
+  correlation of the RESIDUALS — what we care about  +0.8825   (spearman +0.8767)
+
+  the gap between the first and the third is the whole point:
+    prices move together at +0.887, but the signal's MISSES correlate at +0.882
+
+================================================================================================================
+WHAT THAT BUYS — effective independent observations, and detection time
+================================================================================================================
+  coins   N_eff (returns)   N_eff (residuals)   days to detect   vs 1 coin
+      1              1.00                1.00             64.5        1.0x
+      2              1.06                1.06             60.7        1.1x
+      5              1.10                1.10             58.4        1.1x
+     10              1.11                1.12             57.7        1.1x
+     25              1.12                1.13             57.2        1.1x
+     50              1.12                1.13             57.1        1.1x
+
+  VERDICT: BREADTH IS DEAD — one witness told many times
+  (had we used the RETURN correlation +0.887 instead, 50 coins would look like 1.1 — the wrong answer.)
+
+  Scope: TRAIN-equivalent window, BTC <= TRAIN_END, ETH well inside its seal.
+  This is a property of the two series, not a strategy test. No holdout touched.
+================================================================================================================
+[figure rendered inline]
+[plot] plots\cell_09_residual_correlation.png
+'plots\\cell_09_residual_correlation.png'

@@ -1,0 +1,28 @@
+{
+  "cell": 4,
+  "train": [
+    "2000-06-02",
+    "2010-03-08",
+    2485
+  ],
+  "test": [
+    "2010-03-09",
+    "2014-03-07",
+    1007
+  ],
+  "epochs": 30,
+  "seed": 0,
+  "net_return": 0.19068058992343206,
+  "equity_end": 1190680.589923432,
+  "total_costs_usd": 1685.638488156681,
+  "max_gross": 1.5472515378512344,
+  "gross_pnl_usd": 192382.57826358324,
+  "ann_sharpe_net": 0.3443004869479136,
+  "approximations": [
+    "one WF block only (train 40% \u2192 ~4y test); full expanding 4y blocks deferred",
+    "n_seeds=1 (paper averages 3 transformer seeds)",
+    "epochs=30 assumed (paper: early-stop / OneCycle; no numeric epoch count)",
+    "Spread half_bps=1.0 \u2248 \u03bb=2bp RT assumed; yfinance vol \u2260 $ADV for LiquidityCap",
+    "NOT paper OOS pooled Sharpe 0.55"
+  ]
+}

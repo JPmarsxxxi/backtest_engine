@@ -16,7 +16,8 @@ SKILLS = ("skills/10-simulation.md", "skills/00-overview.md")
 
 
 def _resolve(relative: str) -> Path | None:
-    for root in (REPO, ENGINE2, REPO / "backtest" / "simulation"):  # The skill also cites bare file names.
+    for root in (REPO, ENGINE2, Path(__file__).resolve().parent / "old_simulation"):  # bare file names: the old
+        # package's read-only copy (backtest/simulation was removed, SPEC_ENGINE Part D)
         path = root / relative
         if path.exists():
             return path

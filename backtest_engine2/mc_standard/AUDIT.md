@@ -54,50 +54,74 @@ Rule IDs refer to `STANDARD.md`. Nothing here is a verdict on any strategy. Kill
 
 ### 1.2 Who calls them
 
-Counts are lines in the caller scan (`audit/results/connection_callers.json`, 924 lines in all). The scan covers this repo and `backtest-routine`, excluding `data/`, run folders and this build. Sealed files were never opened, so any caller inside them is missing; they are listed in `connection_not_read.json`. The table counts lines per name; the 16 engine and routine lines follow with their code; every other caller line outside the old packages (747) is listed by file and line in the appendix at the end.
+Counts are lines in the caller scan (`audit/results/connection_callers.json`, 805 lines in all; rescanned 2026-11-21 after `backtest/simulation` was removed (SPEC_ENGINE Part D): no live engine or routine line imports it any more; the old package's own files now sit in the read-only copy `audit/old_simulation`, outside the scan; lines naming `MonteCarloEngine` or `mc_generators` are the new runner, and the batch fast path moved to `backtest/engine/batch.py`, each in its own kind). The scan covers this repo and `backtest-routine`, excluding `data/`, run folders and this build. Sealed files were never opened, so any caller inside them is missing; they are listed in `connection_not_read.json`. The table counts lines per name; the 42 engine and routine lines follow with their code (none imports `backtest.simulation`; they are signal_eval's own simulation package, still live, and names shared with the new code); every other caller line outside the old packages (310) is listed by file and line in the appendix at the end.
 
 | Name | Engine or routine code | Notebooks and examples | Docs | Old tests | Examples (file:line) |
 |---|---|---|---|---|---|
-| `AdaptiveResult` | 0 | 0 | 4 | 2 | `repo:backtest_engine2/skills/10-simulation.md:30`, `repo:backtest_engine2/skills/10-simulation.md:356`, `repo:backtest_engine2/skills/10-simulation.md:371` |
-| `AntitheticAdapter` | 0 | 2 | 2 | 10 | `repo:backtest_engine2/skills/10-simulation.md:128`, `repo:backtest_engine2/skills/10-simulation.md:607`, `repo:examples/_build.py:75` |
-| `BatchDataView` | 0 | 0 | 5 | 3 | `repo:MC_DESIGN.md:293`, `repo:backtest_engine2/skills/10-simulation.md:31`, `repo:backtest_engine2/skills/10-simulation.md:382` |
-| `BatchResult` | 0 | 0 | 5 | 3 | `repo:backtest_engine2/skills/10-simulation.md:31`, `repo:backtest_engine2/skills/10-simulation.md:382`, `repo:backtest_engine2/skills/10-simulation.md:395` |
-| `BlockBootstrapGenerator` | 0 | 38 | 11 | 19 | `repo:MC_DESIGN.md:56`, `repo:backtest_engine2/pmm_strategy.ipynb:4205`, `repo:backtest_engine2/pmm_strategy.ipynb:4224` |
-| `DEFAULT_THRESHOLDS` | 0 | 0 | 3 | 4 | `repo:backtest_engine2/skills/10-simulation.md:25`, `repo:backtest_engine2/skills/10-simulation.md:142`, `repo:backtest_engine2/skills/10-simulation.md:497` |
-| `FingerprintCache` | 0 | 0 | 9 | 4 | `repo:backtest_engine2/signal_eval/MODULE_WALK.md:307`, `repo:backtest_engine2/skills/10-simulation.md:27`, `repo:backtest_engine2/skills/10-simulation.md:227` |
-| `GarchGenerator` | 0 | 2 | 3 | 15 | `repo:backtest_engine2/skills/10-simulation.md:92`, `repo:backtest_engine2/skills/10-simulation.md:486`, `repo:backtest_engine2/skills/10-simulation.md:487` |
-| `GaussianGenerator` | 0 | 23 | 5 | 62 | `repo:MC_DESIGN.md:55`, `repo:MC_DESIGN.md:252`, `repo:backtest_engine2/pmm_strategy.ipynb:4204` |
-| `GeneratorValidator` | 0 | 16 | 14 | 18 | `repo:MC_DESIGN.md:180`, `repo:backtest_engine2/pmm_strategy.ipynb:4207`, `repo:backtest_engine2/pmm_strategy.ipynb:4228` |
-| `HistoricalReplayGenerator` | 0 | 3 | 2 | 13 | `repo:backtest_engine2/skills/10-simulation.md:90`, `repo:backtest_engine2/skills/10-simulation.md:607`, `repo:examples/_build.py:73` |
-| `JumpOverlayAdapter` | 0 | 2 | 4 | 14 | `repo:backtest_engine2/skills/10-simulation.md:122`, `repo:backtest_engine2/skills/10-simulation.md:126`, `repo:backtest_engine2/skills/10-simulation.md:285` |
-| `LambertWTailAdapter` | 0 | 2 | 6 | 14 | `repo:MC_DESIGN.md:65`, `repo:MC_DESIGN.md:220`, `repo:MC_DESIGN.md:227` |
-| `MonteCarloEngine` | 0 | 33 | 28 | 19 | `repo:backtest_engine2/pmm_strategy.ipynb:4203`, `repo:backtest_engine2/pmm_strategy.ipynb:4234`, `repo:backtest_engine2/README.md:43` |
-| `MonteCarloResult` | 0 | 0 | 11 | 0 | `repo:backtest_engine2/signal_eval/MODULE_WALK.md:313`, `repo:backtest_engine2/skills/00-overview.md:115`, `repo:backtest_engine2/skills/10-simulation.md:29` |
-| `MultivariateGenerator` | 0 | 2 | 5 | 15 | `repo:MC_DESIGN.md:59`, `repo:MC_DESIGN.md:253`, `repo:backtest_engine2/skills/10-simulation.md:93` |
-| `PathGenerator` | 0 | 0 | 13 | 5 | `repo:MC_DESIGN.md:47`, `repo:MC_DESIGN.md:227`, `repo:MC_DESIGN.md:230` |
-| `PathTensorCache` | 0 | 6 | 9 | 8 | `repo:backtest_engine2/signal_eval/MODULE_WALK.md:311`, `repo:backtest_engine2/skills/00-overview.md:192`, `repo:backtest_engine2/skills/10-simulation.md:32` |
-| `PermutationGenerator` | 0 | 26 | 5 | 13 | `repo:MC_DESIGN.md:61`, `repo:backtest_engine2/pmm_strategy.ipynb:4206`, `repo:backtest_engine2/pmm_strategy.ipynb:4225` |
-| `Probe` | 0 | 0 | 4 | 1 | `repo:backtest_engine2/signal_eval/MODULE_WALK.md:306`, `repo:backtest_engine2/skills/10-simulation.md:26`, `repo:backtest_engine2/skills/10-simulation.md:197` |
-| `ProbeBattery` | 0 | 4 | 7 | 15 | `repo:backtest_engine2/README.md:43`, `repo:backtest_engine2/signal_eval/MODULE_WALK.md:306`, `repo:backtest_engine2/skills/10-simulation.md:26` |
-| `SobolGaussianGenerator` | 0 | 2 | 3 | 9 | `repo:backtest_engine2/skills/10-simulation.md:88`, `repo:backtest_engine2/skills/10-simulation.md:98`, `repo:backtest_engine2/skills/10-simulation.md:495` |
-| `SobolMultivariateGenerator` | 0 | 2 | 3 | 7 | `repo:backtest_engine2/skills/10-simulation.md:94`, `repo:backtest_engine2/skills/10-simulation.md:98`, `repo:backtest_engine2/skills/10-simulation.md:495` |
+| `AdaptiveResult` | 0 | 0 | 0 | 0 | none |
+| `AntitheticAdapter` | 0 | 0 | 2 | 0 | `repo:backtest_engine2/mc_generators/COMPARISON.md:11`, `repo:backtest_engine2/mc_generators/COMPARISON.md:36`, `repo:backtest_engine2/mc_generators/compare_old_results/old_path__AntitheticAdapter__fat_tails__false_alarm.json:2` |
+| `BatchDataView` | 0 | 0 | 4 | 0 | `repo:MC_DESIGN.md:304`, `repo:backtest/engine/batch.py:206`, `repo:backtest/engine/batch.py:409` |
+| `BatchResult` | 0 | 1 | 3 | 0 | `repo:backtest/engine/batch.py:227`, `repo:backtest/engine/batch.py:280`, `repo:backtest/engine/batch.py:348` |
+| `BlockBootstrapGenerator` | 0 | 31 | 4 | 0 | `repo:MC_DESIGN.md:67`, `repo:backtest_engine2/pmm_strategy.ipynb:4213`, `repo:backtest_engine2/pmm_strategy.ipynb:4232` |
+| `DEFAULT_THRESHOLDS` | 0 | 0 | 0 | 0 | none |
+| `FingerprintCache` | 0 | 0 | 4 | 0 | `repo:backtest_engine2/signal_eval/MODULE_WALK.md:307`, `repo:backtest_engine2/skills/11-registry.md:264`, `routine:SPEC_ENGINE.md:67` |
+| `GarchGenerator` | 0 | 0 | 0 | 0 | `repo:backtest_engine2/mc_generators/COMPARISON.md:13`, `repo:backtest_engine2/mc_generators/COMPARISON.md:38`, `repo:backtest_engine2/mc_generators/compare_old_results/old_path__GarchGenerator__fat_tails__false_alarm.json:2` |
+| `GaussianGenerator` | 0 | 16 | 2 | 0 | `repo:MC_DESIGN.md:66`, `repo:MC_DESIGN.md:263`, `repo:backtest_engine2/pmm_strategy.ipynb:4212` |
+| `GeneratorValidator` | 0 | 8 | 6 | 0 | `repo:MC_DESIGN.md:191`, `repo:backtest_engine2/pmm_strategy.ipynb:4215`, `repo:backtest_engine2/pmm_strategy.ipynb:4236` |
+| `HistoricalReplayGenerator` | 0 | 0 | 2 | 0 | `repo:backtest_engine2/mc_generators/COMPARISON.md:15`, `repo:backtest_engine2/mc_generators/COMPARISON.md:40`, `repo:backtest_engine2/mc_generators/GENERATOR_BRIEF.md:304` |
+| `JumpOverlayAdapter` | 0 | 0 | 2 | 0 | `repo:backtest_engine2/mc_generators/COMPARISON.md:16`, `repo:backtest_engine2/mc_generators/COMPARISON.md:41`, `repo:backtest_engine2/mc_generators/compare_old_results/old_path__JumpOverlayAdapter__fat_tails__false_alarm.json:2` |
+| `LambertWTailAdapter` | 0 | 0 | 6 | 0 | `repo:MC_DESIGN.md:76`, `repo:MC_DESIGN.md:231`, `repo:MC_DESIGN.md:238` |
+| `MonteCarloEngine` | 4 | 28 | 29 | 0 | `repo:MC_DESIGN.md:7`, `repo:prd.md:194`, `repo:backtest/engine/batch.py:6` |
+| `MonteCarloResult` | 0 | 0 | 3 | 0 | `repo:backtest/engine/batch.py:5`, `repo:backtest/engine/batch.py:21`, `repo:backtest/engine/batch.py:240` |
+| `MultivariateGenerator` | 0 | 0 | 2 | 0 | `repo:MC_DESIGN.md:70`, `repo:MC_DESIGN.md:264`, `repo:backtest_engine2/mc_generators/COMPARISON.md:18` |
+| `PathGenerator` | 0 | 0 | 6 | 0 | `repo:MC_DESIGN.md:58`, `repo:MC_DESIGN.md:238`, `repo:MC_DESIGN.md:241` |
+| `PathTensorCache` | 1 | 0 | 6 | 0 | `repo:backtest_engine2/mc_generators/compare_old.py:11`, `repo:backtest_engine2/signal_eval/MODULE_WALK.md:311`, `repo:backtest_engine2/skills/00-overview.md:194` |
+| `PermutationGenerator` | 0 | 22 | 1 | 0 | `repo:MC_DESIGN.md:72`, `repo:backtest_engine2/pmm_strategy.ipynb:4214`, `repo:backtest_engine2/pmm_strategy.ipynb:4233` |
+| `Probe` | 0 | 0 | 2 | 0 | `repo:backtest_engine2/signal_eval/MODULE_WALK.md:306`, `routine:_prepared/_code/signal_eval/MODULE_WALK.md:306` |
+| `ProbeBattery` | 0 | 0 | 4 | 0 | `repo:backtest_engine2/signal_eval/MODULE_WALK.md:306`, `repo:backtest_engine2/skills/10-simulation.md:19`, `routine:SPEC_ENGINE.md:67` |
+| `SobolGaussianGenerator` | 0 | 0 | 0 | 0 | `repo:backtest_engine2/mc_generators/COMPARISON.md:20`, `repo:backtest_engine2/mc_generators/COMPARISON.md:45`, `repo:backtest_engine2/mc_generators/compare_old_results/old_path__SobolGaussianGenerator__fat_tails__false_alarm.json:2` |
+| `SobolMultivariateGenerator` | 0 | 0 | 0 | 0 | `repo:backtest_engine2/mc_generators/COMPARISON.md:21`, `repo:backtest_engine2/mc_generators/COMPARISON.md:46`, `repo:backtest_engine2/mc_generators/compare_old_results/old_path__SobolMultivariateGenerator__fat_tails__false_alarm.json:2` |
 | `Threshold` | 0 | 0 | 0 | 0 | none |
-| `ValidationResult` | 0 | 0 | 3 | 3 | `repo:backtest_engine2/skills/10-simulation.md:148`, `repo:backtest_engine2/skills/10-simulation.md:172`, `repo:backtest_engine2/skills/10-simulation.md:176` |
-| `fingerprint` | 0 | 4 | 14 | 12 | `repo:MC_DESIGN.md:32`, `repo:MC_DESIGN.md:73`, `repo:backtest_engine2/README.md:43` |
-| `panel_from_returns` | 0 | 11 | 6 | 10 | `repo:backtest_engine2/notebooks/arhmm_oil_faithful/cell8_mc.json:4`, `repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py:84`, `repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py:129` |
-| `run_batch` | 0 | 6 | 10 | 15 | `repo:backtest_engine2/signal_eval/MODULE_WALK.md:310`, `repo:backtest_engine2/skills/02-strategy.md:77`, `repo:backtest_engine2/skills/02-strategy.md:341` |
-| `run_until_converged` | 0 | 4 | 6 | 10 | `repo:backtest_engine2/signal_eval/MODULE_WALK.md:309`, `repo:backtest_engine2/skills/10-simulation.md:30`, `repo:backtest_engine2/skills/10-simulation.md:356` |
-| `select_generators` | 0 | 4 | 10 | 13 | `repo:backtest_engine2/README.md:43`, `repo:backtest_engine2/signal_eval/MODULE_WALK.md:307`, `repo:backtest_engine2/skills/10-simulation.md:28` |
+| `ValidationResult` | 0 | 0 | 0 | 0 | none |
+| `fingerprint` | 0 | 0 | 6 | 0 | `repo:MC_DESIGN.md:43`, `repo:MC_DESIGN.md:84`, `repo:backtest_engine2/signal_eval/MODULE_WALK.md:307` |
+| `panel_from_returns` | 0 | 11 | 4 | 0 | `repo:backtest/engine/batch.py:6`, `repo:backtest/engine/batch.py:178`, `repo:backtest/engine/batch_test.py:9` |
+| `run_batch` | 0 | 10 | 12 | 0 | `repo:backtest/engine/batch.py:340`, `repo:backtest/engine/batch_test.py:9`, `repo:backtest/engine/batch_test.py:103` |
+| `run_until_converged` | 0 | 0 | 5 | 0 | `repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py:5`, `repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09.py:5`, `repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09b.py:5` |
+| `select_generators` | 3 | 0 | 4 | 6 | `repo:backtest_engine2/mc_generators/selection/BUILD_LOG.md:218`, `repo:backtest_engine2/mc_generators/selection/SPEC.md:59`, `repo:backtest_engine2/signal_eval/MODULE_WALK.md:307` |
 | `signal_eval.simulation.harness` | 0 | 0 | 0 | 1 | none |
-| `signal_eval.simulation.makers` | 8 | 0 | 0 | 33 | `routine:lib/score.py:482`, `routine:lib/score.py:500`, `routine:lib/score.py:528` |
+| `signal_eval.simulation.makers` | 17 | 0 | 0 | 33 | `routine:lib/score.py:482`, `routine:lib/score.py:500`, `routine:lib/score.py:528` |
 | `signal_eval.simulation.power` | 1 | 0 | 1 | 2 | `routine:SPEC.md:46`, `routine:lib/score.py:501` |
 | `signal_eval.simulation.selftests` | 1 | 0 | 0 | 1 | `routine:lib/score.py:502` |
-| `signal_eval.simulation.validator` | 1 | 0 | 0 | 6 | `routine:lib/score.py:503` |
+| `signal_eval.simulation.validator` | 1 | 0 | 0 | 5 | `routine:lib/score.py:503` |
 
-**Every engine or routine caller line (16), with its code.** Notebook, doc and old-test lines are listed by file and line in the appendix at the end.
+**Every engine or routine caller line (42), with its code.** Notebook, doc and old-test lines are listed by file and line in the appendix at the end.
 
 | File:line | Code |
 |---|---|
+| `routine:_prepared/_code/signal_eval/simulation/harness.py:1` | `"""Glue: a Synthetic -> SignalPanel -> ScoreEngine card. Also the cache of synthetic panels keyed by generator config (D37 keeps PathTensorC` |
+| `routine:_prepared/_code/signal_eval/simulation/power.py:12` | `def quick_series(syn: Synthetic) -> np.ndarray:` |
+| `routine:_prepared/_code/signal_eval/simulation/power.py:18` | `def quick_card(syn: Synthetic, nw_lag: int, step: int = 1) -> dict:` |
+| `routine:_prepared/_code/signal_eval/simulation/power.py:19` | `return M.pooled_nw(quick_series(syn), np.arange(len(syn.signal)), nw_lag, step)` |
+| `routine:_prepared/_code/signal_eval/simulation/power.py:22` | `def power_curve(make, strengths, *, bar: float, confidence: float, nw_lag: int, target_se: float, batch: int, max_reps: int,` |
+| `routine:_prepared/_code/signal_eval/simulation/power.py:35` | `c = quick_card(syn, nw_lag)` |
+| `routine:_prepared/_code/signal_eval/simulation/selftests.py:17` | `from .power import quick_card, quick_series` |
+| `routine:_prepared/_code/signal_eval/simulation/selftests.py:51` | `syn = mk.pure_noise(**_base(spec, signal_persistence=0.0))` |
+| `routine:_prepared/_code/signal_eval/simulation/selftests.py:61` | `syn = mk.pure_noise(**dict(_base(spec, signal_persistence=0.0), seed=spec.seed + r))` |
+| `routine:_prepared/_code/signal_eval/simulation/selftests.py:62` | `c = quick_card(syn, spec.engine_kw["nw_lag"])` |
+| `routine:_prepared/_code/signal_eval/simulation/selftests.py:71` | `syn = mk.planted(**_base(spec, strength=s, signal_persistence=0.0))` |
+| `routine:_prepared/_code/signal_eval/simulation/selftests.py:80` | `base = mk.pure_noise(**_base(spec, signal_persistence=0.0))` |
+| `routine:_prepared/_code/signal_eval/simulation/selftests.py:81` | `syn = mk.leak(base, noise_sd=0.5, seed=spec.seed + 1)` |
+| `routine:_prepared/_code/signal_eval/simulation/selftests.py:105` | `syn = mk.pure_noise(**dict(_base(spec, signal_persistence=pers), seed=spec.seed + r))` |
+| `routine:_prepared/_code/signal_eval/simulation/selftests.py:106` | `ic = pd.Series(quick_series(syn))` |
+| `routine:_prepared/_code/signal_eval/simulation/selftests.py:133` | `syn = mk.group_factor(**dict(_base(spec, group_loading=0.8), n_groups=8))` |
+| `routine:_prepared/_code/signal_eval/simulation/validator.py:59` | `def fit_answer_weights(real_answer: pd.DataFrame, horizon: int) -> dict:` |
+| `routine:_prepared/_smoke-score/signal/make_data.py:21` | `from signal_eval.simulation import makers as mk  # noqa: E402` |
+| `routine:_prepared/_smoke-score/signal/make_data.py:25` | `syn = mk.planted(n_dates=n_dates, n_stocks=n_stocks, seed=seed, horizon=4, answer_weights=mk.flat_weights(4), strength=strength, signal_pers` |
+| `routine:gate.py:466` | `fails.append("Monte Carlo section has no tail realism check (E3: MonteCarloEngine.realism)")` |
+| `routine:lib/montecarlo.py:7` | `selector diagnoses (`prep.select_generators` freezes the result into spec/montecarlo_selection.json with its sha256);` |
+| `routine:lib/montecarlo.py:38` | `def __getattr__(name):               # `MonteCarloEngine` without importing the selection at `from lib import *`` |
+| `routine:lib/montecarlo.py:39` | `if name == "MonteCarloEngine":` |
+| `routine:lib/montecarlo.py:45` | `"""The engine's MonteCarloEngine on the frozen selection, after its sha256 check (edge case 2: changed after` |
 | `routine:lib/score.py:21` | `"score_run", "score_folds", "score_montecarlo", "score_handoff", "score_promote", "score_table", "fold_table",` |
 | `routine:lib/score.py:482` | `from signal_eval.simulation.makers import planted_population_ic` |
 | `routine:lib/score.py:495` | `def score_montecarlo(spec, panel, guard, blocks, results, run_dir):` |
@@ -112,8 +136,10 @@ Counts are lines in the caller scan (`audit/results/connection_callers.json`, 92
 | `routine:lib/score.py:540` | `pc = power_curve(make, loadings, bar=float(mc["found_bar"]), confidence=float(mc["found_confidence"]), nw_lag=int(eng["nw_lag"]),` |
 | `routine:lib/score.py:556` | `real = float(np.nanmean(quick_series(base)))` |
 | `routine:lib/score.py:557` | `draws = np.array([np.nanmean(quick_series(mk.block_resampled(base, block=h, horizon=h, seed=int(eng["seed"]) + i)))` |
-| `routine:specs/_smoke-score/make_data.py:22` | `from signal_eval.simulation import makers as mk  # noqa: E402` |
-| `routine:specs/_smoke-score/make_data.py:26` | `syn = mk.planted(n_dates=n_dates, n_stocks=n_stocks, seed=seed, horizon=4, answer_weights=mk.flat_weights(4), strength=strength, signal_pers` |
+| `routine:prep.py:624` | `def select_generators(spec, base, window, workers=4, doc=None):` |
+| `routine:prep.py:737` | `ok = select_generators(spec, base, window, workers=workers, doc=doc)` |
+| `routine:specs/_smoke-score/make_data.py:21` | `from signal_eval.simulation import makers as mk  # noqa: E402` |
+| `routine:specs/_smoke-score/make_data.py:25` | `syn = mk.planted(n_dates=n_dates, n_stocks=n_stocks, seed=seed, horizon=4, answer_weights=mk.flat_weights(4), strength=strength, signal_pers` |
 
 
 - **Engine and routine code:** only `backtest-routine/lib/score.py` calls the old code (14 lines, all signal_eval; `score.py:482-567`), plus `specs/_smoke-score/make_data.py:22-26`. No engine code outside `backtest/simulation` imports it. `backtest/simulation` is reached only from notebooks, examples, docs and its own tests.
@@ -188,7 +214,7 @@ Marks: **pass**, **fail**, **n/a**, **inconclusive**. Evidence is a file and lin
 - **Generators:** fitted the documented way (`audit/adapters.py:53-66`) and used as a luck test's null on cross-sectionally demeaned signal × answer (`adapters.py:73-88`).
 - **Stop rules:** `run_until_converged` runs the old stop logic on a stand-in equal-weight book rather than `Engine` (BUILD_LOG A15).
 
-12 tasks carry the current code hash; 212 carry an earlier one. Before relying on the earlier ones, check that no changed file is used by them (see Setup).
+0 tasks carry the current code hash; 224 carry an earlier one. Before relying on the earlier ones, check that no changed file is used by them (see Setup).
 
 Tasks: 224. Seed: 20261109. Code hash: `6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f` (212 tasks), `02b04d541c7cd80a9ba98fcbecf81b9d44a029b6ff0e1e45cb2611f659b26370` (12 tasks).
 
@@ -435,36 +461,45 @@ Not reusable as they stand: `HistoricalReplayGenerator` as a null, `DEFAULT_THRE
 
 Every line the caller scan found outside the old packages, by kind and file. The code of each line is in `audit/results/connection_callers.json`.
 
-### Engine or routine code (16 lines in 2 files)
+### Engine or routine code (42 lines in 10 files)
 
+- `routine:_prepared/_code/signal_eval/simulation/harness.py`: 1
+- `routine:_prepared/_code/signal_eval/simulation/power.py`: 12, 18, 19, 22, 35
+- `routine:_prepared/_code/signal_eval/simulation/selftests.py`: 17, 51, 61, 62, 71, 80, 81, 105, 106, 133
+- `routine:_prepared/_code/signal_eval/simulation/validator.py`: 59
+- `routine:_prepared/_smoke-score/signal/make_data.py`: 21, 25
+- `routine:gate.py`: 466
+- `routine:lib/montecarlo.py`: 7, 38, 39, 45
 - `routine:lib/score.py`: 21, 482, 495, 500, 501, 502, 503, 522, 528, 530, 538, 540, 556, 557
-- `routine:specs/_smoke-score/make_data.py`: 22, 26
+- `routine:prep.py`: 624, 737
+- `routine:specs/_smoke-score/make_data.py`: 21, 25
 
-### Research notebook or example (157 lines in 19 files)
+### Research notebook or example (122 lines in 19 files)
 
 - `repo:backtest_engine2/notebooks/arhmm_oil_faithful/cell8_mc.json`: 4
-- `repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py`: 21, 22, 23, 24, 25, 26, 63, 64, 65, 68, 84, 86, 129
-- `repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09.py`: 15, 38, 39, 50
-- `repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09_probe.py`: 5, 16, 18
-- `repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09b.py`: 4, 5, 13, 28
-- `repo:backtest_engine2/notebooks/x049_btc_propagation/cell_21.py`: 9, 17, 18, 19, 25, 26, 27, 30, 39, 45
+- `repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py`: 1, 28, 29, 30, 31, 32, 33, 70, 71, 72, 75, 91, 93, 136
+- `repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09.py`: 1, 22, 45, 46, 57
+- `repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09_probe.py`: 1, 12, 23, 25
+- `repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09b.py`: 1, 11, 12, 20, 35
+- `repo:backtest_engine2/notebooks/x049_btc_propagation/cell_21.py`: 1, 16, 24, 25, 26, 32, 33, 34, 37, 46, 52
 - `repo:backtest_engine2/notebooks/x049_btc_propagation/cell_22.py`: 4
 - `repo:backtest_engine2/notebooks/x049_btc_propagation/cell_23.py`: 6
-- `repo:backtest_engine2/notebooks/x049_btc_propagation/cell_26.py`: 4, 18, 31, 32, 33
-- `repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb`: 1434, 1442, 1443, 1444, 1450, 1451, 1452, 1455, 1464, 1470, 1525, 1620, 1944, 1958, 1971, 1972, 1973
-- `repo:backtest_engine2/notebooks/x049_btc_propagation_TEST/cell_26.py`: 4, 18, 31, 32, 33
-- `repo:backtest_engine2/notebooks/x049_btc_propagation_TEST/x049_btc_propagation_TEST.ipynb`: 784, 798, 811, 812, 813
-- `repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15.py`: 15, 42, 284, 298, 307
-- `repo:backtest_engine2/notebooks/x101_eda_autorun/x101_eda_autorun.ipynb`: 4532, 4559, 4801, 4815, 4824
-- `repo:backtest_engine2/pmm_strategy.ipynb`: 4149, 4161, 4202, 4203, 4204, 4205, 4206, 4207, 4223, 4224, 4225, 4228, 4234
-- `repo:backtest_engine2/tfg_cell_12_mc.py`: 9, 10, 11, 76, 77, 78, 83, 96
-- `repo:backtest_engine2/trend_following_gold.ipynb`: 302
-- `repo:examples/_build.py`: 71, 72, 73, 74, 75, 76, 77, 78, 114, 291, 292, 293, 294, 295, 296, 297, 298, 313, 316, 317, 318, 333, 338, 365, 379, 393, 397, 400, 403, 412, 413, 414, 416, 439, 465, 469, 475, 570, 571, 572, 573
-- `repo:examples/end_to_end.ipynb`: 15, 37, 177, 185, 191, 199, 229, 237, 245, 251, 259, 289, 295, 303, 355
+- `repo:backtest_engine2/notebooks/x049_btc_propagation/cell_26.py`: 1, 11, 25, 38, 39, 40
+- `repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb`: 7, 1442, 1450, 1451, 1452, 1458, 1459, 1460, 1463, 1472, 1478, 1533, 1628, 1952, 1966, 1979, 1980, 1981
+- `repo:backtest_engine2/notebooks/x049_btc_propagation_TEST/cell_26.py`: 1, 11, 25, 38, 39, 40
+- `repo:backtest_engine2/notebooks/x049_btc_propagation_TEST/x049_btc_propagation_TEST.ipynb`: 7, 792, 806, 819, 820, 821
+- `repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15.py`: 1, 22, 49, 291, 305, 314
+- `repo:backtest_engine2/notebooks/x101_eda_autorun/x101_eda_autorun.ipynb`: 7, 4540, 4567, 4809, 4823, 4832
+- `repo:backtest_engine2/pmm_strategy.ipynb`: 7, 4157, 4169, 4210, 4211, 4212, 4213, 4214, 4215, 4231, 4232, 4233, 4236, 4242
+- `repo:backtest_engine2/tfg_cell_12_mc.py`: 2
+- `repo:backtest_engine2/trend_following_gold.ipynb`: 7, 310
+- `repo:examples/_build.py`: 39, 79, 114, 285, 339, 352, 445
+- `repo:examples/end_to_end.ipynb`: 13, 68, 292, 908, 1156, 1192, 1217, 1386
 
-### Doc (187 lines in 21 files)
+### Doc (127 lines in 30 files)
 
-- `repo:MC_DESIGN.md`: 32, 47, 55, 56, 59, 61, 65, 73, 180, 220, 227, 230, 246, 252, 253, 293
+- `repo:MC_DESIGN.md`: 7, 43, 58, 66, 67, 70, 72, 76, 84, 191, 231, 238, 241, 257, 263, 264, 304
+- `repo:backtest_engine2/PROTOCOL.md`: 85, 188
 - `repo:backtest_engine2/README.md`: 43
 - `repo:backtest_engine2/notebooks/x101_eda_autorun/ATTEMPTS.md`: 39
 - `repo:backtest_engine2/notebooks/x101_eda_autorun/BELIEFS.md`: 128
@@ -472,32 +507,36 @@ Every line the caller scan found outside the old packages, by kind and file. The
 - `repo:backtest_engine2/notebooks/x101_eda_autorun/alpha_log_provided.md`: 89, 548
 - `repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15_report.md`: 5, 9, 60
 - `repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15_rule.md`: 57, 144, 153
+- `repo:backtest_engine2/notebooks/x102_eda_haiku/MC_NOTE.md`: 3
 - `repo:backtest_engine2/notebooks/x102_eda_haiku/alpha_log_provided.md`: 89, 548
+- `repo:backtest_engine2/notebooks/x103_eda_haiku/MC_NOTE.md`: 3
 - `repo:backtest_engine2/notebooks/x103_eda_haiku/alpha_log_provided.md`: 89, 548
+- `repo:backtest_engine2/notebooks/x105_eda_sonnet/MC_NOTE.md`: 3
 - `repo:backtest_engine2/notebooks/x105_eda_sonnet/alpha_log_provided.md`: 89, 548
 - `repo:backtest_engine2/signal_eval/BUILD_LOG.md`: 195
 - `repo:backtest_engine2/signal_eval/MODULE_WALK.md`: 49, 287, 293, 305, 306, 307, 308, 309, 310, 311, 312, 313, 594
 - `repo:backtest_engine2/signal_eval/MONTE_CARLO_NOTES.md`: 25, 67
-- `repo:backtest_engine2/skills/00-overview.md`: 93, 97, 115, 192
-- `repo:backtest_engine2/skills/02-strategy.md`: 77, 341
-- `repo:backtest_engine2/skills/10-simulation.md`: 12, 22, 25, 26, 27, 28, 29, 30, 31, 32, 33, 46, 47, 49, 59, 62, 70, 77, 87, 88, 89, 90, 91, 92, 93, 94, 98, 102, 112, 118, 122, 126, 128, 132, 142, 147, 148, 170, 172, 176, 197, 210, 221, 227, 232, 234, 236, 257, 261, 263, 267, 272, 276, 279, 285, 291, 295, 300, 302, 309, 311, 324, 328, 330, 334, 356, 361, 362, 371, 376, 382, 387, 395, 398, 401, 406, 410, 415, 419, 429, 432, 436, 441, 448, 459, 464, 472, 484, 486, 487, 488, 490, 492, 493, 494, 495, 496, 497, 510, 511, 512, 518, 519, 520, 524, 531, 548, 549, 550, 554, 555, 560, 564, 572, 586, 600, 603, 604, 606, 607, 608, 609, 610, 611, 615
+- `repo:backtest_engine2/skills/00-overview.md`: 93, 94, 98, 116, 117, 194
+- `repo:backtest_engine2/skills/02-strategy.md`: 77, 341, 342
+- `repo:backtest_engine2/skills/10-simulation.md`: 7, 11, 12, 19, 20, 21, 22, 23, 24, 25, 44, 45, 47, 48, 55, 62, 72, 76, 117, 128, 131, 135, 157, 163, 168
 - `repo:backtest_engine2/skills/11-registry.md`: 264
-- `routine:BUILD_LOG.md`: 164
-- `routine:RUNBOOK.md`: 117
+- `repo:prd.md`: 194
+- `routine:BUILD_LOG.md`: 164, 307
+- `routine:RUNBOOK.md`: 64, 85, 126
 - `routine:SPEC.md`: 46, 77, 144
+- `routine:SPEC_ENGINE.md`: 66, 67, 68, 69, 70, 71, 72, 73, 74, 101, 121
+- `routine:_prepared/_code/signal_eval/BUILD_LOG.md`: 195
+- `routine:_prepared/_code/signal_eval/MODULE_WALK.md`: 49, 287, 293, 305, 306, 307, 308, 309, 310, 311, 312, 313, 594
+- `routine:_prepared/_code/signal_eval/MONTE_CARLO_NOTES.md`: 25, 67
 
-### Old test (backtest) (334 lines in 7 files)
+### Old test (backtest) (0 lines in 0 files)
 
-- `repo:backtest/simulation/adaptive_test.py`: 6, 7, 8, 9, 11, 59, 60, 62, 72, 82, 92, 107, 124, 125, 133, 135, 137, 139, 143, 152
-- `repo:backtest/simulation/batch_test.py`: 9, 10, 92, 99, 104, 107, 117, 122, 127, 129, 134, 141, 142, 153, 158, 165, 180, 185, 204, 210, 215, 223
-- `repo:backtest/simulation/cache_test.py`: 4, 5, 10, 22, 27, 36, 47, 48, 49, 58, 66, 75, 86, 95
-- `repo:backtest/simulation/mc_test.py`: 6, 7, 8, 9, 10, 61, 62, 63, 65, 176, 177, 184, 199, 200, 217, 219, 221, 223, 225, 229, 230, 238, 239, 241, 242, 244, 257, 258, 259, 260, 280, 281, 282, 283, 344, 345
-- `repo:backtest/simulation/probes_test.py`: 9, 10, 11, 12, 20, 60, 78, 79, 87, 88, 93, 94, 95, 96, 107, 109, 112, 115, 120, 125, 131, 132, 133, 140, 141, 142, 143, 144, 150, 151, 158, 159, 163, 166, 173, 180, 187, 190, 197, 199, 205, 209, 212, 214, 218, 221, 223, 231, 238, 244, 245, 256, 258
-- `repo:backtest/simulation/simulation_test.py`: 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 49, 50, 51, 52, 53, 54, 56, 59, 61, 68, 76, 84, 92, 101, 110, 117, 121, 138, 145, 160, 168, 177, 190, 208, 223, 231, 242, 250, 256, 262, 264, 269, 281, 282, 299, 306, 313, 324, 330, 333, 334, 341, 342, 351, 352, 367, 368, 379, 380, 387, 388, 396, 397, 404, 406, 408, 410, 413, 416, 417, 425, 426, 435, 436, 443, 444, 450, 452, 456, 457, 465, 466, 473, 474, 481, 486, 495, 497, 499, 528, 532, 538, 542, 547, 552, 556, 564, 574, 584, 585, 595, 597, 600, 603, 604, 611, 614, 621, 623, 625, 629, 630, 642, 647, 648, 655, 656, 663, 664, 669, 670, 678, 685, 696, 704, 706, 712, 717, 719, 726, 735, 743, 748, 755, 765, 775, 786, 787
-- `repo:backtest/simulation/validator_test.py`: 5, 6, 7, 8, 9, 11, 12, 13, 15, 88, 90, 91, 92, 93, 96, 97, 104, 105, 110, 114, 115, 116, 128, 129, 140, 141, 151, 152, 162, 163, 175, 177, 178, 183, 184, 191, 192, 201, 203, 205, 211, 212, 223, 224, 237, 238, 246
 
-### Old test (signal_eval or routine) (53 lines in 3 files)
+
+### Old test (signal_eval or routine) (61 lines in 5 files)
 
 - `repo:backtest_engine2/signal_eval/tests/test_stage3.py`: 6, 7, 8, 9, 10, 20, 21, 25, 30, 31, 38, 39, 47, 49, 50, 54, 56, 57, 58, 67, 68, 73, 74, 83, 84, 86, 92, 94, 99, 100, 102, 211, 213, 214, 223, 224, 227, 231, 241, 243, 244, 246, 247, 253, 254, 255
 - `repo:backtest_engine2/signal_eval/tests/test_stage4.py`: 10, 11, 22, 23
-- `routine:tests/test_score.py`: 78, 278, 303
+- `routine:tests/test_engine_spec.py`: 176
+- `routine:tests/test_montecarlo.py`: 106, 117, 129, 135, 143, 241
+- `routine:tests/test_score.py`: 84, 270, 295, 551

@@ -18,6 +18,12 @@ Skill catalog (numbered per the original spec):
     4.   neutralisation      - demean within group (market / any static column /
                                dynamic per-bar bucket labels; see bucket())
     5.   rank                - cross-sectional winsor+scale to [-1, 1]
+    5b.  cost_aware          - cost-aware WEIGHTING (per-side holding cost, convex QP;
+                               Garleanu-Pedersen / Boyd) -- the smart signal->weights adapter
+    5c.  garleanu_pedersen   - DYNAMIC cost-aware trading (multi-period aim portfolio, turnover cost)
+    5d.  cost_aware_mpc      - the FUSION: multi-period MPC (Boyd cvxportfolio Sec 5.2) with per-side
+                               holding cost. Reduces to 5b (H=1) and 5c (holding=0); use for FAST,
+                               high-turnover, overnight-holding signals. See its test.
     6.   turnover_control    - clamp / hump / ema / linear / trade_when (on signal)
     7.   decay               - smoothing (applied after clamp/hump)
     8.   evaluate            - IR, annual return, max drawdown, turnover, margin
@@ -38,10 +44,13 @@ The modules are pure/order-agnostic; the runtime sequence is:
 
 from backtest.alpha_pipeline import (
     alpha_correlation,
+    cost_aware,
+    cost_aware_mpc,
     data_clamp,
     decay,
     evaluate,
     frequency,
+    garleanu_pedersen,
     neutralisation,
     rank,
     signal_construction,
@@ -58,6 +67,9 @@ __all__ = [
     "ts_transform",
     "neutralisation",
     "rank",
+    "cost_aware",
+    "garleanu_pedersen",
+    "cost_aware_mpc",
     "turnover_control",
     "decay",
     "evaluate",

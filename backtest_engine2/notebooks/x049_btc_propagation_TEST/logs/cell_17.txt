@@ -1,0 +1,19 @@
+Bars: 5,736   Rebalances: 5,736
+Final equity: $1,676,090   Total return: +67.61%
+Gross PnL: $827,507   Net PnL: $676,090   Costs: $151,417
+Max position weight: 100.11%   Max gross: 100.11%
+ADA-only GROSS mid-to-mid: +236.398 bp/trade (t +1.9, n 30)
+
+Max drawdown: -21.36% at 2024-04-13 20:00:00+00:00
+  breached -10%: YES, first 2024-01-19 16:00:00+00:00
+  breached -20%: YES, first 2024-03-20 05:00:00+00:00
+  breached -30%: no
+  breached -50%: no
+  fraction of time below -10%: 37.9%
+C:\Users\User\AppData\Local\Temp\ipykernel_15588\1854280845.py:31: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  entries_mask = is_on & ~is_on.shift(1).fillna(False)
+C:\Users\User\AppData\Local\Temp\ipykernel_15588\1854280845.py:32: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  exits_mask = (~is_on) & is_on.shift(1).fillna(False)
+<Figure size 1430x660 with 2 Axes>
+[plot] plots\cell_17_ada_only_full_result.png
+'plots\\cell_17_ada_only_full_result.png'

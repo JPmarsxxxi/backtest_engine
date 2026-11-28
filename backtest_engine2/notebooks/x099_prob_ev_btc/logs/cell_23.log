@@ -1,0 +1,43 @@
+====================================================================================================
+cell 23  |  source nb_cell_23.py  |  run 2026-09-06 10:19:21 -> 10:19:33 (11.2s)
+====================================================================================================
+metrics reloaded: 628,067 rows  2020-09-01 00:00:00+00:00 -> 2026-08-23 23:55:00+00:00
+======================================================================================================================
+THE SERIES, RE-STAMPED
+======================================================================================================================
+  shift 0 (+ 0 min)   non-null  21,622   corr with shift-0 z7 1.000000   sign agreement 100.00%
+  shift 1 (+ 5 min)   non-null  21,622   corr with shift-0 z7 0.998757   sign agreement 99.22%
+  shift 2 (+10 min)   non-null  21,622   corr with shift-0 z7 0.997168   sign agreement 98.73%
+
+======================================================================================================================
+THE THREE RULES THAT MATTER, ON EACH STAMP
+======================================================================================================================
+                              rule  shift      n    gross    cost      net      t   shrunk   p(>0)  vs shift0
+          cell20 corner  lam1 q.50      0   1419    26.66   11.11    15.55   2.18     8.77   92.3%   baseline
+       cell20 best    lam.995 q.90      0    850    36.37   10.99    25.37   2.66    11.53   93.7%   baseline
+ cell22 best    lam1 qout.65 MAX48      0    910    48.87   13.18    35.69   3.35    14.40   96.3%   baseline
+
+          cell20 corner  lam1 q.50      1   1418    26.89   11.09    15.80   2.21     8.94   92.7%      +0.17
+       cell20 best    lam.995 q.90      1    856    34.77   11.01    23.77   2.50    10.63   92.2%      -0.90
+ cell22 best    lam1 qout.65 MAX48      1    908    45.57   13.14    32.43   3.04    12.55   94.0%      -1.85
+
+          cell20 corner  lam1 q.50      2   1439    25.80   11.09    14.70   2.08     8.21   91.0%      -0.56
+       cell20 best    lam.995 q.90      2    847    34.13   11.01    23.12   2.38     9.86   90.3%      -1.67
+ cell22 best    lam1 qout.65 MAX48      2    896    43.94   13.42    30.52   2.79    10.80   90.7%      -3.59
+
+======================================================================================================================
+--- pre-committed decision rule ---
+            cell20 corner  lam1 q.50  shift 1: +8.94 vs +8.77  (+1.9%)  p 92.7%
+            cell20 corner  lam1 q.50  shift 2: +8.21 vs +8.77  (-6.4%)  p 91.0%
+         cell20 best    lam.995 q.90  shift 1: +10.63 vs +11.53  (-7.8%)  p 92.2%
+         cell20 best    lam.995 q.90  shift 2: +9.86 vs +11.53  (-14.5%)  p 90.3%
+   cell22 best    lam1 qout.65 MAX48  shift 1: +12.55 vs +14.40  (-12.8%)  p 94.0%
+   cell22 best    lam1 qout.65 MAX48  shift 2: +10.80 vs +14.40  (-25.0%)  p 90.7%
+
+  worst relative change across all rules and shifts : -25.0%  (bar: -15%)
+  VERDICT: FAILS — the arc was reading a peek
+  Going forward the SPEC uses shift 2 (stamp + API publish lag). Conservative by choice.
+======================================================================================================================
+[figure rendered inline]
+[plot] plots\cell_23_stamp_fix.png
+'plots\\cell_23_stamp_fix.png'

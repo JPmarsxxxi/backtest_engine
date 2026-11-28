@@ -1,0 +1,16 @@
+{
+  "implementation_fidelity": "exploratory_proxy",
+  "deferred_stages": {
+    "risk": "skipped \u2014 no edge to tail-test",
+    "cpcv": "deferred \u2014 gross tripwire ~0; robustness irrelevant until gross > costs",
+    "mc": "skipped \u2014 same"
+  },
+  "sharpe": -0.8855354559360443,
+  "ann_return": -0.011081543429916962,
+  "ann_vol": 0.01251603779282696,
+  "max_drawdown": 0.09036289559812856,
+  "total_return": -0.08882640749733217,
+  "total_costs": 101703.1813543881,
+  "turnover": 79.50626381614808,
+  "psr": 0.0004962339490824413
+}

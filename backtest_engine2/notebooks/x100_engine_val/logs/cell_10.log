@@ -1,0 +1,64 @@
+====================================================================================================
+cell 10  |  source nb_cell_10.py  |  run 2026-09-08 04:52:38 -> 04:53:14 (35.3s)
+====================================================================================================
+================================================================================================================
+BUILDING THE TEACHING SET — TRAIN plus synthetic sign flips
+================================================================================================================
+C:\Users\User\AppData\Roaming\Python\Python313\site-packages\numpy\lib\_nanfunctions_impl.py:2015: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+C:\Users\User\AppData\Local\Temp\ipykernel_15888\1462066834.py:99: RuntimeWarning: Mean of empty slice
+  disagree = np.nanstd(yk, axis=1) / np.maximum(np.nanmean(np.abs(yk), axis=1), 1e-6)
+C:\Users\User\AppData\Local\Temp\ipykernel_15888\1462066834.py:100: RuntimeWarning: Mean of empty slice
+  ebar = np.nanmean(ek, axis=1)
+C:\Users\User\AppData\Local\Temp\ipykernel_15888\1462066834.py:104: RuntimeWarning: Mean of empty slice
+  zbar = np.nanmean(zs, axis=1)
+  copy 0         (REAL TRAIN)  usable rows  18,191   lam_star < 1.0 on  84.7% of them
+  copy 1    (synthetic flips)  usable rows  18,191   lam_star < 1.0 on  82.6% of them
+  copy 2    (synthetic flips)  usable rows  18,191   lam_star < 1.0 on  80.9% of them
+  copy 3    (synthetic flips)  usable rows  18,191   lam_star < 1.0 on  83.2% of them
+  copy 4    (synthetic flips)  usable rows  18,191   lam_star < 1.0 on  83.6% of them
+  copy 5    (synthetic flips)  usable rows  18,191   lam_star < 1.0 on  82.7% of them
+  copy 6    (synthetic flips)  usable rows  18,191   lam_star < 1.0 on  83.2% of them
+
+  real TRAIN alone would teach 'use short memory' on 84.7% of bars
+  the augmented set teaches it on 83.0% — this is the whole point
+
+================================================================================================================
+THE FITTED FUNCTION — lambda_t = sum_d a_d * b_d(state_t)
+================================================================================================================
+               basis     coefficient                                     reading
+           intercept        0.991884                                            
+        disagreement        0.001515                   higher -> remember longer
+      resid_autocorr        0.000660                   higher -> remember longer
+         calib_drift        0.001411                   higher -> remember longer
+     |resid|/sqrt(S)       -0.000280                     higher -> FORGET FASTER
+            rv ratio        0.000910                   higher -> remember longer
+
+  R^2 on the teaching set ... 0.0165
+  fitted lambda range ....... 0.9924 -> 0.9970   (clipped to [0.98, 1.0] in use)
+
+================================================================================================================
+HELD-OUT FLIP — a break the regression was not fitted on
+================================================================================================================
+  fitted lambda BEFORE the break (1000-bar mean) ... 0.99406
+  fitted lambda + 200 bars ....................... 0.99447   (no reaction)
+  fitted lambda + 500 bars ....................... 0.99414   (no reaction)
+  fitted lambda +1000 bars ....................... 0.99429   (no reaction)
+  fitted lambda +2000 bars ....................... 0.99431   (no reaction)
+
+  first bar where lambda drops materially: 276 bars (12 days) after the break
+  reference — cell 6 single filters: lam=1.0 NEVER, lam=0.999 641, lam=0.995 422, lam=0.99 31
+  reference — cell 8 gated mixture:  425-442 bars (18 days)
+
+  PIT: lam_star at bar j needs j+200; the last 200 bars have no label, as required.
+
+================================================================================================================
+--- what this is ---
+  A fitted map from observable state to memory length, taught on manufactured breaks because
+  the real sample contains none. It recognises the break we invented. If real regime changes
+  are slower, partial, or in the VARIANCE rather than the sign, it will not see them.
+  TRAIN + synthetic only. VAL closed. Any real test is TEST, pre-registered.
+================================================================================================================
+[figure rendered inline]
+[plot] plots\cell_10_lambda_regression.png
+'plots\\cell_10_lambda_regression.png'

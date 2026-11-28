@@ -181,13 +181,18 @@ Persistence: parquet files per trial + SQLite index for fast queries.
 
 Maps to paper: Causal graphs (Lopez de Prado 2023), SBuMT.
 
-## 13. Simulation stub (`simulation/`)
+## 13. Simulation (`simulation/` stub, then built, then replaced)
 
 Empty interface in v1. Two future entry points:
 - Block / stationary bootstrap (low complexity)
 - DGP-based (GARCH, regime-switching, neural — high complexity)
 
 Engine accepts arbitrary data, so MC integration is feeding synthetic frames in. No engine changes anticipated.
+
+Update 2026-11-21: the `backtest/simulation` package built from this stub was removed (SPEC_ENGINE Part D). Monte
+Carlo now lives in `backtest_engine2/mc_generators` (generators incl. block/stationary bootstrap, GARCH, DCC,
+regime-switching; selection from the known-answer record; `MonteCarloEngine` for a strategy's statistic over generated
+paths) on the checks in `backtest_engine2/mc_standard`; the batch fast path moved to `backtest/engine/batch.py`.
 
 ## 14. Performance and optimization plan
 

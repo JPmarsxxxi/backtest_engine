@@ -4,7 +4,9 @@
     python -B -m mc_generators.compare_old table <old_results_dir> <new_results_dir> <COMPARISON.md>
 
 `run` reruns the old generators (and signal_eval's two resampling nulls on panels) through the audit's own
-adapters (`mc_standard.audit.adapters`), which install the audit's access guard on import. Old code is
+adapters (`mc_standard.audit.adapters`), which install the audit's access guard on import and load the old engine
+package from the audit's read-only copy (`mc_standard/audit/old_simulation`, via `old_code`; the live
+`backtest/simulation` was removed on 2026-11-21, SPEC_ENGINE Part D). Old code is
 imported read-only: `-B` stops bytecode writes, and none of these adapters writes a file (the old
 `PathTensorCache` is not used), so no temporary copy is needed; the hash check confirms nothing changed.
 Same seed (20261109) and namespaces as the audit and the new battery, so every row sees the same made-up
@@ -123,6 +125,11 @@ def table(old_dir: Path, new_dir: Path, target: Path) -> None:
                     cells.append(_cell(new.get(f"battery/{name}/{kind}/{case}/{measure}")))
                 lines.append(f"| **new `{name}`** | " + " | ".join(cells) + " |")
             lines.append("")
+    from .known_answers.build_record import _load, families_section
+    lines += ["## New families and graded strengths (selection/SPEC.md S12)", "",
+              "S12 runs the Tier 1 (new) generators on the new families; the old generators were not rerun there, "
+              "so these rows have no old counterpart. The same tables are in `known_answers/RECORD.md`.", ""]
+    lines += families_section(_load(new_dir))[2:]
     lines += ["## Reproduction of the audit", "",
               ("Every old rerun matched the audit's saved counts exactly." if not mismatches and old else
                "Old reruns that differ from the audit's saved counts: " + "; ".join(mismatches) if mismatches else

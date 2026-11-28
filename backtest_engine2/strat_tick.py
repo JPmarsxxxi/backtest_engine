@@ -32,6 +32,76 @@ LONDON = ZoneInfo("Europe/London")
 NY = ZoneInfo("America/New_York")
 
 
+# ---- incident tracing (added 2026-11-03; live-trading BACKLOG, incident 2026-11-02) --------------------
+# On 2026-11-02 every overnight tick in the 18:00-18:11 NY window sent its order and then vanished: no
+# print, no state save, no alert. Nothing reproduced it afterwards. This records, per tick, phase notes and
+# memory headroom, and inside the entry/exit windows a line-by-line trace of the strat code, each line
+# fsync'd so the last line on disk is where a dying process stopped. faulthandler adds a native stack dump.
+# OBSERVATION ONLY: no trading behaviour changes. Files: data/trace/<module>_<NY date>.txt
+import faulthandler
+TRACE_DIR = os.path.join(DATA, "trace")
+_TR = {"f": None, "files": set()}
+
+
+def _mem():
+    """Physical RAM free and system commit headroom in MB (ctypes; no extra dependency)."""
+    try:
+        import ctypes
+
+        class MS(ctypes.Structure):
+            _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
+                        ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
+                        ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
+                        ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
+                        ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
+        m = MS(); m.dwLength = ctypes.sizeof(MS)
+        ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+        return (f"mem load {m.dwMemoryLoad}% physfree {m.ullAvailPhys >> 20}MB "
+                f"commitfree {m.ullAvailPageFile >> 20}MB/{m.ullTotalPageFile >> 20}MB")
+    except Exception as e:
+        return f"mem n/a ({e})"
+
+
+def tnote(msg):
+    f = _TR["f"]
+    if f is None:
+        return
+    try:
+        f.write(f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%S.%f}Z pid {os.getpid()} {msg}\n")
+        f.flush()
+        os.fsync(f.fileno())
+    except Exception:
+        pass
+
+
+def _tracer(frame, event, arg):
+    if (os.path.basename(frame.f_code.co_filename) in _TR["files"]
+            and frame.f_code.co_name not in ("tnote", "_mem", "MS", "_tracer")):
+        if event == "exception":
+            tnote(f"exception {os.path.basename(frame.f_code.co_filename)}:{frame.f_lineno} "
+                  f"{frame.f_code.co_name} {arg[0].__name__}: {arg[1]}")
+        elif event in ("call", "line", "return"):
+            tnote(f"{event} {os.path.basename(frame.f_code.co_filename)}:{frame.f_lineno} {frame.f_code.co_name}")
+    return _tracer
+
+
+def start_trace(module, kind):
+    """Open today's trace file, enable faulthandler, and line-trace only inside the order windows."""
+    try:
+        os.makedirs(TRACE_DIR, exist_ok=True)
+        now = datetime.now(timezone.utc).astimezone(NY)
+        _TR["f"] = open(os.path.join(TRACE_DIR, f"{module}_{now:%Y%m%d}.txt"), "a", buffering=1)
+        faulthandler.enable(_TR["f"], all_threads=True)
+        _TR["files"] = {f"{module}.py", "strat_tick.py"}
+        hm = now.hour * 60 + now.minute
+        windowed = kind == "overnight" and (17 * 60 + 58 <= hm <= 18 * 60 + 15 or 9 * 60 + 28 <= hm <= 9 * 60 + 52)
+        tnote(f"start {module} NY {now:%H:%M:%S} linetrace={windowed} | {_mem()}")
+        if windowed:
+            sys.settrace(_tracer)
+    except Exception:
+        pass
+
+
 def _default(o):
     """JSON encoder for the few non-native types that leak into state (numpy scalars, dates)."""
     import numpy as np
@@ -138,9 +208,24 @@ def selftest(mod, kind):
     print("plumbing OK — connection, symbols, clock, quotes all working. No orders placed.")
 
 
+def run_crypto(mod, state_path):
+    """#045 squeeze: step(sym, st) where st = {'open': dict|None, 'last_bar': str, 'peak_equity': float,
+    'halted': bool}. Unlike the overnight book this one holds a flat 12h across midnight, so the entry
+    TIMESTAMP is the state that matters, not the entry date."""
+    raw = load_json(state_path) or {}
+    st = {"open": raw.get("open"), "last_bar": raw.get("last_bar"),
+          "peak_equity": raw.get("peak_equity", 0.0), "halted": raw.get("halted", False)}
+    sym = mod.resolve()
+    if sym is None:
+        print("BTCUSD not found — skipping tick"); return
+    mod.heartbeat()
+    mod.step(sym, st)
+    save_json(state_path, st)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--kind", required=True, choices=["fx", "overnight"])
+    ap.add_argument("--kind", required=True, choices=["fx", "overnight", "crypto"])
     ap.add_argument("--module", required=True)
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--dry", action="store_true")
@@ -154,12 +239,18 @@ def main():
         except Exception:
             pass
 
+    if not args.selftest:
+        start_trace(args.module, args.kind)
+
     mod = importlib.import_module(args.module)
     if args.dry:
         mod.DRY = True
+    tnote(f"imported | {_mem()}")
 
     acct = bounded_connect()
+    tnote(f"connected={acct is not None} | {_mem()}")
     if acct is None:
+        tnote("end (no connection)")
         print("could not connect to MT5 this tick — terminal down / logged out. Next tick will retry.")
         try:
             mod.write_status("disconnected", err=mt5.last_error())
@@ -174,12 +265,19 @@ def main():
             selftest(mod, args.kind)
         elif args.kind == "fx":
             run_fx(mod, state_path)
+        elif args.kind == "crypto":
+            run_crypto(mod, state_path)
         else:
             run_overnight(mod, state_path)
     except Exception as e:
         print(f"tick error: {e}", flush=True)
+        import traceback
+        tnote("tick error: " + traceback.format_exc().replace("\n", " || "))
     finally:
+        tnote(f"run finished, shutting down | {_mem()}")
         mt5.shutdown()
+        sys.settrace(None)
+        tnote("end")
 
 
 if __name__ == "__main__":

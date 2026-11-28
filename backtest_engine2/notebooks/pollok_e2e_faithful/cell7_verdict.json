@@ -1,0 +1,13 @@
+{
+  "cell": 7,
+  "K": 1,
+  "ann_sharpe": -0.25579637195073773,
+  "dsr": 0.03327361165390377,
+  "verdict": "KILL",
+  "spec": "a-2607-00475 end-to-end-cross-asset-futures-timing",
+  "implementation": "PollokPortfolioTransformerStrategy expanding WF",
+  "skipped": [
+    "seed_ensemble_3",
+    "monte_carlo"
+  ]
+}

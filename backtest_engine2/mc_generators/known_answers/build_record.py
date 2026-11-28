@@ -112,6 +112,64 @@ def linked_section(tasks: dict) -> list[str]:
     return lines + [""]
 
 
+def _family_cell(fa: dict | None, pw: dict | None) -> str:
+    def one(r, judged):  # Same rule as COMPARISON.md and eligibility: short precision is never a result.
+        if r is None:
+            return "not run"
+        if r.get("rate") is None or not r.get("full_precision") or r.get("n", 0) <= 1:
+            why = str(r.get("first_failure") or "below the precision target").split(". Found")[0]
+            return f"inconclusive ({r.get('failed_repetitions', '?')} failed: {why[:70]})"
+        failed = f", {r['failed_repetitions']} failed" if r.get("failed_repetitions") else ""
+        text = f"{r['rate']:.1%} ({r['lower']:.1%}-{r['upper']:.1%}{failed})"
+        return f"{r['outcome']} {text}" if judged else text
+    return f"{one(fa, True)}; power {one(pw, False)}"
+
+
+def families_section(tasks: dict) -> list[str]:
+    """The S12 families (selection/SPEC.md): every Tier 1 generator at every strength, false alarm (judged against
+    5%) and power (reported), each with its exact 99% interval; the measured size per strength; the threshold the
+    selection takes from them."""
+    import importlib
+    F = importlib.import_module("mc_generators.known_answers.families")
+    E = importlib.import_module("mc_generators.selection.eligibility")
+    record = {k: v for k, v in tasks.items() if k.startswith(("families/", "family_magnitudes/", "battery/"))}
+    lines = ["## Families and graded strengths (selection/SPEC.md S12, acceptance 5)", "",
+             "Each cell: false alarms with no true edge (judged against 5%) then power with the planted edge "
+             "(reported), each with its exact 99% interval; 1,900 and 2,500 repetitions. The threshold is the "
+             "smallest strength at which some generator's false-alarm interval lies above 5% (S11), on the "
+             "diagnose scale (the median measured size at that strength).", ""]
+    for kind in ("price_path", "panel"):
+        th = E.thresholds(record, kind)
+        for family, spec in F.FAMILIES.items():
+            if kind not in spec["kinds"]:
+                continue
+            strengths = list(spec["strengths"])
+            feature = F.FEATURE_OF[family]
+            gens = sorted({k.split("/")[1] for k in tasks if k.startswith("families/")
+                           and k.split("/")[2] == kind and k.split("/")[3].split("@")[0] == family})
+            t = th.get(feature) or {}
+            value = t.get("value")
+            told = ("not measured: " + str(t.get("reason")) if value is None else
+                    f"none ({t.get('reason')})" if value in (float("inf"), float("-inf")) else
+                    f"{value:.4g} at strength {t.get('strength')} (failing there: {', '.join(t['generators_above_5pct'])})")
+            lines += [f"### {kind.replace('_', ' ')}: {family} ({spec['strength']})", "",
+                      f"Feature `{feature}`; planted edge {spec['planted'].get(kind)}; threshold: {told}.", "",
+                      "| Generator | " + " | ".join(str(s) for s in strengths) + " |",
+                      "|---|" + "---|" * len(strengths)]
+            mags = []
+            for s in strengths:
+                m = tasks.get(f"family_magnitudes/{kind}/{family}@{s}")
+                mags.append("-" if not m or m.get("magnitude_median") is None else
+                            f"{m['magnitude_median']:.3g} ({m['magnitude_p05']:.3g} to {m['magnitude_p95']:.3g})")
+            lines.append("| *measured size, median (5%-95%)* | " + " | ".join(mags) + " |")
+            for g in gens:
+                cells = [_family_cell(tasks.get(f"families/{g}/{kind}/{family}@{s}/false_alarm"),
+                                      tasks.get(f"families/{g}/{kind}/{family}@{s}/power")) for s in strengths]
+                lines.append(f"| `{g}` | " + " | ".join(cells) + " |")
+            lines.append("")
+    return lines
+
+
 def main(argv: list[str]) -> int:
     if len(argv) != 2:
         print(__doc__)
@@ -130,6 +188,7 @@ def main(argv: list[str]) -> int:
     if "claims" in tasks:
         lines += claims_section(tasks["claims"])
     lines += laws_section(tasks) + recovery_section(tasks) + burn_in_section(tasks) + linked_section(tasks)
+    lines += families_section(tasks)
     target.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"wrote {target}")
     return 0

@@ -1,0 +1,22 @@
+{
+  "components": [
+    "Spread(half_bps=per-leg)"
+  ],
+  "half_bps": {
+    "BZ=F": 5.8,
+    "CL=F": 20.24
+  },
+  "shanghai_bps_deferred": 53.71,
+  "cost_interpretation": "Mapped paper c_*_bps 1:1 into Spread.half_bps. Effective round-trip per leg \u2248 2\u00d7 listed bps. If the paper meant round-trip totals, costs are ~2\u00d7 conservative. c_shanghai_bps=53.71 inactive (Shanghai deferred).",
+  "liquidity": {
+    "cap_pct": 0.1,
+    "adv_lookback": 20
+  },
+  "volume_units": "yfinance contracts (ADV notional = contracts \u00d7 price)",
+  "has_volume": true,
+  "skipped": [
+    "ShortBorrow",
+    "MarketImpact",
+    "Commission"
+  ]
+}

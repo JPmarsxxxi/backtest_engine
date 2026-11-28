@@ -1,0 +1,66 @@
+{
+  "spec": "arhmm-oil-spread-ou-optimal-exit",
+  "implementation": "independent re-implementation (blind to notebooks/arhmm_oil_faithful/faithful_strategy.py)",
+  "universe_planned": [
+    "BZ=F",
+    "CL=F",
+    "SHANGHAI_CRUDE_FUTURES"
+  ],
+  "universe_loaded": [
+    "BZ=F",
+    "CL=F",
+    "SHANGHAI_CRUDE_FUTURES"
+  ],
+  "data_provenance": "copied from notebooks/arhmm_oil_faithful/{prices,volume}.parquet (user decision: isolate logic differences from data differences)",
+  "scope_deviation": [
+    "BZ=F / CL=F: yfinance front-month continuous. Spec sanctions this mapping (trading_universe_note) but it is NOT Datastream LLCC.01 / NCLC.01 nearest-month roll.",
+    "SHANGHAI_CRUDE_FUTURES: akshare SC0 (INE dominant-contract continuous, CNY) x CNY=X. Correct exchange/contract/currency; roll rule is DOMINANT-contract, spec's SICC.01 is NEAREST-MONTH. Spec names no substitute ticker, so this proxy is undeclared by the spec.",
+    "Join rule: inner join SHFE n ICE n NYMEX, no ffill. Not stated in spec; inferred."
+  ],
+  "open_issues_deferred": {
+    "tz_offset": "INE closes ~12h before ICE/NYMEX settle. A signal on S_t cannot be executed on the SC leg until t+1. Deferred to the engine cell (stage 4).",
+    "delta_ne_1": "Remark 2.1 map uses daily Delta=1, but only 77.1% of steps are 1 calendar day; 100 steps exceed 3 days (Chinese New Year / Golden Week). Spec says 'daily Delta'; using Delta=1 literally.",
+    "negative_wti": "RESOLVED by price floor 0.01. CL=F settled -37.63 on 2020-04-20 (a real print). The engine marks to market with price RATIOS, which are undefined across a sign change: unfloored, CPCV equity went to -4.2M USD. The floor caps that leg's loss at -100% where the true loss was -306%, so it FLATTERS the strategy on that bar; it also removes the +26 S_t spike and therefore shifts the training fit. Both are accepted, not hidden.",
+    "liquidity_units": "RESOLVED: volume converted contracts -> barrels (x1000). All three contracts are 1,000 bbl. Without this the engine's adv_notional = volume x price understates ADV 1000x and LiquidityCap throttles nearly every trade."
+  },
+  "costs_half_bps": {
+    "BZ=F": 5.8,
+    "CL=F": 20.24,
+    "SHANGHAI_CRUDE_FUTURES": 53.71
+  },
+  "t_B": "2022-07-01",
+  "n_obs": 1957,
+  "n_train": 1000,
+  "n_oos": 957,
+  "start_date": "2018-03-26",
+  "end_date": "2026-07-31",
+  "delta_1_frac": 0.7709611451942741,
+  "price_floor": 0.01,
+  "n_bars_floored": 1,
+  "floored_at": {
+    "CL=F": [
+      "2020-04-20"
+    ]
+  },
+  "roll_vs_spec_half_spread": [
+    {
+      "asset": "BZ=F",
+      "roll_half_bp": 34.75180156870571,
+      "spec_half_bp": 5.8
+    },
+    {
+      "asset": "CL=F",
+      "roll_half_bp": 48.38542828884693,
+      "spec_half_bp": 20.24
+    },
+    {
+      "asset": "SHANGHAI_CRUDE_FUTURES",
+      "roll_half_bp": 76.06027159315725,
+      "spec_half_bp": 53.71
+    }
+  ],
+  "panel_fields": [
+    "prices",
+    "volume"
+  ]
+}

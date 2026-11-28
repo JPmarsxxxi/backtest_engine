@@ -82,7 +82,7 @@ Read the strategy spec with these categories in mind. **Every** disagreement get
 | **Cost model** | Spec assumes specific bps, impact functional form, borrow tiers. Does the engine's `costs/` cover that, or is it an approximation? |
 | **Splitter** | Walk-forward? CPCV? Time-series K-fold? Purge/embargo values? |
 | **Metrics** | Spec wants a metric not in `MetricsReport` (information ratio, hit rate, turnover). Is it derivable from `result.returns` or do we need to add it? |
-| **MC scope** | Spec wants stress tests / synthetic paths. Which generators apply to this asset class? |
+| **MC scope** | Spec wants stress tests / synthetic paths / a no-edge null. Which question (`skills/10-simulation.md` §1)? Which generators apply is decided by `mc_generators.selection` from the known-answer record, not by hand; the run uses `mc_generators.MonteCarloEngine`. |
 | **Selection** | How many trials? Are they correlated? DSR vs PSR? Effective-K? |
 | **Bias risks** | Anything in the spec that smells like lookahead (e.g. "using the full sample to fit"), survivorship (e.g. "current S&P 500 members backtested 20 years"), or selection (e.g. "best of 50 lookbacks") — flag it explicitly. |
 
@@ -185,7 +185,7 @@ These are the stages of a backtest. They go in this order. Each one has a matchi
 | 5 | Risk overlay | `skills/03-risk.md` | Optional | `RiskConfig` tweaks; rerun |
 | 6 | CPCV / multi-path | `skills/06-splitters.md` + `skills/07-multipath.md` | Recommended | `MultiPathEngine` with CPCV |
 | 7 | Metrics report | `skills/08-metrics.md` | Yes | `compute_metrics`, inspect 21 fields |
-| 8 | MC simulation | `skills/10-simulation.md` | Optional | generators, validator, fingerprint, adaptive, batch |
+| 8 | MC nulls | `skills/10-simulation.md` | Optional | selection, `MonteCarloEngine` nulls, tail realism, batch |
 | 9 | Selection / DSR | `skills/09-selection.md` | Yes | DSR deflation — required even for a single trial, because the user will iterate |
 | 10 | Trial registry | `skills/11-registry.md` | Required if user wants to commit results | `TrialRegistry` with causal graph |
 

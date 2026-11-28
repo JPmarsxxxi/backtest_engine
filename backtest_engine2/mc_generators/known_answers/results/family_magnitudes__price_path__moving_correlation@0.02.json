@@ -1,0 +1,16 @@
+{
+ "task": "family_magnitudes/price_path/moving_correlation@0.02",
+ "seconds": 9.0,
+ "code_hash": "1cf1fcfcfb7a7aee653a6f24c52c4f62850492059988f17afee9a8a00c6e512f",
+ "workers": 12,
+ "family": "moving_correlation",
+ "kind": "price_path",
+ "strength": 0.02,
+ "feature": "moving_correlation",
+ "magnitude_median": 0.019208211527839435,
+ "magnitude_p05": 0.004684155371560298,
+ "magnitude_p95": 0.03537650661511638,
+ "measured": 194,
+ "not_measured": 6,
+ "first_failure": "infinite or NaN result"
+}

@@ -1,0 +1,40 @@
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:83: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  eq.index = eq.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:83: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  eq.index = eq.index.to_period("M")
+                  basket (DOGE/ADA/XRP)       ADA-only
+total_return                   0.719283       0.676090
+ann_return                     1.297096       1.209128
+ann_vol                        0.471351       0.512769
+sharpe                         1.995541       1.798027
+sharpe_ci_low                 -0.512253      -0.678201
+sharpe_ci_high                 4.503335       4.274254
+sortino                        0.951057       0.890449
+calmar                         4.188678       4.316983
+psr                            0.940574       0.922655
+min_trl                     6378.910850    7660.576728
+max_drawdown                   0.224558       0.213569
+time_under_water               0.937413       0.956416
+hit_rate                       0.134786       0.131648
+turnover                      66.601936      62.424512
+margin                         0.008832       0.008436
+var_5                         -0.004723      -0.005728
+cvar_5                        -0.012092      -0.013439
+total_pnl                 719283.239206  676089.816465
+total_costs               138099.761224  151417.487064
+gross_pnl                 857383.000430  827507.303529
+<Figure size 880x440 with 1 Axes>
+[plot] plots\cell_19_metrics_report_compare.png
+'plots\\cell_19_metrics_report_compare.png'

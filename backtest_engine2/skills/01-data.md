@@ -1,6 +1,8 @@
 # Skill 01 — Data
 
 > **Read `PROTOCOL.md` and `skills/00-overview.md` first.** This file assumes you have. Cell-loop and announcement rules in PROTOCOL apply.
+>
+> **Before pulling or loading any data, read `DATA_SOURCES.md`** — for each source: primary or validator, how to pull it (endpoint, format, clock), its known traps (e.g. FTMO MT5 clock = NY + 7 h) and the checks a pull must pass. Write a fresh puller per job; old scripts are format examples only. This skill starts once the data is on disk.
 
 ---
 
@@ -13,6 +15,7 @@
 
 ## What you'll find here
 
+0. Where the data comes from and how to pull it → `DATA_SOURCES.md` (not in this file).
 1. The `DataPanel` constructor — every argument, every default, every validation rule.
 2. `FieldSpec` — the per-field PIT + missing-data policy.
 3. `DataView` — exactly what a strategy sees at time `t`, attribute by attribute.

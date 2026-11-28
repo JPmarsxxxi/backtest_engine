@@ -1,0 +1,16 @@
+{
+ "task": "family_magnitudes/price_path/clustering@0.15",
+ "seconds": 4.2,
+ "code_hash": "1cf1fcfcfb7a7aee653a6f24c52c4f62850492059988f17afee9a8a00c6e512f",
+ "workers": 12,
+ "family": "clustering",
+ "kind": "price_path",
+ "strength": 0.15,
+ "feature": "clustering",
+ "magnitude_median": 0.12063710916665438,
+ "magnitude_p05": 0.036496292270999854,
+ "magnitude_p95": 0.3085074909781621,
+ "measured": 200,
+ "not_measured": 0,
+ "first_failure": null
+}

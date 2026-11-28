@@ -1,0 +1,36 @@
+downloaded: spot + premium 1h, 7 coins, 2023-11 -> 2024-07; last bar 2024-07-31 23:00:00 (seal 2024-08-01 00:00:00)
+seam Nov 2023 (spot: stamp diffs, max |close diff| | premium: stamp diffs, max |diff|): {'BTC': (0, 0.0, 0, 0.0), 'ETH': (0, 0.0, 0, 0.0), 'XRP': (0, 0.0, 0, 0.0), 'LTC': (0, 0.0, 0, 0.0), 'ADA': (0, 0.0, 0, 0.0), 'DOGE': (0, 0.0, 0, 0.0), 'DOT': (0, 0.0, 0, 0.0)}
+FTMO H1 recipe == validated panel price, Nov 2023 (share of bars): {'BTC': 0.999, 'ETH': 0.999, 'XRP': 0.999, 'LTC': 0.999, 'ADA': 0.999, 'DOGE': 0.999, 'DOT': 0.0}
+
+
+  BTCUSD: 34,317,422 ticks, 2,797 crossed/zero dropped
+  ETHUSD: 35,559,621 ticks, 0 crossed/zero dropped
+  XRPUSD: 26,126,043 ticks, 0 crossed/zero dropped
+  LTCUSD: 18,016,248 ticks, 0 crossed/zero dropped
+  ADAUSD: 11,891,363 ticks, 0 crossed/zero dropped
+  DOGEUSD: 29,489,367 ticks, 2 crossed/zero dropped
+  DOTUSD: 16,715,732 ticks, 0 crossed/zero dropped
+
+TEST window 2023-12-06 01:00:00 -> 2024-08-01 00:00:00: 5,736 bars | live coin-bars 38,339 | first-bar-after-gap set NaN: 357
+TEST price audit (|tick mid - FTMO H1 price| > 10 bp: 4769 bars): {'both close to Binance (small gap)': 4700, 'PANEL wrong': 27, 'TICK wrong/stale': 22, 'both far from Binance': 20}
+bar-close spread median (bp): BTC 3.5, ETH 9.2, XRP 36.7, LTC 22.0, ADA 20.0, DOGE 15.9, DOT 28.1 | live bars with no quote: 0
+STOP conditions: panel wrong 27 > 50? tick wrong 22 > 100? no-quote 0 > 0? -> proceed
+
+TEST 2023-12-06 -> 2024-07-31, frozen specs, $100k, costs on, no cap:
+                 weekly (D38) hourly OG (D47)
+gross bp/h          -0.101034        0.498352
+of which market     -0.002445         0.00005
+cost bp/h            0.437292        14.98284
+net bp/h            -0.538327      -14.484488
+gross t             -0.304102        1.753353
+net t               -1.612991      -48.224095
+gross Sharpe        -0.375841        2.166979
+net Sharpe          -1.993505      -59.600435
+turnover x/day       0.177865       26.794728
+final equity $   72106.139183       24.139075
+verdict          INCONCLUSIVE         REFUTED
+
+TEST VERDICTS (D40): {'weekly (D38)': 'INCONCLUSIVE', 'hourly OG (D47)': 'REFUTED'} | K_test (x106) = 2
+for reference — gross bp/h (t): weekly TRAIN +0.33 (1.36), VAL +0.02 (0.08) | hourly TRAIN +0.71 (2.89), VAL +0.74 (2.91)
+<IPython.core.display.Image object>
+[plot] plots\cell_09_test_equity.png

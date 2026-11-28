@@ -11,7 +11,7 @@
 - When a check raised a `CheckFailure`, or `check_results` failed, and you need to know what to do.
 - Before reading any simulated result as a finding.
 
-**Status.** These checks are not yet wired into old runs. `backtest/simulation/` and `signal_eval/simulation/` still run as they did, without these guards. Do not edit old code to add them.
+**Status.** `mc_generators` and `mc_generators.MonteCarloEngine` (the runner for a strategy's statistic over generated paths) are built on these checks. The old `backtest/simulation/` was removed on 2026-11-21 (its read-only copy in `audit/old_simulation` serves the audit only); `signal_eval/simulation/` still runs as it did, without these guards. Do not edit old code to add them.
 
 ---
 
@@ -371,7 +371,7 @@ Every failure is a `CheckFailure` carrying `rule_id`, `message`, `found`, `expec
 |---|---|---|
 | Suggest a length | `suggest_block_length(series)` | `source: mc_standard/blocks.py:43` (`def suggest_block_length`) |
 | Half and double | `chunk_comparison(length, n)` | `source: mc_standard/blocks.py:87` (`def chunk_comparison`) |
-| Realism against stated limits | `check_realism(real, generated, statistics, limits, stretch_length, guard)` | `source: mc_standard/realism.py:157` (`def check_realism`) |
+| Realism against stated limits | `check_realism(real, generated, statistics, limits, stretch_length, guard)` | `source: mc_standard/realism.py:164` (`def check_realism`) |
 | Primary statistics | `abs_return_autocorr(lag)`, `tail_index(block_length, confidence)`, `gain_loss_asymmetry(tail_share)`, `at_time_scale(stat, scale)` | `source: mc_standard/realism.py:40` (`def abs_return_autocorr`) |
 | Shown only; cannot decide | `kurtosis_stat()`, `squared_return_autocorr(lag)` | `source: mc_standard/realism.py:50` (`def kurtosis_stat`) |
 

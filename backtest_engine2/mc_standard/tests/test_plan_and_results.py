@@ -915,3 +915,17 @@ def test_strategy_names_absent_from_package():
         for name in names:
             import re
             assert not re.search(rf"\b{name}\b", text, re.I if name.islower() else 0), (path.name, name)
+
+
+def test_tail_index_does_not_depend_on_the_size_of_the_numbers():
+    """Found 2026-11-21: scipy's GEV fit stalled on returns near 0.005 (shape ~0.77 for normal and t(3) alike).
+    The shape is scale-free, so hourly-sized returns must give the same answer as the same returns times 200."""
+    rng = np.random.default_rng(0)
+    stat = tail_index(24, 0.95)
+    for x in (rng.standard_normal(8760), rng.standard_t(3, 8760)):
+        small, big = stat.function(x * 0.005), stat.function(x)
+        assert small["xi"] == pytest.approx(big["xi"], abs=1e-3)
+    normal = stat.function(rng.standard_normal(8760) * 0.005)
+    assert normal["xi"] < 0.1                                    # no heavy tail claimed for normal returns
+    heavy = stat.function(rng.standard_t(3, 8760) * 0.005)
+    assert 2.0 < heavy["value"] < 6.0                            # t(3): a tail index near 3

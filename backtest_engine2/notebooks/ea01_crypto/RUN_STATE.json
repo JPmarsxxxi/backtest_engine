@@ -1,0 +1,1030 @@
+{
+  "run_dir": "notebooks/ea01_crypto",
+  "created": "2026-09-20T10:38:34+00:00",
+  "stage": "testing",
+  "subclaims": {
+    "C1.1": {
+      "id": "C1.1",
+      "claim": "C1",
+      "text": "Raw Spearman IC between `count_long_short_ratio` z (7d) and forward return exists on explore, BTC, at the three horizons already logged",
+      "depends_on": [],
+      "state": "done",
+      "attempts": 2,
+      "verdict": "SUPPORTED",
+      "issues": [
+        {
+          "n": 1,
+          "priority": "MODERATE",
+          "where": "cell_C1.1",
+          "what": "killed by session limit after computing results; rule+code+results exist, report missing",
+          "fix": "REUSE cell_C1.1_rule.md and cell_C1.1.py UNCHANGED - do not rewrite the rule, it carries pre-commitment. Write only the report and the plot from cell_C1.1_results.csv"
+        }
+      ]
+    },
+    "C1.2": {
+      "id": "C1.2",
+      "claim": "C1",
+      "text": "The effect is not secretly `count_toptrader_long_short_ratio` (rho 0.97 per `alpha_log.md:82`) wearing the retail label \u2014 re-run existence with top-trader column substituted, on the coverage-matched sub-sample",
+      "depends_on": [],
+      "state": "pending",
+      "attempts": 1,
+      "verdict": null,
+      "issues": []
+    },
+    "C1.3": {
+      "id": "C1.3",
+      "claim": "C1",
+      "text": "Retail accounts are actually \"structurally slow to reposition\" \u2014 check the day-over-day autocorrelation of the raw ratio (not its z-score) is high (i.e. it's a slow-moving stock, consistent with the mechanism)",
+      "depends_on": [],
+      "state": "done",
+      "attempts": 0,
+      "verdict": "SUPPORTED",
+      "issues": []
+    },
+    "C1.4": {
+      "id": "C1.4",
+      "claim": "C1",
+      "text": "7d-z quintile portfolio (top vs bottom quintile, fade direction) forward return, 12h horizon, explore only",
+      "depends_on": [],
+      "state": "done",
+      "attempts": 1,
+      "verdict": "SUPPORTED (thin, t=2.14)",
+      "issues": []
+    },
+    "C1.5": {
+      "id": "C1.5",
+      "claim": "C1",
+      "text": "Is the reversal linear across deciles or extreme-decile-only (a tail effect)? Regress forward return on raw z (linear) vs decile dummies (nonparametric), compare fit",
+      "depends_on": [],
+      "state": "done",
+      "attempts": 1,
+      "verdict": "REFUTED (no tail effect; shape near-linear)",
+      "issues": []
+    },
+    "C1.6": {
+      "id": "C1.6",
+      "claim": "C1",
+      "text": "Split explore into 2020-09/2021-06/2022-03/2022-12 quarters; is the sign stable within explore itself, i.e. does the flip already start before confirm?",
+      "depends_on": [
+        "C1.4"
+      ],
+      "state": "review",
+      "attempts": 0,
+      "verdict": "SUPPORTED but decaying",
+      "issues": []
+    },
+    "C1.7": {
+      "id": "C1.7",
+      "claim": "C1",
+      "text": "If \"maximally tilted, no incremental buying power\" is the real mechanism, the effect should be stronger when `sum_open_interest` is simultaneously near a local high (leverage genuinely maxed) than when OI is flat/falling at the same crowd-ratio extreme",
+      "depends_on": [],
+      "state": "review",
+      "attempts": 1,
+      "verdict": "REFUTED (mechanism inverted)",
+      "issues": []
+    },
+    "C1.8": {
+      "id": "C1.8",
+      "claim": "C1",
+      "text": "Same 7d-z quintile test on ETH, explore only, coverage permitting",
+      "depends_on": [],
+      "state": "pending",
+      "attempts": 0,
+      "verdict": null,
+      "issues": []
+    },
+    "C1.9": {
+      "id": "C1.9",
+      "claim": "C1",
+      "text": "Net of a stated round-trip cost estimate (per `data-hygiene.md` \u00a74b spread-estimation method, to be applied \u2014 not skipped) at the 12h horizon, does C1.4's gross spread clear it",
+      "depends_on": [
+        "C1.4"
+      ],
+      "state": "running",
+      "attempts": 1,
+      "verdict": null,
+      "issues": []
+    },
+    "C1.10": {
+      "id": "C1.10",
+      "claim": "C1",
+      "text": "Does the TRAIN\u2192VAL inversion the tracker found (`alpha_log.md:99`) already show up as a within-explore trend (e.g. IC decaying/crossing zero toward the end of explore rather than a clean break at the VAL boundary)? A rolling 90-day IC plotted across all of explore",
+      "depends_on": [],
+      "state": "pending",
+      "attempts": 0,
+      "verdict": null,
+      "issues": []
+    },
+    "C2.1": {
+      "id": "C2.1",
+      "claim": "C2",
+      "text": "`sum_toptrader_long_short_ratio` and `count_long_short_ratio` z-scores actually disagree in sign often enough to build a divergence signal (not a rare edge case) on coverage-matched bars",
+      "depends_on": [],
+      "state": "review",
+      "attempts": 2,
+      "verdict": "SUPPORTED (49.71%, date bug fixed)",
+      "issues": [
+        {
+          "n": 1,
+          "priority": "MODERATE",
+          "where": "cell_C2.1_report.md",
+          "what": "Dec-2022 disagreement reported 82.5%; verifier measures 78.30%",
+          "fix": "resolve the December min_periods boundary and state which is right"
+        }
+      ]
+    },
+    "C2.2": {
+      "id": "C2.2",
+      "claim": "C2",
+      "text": "Divergence is not just noise in the sparser top-trader column \u2014 check that `sum_toptrader_long_short_ratio`'s raw level has genuine day-to-day persistence (autocorrelation) on the covered bars, not white noise dressed as signal",
+      "depends_on": [],
+      "state": "done",
+      "attempts": 2,
+      "verdict": "SUPPORTED",
+      "issues": [
+        {
+          "n": 1,
+          "priority": "MODERATE",
+          "where": "cell_C2.2",
+          "what": "killed after writing the rule only; no code, no results",
+          "fix": "REUSE cell_C2.2_rule.md UNCHANGED - it carries pre-commitment. Write the code and run it"
+        }
+      ]
+    },
+    "C2.3": {
+      "id": "C2.3",
+      "claim": "C2",
+      "text": "On bars where the two ratios disagree in sign, forward return (12h) follows the top-trader side's lean, tercile-divergence rule, explore only, BTC",
+      "depends_on": [
+        "C2.1"
+      ],
+      "state": "pending",
+      "attempts": 0,
+      "verdict": null,
+      "issues": []
+    },
+    "C2.4": {
+      "id": "C2.4",
+      "claim": "C2",
+      "text": "If top-traders are \"better informed,\" their lean should predict forward return **even absent divergence** (on agreement bars, both agree, weaker test) less strongly than on divergence bars \u2014 divergence should carry more information than agreement",
+      "depends_on": [
+        "C2.3"
+      ],
+      "state": "pending",
+      "attempts": 0,
+      "verdict": null,
+      "issues": []
+    },
+    "C2.5": {
+      "id": "C2.5",
+      "claim": "C2",
+      "text": "Formal count of coverage-matched bars (both columns present) inside explore and confirm separately \u2014 this must be reported before any other C2 row is read as conclusive, given the 2022 blackout",
+      "depends_on": [],
+      "state": "done",
+      "attempts": 1,
+      "verdict": "SUPPORTED",
+      "issues": []
+    },
+    "C2.6": {
+      "id": "C2.6",
+      "claim": "C2",
+      "text": "Same divergence rule on ETH's ~3 usable top-trader months \u2014 reported as directional consistency only, never as confirmation, per `DATA_CARD.md`'s own instruction that ETH top-trader is \"fine as a replication check, not as a standalone base\"",
+      "depends_on": [],
+      "state": "pending",
+      "attempts": 0,
+      "verdict": null,
+      "issues": []
+    },
+    "C2.7": {
+      "id": "C2.7",
+      "claim": "C2",
+      "text": "C2.3's rule re-run on 2023-01-01\u21922023-03-19, BTC, coverage permitting",
+      "depends_on": [
+        "C2.1",
+        "C2.3",
+        "C2.5",
+        "C3.5"
+      ],
+      "state": "pending",
+      "attempts": 0,
+      "verdict": null,
+      "issues": []
+    },
+    "C3.1": {
+      "id": "C3.1",
+      "claim": "C3",
+      "text": "Raw Spearman IC between `funding` (BTC, causal expanding z) and forward BTC perp return exists at 8h/24h/48h on explore",
+      "depends_on": [],
+      "state": "done",
+      "attempts": 1,
+      "verdict": "REFUTED",
+      "issues": []
+    },
+    "C3.2": {
+      "id": "C3.2",
+      "claim": "C3",
+      "text": "The effect is not the already-logged loss-leg confound (`alpha_log.md:536`) \u2014 re-run C3.1 **orthogonalized against trailing 4h realized volatility** (residualize forward return on trailing vol first)",
+      "depends_on": [
+        "C3.1"
+      ],
+      "state": "done",
+      "attempts": 0,
+      "verdict": "NOT RUN - premise refuted by C3.1 (whole-distribution) and C3.6 (tail-only)",
+      "issues": []
+    },
+    "C3.3": {
+      "id": "C3.3",
+      "claim": "C3",
+      "text": "Funding is actually a real, continuously-realized cost at the size implied \u2014 sanity-check the annualized magnitude of `funding` at its \u00b11.5\u03c3 threshold against a plausible position-holding cost (not a rounding/units error in how funding compounds)",
+      "depends_on": [],
+      "state": "done",
+      "attempts": 1,
+      "verdict": "SUPPORTED",
+      "issues": []
+    },
+    "C3.4": {
+      "id": "C3.4",
+      "claim": "C3",
+      "text": "If the \"forced deleveraging\" story is right, the reversal should be **larger** when `sum_open_interest` is simultaneously elevated (more leveraged longs to force out) than when funding is extreme but OI is unremarkable",
+      "depends_on": [],
+      "state": "done",
+      "attempts": 0,
+      "verdict": "NOT RUN - premise refuted by C3.1 (whole-distribution) and C3.6 (tail-only)",
+      "issues": []
+    },
+    "C3.5": {
+      "id": "C3.5",
+      "claim": "C3",
+      "text": "\u00b11.5\u03c3 expanding-z funding threshold rule, hold to next funding print (8h) then re-evaluate, explore first then **confirm** (2023-01-01\u21922023-03-19)",
+      "depends_on": [
+        "C3.1",
+        "C3.2",
+        "C3.3"
+      ],
+      "state": "done",
+      "attempts": 0,
+      "verdict": "NOT RUN - premise refuted by C3.1 (whole-distribution) and C3.6 (tail-only)",
+      "issues": []
+    },
+    "C3.6": {
+      "id": "C3.6",
+      "claim": "C3",
+      "text": "Linear-in-funding vs extreme-decile-only reversal (same design as C1.5)",
+      "depends_on": [],
+      "state": "done",
+      "attempts": 1,
+      "verdict": "REFUTED",
+      "issues": [
+        {
+          "n": 1,
+          "priority": "MODERATE",
+          "where": "cell_C3.6",
+          "what": "killed after computing results; rule+code+results exist, report missing",
+          "fix": "REUSE rule and code UNCHANGED. Write only the report and plot from cell_C3.6_results.csv"
+        }
+      ]
+    },
+    "C3.7": {
+      "id": "C3.7",
+      "claim": "C3",
+      "text": "Same quarterly split as C1.6, applied to C3.5's explore-side rule",
+      "depends_on": [],
+      "state": "done",
+      "attempts": 0,
+      "verdict": "NOT RUN - premise refuted by C3.1 (whole-distribution) and C3.6 (tail-only)",
+      "issues": []
+    },
+    "C3.8": {
+      "id": "C3.8",
+      "claim": "C3",
+      "text": "Same rule on ETH `funding` (full coverage, no blackout dependency), explore only",
+      "depends_on": [],
+      "state": "done",
+      "attempts": 0,
+      "verdict": "NOT RUN - premise refuted by C3.1 (whole-distribution) and C3.6 (tail-only)",
+      "issues": []
+    },
+    "C3.9": {
+      "id": "C3.9",
+      "claim": "C3",
+      "text": "Net of stated round-trip cost estimate at the 8h hold, does C3.5's explore gross spread clear it",
+      "depends_on": [
+        "C3.5"
+      ],
+      "state": "done",
+      "attempts": 0,
+      "verdict": "NOT RUN - premise refuted by C3.1 (whole-distribution) and C3.6 (tail-only)",
+      "issues": []
+    },
+    "C4.1": {
+      "id": "C4.1",
+      "claim": "C4",
+      "text": "`sum_open_interest` 24h rate-of-change is nonzero-variance and not a step function (i.e., it actually moves smoothly enough to bucket, not dominated by data-pull artifacts)",
+      "depends_on": [],
+      "state": "review",
+      "attempts": 1,
+      "verdict": "SUPPORTED (prose fix needed)",
+      "issues": [
+        {
+          "n": 1,
+          "priority": "MODERATE",
+          "where": "cell_C4.1_report.md",
+          "what": "episode 2 described as 15:30-16:20-ish (~50min); actually 2022-03-07 15:30 -> 2022-03-08 01:05, 116 bars",
+          "fix": "correct the episode extent and name episode 3 explicitly"
+        }
+      ]
+    },
+    "C4.2": {
+      "id": "C4.2",
+      "claim": "C4",
+      "text": "The four-way OI-direction \u00d7 price-direction bucketing is not secretly just price momentum (check that within each price-direction bucket, the OI-up vs OI-down split still produces a return difference \u2014 if not, price direction alone explains everything and OI added nothing)",
+      "depends_on": [],
+      "state": "running",
+      "attempts": 1,
+      "verdict": null,
+      "issues": []
+    },
+    "C4.3": {
+      "id": "C4.3",
+      "claim": "C4",
+      "text": "Four-quadrant table (OI\u2191price\u2191 / OI\u2191price\u2193 / OI\u2193price\u2191 / OI\u2193price\u2193) forward 12h return, explore, BTC",
+      "depends_on": [
+        "C4.1"
+      ],
+      "state": "pending",
+      "attempts": 0,
+      "verdict": null,
+      "issues": []
+    },
+    "C4.4": {
+      "id": "C4.4",
+      "claim": "C4",
+      "text": "Confirm `sum_open_interest` (contracts) diverges enough from `sum_open_interest_value` (USD) in *this* sample to justify using the coin-denominated column at all \u2014 compute their correlation on explore",
+      "depends_on": [],
+      "state": "done",
+      "attempts": 1,
+      "verdict": "SUPPORTED",
+      "issues": []
+    },
+    "C4.5": {
+      "id": "C4.5",
+      "claim": "C4",
+      "text": "Does the effect require large RoC (tail) or hold across the full RoC distribution?",
+      "depends_on": [],
+      "state": "review",
+      "attempts": 1,
+      "verdict": "SUPPORTED (rho=1.00)",
+      "issues": []
+    },
+    "C4.6": {
+      "id": "C4.6",
+      "claim": "C4",
+      "text": "Quarterly split, same design as C1.6",
+      "depends_on": [],
+      "state": "pending",
+      "attempts": 0,
+      "verdict": null,
+      "issues": []
+    },
+    "C4.7": {
+      "id": "C4.7",
+      "claim": "C4",
+      "text": "Same four-quadrant test, ETH, explore only",
+      "depends_on": [],
+      "state": "pending",
+      "attempts": 0,
+      "verdict": null,
+      "issues": []
+    },
+    "C4.8": {
+      "id": "C4.8",
+      "claim": "C4",
+      "text": "Net of stated round-trip cost at 12h hold",
+      "depends_on": [
+        "C4.3"
+      ],
+      "state": "pending",
+      "attempts": 0,
+      "verdict": null,
+      "issues": []
+    },
+    "C5.1": {
+      "id": "C5.1",
+      "claim": "C5",
+      "text": "`sum_taker_long_short_vol_ratio` has genuine bar-to-bar variance and is not dominated by the ~14-28% missingness (BTC 86.06%/ETH 72.71%) in a way that would bias a naive forward-fill",
+      "depends_on": [],
+      "state": "done",
+      "attempts": 1,
+      "verdict": "SUPPORTED",
+      "issues": []
+    },
+    "C5.2": {
+      "id": "C5.2",
+      "claim": "C5",
+      "text": "The flow ratio is not simply tracking the contemporaneous bar's own return (a same-bar look-ahead risk given taker volume and price move share a bar) \u2014 check same-bar correlation vs **next**-bar correlation",
+      "depends_on": [],
+      "state": "review",
+      "attempts": 1,
+      "verdict": "SUPPORTED",
+      "issues": []
+    },
+    "C5.3": {
+      "id": "C5.3",
+      "claim": "C5",
+      "text": "Raw ratio (no smoothing), forward return at all four pre-registered horizons (5/15/30/60min), reported as a full curve, Bonferroni-corrected across 4, explore, BTC",
+      "depends_on": [
+        "C5.2"
+      ],
+      "state": "done",
+      "attempts": 0,
+      "verdict": "NOT RUN - C5 mechanism refuted by C5.1/C5.2/C5.4/C5.5; redirect logged as N1 in NEW_CLAIMS.md",
+      "issues": []
+    },
+    "C5.4": {
+      "id": "C5.4",
+      "claim": "C5",
+      "text": "Is momentum present only at extreme imbalance or across the full range?",
+      "depends_on": [],
+      "state": "done",
+      "attempts": 1,
+      "verdict": "REFUTED",
+      "issues": []
+    },
+    "C5.5": {
+      "id": "C5.5",
+      "claim": "C5",
+      "text": "If \"resting liquidity not yet absorbed\" is the mechanism, the effect should be weaker when contemporaneous `v` (volume) is unusually high (more liquidity present to absorb the imbalance immediately)",
+      "depends_on": [],
+      "state": "review",
+      "attempts": 1,
+      "verdict": "REFUTED",
+      "issues": []
+    },
+    "C5.6": {
+      "id": "C5.6",
+      "claim": "C5",
+      "text": "Quarterly split, same design as C1.6, across all four horizons",
+      "depends_on": [
+        "C5.3"
+      ],
+      "state": "done",
+      "attempts": 0,
+      "verdict": "NOT RUN - C5 mechanism refuted by C5.1/C5.2/C5.4/C5.5; redirect logged as N1 in NEW_CLAIMS.md",
+      "issues": []
+    },
+    "C5.7": {
+      "id": "C5.7",
+      "claim": "C5",
+      "text": "Same test on ETH, explore only",
+      "depends_on": [],
+      "state": "done",
+      "attempts": 0,
+      "verdict": "NOT RUN - C5 mechanism refuted by C5.1/C5.2/C5.4/C5.5; redirect logged as N1 in NEW_CLAIMS.md",
+      "issues": []
+    },
+    "C5.8": {
+      "id": "C5.8",
+      "claim": "C5",
+      "text": "Net of stated round-trip cost at the shortest surviving horizon (this is the one claim where cost is likely to dominate, given 5-60 min holds)",
+      "depends_on": [
+        "C5.3"
+      ],
+      "state": "done",
+      "attempts": 0,
+      "verdict": "NOT RUN - C5 mechanism refuted by C5.1/C5.2/C5.4/C5.5; redirect logged as N1 in NEW_CLAIMS.md",
+      "issues": []
+    },
+    "C6.1": {
+      "id": "C6.1",
+      "claim": "C6",
+      "text": "Cross-correlation of BTC `funding` (expanding z) against ETH forward 12h return exists and BTC's own-coin equivalent test (BTC funding \u2192 BTC forward return) is measured alongside it for context (this is C3.1, reused, not re-run)",
+      "depends_on": [],
+      "state": "review",
+      "attempts": 1,
+      "verdict": "SUPPORTED (disclosure corrected)",
+      "issues": [
+        {
+          "n": 1,
+          "priority": "HIGH",
+          "where": "cell_C6.1_rule.md, cell_C6.1_report.md",
+          "what": "claimed SUBCLAIMS.md C6.1 carried C1.1 falsifier text; it does not - verified at line 83",
+          "fix": "rewrite the caveat to state what the row actually says; the 12h choice from the PIT table was correct regardless"
+        }
+      ]
+    },
+    "C6.2": {
+      "id": "C6.2",
+      "claim": "C6",
+      "text": "The apparent BTC-leads-ETH effect is not just \"BTC funding proxies for BTC return, and BTC return proxies for ETH return via their 0.887 raw-return correlation\" (`alpha_log.md:115`) \u2014 residualize ETH's forward return against contemporaneous BTC return first, then re-test",
+      "depends_on": [
+        "C6.1"
+      ],
+      "state": "pending",
+      "attempts": 0,
+      "verdict": null,
+      "issues": []
+    },
+    "C6.3": {
+      "id": "C6.3",
+      "claim": "C6",
+      "text": "BTC `funding` beats ETH's own `funding` at predicting ETH's forward return, in a joint regression (both regressors, same target) \u2014 this is the specific finding this claim is built to isolate, not assume",
+      "depends_on": [
+        "C6.1"
+      ],
+      "state": "pending",
+      "attempts": 0,
+      "verdict": null,
+      "issues": []
+    },
+    "C6.4": {
+      "id": "C6.4",
+      "claim": "C6",
+      "text": "Pre-registered 12h-lead rule, explore, BTC funding \u2192 ETH return",
+      "depends_on": [
+        "C6.3"
+      ],
+      "state": "pending",
+      "attempts": 0,
+      "verdict": null,
+      "issues": []
+    },
+    "C6.5": {
+      "id": "C6.5",
+      "claim": "C6",
+      "text": "Quarterly split, same design as C1.6",
+      "depends_on": [
+        "C6.4"
+      ],
+      "state": "pending",
+      "attempts": 0,
+      "verdict": null,
+      "issues": []
+    },
+    "C6.6": {
+      "id": "C6.6",
+      "claim": "C6",
+      "text": "Net of stated round-trip cost on ETH at 12h hold",
+      "depends_on": [
+        "C6.4"
+      ],
+      "state": "pending",
+      "attempts": 0,
+      "verdict": null,
+      "issues": []
+    },
+    "C7.1": {
+      "id": "C7.1",
+      "claim": "C7",
+      "text": "12h `sum_open_interest` RoC has genuine variance (same check as C4.1, reused parameter) and forward 4h realized volatility (from `o/h/l/c`) is computed causally (using only information up to the forecast point, no centered vol)",
+      "depends_on": [],
+      "state": "done",
+      "attempts": 1,
+      "verdict": "SUPPORTED",
+      "issues": []
+    },
+    "C7.2": {
+      "id": "C7.2",
+      "claim": "C7",
+      "text": "Not secretly the already-logged `OI/turnover` artifact (`alpha_log.md:524`, corr \u22120.874 with trailing vol) \u2014 check whether 12h OI RoC itself correlates with **trailing** (not forward) volatility; if it does strongly, \"buildup\" may just be \"calm periods let OI drift\"",
+      "depends_on": [],
+      "state": "running",
+      "attempts": 1,
+      "verdict": null,
+      "issues": []
+    },
+    "C7.3": {
+      "id": "C7.3",
+      "claim": "C7",
+      "text": "Top-decile 12h OI RoC \u2192 forward 4h realized vol vs bottom-decile, explore, BTC",
+      "depends_on": [
+        "C7.1",
+        "C7.2"
+      ],
+      "state": "pending",
+      "attempts": 0,
+      "verdict": null,
+      "issues": []
+    },
+    "C7.4": {
+      "id": "C7.4",
+      "claim": "C7",
+      "text": "Monotonic across deciles or top-decile-only",
+      "depends_on": [],
+      "state": "review",
+      "attempts": 2,
+      "verdict": "REFUTED (U-shape found)",
+      "issues": []
+    },
+    "C7.5": {
+      "id": "C7.5",
+      "claim": "C7",
+      "text": "Quarterly split, same design as C1.6",
+      "depends_on": [
+        "C7.3"
+      ],
+      "state": "pending",
+      "attempts": 0,
+      "verdict": null,
+      "issues": []
+    },
+    "C7.6": {
+      "id": "C7.6",
+      "claim": "C7",
+      "text": "Same test, ETH, explore only",
+      "depends_on": [],
+      "state": "pending",
+      "attempts": 0,
+      "verdict": null,
+      "issues": []
+    },
+    "C7.7": {
+      "id": "C7.7",
+      "claim": "C7",
+      "text": "A pure volatility-magnitude claim has no direct P&L without a strategy wrapped around it (e.g., a straddle or vol-targeting overlay) \u2014 **dropped in writing**: no cost model exists on this card for options or vol instruments, and wrapping a directional proxy around it would silently reintroduce C4's claim",
+      "depends_on": [],
+      "state": "pending",
+      "attempts": 0,
+      "verdict": null,
+      "issues": []
+    },
+    "C2.8": {
+      "id": "C2.8",
+      "claim": "C2",
+      "text": "The retail/top-trader sign-disagreement rate is stable across explore, not trending toward the 90% \"just an inverse\" wall",
+      "depends_on": [
+        "C2.1"
+      ],
+      "state": "pending",
+      "attempts": 0,
+      "verdict": null,
+      "issues": []
+    }
+  },
+  "log": [
+    {
+      "t": "2026-09-20T10:38:34+00:00",
+      "msg": "ingested 55 sub-claims from SUBCLAIMS.md"
+    },
+    {
+      "t": "2026-09-20T10:38:51+00:00",
+      "msg": "C2.1 -> running"
+    },
+    {
+      "t": "2026-09-20T10:38:51+00:00",
+      "msg": "C3.1 -> running"
+    },
+    {
+      "t": "2026-09-20T10:38:51+00:00",
+      "msg": "C4.1 -> running"
+    },
+    {
+      "t": "2026-09-20T10:38:51+00:00",
+      "msg": "C5.2 -> running"
+    },
+    {
+      "t": "2026-09-20T10:38:51+00:00",
+      "msg": "C6.1 -> running"
+    },
+    {
+      "t": "2026-09-20T10:38:51+00:00",
+      "msg": "C7.1 -> running"
+    },
+    {
+      "t": "2026-09-20T10:45:43+00:00",
+      "msg": "C3.1 -> review"
+    },
+    {
+      "t": "2026-09-20T10:45:43+00:00",
+      "msg": "C3.3 -> running"
+    },
+    {
+      "t": "2026-09-20T10:46:23+00:00",
+      "msg": "C4.1 -> review"
+    },
+    {
+      "t": "2026-09-20T10:46:23+00:00",
+      "msg": "C1.4 -> running"
+    },
+    {
+      "t": "2026-09-20T10:50:21+00:00",
+      "msg": "C2.1 -> review"
+    },
+    {
+      "t": "2026-09-20T10:50:21+00:00",
+      "msg": "ingested 57 sub-claims from SUBCLAIMS.md"
+    },
+    {
+      "t": "2026-09-20T10:50:21+00:00",
+      "msg": "C5.1 -> running"
+    },
+    {
+      "t": "2026-09-20T10:50:21+00:00",
+      "msg": "C7.2 -> running"
+    },
+    {
+      "t": "2026-09-20T10:50:46+00:00",
+      "msg": "ingested 56 sub-claims from SUBCLAIMS.md"
+    },
+    {
+      "t": "2026-09-20T11:04:31+00:00",
+      "msg": "C3.1 -> done (REFUTED)"
+    },
+    {
+      "t": "2026-09-20T11:04:31+00:00",
+      "msg": "C4.1 -> pending (SUPPORTED (prose fix needed))"
+    },
+    {
+      "t": "2026-09-20T11:04:31+00:00",
+      "msg": "C2.1 -> pending (SUPPORTED (Dec figure disputed))"
+    },
+    {
+      "t": "2026-09-20T11:04:31+00:00",
+      "msg": "C3.3 -> review (SUPPORTED)"
+    },
+    {
+      "t": "2026-09-20T11:04:31+00:00",
+      "msg": "C7.1 -> review (SUPPORTED)"
+    },
+    {
+      "t": "2026-09-20T11:04:31+00:00",
+      "msg": "C6.1 -> review (SUPPORTED)"
+    },
+    {
+      "t": "2026-09-20T11:04:31+00:00",
+      "msg": "C5.1 -> review (SUPPORTED)"
+    },
+    {
+      "t": "2026-09-20T11:04:31+00:00",
+      "msg": "C5.2 -> review (SUPPORTED)"
+    },
+    {
+      "t": "2026-09-20T11:11:21+00:00",
+      "msg": "C3.3 -> done (SUPPORTED)"
+    },
+    {
+      "t": "2026-09-20T11:11:21+00:00",
+      "msg": "C4.1 -> review"
+    },
+    {
+      "t": "2026-09-20T11:13:23+00:00",
+      "msg": "C7.1 -> done (SUPPORTED)"
+    },
+    {
+      "t": "2026-09-20T11:13:23+00:00",
+      "msg": "C1.4 -> done (SUPPORTED (thin, t=2.14))"
+    },
+    {
+      "t": "2026-09-20T11:13:23+00:00",
+      "msg": "C3.6 -> running"
+    },
+    {
+      "t": "2026-09-20T11:13:23+00:00",
+      "msg": "C1.1 -> running"
+    },
+    {
+      "t": "2026-09-20T11:13:23+00:00",
+      "msg": "C2.2 -> running"
+    },
+    {
+      "t": "2026-09-20T11:13:23+00:00",
+      "msg": "C4.2 -> running"
+    },
+    {
+      "t": "2026-09-20T11:17:21+00:00",
+      "msg": "C5.1 -> done (SUPPORTED)"
+    },
+    {
+      "t": "2026-09-20T11:17:21+00:00",
+      "msg": "C7.4 -> running"
+    },
+    {
+      "t": "2026-09-20T11:17:21+00:00",
+      "msg": "C1.2 -> running"
+    },
+    {
+      "t": "2026-09-20T18:52:11+00:00",
+      "msg": "C1.1 -> pending"
+    },
+    {
+      "t": "2026-09-20T18:52:11+00:00",
+      "msg": "C3.6 -> pending"
+    },
+    {
+      "t": "2026-09-20T18:52:11+00:00",
+      "msg": "C2.2 -> pending"
+    },
+    {
+      "t": "2026-09-20T18:52:11+00:00",
+      "msg": "C7.4 -> pending"
+    },
+    {
+      "t": "2026-09-20T18:52:11+00:00",
+      "msg": "C1.2 -> pending"
+    },
+    {
+      "t": "2026-09-20T18:52:11+00:00",
+      "msg": "C6.1 -> pending (SUPPORTED (disclosure disputed))"
+    },
+    {
+      "t": "2026-09-20T19:34:17+00:00",
+      "msg": "C3.6 -> review (REFUTED)"
+    },
+    {
+      "t": "2026-09-20T19:34:17+00:00",
+      "msg": "C3.2 -> done (NOT RUN - premise refuted by C3.1 (whole-distribution) and C3.6 (tail-only))"
+    },
+    {
+      "t": "2026-09-20T19:34:17+00:00",
+      "msg": "C3.4 -> done (NOT RUN - premise refuted by C3.1 (whole-distribution) and C3.6 (tail-only))"
+    },
+    {
+      "t": "2026-09-20T19:34:17+00:00",
+      "msg": "C3.5 -> done (NOT RUN - premise refuted by C3.1 (whole-distribution) and C3.6 (tail-only))"
+    },
+    {
+      "t": "2026-09-20T19:34:17+00:00",
+      "msg": "C3.7 -> done (NOT RUN - premise refuted by C3.1 (whole-distribution) and C3.6 (tail-only))"
+    },
+    {
+      "t": "2026-09-20T19:34:17+00:00",
+      "msg": "C3.8 -> done (NOT RUN - premise refuted by C3.1 (whole-distribution) and C3.6 (tail-only))"
+    },
+    {
+      "t": "2026-09-20T19:34:17+00:00",
+      "msg": "C3.9 -> done (NOT RUN - premise refuted by C3.1 (whole-distribution) and C3.6 (tail-only))"
+    },
+    {
+      "t": "2026-09-20T19:42:27+00:00",
+      "msg": "C2.2 -> review (SUPPORTED)"
+    },
+    {
+      "t": "2026-09-20T19:42:27+00:00",
+      "msg": "C1.1 -> review (SUPPORTED)"
+    },
+    {
+      "t": "2026-09-20T19:42:27+00:00",
+      "msg": "C6.1 -> review (SUPPORTED (disclosure corrected))"
+    },
+    {
+      "t": "2026-09-20T19:42:27+00:00",
+      "msg": "C2.1 -> running"
+    },
+    {
+      "t": "2026-09-20T19:45:12+00:00",
+      "msg": "C3.6 -> done (REFUTED)"
+    },
+    {
+      "t": "2026-09-20T19:45:12+00:00",
+      "msg": "C2.1 -> review (SUPPORTED (49.71%, date bug fixed))"
+    },
+    {
+      "t": "2026-09-20T19:45:12+00:00",
+      "msg": "C5.5 -> running"
+    },
+    {
+      "t": "2026-09-20T19:45:12+00:00",
+      "msg": "C4.4 -> running"
+    },
+    {
+      "t": "2026-09-20T19:47:44+00:00",
+      "msg": "C1.3 -> review (SUPPORTED)"
+    },
+    {
+      "t": "2026-09-20T19:47:44+00:00",
+      "msg": "C1.5 -> running"
+    },
+    {
+      "t": "2026-09-20T19:47:44+00:00",
+      "msg": "C2.5 -> running"
+    },
+    {
+      "t": "2026-09-20T19:52:31+00:00",
+      "msg": "C1.3 -> done (SUPPORTED)"
+    },
+    {
+      "t": "2026-09-20T19:52:31+00:00",
+      "msg": "C4.4 -> review (SUPPORTED)"
+    },
+    {
+      "t": "2026-09-20T19:52:31+00:00",
+      "msg": "C5.4 -> review (REFUTED)"
+    },
+    {
+      "t": "2026-09-20T19:52:31+00:00",
+      "msg": "C2.2 -> running"
+    },
+    {
+      "t": "2026-09-20T19:52:31+00:00",
+      "msg": "C1.1 -> running"
+    },
+    {
+      "t": "2026-09-20T19:54:17+00:00",
+      "msg": "C1.1 -> review"
+    },
+    {
+      "t": "2026-09-20T19:54:17+00:00",
+      "msg": "C1.9 -> running"
+    },
+    {
+      "t": "2026-09-20T19:54:56+00:00",
+      "msg": "C2.2 -> review"
+    },
+    {
+      "t": "2026-09-20T19:54:56+00:00",
+      "msg": "C7.4 -> running"
+    },
+    {
+      "t": "2026-09-20T19:57:09+00:00",
+      "msg": "C2.2 -> done (SUPPORTED)"
+    },
+    {
+      "t": "2026-09-20T19:57:09+00:00",
+      "msg": "C1.7 -> running"
+    },
+    {
+      "t": "2026-09-20T19:57:09+00:00",
+      "msg": "C4.5 -> running"
+    },
+    {
+      "t": "2026-09-20T19:58:10+00:00",
+      "msg": "C1.1 -> done (SUPPORTED)"
+    },
+    {
+      "t": "2026-09-20T20:00:06+00:00",
+      "msg": "C2.5 -> review (SUPPORTED)"
+    },
+    {
+      "t": "2026-09-20T20:01:49+00:00",
+      "msg": "C4.4 -> done (SUPPORTED)"
+    },
+    {
+      "t": "2026-09-20T20:03:06+00:00",
+      "msg": "C1.5 -> review (REFUTED (no tail effect - shape is close to linear))"
+    },
+    {
+      "t": "2026-09-20T20:03:06+00:00",
+      "msg": "C5.4 -> running"
+    },
+    {
+      "t": "2026-09-20T20:06:59+00:00",
+      "msg": "C5.5 -> review (REFUTED (mechanism inverted: 2-4x stronger where it should be weaker))"
+    },
+    {
+      "t": "2026-09-20T20:06:59+00:00",
+      "msg": "C5.3 -> done (NOT RUN - C5 mechanism refuted by C5.1/C5.2/C5.4/C5.5; redirect logged as N1 in NEW_CLAIMS.md)"
+    },
+    {
+      "t": "2026-09-20T20:06:59+00:00",
+      "msg": "C5.6 -> done (NOT RUN - C5 mechanism refuted by C5.1/C5.2/C5.4/C5.5; redirect logged as N1 in NEW_CLAIMS.md)"
+    },
+    {
+      "t": "2026-09-20T20:06:59+00:00",
+      "msg": "C5.7 -> done (NOT RUN - C5 mechanism refuted by C5.1/C5.2/C5.4/C5.5; redirect logged as N1 in NEW_CLAIMS.md)"
+    },
+    {
+      "t": "2026-09-20T20:06:59+00:00",
+      "msg": "C5.8 -> done (NOT RUN - C5 mechanism refuted by C5.1/C5.2/C5.4/C5.5; redirect logged as N1 in NEW_CLAIMS.md)"
+    },
+    {
+      "t": "2026-09-21T04:00:04+00:00",
+      "msg": "C1.5 -> done (REFUTED (no tail effect; shape near-linear))"
+    },
+    {
+      "t": "2026-09-21T04:00:04+00:00",
+      "msg": "C2.5 -> done (SUPPORTED)"
+    },
+    {
+      "t": "2026-09-21T04:00:04+00:00",
+      "msg": "C5.4 -> done (REFUTED)"
+    },
+    {
+      "t": "2026-09-21T04:00:04+00:00",
+      "msg": "C1.6 -> review (SUPPORTED but decaying)"
+    },
+    {
+      "t": "2026-09-21T04:00:04+00:00",
+      "msg": "C1.7 -> review (REFUTED (mechanism inverted))"
+    },
+    {
+      "t": "2026-09-21T04:00:04+00:00",
+      "msg": "C7.4 -> review (REFUTED (U-shape found))"
+    },
+    {
+      "t": "2026-09-21T04:00:04+00:00",
+      "msg": "C4.5 -> review (SUPPORTED (rho=1.00))"
+    },
+    {
+      "t": "2026-09-21T04:00:04+00:00",
+      "msg": "C5.5 -> review (REFUTED)"
+    },
+    {
+      "t": "2026-09-21T04:00:04+00:00",
+      "msg": "C1.2 -> pending"
+    },
+    {
+      "t": "2026-09-21T04:00:04+00:00",
+      "msg": "C7.6 -> pending"
+    }
+  ],
+  "updated": "2026-09-21T04:00:04+00:00"
+}

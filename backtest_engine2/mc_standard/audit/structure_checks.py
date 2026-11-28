@@ -17,6 +17,7 @@ import numpy as np
 import pandas as pd
 
 from . import adapters as A  # noqa: F401  (guard and sys.path)
+from . import old_code  # noqa: F401  (backtest.simulation = the audit's read-only copy)
 from backtest.metrics import compute_metrics
 from backtest.simulation import (AntitheticAdapter, BlockBootstrapGenerator, GaussianGenerator, HistoricalReplayGenerator,
                                  LambertWTailAdapter, MonteCarloEngine, MonteCarloResult, MultivariateGenerator,

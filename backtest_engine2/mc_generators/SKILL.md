@@ -11,15 +11,27 @@
 - A generator refused a fit (`FitRefused`) and you need to know what to do.
 - You are about to read a result that came from generated data.
 
-**Status.** Nothing in the engine or the routine calls this package yet. Do not edit old code to wire it in.
+**Status.** The backtest-routine runs the frozen selection through `MonteCarloEngine` (below) in every run with a
+Monte Carlo section; the old `backtest/simulation` was removed on 2026-11-21. Do not edit old code to wire it in.
 
 ---
 
 ## 1. The one rule that matters most
 
-**The generator, and every setting below that is marked "human or spec", comes from the human or the spec. Never pick one because it makes a result pass.** If the task does not settle which generator or a setting, stop and ask. If nobody can answer, follow `mc_standard/SKILL.md` section 7 (write `DECISIONS_NEEDED.md` and stop).
+**The generator, and every setting below that is marked "human or spec", comes from the human, the spec, or the frozen selection (`selection.select`). Never by judgement, and never because it makes a result pass.** The frozen selection is an approved rule, not a choice: it diagnoses the data's features with stated tests, keeps the generators the known-answer record shows hold a 5% false-alarm rate on every feature found, chooses their settings by stated tests, and is frozen (sha256) before any result is seen (`selection/SPEC.md`). Run every null it lists, side by side; never drop one, pick "the best", or combine their p-values. If the task does not settle a generator or setting and no frozen selection exists, stop and ask. If nobody can answer, follow `mc_standard/SKILL.md` section 7 (write `DECISIONS_NEEDED.md` and stop).
 
-You may *explain* which generator fits a question (section 2), so a human can choose. Choosing for them when the task is silent is inventing a value. A task that describes features rather than naming a generator ("jumps, independent across stocks") does not settle it: propose the generator the table gives, and get the human's yes before fitting.
+You may *explain* which generator fits a question (section 2), so a human can choose. Choosing for them when the task is silent is inventing a value. A task that describes features rather than naming a generator ("jumps, independent across stocks") does not settle it: propose the generator the table gives, or run `selection.select`, and get the human's yes before fitting.
+
+Selection API (`mc_generators.selection`): `train_data(...)` -> `diagnose`, `eligible` (record only), `choose_settings`, `select` (all three, JSON) -> `freeze(selection, folder)` (sha256) -> `load_frozen(folder, sha256)` -> `make_blocks(dates, block=, fit_only=)` -> `walk_forward_nulls(...)` (weighted refits before each block, Besag-Clifford sequential p-value, h = 10, cap ceil(h/alpha_K) - 1). Rows may be ISO dates or ISO date-times (intraday bars).
+
+**Running a strategy over generated paths: `MonteCarloEngine`** (`source: mc_generators/engine.py:112` (`class MonteCarloEngine`)).
+The one runner for a strategy's statistic over generated paths, for any caller (the routine imports it and keeps no
+copy). `MonteCarloEngine.from_frozen(folder, sha256, workers=)` -> `price_nulls(returns, {label: weights}, block=,
+fit_only=, k_cum=, bars_per_year=, recompute=None)` (fixed-signal null; `recompute` adds the recomputed-signal null when
+`reads_prices_only` says the signal needs only the prices) or `score_nulls(answer, {name: signal}, block_ranges, ...)`
+for panels -> `realism(returns, draws=, block_length=, stretches=)` (do each null's generated tails - the GEV shape of block maxima - match
+the real data's? reported, never a stop) -> `save(results_path, out)`, `tables(out)`, `report_md(body)`. Every null on every
+block, no combined p-value. Usage in a notebook: `skills/10-simulation.md`.
 
 ---
 
@@ -44,7 +56,7 @@ Every generator is two objects: a spec with stated settings, then `spec.fit(...)
 
 The card's `keeps` and `breaks` are generated from a fixed table (`claims.py`) that the tests measure, so the card is the authority for a fitted generator. A luck test on slowly moving data needs a generator that keeps time order (a block method with a long enough block); generators that break time order give far too many false alarms there.
 
-`source: mc_generators/resample.py:35` (`class IidResample`), `source: mc_generators/resample.py:58` (`class Permutation`), `source: mc_generators/resample.py:124` (`class BlockBootstrap`), `source: mc_generators/gaussian.py:33` (`class Gbm`), `source: mc_generators/heavy.py:126` (`class StudentT`), `source: mc_generators/jumps.py:80` (`class MertonJump`), `source: mc_generators/garch.py:262` (`class Garch`), `source: mc_generators/dcc.py:283` (`class Dcc`), `source: mc_generators/regime.py:169` (`class RegimeSwitch`), `source: mc_generators/panels.py:29` (`class PanelDateBlocks`), `source: mc_generators/panels.py:63` (`class PanelStockResample`), `source: mc_generators/panels.py:89` (`class PanelTwoWay`)
+`source: mc_generators/resample.py:44` (`class IidResample`), `source: mc_generators/resample.py:71` (`class Permutation`), `source: mc_generators/resample.py:176` (`class BlockBootstrap`), `source: mc_generators/gaussian.py:50` (`class Gbm`), `source: mc_generators/heavy.py:135` (`class StudentT`), `source: mc_generators/jumps.py:91` (`class MertonJump`), `source: mc_generators/garch.py:288` (`class Garch`), `source: mc_generators/dcc.py:312` (`class Dcc`), `source: mc_generators/regime.py:256` (`class RegimeSwitch`), `source: mc_generators/panels.py:39` (`class PanelDateBlocks`), `source: mc_generators/panels.py:77` (`class PanelStockResample`), `source: mc_generators/panels.py:110` (`class PanelTwoWay`)
 
 ---
 
@@ -110,7 +122,7 @@ plan_card = fitted.card.to_dict()
 
 For a realism and usefulness report on the user's own data, only on dates they named: `report.build_report(...)`, then `report.save_report(...)`. It shows real values, their stretch-to-stretch wobble and the generated range side by side, and flags where the real record sits outside, saying plainly when a generator makes risk look smaller. It gives no verdict; limits come from the plan. Every argument is the human's: `risk_statistics` (which statistics are risk measures, and which direction is riskier) and `fourth_moment_statistics` (which statistics depend on the fourth moment, such as kurtosis; an empty list if none) are not yours to decide. When a `garch` or `dcc` fit has no finite fourth moment, the named statistics are marked unreliable and flagged (Bollerslev Theorem 2). The card's known bias is printed in the report.
 
-`source: mc_generators/base.py:161` (`def prepare`), `source: mc_generators/base.py:298` (`def sample_paths`), `source: mc_generators/base.py:310` (`def to_prices`), `source: mc_generators/garch.py:360` (`def burn_in_check`), `source: mc_generators/report.py:77` (`def build_report`), `source: mc_generators/report.py:204` (`def save_report`)
+`source: mc_generators/base.py:199` (`def prepare`), `source: mc_generators/base.py:407` (`def sample_paths`), `source: mc_generators/base.py:419` (`def to_prices`), `source: mc_generators/garch.py:389` (`def burn_in_check`), `source: mc_generators/report.py:77` (`def build_report`), `source: mc_generators/report.py:204` (`def save_report`)
 
 ---
 
@@ -141,7 +153,7 @@ Which code you get depends on where the problem is. A maximum that sits on a mod
 | bad_setting | A setting has an impossible value | Correct the setting from the human or the spec; never invent it. |
 <!-- END REFUSAL TABLE -->
 
-`source: mc_generators/base.py:68` (`class FitRefused`), `source: mc_generators/base.py:87` (`def require`), `source: mc_generators/fitting.py:43` (`def factor_covariance`)
+`source: mc_generators/base.py:72` (`class FitRefused`), `source: mc_generators/base.py:91` (`def require`), `source: mc_generators/fitting.py:43` (`def factor_covariance`)
 
 ---
 

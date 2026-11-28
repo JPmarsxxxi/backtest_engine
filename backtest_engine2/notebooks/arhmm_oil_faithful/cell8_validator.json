@@ -1,0 +1,29 @@
+{
+  "gaussian": {
+    "overall_passed": false,
+    "failed": [
+      "skew_diff",
+      "kurt_ratio",
+      "ks_pvalue",
+      "hill_tail_diff",
+      "acf_r_lag1_diff",
+      "acf_abs_r_lag1_diff",
+      "ljung_box_r2_pvalue",
+      "corr_frobenius_ratio"
+    ]
+  },
+  "block_bootstrap": {
+    "overall_passed": false,
+    "failed": [
+      "ljung_box_r2_pvalue"
+    ]
+  },
+  "permutation": {
+    "overall_passed": false,
+    "failed": [
+      "acf_r_lag1_diff",
+      "acf_abs_r_lag1_diff",
+      "ljung_box_r2_pvalue"
+    ]
+  }
+}

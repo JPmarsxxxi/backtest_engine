@@ -68,7 +68,14 @@ def gain_loss_asymmetry(tail_share: float) -> RealismStat:
 
 
 def _gev_shape_and_se(maxima: np.ndarray) -> tuple[float, float]:
-    """Maximum-likelihood GEV shape with SE from the observed information (Cont 4.2)."""
+    """Maximum-likelihood GEV shape with SE from the observed information (Cont 4.2).
+
+    The maxima are divided by their own standard deviation first: the shape does not depend on the scale, but
+    scipy's fit stalls on small numbers (daily or hourly returns near 0.005 gave a shape of about 0.77 for normal and
+    t(3) data alike; found 2026-11-21 by the routine's tail realism check)."""
+    sd = float(np.std(maxima))
+    if sd > 0:
+        maxima = np.asarray(maxima, dtype=float) / sd
     c, loc, scale = stats.genextreme.fit(maxima)
     params = np.array([c, loc, scale])
     steps = np.maximum(np.abs(params) * 1e-3, 1e-4)

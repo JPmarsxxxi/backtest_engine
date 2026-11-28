@@ -17,6 +17,12 @@ standardized residuals redrawn, Brock et al.'s estimation-based bootstrap).
 Start (V8): `unconditional` (the long-run variance and mean) or `last_fitted` (the one-step-ahead
 variance after the last fitted date and the last return), plus a stated burn-in that is discarded.
 The card reports persistence^burn_in, the share of the start value left.
+
+Weighted (S10): QML maximises sum w_t l_t (Nystrup et al. 2018 eq. 3); robust errors are the sandwich with
+A = -sum w_t H_t and B = sum w_t^2 s_t s_t'; nu's profile is weighted the same way; resampled innovations
+are drawn with probability proportional to the row's weight (Boudoukh, Richardson, Whitelaw 1998). The
+variance recursion still starts at the plain mean of squared residuals (a start value, not an estimate).
+With an AR(1) mean the first row has no residual, so its weight is dropped.
 """
 from __future__ import annotations
 
@@ -24,8 +30,8 @@ import math
 
 import numpy as np
 
-from .base import (UNCERTAINTY, FitRefused, ModelFitted, make_card, prepare, require, require_int,
-                   require_positive, uncertainty_text)
+from .base import (UNCERTAINTY, FitRefused, ModelFitted, check_weights, draw_rows, make_card, prepare, require,
+                   require_int, require_positive, row_probabilities, uncertainty_text, weights_record, weights_text)
 from .fitting import (at_bounds, checked_minimize, fit_nu_profile, garch_loglik, garch_simulate, numeric_jacobian,
                       sandwich, std_t_logpdf, two_step_covariance)
 from mc_standard import mean_error
@@ -71,8 +77,10 @@ def _indicator_share(z: np.ndarray | None, settings: dict, positive: bool) -> tu
     law = settings["innovation"]
     if law == "resampled":
         ind = z > 0 if positive else z < 0
-        return (float(np.mean(z**2 * ind)), float(np.mean(z**2 * ~ind)), float(np.mean(z**4 * ind)),
-                float(np.mean(z**4 * ~ind)))
+        omega = settings.get("row_weights")
+        mean = np.mean if omega is None else (lambda v: float(np.sum(omega * v) / omega.sum()))
+        return (float(mean(z**2 * ind)), float(mean(z**2 * ~ind)), float(mean(z**4 * ind)),
+                float(mean(z**4 * ~ind)))
     if law == "normal":
         fourth = 3.0
     else:
@@ -81,8 +89,9 @@ def _indicator_share(z: np.ndarray | None, settings: dict, positive: bool) -> tu
     return 0.5, 0.5, fourth / 2, fourth / 2
 
 
-def fit_asset(r: np.ndarray, settings: dict, *, with_errors: bool) -> dict:
-    """QML fit of one series. Raises FitRefused on any broken constraint or failed convergence."""
+def fit_asset(r: np.ndarray, settings: dict, *, with_errors: bool, row_weights: np.ndarray | None = None) -> dict:
+    """QML fit of one series. Raises FitRefused on any broken constraint or failed convergence. `row_weights`
+    (one per row of r, or None for equal weights) weight each row's log-likelihood (S10)."""
     ar1 = settings["mean"] == "ar1"
     asym = settings["asymmetry"] != "off"
     sign = -1 if settings["asymmetry"] == "negative" else 1
@@ -95,12 +104,19 @@ def fit_asset(r: np.ndarray, settings: dict, *, with_errors: bool) -> dict:
     bounds = ([(None, None)] + ([(-0.9999, 0.9999)] if ar1 else []) + [(1e-8, None), (0.0, 1.5)]
               + ([(0.0, 1.5)] if asym else []) + [(0.0, 1.5)])
     n_rows = x.size - (1 if ar1 else 0)
+    omega = None if row_weights is None else row_weights[x.size - n_rows:]
 
     def objective(theta):
         ll, scores, _, _, ok = garch_loglik(x, theta, ar1, asym, sign)
         if not ok:
             return 1e10, np.zeros_like(theta)
-        return -ll.sum() / n_rows, -scores.sum(axis=0) / n_rows
+        if omega is None:
+            value, grad = -ll.sum() / n_rows, -scores.sum(axis=0) / n_rows
+        else:
+            value, grad = -(omega * ll).sum() / omega.sum(), -(omega[:, None] * scores).sum(axis=0) / omega.sum()
+        if not np.isfinite(value):  # The variance overflowed at this trial point: back off, as for `not ok`.
+            return 1e10, np.zeros_like(theta)
+        return value, grad
 
     result = checked_minimize(objective, np.array(start), jac=True, bounds=bounds, what="GARCH")
     theta = result.x
@@ -118,7 +134,9 @@ def fit_asset(r: np.ndarray, settings: dict, *, with_errors: bool) -> dict:
     z = e / np.sqrt(h)
     fit = {"c": values["c"] * scale, "phi": values.get("phi", 0.0), "omega": values["omega"] * scale**2,
            "alpha": a_free, "gamma": a_ind - a_free, "a_free": a_free, "a_ind": a_ind, "beta": beta,
-           "loglik": float(ll.sum() - n_rows * math.log(scale)), "z": z, "sign": sign,
+           "loglik": (float(ll.sum() - n_rows * math.log(scale)) if omega is None
+                      else float((omega * ll).sum() - omega.sum() * math.log(scale))),
+           "z": z, "sign": sign, "row_weights": omega,
            "h_next": float(values["omega"] + (a_ind if ((e[-1] > 0) if sign > 0 else (e[-1] < 0)) else a_free)
                            * e[-1] ** 2 + beta * h[-1]) * scale**2,
            "r_last": float(r[-1]), "optimizer_iterations": int(result.nit)}
@@ -127,9 +145,12 @@ def fit_asset(r: np.ndarray, settings: dict, *, with_errors: bool) -> dict:
         if settings["nu_rule"] == "fixed":
             fit["nu"], fit["nu_profile"] = float(settings["nu"]), None
         else:
-            profile = fit_nu_profile(lambda nu: float(np.sum(std_t_logpdf(z, nu))), what="innovation t")
+            if omega is None:
+                profile = fit_nu_profile(lambda nu: float(np.sum(std_t_logpdf(z, nu))), what="innovation t")
+            else:
+                profile = fit_nu_profile(lambda nu: float(np.sum(omega * std_t_logpdf(z, nu))), what="innovation t")
             fit["nu"], fit["nu_profile"] = profile["nu_hat"], profile
-    law = dict(settings, nu_value=fit.get("nu"))
+    law = dict(settings, nu_value=fit.get("nu"), row_weights=omega)
     e2i, e2f, e4i, e4f = _indicator_share(z, law, positive=sign > 0)
     persistence = a_free * e2f + a_ind * e2i + beta
     fit["persistence"] = float(persistence)
@@ -147,20 +168,23 @@ def fit_asset(r: np.ndarray, settings: dict, *, with_errors: bool) -> dict:
     fit["bollerslev_theorem2"] = (float(3 * a_free**2 + 2 * a_free * beta + beta**2)
                                   if settings["asymmetry"] == "off" else None)
     if with_errors:
+        ones = np.ones(n_rows) if omega is None else omega
+
         def total_gradient(theta_):
-            return garch_loglik(x, theta_, ar1, asym, sign)[1].sum(axis=0)
+            return (ones[:, None] * garch_loglik(x, theta_, ar1, asym, sign)[1]).sum(axis=0)
         hessian = numeric_jacobian(total_gradient, theta, relative=1e-5)
+        scores = ones[:, None] * scores  # Weighted scores: B = sum w^2 s s' (S10).
         errors = sandwich(hessian, scores)
         units = np.array([scale] + ([1.0] if ar1 else []) + [scale**2, 1.0] + ([1.0] if asym else []) + [1.0])
         se = None if errors["se"] is None else errors["se"] * units
         fit["se_robust"] = None if se is None else dict(zip(names, map(float, se)))
         fit["se_note"] = errors["note"]
         if settings["innovation"] == "student_t" and settings["nu_rule"] == "fit":
-            fit["nu_se"] = _nu_errors(x, theta, ar1, asym, sign, fit["nu"], scores, hessian)
+            fit["nu_se"] = _nu_errors(x, theta, ar1, asym, sign, fit["nu"], scores, hessian, ones)
     return fit
 
 
-def _nu_errors(x, theta, ar1, asym, sign, nu, scores, hessian) -> dict:
+def _nu_errors(x, theta, ar1, asym, sign, nu, scores, hessian, ones) -> dict:
     """Two-step error of nu, which is fitted on the standardized residuals with the QML step held fixed: the
     same structure as Engle's (a, b), so eq. 33 (fitting.two_step_covariance). The nu score is the numerical
     derivative of the unit-variance t log density (Lange et al. sec. 3 differentiate numerically too)."""
@@ -168,8 +192,8 @@ def _nu_errors(x, theta, ar1, asym, sign, nu, scores, hessian) -> dict:
         _, _, e, h, ok = garch_loglik(x, t, ar1, asym, sign)
         return e / np.sqrt(h) if ok else np.full(x.size - (1 if ar1 else 0), np.nan)
 
-    def s2(z, v):
-        return numeric_jacobian(lambda w: std_t_logpdf(z, w[0]), np.array([v]), relative=1e-5)
+    def s2(z, v):  # Per-row nu scores times the row weights (all 1 for an unweighted fit).
+        return ones[:, None] * numeric_jacobian(lambda w: std_t_logpdf(z, w[0]), np.array([v]), relative=1e-5)
 
     z = z_of(theta)
     out = two_step_covariance(scores, hessian, s2(z, nu),
@@ -179,11 +203,12 @@ def _nu_errors(x, theta, ar1, asym, sign, nu, scores, hessian) -> dict:
             "note": out["note"] + "; QML step (31) first, nu on its standardized residuals second"}
 
 
-def fit_assets(values: np.ndarray, settings: dict, *, with_errors: bool) -> list[dict]:
+def fit_assets(values: np.ndarray, settings: dict, *, with_errors: bool,
+               row_weights: np.ndarray | None = None) -> list[dict]:
     fits = []
     for i in range(values.shape[1]):
         try:
-            fits.append(fit_asset(values[:, i], settings, with_errors=with_errors))
+            fits.append(fit_asset(values[:, i], settings, with_errors=with_errors, row_weights=row_weights))
         except FitRefused as refusal:
             raise FitRefused(refusal.code, f"Asset {i}: {refusal.message}", refusal.found, refusal.expected) from None
     return fits
@@ -201,7 +226,7 @@ def start_state(fits: list[dict], start: str) -> tuple[np.ndarray, np.ndarray]:
 
 
 def draw_shocks(fits: list[dict], settings: dict, rng: np.random.Generator, steps: int,
-                residuals: np.ndarray | None) -> np.ndarray:
+                residuals: np.ndarray | None, probabilities: np.ndarray | None = None) -> np.ndarray:
     law = settings["innovation"]
     assets = len(fits)
     if law == "normal":
@@ -209,13 +234,14 @@ def draw_shocks(fits: list[dict], settings: dict, rng: np.random.Generator, step
     if law == "student_t":
         nu = stack(fits, "nu")
         return rng.standard_t(nu, (steps, assets)) * np.sqrt((nu - 2) / nu)
-    return residuals[rng.integers(0, residuals.shape[0], steps)]
+    return residuals[draw_rows(rng, residuals.shape[0], steps, probabilities)]
 
 
 def simulate(fits: list[dict], settings: dict, rng: np.random.Generator, n_steps: int,
              residuals: np.ndarray | None) -> np.ndarray:
     burn = settings["burn_in"]
-    z = draw_shocks(fits, settings, rng, burn + n_steps, residuals)
+    probabilities = row_probabilities(fits[0].get("row_weights")) if residuals is not None else None
+    z = draw_shocks(fits, settings, rng, burn + n_steps, residuals, probabilities)
     h0, r0 = start_state(fits, settings["start"])
     sign = fits[0]["sign"]
     out = garch_simulate(z, stack(fits, "c"), stack(fits, "phi"), stack(fits, "omega"), stack(fits, "a_free"),
@@ -272,17 +298,20 @@ class Garch:
         self.settings = garch_settings(mean=mean, asymmetry=asymmetry, innovation=innovation, nu_rule=nu_rule, nu=nu,
                                        start=start, burn_in=burn_in, parameter_uncertainty=parameter_uncertainty)
 
-    def fit(self, returns, *, dates, learning_window, sealed_dates) -> "FittedGarch":
+    def fit(self, returns, *, weights, dates, learning_window, sealed_dates) -> "FittedGarch":
         data = prepare(returns, dates=dates, learning_window=learning_window, sealed_dates=sealed_dates, min_dates=30)
-        fits = fit_assets(data.values, self.settings, with_errors=True)
+        w = check_weights(weights, data.values.shape[0])
+        fits = fit_assets(data.values, self.settings, with_errors=True, row_weights=w)
         disc, bias = card_parts(fits, self.settings)
-        card = make_card(self.name, self.settings, time_step=data.time_step, discretization=disc, known_bias=bias,
-                         learning_window=data.learning_window)
-        record = {"method": "Gaussian QML per asset with robust SEs (Bollerslev-Wooldridge 1992)",
+        card = make_card(self.name, self.settings, time_step=data.time_step, discretization=disc,
+                         known_bias=bias + weights_text(w), learning_window=data.learning_window)
+        record = {"method": "Gaussian QML per asset with robust SEs (Bollerslev-Wooldridge 1992)"
+                            + ("" if w is None else "; weighted log-likelihood sum w_t l_t (S10)"),
                   "settings": self.settings, "assets": [asset_record(f) for f in fits],
-                  "n_dates": data.values.shape[0]}
+                  "n_dates": data.values.shape[0], "weights": weights_record(w, data.values.shape[0])}
         return FittedGarch(params={"fits": fits, "residuals": residual_matrix(fits)}, n_fit_dates=data.values.shape[0],
-                           card=card, fit_record=record, n_assets=data.values.shape[1], settings=self.settings)
+                           weights=w, card=card, fit_record=record, n_assets=data.values.shape[1],
+                           settings=self.settings)
 
     def direct(self, *, c, phi, omega, alpha, gamma, beta, time_step: str, nu_values=None) -> "FittedGarch":
         """A stated model, one value (or vector) per asset. innovation='resampled' needs data, so it is refused."""
@@ -341,7 +370,7 @@ class FittedGarch(ModelFitted):
         return simulate(params["fits"], self.settings, rng, n_steps, params["residuals"])
 
     def _refit(self, values):
-        fits = fit_assets(values, self.settings, with_errors=False)
+        fits = fit_assets(values, self.settings, with_errors=False, row_weights=self.weights)
         return {"fits": fits, "residuals": residual_matrix(fits)}
 
     def with_burn_in_check(self, *, master_seed: int, n_paths: int, n_steps: int) -> "FittedGarch":

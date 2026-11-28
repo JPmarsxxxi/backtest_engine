@@ -1,0 +1,127 @@
+{
+  "spec": "arhmm-oil-spread-ou-optimal-exit",
+  "implementation": "independent re-implementation, written blind to notebooks/arhmm_oil_faithful/faithful_strategy.py",
+  "trial_id": 11,
+  "family": "arhmm_oil_kl_volterra",
+  "tier": "REJECT",
+  "headline": {
+    "total_return": 0.2041232912795421,
+    "ann_return": 0.046554741702624636,
+    "sharpe_ann234": 0.6547681266361928,
+    "sharpe_ann252": 0.6794849970167661,
+    "sharpe_ci": [
+      -0.26933223417655483,
+      1.5788684874489403
+    ],
+    "psr_vs_0": 0.9175419162110472,
+    "dsr_K8": 0.4722858401794595,
+    "max_drawdown": 0.06803662375956235,
+    "total_costs": 530975.887732672,
+    "gross_bp_per_trade": 62.875568529510524,
+    "gross_tripwire_t": 7.767350561049219,
+    "n_trades": 109
+  },
+  "why_reject": [
+    "DSR at the honest trial count K=8 is 0.4723 - a coin flip against what luck alone produces across that many trials. It is already below 0.95 even at K=1 (0.9175).",
+    "Sharpe 95% CI [-0.269, 1.579] includes zero.",
+    "MinTRL needs 1341 bars = 5.7 yr; we have 956 bars = 4.1 yr. Track record INSUFFICIENT.",
+    "CPCV: Sharpe falls from 0.655 single-path to a median 0.128 across folds, with mean path max-drawdown 0.21 vs 0.068. The headline sits at the top of the fold distribution, not the middle.",
+    "Top 5 of 956 days produce ~90% of the total return sum.",
+    "2022 and 2024 out-of-sample returns swing ~5 percentage points on a single 2020 training-set observation (the WTI negative print) - fragile to one data point four years before the test window."
+  ],
+  "merge_specific_finding": {
+    "claim": "a-1701-00875 supplies an optimal-stopping exit that fixes a-2309-00875's exit_unspecified structural flag.",
+    "measured": "The a-1701 half contributed essentially nothing to the P&L. Its exit boundary fired 1 time in 108 exits (0.9%); the other 107 were PredI band re-crosses. Its entry boundary is provably the CONSTANT x* at zero fee (the entry driver -H(x) is time-independent), so the 'PredI gated by a Volterra entry boundary' novelty reduces to 'PredI gated by S <= x*', which rejected 11 of 120 signals (9.2%). In simulation at daily monitoring the boundary also fails to beat a constant threshold in either regime (-5.37 fast, -0.01 slow).",
+    "why": "a-1701 assumes continuous monitoring. Measured, the three legs trade simultaneously only ~5 h/day, so the spread has no value ~19 h/day and the continuous hitting time is not well defined. Median holding period is 1 bar while the OU boundary sits a median 2.8 PredI band-widths away - unreachable by construction.",
+    "verdict_on_merge": "The merge's central claim is not supported. What was tested is a-2309-00875's PredI strategy alone."
+  },
+  "what_did_work": [
+    "Gross mid-to-mid tripwire PASSES: +62.88 bp/trade at settlement prices with zero costs, t=+7.8, n=108. The edge is real, not quote mechanics.",
+    "Johansen rank=1 gate passes; PredI band calibration 20.0% observed vs 20% nominal - strong evidence the AR-HMM and filter-based EM are correctly specified.",
+    "Costs are what kill it: gross +73.5% -> net +20.4%. Costs took 72% of gross profit, and Shanghai's 53.71 bps is two thirds of the cost while being 28% of the position."
+  ],
+  "scope_deviations": [
+    "BZ=F / CL=F: yfinance front-month continuous. Spec sanctions this mapping (trading_universe_note) but it is NOT Datastream LLCC.01 / NCLC.01 nearest-month roll.",
+    "SHANGHAI_CRUDE_FUTURES: akshare SC0 (INE dominant-contract continuous, CNY) x CNY=X. Correct exchange/contract/currency; roll rule is DOMINANT-contract, spec's SICC.01 is NEAREST-MONTH. Spec names no substitute ticker, so this proxy is undeclared by the spec.",
+    "Join rule: inner join SHFE n ICE n NYMEX, no ffill. Not stated in spec; inferred.",
+    "Price floored at 0.01 on 1 bar(s) {'CL=F': ['2020-04-20']}: required because the engine marks to market with price ratios, undefined across a sign change. Caps that leg's loss at -100% where the true loss was -306%, so it flatters the strategy on that bar."
+  ],
+  "engine_and_doc_issues_found": [
+    "Engine cannot mark-to-market a negative price (ratio-based MTM, engine.py:294-298). Unfloored, CPCV equity reached -4.2M USD.",
+    "skills/01-data.md documents outlier_report(threshold=); the parameter is mad_threshold (backtest/data/panel.py:166).",
+    "skills/07-multipath.md says metrics_per_path returns a DataFrame and accepts ann_factor; it takes no arguments and returns a list of MetricsReport (multi_path.py:35-43)."
+  ],
+  "K_ledger": [
+    {
+      "fork": "var_lags reading",
+      "options": "k_ar_diff=1 (rank 1) | k_ar_diff=2 (rank 0, no trades)",
+      "n": 2,
+      "status": "both evaluated"
+    },
+    {
+      "fork": "price floor",
+      "options": "unfloored | floored at 0.01",
+      "n": 2,
+      "status": "both run end-to-end"
+    },
+    {
+      "fork": "regime rule",
+      "options": "live | frozen-at-entry",
+      "n": 2,
+      "status": "live run, frozen planned"
+    },
+    {
+      "fork": "forgetting half-life",
+      "options": "1y | 2y | 4y",
+      "n": 3,
+      "status": "2y chosen of 3 offered"
+    },
+    {
+      "fork": "entry gate scope",
+      "options": "full Volterra entry | exit-only",
+      "n": 2,
+      "status": "full chosen of 2"
+    },
+    {
+      "fork": "cost basis",
+      "options": "per-side | round-trip",
+      "n": 2,
+      "status": "per-side chosen of 2"
+    },
+    {
+      "fork": "CPCV geometry",
+      "options": "6/2 | 8/2 | 5/2",
+      "n": 3,
+      "status": "6/2 chosen of 3"
+    },
+    {
+      "fork": "ann_factor",
+      "options": "234 | 252",
+      "n": 2,
+      "status": "both reported"
+    }
+  ],
+  "K_headline": 8,
+  "dsr_curve": {
+    "1": 0.9175419162110472,
+    "2": 0.8076426905900982,
+    "3": 0.7041476630824974,
+    "5": 0.5779906135425328,
+    "8": 0.4722858401794595,
+    "16": 0.34061450816408323,
+    "32": 0.23883844754529665,
+    "64": 0.16368556838816256,
+    "128": 0.11006657757658694,
+    "576": 0.04414674396608973
+  },
+  "ann_factor_note": "234 bars/yr (SHFE n ICE n NYMEX intersection), not the engine default 252.",
+  "train_window": {
+    "start": "2018-03-26",
+    "end": "2022-06-30",
+    "n_bars": 1000
+  },
+  "deferred_stages": {
+    "risk": "skipped - RiskConfig deliberately permissive so the cointegration hedge ratio survives; no overlay tested",
+    "monte_carlo": "not run - DSR already rejects at K=8"
+  }
+}

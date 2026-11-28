@@ -176,7 +176,7 @@ def main(argv: list[str]) -> int:
     callers_path = results / "connection_callers.json"
     if callers_path.exists():
         import ast
-        init = Path(__file__).resolve().parents[3] / "backtest" / "simulation" / "__init__.py"
+        init = Path(__file__).resolve().parent / "old_simulation" / "__init__.py"   # the audit's read-only copy
         public = []
         for node in ast.walk(ast.parse(init.read_text(encoding="utf-8"))):
             if isinstance(node, ast.Assign) and any(getattr(t, "id", "") == "__all__" for t in node.targets):

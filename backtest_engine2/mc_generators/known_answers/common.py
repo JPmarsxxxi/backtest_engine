@@ -22,7 +22,7 @@ def business_dates(n: int, start: str = "2001-01-01") -> list[str]:
 def window(data) -> dict:
     n = np.asarray(data).shape[0]
     dates = business_dates(n)
-    return {"dates": dates, "learning_window": [dates[0], dates[-1]], "sealed_dates": []}
+    return {"weights": None, "dates": dates, "learning_window": [dates[0], dates[-1]], "sealed_dates": []}
 
 
 def fit(spec, data):

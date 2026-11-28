@@ -196,10 +196,21 @@ def fit_nu_profile(loglik_at, *, what: str) -> dict:
 
 
 def t_em(y: np.ndarray, nu: float, *, tol: float = 1e-10, max_iter: int = 5000,
-         start: tuple[np.ndarray, np.ndarray] | None = None) -> tuple[np.ndarray, np.ndarray, float, int]:
-    """EM for the multivariate t with nu known (Lange et al. A.2-A.3): weights (nu+k)/(nu+delta)."""
+         start: tuple[np.ndarray, np.ndarray] | None = None,
+         row_weights: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray, float, int]:
+    """EM for the multivariate t with nu known (Lange et al. A.2-A.3): weights (nu+k)/(nu+delta).
+
+    With row weights omega (S10) the EM maximises sum omega_n l_n: the E-step is unchanged and the M-step
+    becomes mu = sum omega u y / sum omega u, Psi = sum omega u r r' / sum omega. omega = 1 is Lange's EM."""
     n, k = y.shape
-    mu, psi = (y.mean(axis=0), np.cov(y, rowvar=False, bias=True).reshape(k, k)) if start is None else start
+    omega = np.ones(n) if row_weights is None else row_weights
+    if start is not None:
+        mu, psi = start
+    elif row_weights is None:
+        mu, psi = y.mean(axis=0), np.cov(y, rowvar=False, bias=True).reshape(k, k)
+    else:
+        mu = omega @ y / omega.sum()
+        psi = ((y - mu) * omega[:, None]).T @ (y - mu) / omega.sum()
     previous = -np.inf
     for iteration in range(1, max_iter + 1):
         try:
@@ -210,12 +221,13 @@ def t_em(y: np.ndarray, nu: float, *, tol: float = 1e-10, max_iter: int = 5000,
         centred = y - mu
         solved = np.linalg.solve(chol, centred.T)
         delta = np.sum(solved**2, axis=0)
-        loglik = float(np.sum(special.gammaln((nu + k) / 2) - special.gammaln(nu / 2) - k / 2 * np.log(math.pi * nu)
-                              - np.sum(np.log(np.diag(chol))) - (nu + k) / 2 * np.log1p(delta / nu)))
-        weights = (nu + k) / (nu + delta)
+        loglik = float(np.sum(omega * (special.gammaln((nu + k) / 2) - special.gammaln(nu / 2)
+                                       - k / 2 * np.log(math.pi * nu) - np.sum(np.log(np.diag(chol)))
+                                       - (nu + k) / 2 * np.log1p(delta / nu))))
+        weights = omega * (nu + k) / (nu + delta)
         mu = weights @ y / weights.sum()
         centred = y - mu
-        psi = (centred * weights[:, None]).T @ centred / n
+        psi = (centred * weights[:, None]).T @ centred / (n if row_weights is None else omega.sum())
         if abs(loglik - previous) <= tol * max(1.0, abs(loglik)):
             return mu, psi, loglik, iteration
         previous = loglik
@@ -402,10 +414,44 @@ def dcc_simulate(u, s, a, b, q_start):
     return out, rho01
 
 
+# ------------------------------------------------------------------------------------------ regimes (S10)
+@njit(cache=True)
+def regime_step_loglik(x, mu, var, g, delta):
+    """Per-step log predictive density of a normal-state hidden Markov model, the same scaled forward filter
+    as regime._per_step_loglik (repo hmm._logdens and hmm._dens, then the forward recursion), compiled so
+    the weighted fit can evaluate it many times. Returns (per-step log density, filtered probabilities)."""
+    n = x.size
+    k = mu.size
+    p = np.empty((n, k))
+    m = np.empty(n)
+    for t in range(n):
+        for j in range(k):
+            p[t, j] = -0.5 * ((x[t] - mu[j]) ** 2 / var[j] + math.log(var[j]) + LOG2PI)
+        m[t] = p[t].max()
+        for j in range(k):
+            p[t, j] = math.exp(p[t, j] - m[t])
+    a = np.empty((n, k))
+    out = np.empty(n)
+    u = delta * p[0]
+    for t in range(n):
+        if t > 0:
+            u = (a[t - 1] @ g) * p[t]
+        c = u.sum()
+        a[t] = u / c
+        out[t] = math.log(c) + m[t]
+    return out, a
+
+
+
 # ------------------------------------------------------------------------------------------ jumps (P12)
-def sample_cumulants(x: np.ndarray) -> np.ndarray:
-    """First four sample cumulants from raw sample moments (Press eq. II.9; columns are assets)."""
-    m1, m2, m3, m4 = (np.mean(x**r, axis=0) for r in (1, 2, 3, 4))
+def sample_cumulants(x: np.ndarray, row_weights: np.ndarray | None = None) -> np.ndarray:
+    """First four sample cumulants from raw sample moments (Press eq. II.9; columns are assets). With row
+    weights (S10) the raw moments are weighted means sum w x^r / sum w; equal weights give Press's."""
+    if row_weights is None:
+        m1, m2, m3, m4 = (np.mean(x**r, axis=0) for r in (1, 2, 3, 4))
+    else:
+        w = row_weights.reshape(-1, *([1] * (np.ndim(x) - 1)))
+        m1, m2, m3, m4 = (np.sum(w * x**r, axis=0) / row_weights.sum() for r in (1, 2, 3, 4))
     return np.array([m1, m2 - m1**2, m3 - 3 * m1 * m2 + 2 * m1**3,
                      m4 - 4 * m1 * m3 - 3 * m2**2 + 12 * m1**2 * m2 - 6 * m1**4])
 

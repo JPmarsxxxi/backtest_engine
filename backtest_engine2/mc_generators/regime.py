@@ -11,6 +11,14 @@ Simulating: the chain starts from its stationary distribution (Hamilton 1989 sec
 alternative, from the filtered probabilities at the last fitted date; then r_t = mu_{s_t} + sd_{s_t} z_t.
 Exact on the grid. Sojourns are geometric (S5) and the autocorrelation of |r| decays exponentially (S6).
 
+Weighted (S10): the weighted per-step predictive log-likelihood sum w_t l_t (Nystrup et al. 2018 eq. 3,
+l_t from `_per_step_loglik`) is maximised numerically, started from the repo's (unweighted) Baum-Welch fit.
+Parameters are searched as mu, log variance and, per row of G, log(G_ij / G_ii), so every value stays
+admissible; the initial distribution delta is held at the Baum-Welch fit. A weighted maximum with a
+transition probability on its edge or a collapsed variance is refused, as for the unweighted fit. Equal
+weights make the weighted likelihood a constant multiple of the plain one, whose maximiser Baum-Welch
+already found (its convergence is checked), so they return the Baum-Welch fit.
+
 States with a staying probability of at most 0.5 are flagged as non-persistent "spike" states on the
 card, using the repo's own persistence rule (`hmm.fit(persistent=True)` keeps fits with P(stay) > 0.5);
 they are never relabelled (S2, S6).
@@ -23,9 +31,9 @@ from pathlib import Path
 
 import numpy as np
 
-from .base import (UNCERTAINTY, FitRefused, ModelFitted, make_card, prepare, require, require_int,
-                   require_positive, uncertainty_text)
-from .fitting import at_bounds, numeric_jacobian, sandwich
+from .base import (UNCERTAINTY, FitRefused, ModelFitted, check_weights, make_card, prepare, require, require_int,
+                   require_positive, uncertainty_text, weights_record, weights_text)
+from .fitting import at_bounds, checked_minimize, numeric_jacobian, regime_step_loglik, sandwich
 
 REGIME_REPO = Path(os.environ.get("MC_REGIME_REPO", r"C:\Users\User\regime-switch"))
 CACHE = Path(__file__).resolve().parent / ".numba_cache"
@@ -98,15 +106,16 @@ def _pack(mu, var, g) -> np.ndarray:
     return np.concatenate([mu, var, off])
 
 
-def _robust_errors(x, mu, var, g, delta) -> dict:
+def _robust_errors(x, mu, var, g, delta, omega=None) -> dict:
     k = len(mu)
     theta = _pack(mu, var, g)
+    ones = np.ones(x.size) if omega is None else omega
 
     def contributions(t):
         m_, v_, g_ = _unpack(t, k)
         if np.any(v_ <= 0) or np.any(g_ < 0):
             return np.full(x.size, np.nan)
-        return _per_step_loglik(x, m_, v_, g_, delta)[0]
+        return ones * _per_step_loglik(x, m_, v_, g_, delta)[0]
 
     scores = numeric_jacobian(contributions, theta, relative=1e-5)
     hessian = numeric_jacobian(lambda t: numeric_jacobian(lambda s: contributions(s).sum(), t, relative=1e-5),
@@ -119,7 +128,85 @@ def _robust_errors(x, mu, var, g, delta) -> dict:
     names = ([f"mu_{i}" for i in range(k)] + [f"var_{i}" for i in range(k)]
              + [f"G_{i}{j}" for i in range(k) for j in range(k) if j != i])
     return {"se": None if out["se"] is None else dict(zip(names, map(float, out["se"]))),
-            "note": out["note"] + "; scores of the per-step predictive log density; delta held at its fit"}
+            "note": out["note"] + "; scores of the per-step predictive log density; delta held at its fit"
+                    + ("" if omega is None else "; weighted scores and Hessian (S10)")}
+
+
+def _to_search(mu, var, g) -> np.ndarray:
+    k = len(mu)
+    logits = [np.log(g[i, j] / g[i, i]) for i in range(k) for j in range(k) if j != i]
+    return np.concatenate([mu, np.log(var), logits])
+
+
+def _from_search(z: np.ndarray, k: int):
+    mu, var = z[:k], np.exp(z[k:2 * k])
+    logits = z[2 * k:].reshape(k, k - 1)
+    g = np.empty((k, k))
+    for i in range(k):
+        row = np.concatenate([[0.0], logits[i]])
+        row = np.exp(row - row.max())
+        row /= row.sum()
+        others = [j for j in range(k) if j != i]
+        g[i, i] = row[0]
+        g[i, others] = row[1:]
+    return mu, var, g
+
+
+def _weighted_estimate(x: np.ndarray, settings: dict, seed: int, omega: np.ndarray, *, with_errors: bool) -> dict:
+    """Maximise sum w_t l_t numerically from the Baum-Welch fit (module docstring)."""
+    start = _estimate(x, settings, seed, with_errors=False)
+    if np.all(omega == omega[0]):
+        params = dict(start, weighted_search="equal weights: the Baum-Welch maximiser is the weighted one")
+        if with_errors:
+            params["errors"] = _robust_errors(x, start["mu"], start["var"], start["G"], start["delta"], omega)
+        return params
+    k = settings["n_states"]
+    delta = start["delta"]
+    total = float(omega.sum())
+
+    def value(z):
+        mu, var, g = _from_search(z, k)
+        ll, _ = regime_step_loglik(x, mu, var, g, delta)
+        out = -float((omega * ll).sum()) / total
+        return out if np.isfinite(out) else None
+
+    def objective(z):
+        f = value(z)
+        if f is None:
+            return 1e10, np.zeros_like(z)
+        grad = np.empty_like(z)
+        for j in range(z.size):
+            h = 1e-6 * max(1.0, abs(z[j]))
+            up, down = z.copy(), z.copy()
+            up[j] += h
+            down[j] -= h
+            fu, fd = value(up), value(down)
+            if fu is None or fd is None:
+                return 1e10, np.zeros_like(z)
+            grad[j] = (fu - fd) / (2 * h)
+        return f, grad
+
+    result = checked_minimize(objective, _to_search(start["mu"], start["var"], start["G"]), jac=True,
+                              bounds=None, what="weighted regime", max_iter=settings["max_iter"])
+    mu, var, g = _from_search(result.x, k)
+    floor = 1e-12 * x.var()
+    if np.any(var <= floor * (1 + 1e-6)):
+        raise FitRefused("constraint", "A state's variance collapsed in the weighted fit: a degenerate state.",
+                         var.tolist(), f"> {floor:g}")
+    edges = at_bounds(g.ravel(), [(0.0, 1.0)] * g.size, [f"G_{i}{j}" for i in range(k) for j in range(k)])
+    if edges:
+        raise FitRefused("constraint", "A transition probability of the weighted fit lies on its edge, so the "
+                         "transition matrix is not an interior maximum.", {"edges": edges, "G": g.tolist()},
+                         "every transition probability strictly inside (0, 1)")
+    ll, filtered = regime_step_loglik(x, mu, var, g, delta)
+    params = {"mu": mu, "var": var, "G": g, "delta": delta, "loglik": float((omega * ll).sum()),
+              "stationary": stationary(g), "filtered_last": filtered[-1], "nu": None,
+              "weighted_search": f"L-BFGS-B from the Baum-Welch fit, {int(result.nit)} iterations",
+              "baum_welch_start": {"mu": start["mu"].tolist(), "var": start["var"].tolist(),
+                                   "G": start["G"].tolist(), "loglik_unweighted": start["loglik"]}}
+    if with_errors:
+        params["errors"] = _robust_errors(x, mu, var, g, delta, omega)
+    return params
 
 
 def _estimate(x: np.ndarray, settings: dict, seed: int, *, with_errors: bool) -> dict:
@@ -193,7 +280,7 @@ class RegimeSwitch:
                          "parameter_uncertainty": require("parameter_uncertainty", parameter_uncertainty,
                                                           UNCERTAINTY)}
 
-    def fit(self, returns, *, dates, learning_window, sealed_dates) -> "FittedRegime":
+    def fit(self, returns, *, weights, dates, learning_window, sealed_dates) -> "FittedRegime":
         if self.settings["state_law"] == "student_t":
             raise FitRefused("unsupported", "The regime-switch repo fits normal states only (hmm.py); t states can "
                              "be stated with direct() but not fitted.", "student_t", "state_law='normal'")
@@ -202,16 +289,25 @@ class RegimeSwitch:
             raise FitRefused("too_many_assets", "regime_switch fits one series (the repo's HMM is univariate).",
                              data.values.shape[1], 1)
         x = np.ascontiguousarray(data.values[:, 0])
-        params = _estimate(x, self.settings, self.settings["start_seed"], with_errors=True)
+        w = check_weights(weights, x.size)
+        if w is None:
+            params = _estimate(x, self.settings, self.settings["start_seed"], with_errors=True)
+        else:
+            params = _weighted_estimate(x, self.settings, self.settings["start_seed"], w, with_errors=True)
         states, spikes = _states_text(params)
         record = {"method": "Baum-Welch, regime-switch repo hmm.fit (read-only import)", "settings": self.settings,
                   "mu": params["mu"].tolist(), "var": params["var"].tolist(), "G": params["G"].tolist(),
                   "delta_fitted": params["delta"].tolist(), "stationary": params["stationary"].tolist(),
                   "loglik": params["loglik"], "robust_errors": params["errors"], "states": states,
                   "non_persistent_states": spikes, "n_dates": x.size,
-                  "repo": str(REGIME_REPO)}
-        return FittedRegime(params=params, n_fit_dates=x.size, card=self._card(data.time_step, data.learning_window,
-                                                                               params),
+                  "repo": str(REGIME_REPO), "weights": weights_record(w, x.size)}
+        if w is not None:
+            record["method"] += "; weighted per-step predictive likelihood maximised from it (S10)"
+            record["weighted_search"] = params["weighted_search"]
+            if "baum_welch_start" in params:
+                record["baum_welch_start"] = params["baum_welch_start"]
+        return FittedRegime(params=params, n_fit_dates=x.size, weights=w,
+                            card=self._card(data.time_step, data.learning_window, params, w),
                             fit_record=record, n_assets=1, settings=self.settings)
 
     def direct(self, *, mu, sd, transition, time_step: str) -> "FittedRegime":
@@ -233,7 +329,7 @@ class RegimeSwitch:
                                                                              params),
                             fit_record=record, n_assets=1, settings=self.settings)
 
-    def _card(self, time_step, window, params):
+    def _card(self, time_step, window, params, weights=None):
         states, spikes = _states_text(params)
         bias = (f"{states}. Clustering inside a regime and the slow decay of absolute-return autocorrelation are "
                 "not reproduced (Ryden et al. 1998); stays are geometric (S5); fitted parameters can vary a lot "
@@ -241,6 +337,7 @@ class RegimeSwitch:
         if spikes:
             bias += (f" Non-persistent state(s) {spikes} (P(stay) <= 0.5): likely a one-off outlier or spike state "
                      "(S6, repo N3), reported as fitted.")
+        bias += weights_text(weights)
         start = ("the stationary state distribution (Hamilton 1989)" if self.settings["initial_state"] == "stationary"
                  else "the filtered state probabilities at the last fitted date")
         return make_card("regime_switch", self.settings, time_step=time_step,
@@ -277,7 +374,10 @@ class FittedRegime(ModelFitted):
 
     def _refit(self, values):
         seed = int(self._refit_rng.integers(0, 2**31 - 1))
-        return _estimate(np.ascontiguousarray(values[:, 0]), self.settings, seed, with_errors=False)
+        x = np.ascontiguousarray(values[:, 0])
+        if self.weights is None:
+            return _estimate(x, self.settings, seed, with_errors=False)
+        return _weighted_estimate(x, self.settings, seed, self.weights, with_errors=False)
 
     def _sample(self, rng, n_steps):
         self._refit_rng = rng  # A refit's start seed comes from the path's own stream (S2).

@@ -1,0 +1,24 @@
+Bars:          5,736  (panel has 6,818, warmup skipped 1,082)
+Rebalances:    5,736
+Date range:    2023-12-06 00:00:00+00:00 -> 2024-07-31 23:00:00+00:00
+Final equity:  $     1,719,283
+Total return:  +71.93%
+Total PnL (net): $       719,283
+Total PnL (gross): $       857,383
+Total costs:   $       138,100
+Max position weight:  33.36%
+Max gross exposure:   100.09%
+
+Entries realized: 31   Exits realized: 30   Paired: 30
+Cell 13 GROSS mid-to-mid, DOGEUSD: +286.568 bp/trade (t +1.6, n 30)
+Cell 13 GROSS mid-to-mid, ADAUSD: +236.398 bp/trade (t +1.9, n 30)
+Cell 13 GROSS mid-to-mid, XRPUSD: +213.292 bp/trade (t +2.0, n 30)
+
+Basket average gross bp/trade (equal-weight across the 3): +245.419
+C:\Users\User\AppData\Local\Temp\ipykernel_15588\3147906017.py:30: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  entries_mask = any_on & ~any_on.shift(1).fillna(False)
+C:\Users\User\AppData\Local\Temp\ipykernel_15588\3147906017.py:31: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  exits_mask = (~any_on) & any_on.shift(1).fillna(False)
+<Figure size 1430x440 with 1 Axes>
+[plot] plots\cell_13_engine_equity.png
+'plots\\cell_13_engine_equity.png'

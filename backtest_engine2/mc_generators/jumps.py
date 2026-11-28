@@ -20,20 +20,26 @@ Press's model the mean change is lambda theta with no separate drift, so the fit
 The diffusion's cross-asset covariances are the sample covariances, because independent jumps add
 nothing to them (INFERENCE from P3 and Merton sec. 3). A negative variance or no admissible root is
 refused, never zeroed (P12).
+
+Weighted (S10): the cumulants come from weighted raw moments, the diffusion covariances are the weighted
+covariances (`gaussian.weighted_mean_cov`), and the delta-method errors use the weighted moments' covariance,
+sum w^2 / (sum w)^2 times the weighted covariance of the powers. Equal weights give the unweighted fit.
 """
 from __future__ import annotations
 
 import numpy as np
 
-from .base import (UNCERTAINTY, FitRefused, ModelFitted, make_card, prepare, require, uncertainty_text)
+from .base import (UNCERTAINTY, FitRefused, ModelFitted, check_weights, make_card, prepare, require,
+                   uncertainty_text, weights_record, weights_text)
 from .fitting import (SINGULAR_ROUTES, factor_covariance, numeric_jacobian, press_solve, sample_cumulants)
+from .gaussian import weighted_mean_cov
 
 DEPENDENCE = ("independent", "common")
 DRIFT_FORMS = ("expected_return", "log_drift")
 
 
-def _solve_asset(column: np.ndarray) -> dict:
-    k = sample_cumulants(column)
+def _solve_asset(column: np.ndarray, row_weights: np.ndarray | None = None) -> dict:
+    k = sample_cumulants(column, row_weights)
     return press_solve(*k)
 
 
@@ -45,12 +51,16 @@ def _params_from_moments(moments: np.ndarray) -> np.ndarray:
     return np.array([out["lambda"], out["theta"], out["sigma1_sq"], out["sigma2_sq"]])
 
 
-def _delta_method_se(column: np.ndarray) -> list[float] | None:
+def _delta_method_se(column: np.ndarray, row_weights: np.ndarray | None = None) -> list[float] | None:
     """Robust SEs of the cumulant estimators by the delta method on the sample moments (Press notes the
     estimators are smooth functions of sample moments and asymptotically normal, sec. II.3)."""
     powers = np.column_stack([column**r for r in (1, 2, 3, 4)])
-    moments = powers.mean(axis=0)
-    cov = np.cov(powers, rowvar=False) / column.size
+    if row_weights is None:
+        moments = powers.mean(axis=0)
+        cov = np.cov(powers, rowvar=False) / column.size
+    else:
+        moments, cov = weighted_mean_cov(powers, row_weights)
+        cov = cov * np.sum(row_weights**2) / row_weights.sum() ** 2
     try:
         jac = numeric_jacobian(_params_from_moments, moments, relative=1e-6)
     except FitRefused:
@@ -62,14 +72,15 @@ def _k(theta, s2_sq):
     return np.exp(theta + s2_sq / 2) - 1
 
 
-def _estimate(values: np.ndarray, settings: dict) -> dict:
+def _estimate(values: np.ndarray, settings: dict, row_weights: np.ndarray | None = None) -> dict:
     n, assets = values.shape
-    per_asset = [_solve_asset(values[:, i]) for i in range(assets)]
+    per_asset = [_solve_asset(values[:, i], row_weights) for i in range(assets)]
     lam = np.array([p["lambda"] for p in per_asset])
     theta = np.array([p["theta"] for p in per_asset])
     s1 = np.array([p["sigma1_sq"] for p in per_asset])
     s2 = np.array([p["sigma2_sq"] for p in per_asset])
-    cov = np.atleast_2d(np.cov(values, rowvar=False, ddof=1))
+    cov = (np.atleast_2d(np.cov(values, rowvar=False, ddof=1)) if row_weights is None
+           else weighted_mean_cov(values, row_weights)[1].copy())
     cov[np.diag_indices(assets)] = s1  # The diffusion's own variance; off-diagonals as observed.
     factor = factor_covariance(cov, singular_route=settings["singular_covariance"],
                                what="diffusion covariance (fitted variances, sample covariances)")
@@ -89,13 +100,14 @@ class MertonJump:
                          "parameter_uncertainty": require("parameter_uncertainty", parameter_uncertainty, UNCERTAINTY),
                          "singular_covariance": require("singular_covariance", singular_covariance, SINGULAR_ROUTES)}
 
-    def fit(self, returns, *, dates, learning_window, sealed_dates) -> "FittedMerton":
+    def fit(self, returns, *, weights, dates, learning_window, sealed_dates) -> "FittedMerton":
         if self.settings["jump_dependence"] == "common":
             raise FitRefused("unsupported", "Fitting market-wide jumps has no usable source: Press III gives the "
                              "cumulant equations but no solution method or root rule.", "common",
                              "jump_dependence='independent', or state a common-jump model with direct()")
         data = prepare(returns, dates=dates, learning_window=learning_window, sealed_dates=sealed_dates, min_dates=5)
-        params = _estimate(data.values, self.settings)
+        w = check_weights(weights, data.values.shape[0])
+        params = _estimate(data.values, self.settings, w)
         sigma_sq = np.diag(params["diffusion_cov"])
         alpha = params["m"] + sigma_sq / 2 + params["lambda"] * _k(params["theta"], params["s2_sq"])
         record = {"method": "Press (1967) four-cumulant match per asset (II.9-II.13); no separate diffusion drift",
@@ -103,13 +115,13 @@ class MertonJump:
                   "jump_variance_s2_sq": params["s2_sq"].tolist(), "diffusion_variance": sigma_sq.tolist(),
                   "diffusion_covariance": params["diffusion_cov"].tolist(), "factor": params["factor"].to_dict(),
                   "log_drift_m": params["m"].tolist(), "expected_return_alpha": alpha.tolist(),
-                  "sample_cumulants": sample_cumulants(data.values).tolist(),
-                  "se_delta_method": [_delta_method_se(data.values[:, i]) for i in range(data.values.shape[1])],
+                  "sample_cumulants": sample_cumulants(data.values, w).tolist(),
+                  "se_delta_method": [_delta_method_se(data.values[:, i], w) for i in range(data.values.shape[1])],
                   "se_order": ["lambda", "theta", "s1_sq", "s2_sq"],
-                  "n_dates": data.values.shape[0]}
-        card = self._card(data.time_step, data.learning_window, params, fitted=True)
-        return FittedMerton(params=params, n_fit_dates=data.values.shape[0], card=card, fit_record=record,
-                            n_assets=data.values.shape[1], settings=self.settings)
+                  "n_dates": data.values.shape[0], "weights": weights_record(w, data.values.shape[0])}
+        card = self._card(data.time_step, data.learning_window, params, fitted=True, weights=w)
+        return FittedMerton(params=params, n_fit_dates=data.values.shape[0], weights=w, card=card,
+                            fit_record=record, n_assets=data.values.shape[1], settings=self.settings)
 
     def direct(self, *, drift, diffusion_covariance, jump_rate, jump_mean, jump_sd, time_step: str,
                common_rate=None, common_mean=None, common_covariance=None) -> "FittedMerton":
@@ -151,7 +163,7 @@ class MertonJump:
                             card=self._card(require("time_step", time_step), None, params, fitted=False),
                             fit_record=record, n_assets=assets, settings=self.settings)
 
-    def _card(self, time_step, window, params, *, fitted: bool):
+    def _card(self, time_step, window, params, *, fitted: bool, weights=None):
         form = self.settings["drift_form"]
         drift = ("drift stated as Merton's expected return alpha (compensated, eq. 2)" if form == "expected_return"
                  else "drift stated as the log drift m of the diffusion part")
@@ -164,6 +176,7 @@ class MertonJump:
                      "from fit to fit: in the known-answer record, the tail weight of paths from a fitted model was "
                      "within the data's own spread on 12 of 20 seeds (known_answers/RECORD.md), and Press fits are "
                      "often refused for a negative variance at short lengths.")
+        bias += weights_text(weights)
         disc = "exact at the grid dates (Merton eq. 3): a Poisson number of jumps per row"
         if params["common"] is not None:
             disc += "; market-wide jumps as in Press III"
@@ -191,4 +204,4 @@ class FittedMerton(ModelFitted):
         return out
 
     def _refit(self, values):
-        return _estimate(values, self.settings)
+        return _estimate(values, self.settings, self.weights)

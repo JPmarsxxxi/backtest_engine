@@ -1,0 +1,72 @@
+{
+  "spec": "end-to-end-cross-asset-futures-timing",
+  "spec_id": "a-2607-00475",
+  "universe_planned": [
+    "ES=F",
+    "NQ=F",
+    "RTY=F",
+    "ZT=F",
+    "ZF=F",
+    "ZN=F",
+    "ZB=F",
+    "6E=F",
+    "6J=F",
+    "CL=F",
+    "NG=F",
+    "GC=F",
+    "HG=F",
+    "SI=F",
+    "ZC=F",
+    "ZW=F"
+  ],
+  "price_source": "yfinance daily Adj Close continuous =F (\u2260 Barchart volume/OI roll)",
+  "judge_decisions": {
+    "price_source": "a",
+    "rty": "a",
+    "extreme_days": "a"
+  },
+  "sample_planned": "2000-01-01 \u2192 2025-01-01",
+  "start_date": "2000-06-02",
+  "end_date": "2024-12-31",
+  "n_obs": 6214,
+  "assets": [
+    "ES=F",
+    "NQ=F",
+    "RTY=F",
+    "ZT=F",
+    "ZF=F",
+    "ZN=F",
+    "ZB=F",
+    "6E=F",
+    "6J=F",
+    "CL=F",
+    "NG=F",
+    "GC=F",
+    "HG=F",
+    "SI=F",
+    "ZC=F",
+    "ZW=F"
+  ],
+  "coverage": {
+    "ES=F": 0.9871258448664306,
+    "NQ=F": 0.9871258448664306,
+    "RTY=F": 0.30318635339555844,
+    "ZT=F": 0.9916317991631799,
+    "ZF=F": 0.9829417444480206,
+    "ZN=F": 0.9810106211779852,
+    "ZB=F": 0.9819761828130029,
+    "6E=F": 0.9874476987447699,
+    "6J=F": 0.9750563244287094,
+    "CL=F": 0.9840682330222079,
+    "NG=F": 0.9835854522046991,
+    "GC=F": 0.9826198905696814,
+    "HG=F": 0.9834245252655295,
+    "SI=F": 0.9829417444480206,
+    "ZC=F": 0.9847119407788864,
+    "ZW=F": 0.9866430640489218
+  },
+  "panel_fields": [
+    "prices",
+    "volume"
+  ]
+}

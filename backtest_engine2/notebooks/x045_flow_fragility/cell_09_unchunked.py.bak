@@ -1,0 +1,59 @@
+# === Cell 9 — Monte Carlo null test (Stage 8, skills/10-simulation.md) ===
+# Weights are precomputed and keyed by timestamp, so on a synthetic price path the strategy places
+# the SAME trades at the SAME times against prices unrelated to the funding signal. That is the null:
+#   real Sharpe far in the right tail  => the trade TIMING carries information
+#   real Sharpe mid-distribution       => the timing was arbitrary; the price path did the work
+from backtest.simulation import (MonteCarloEngine, BlockBootstrapGenerator, PermutationGenerator)
+
+N_PATHS = 250
+BPY = 288 * 365
+rr = bench_ret.values.reshape(-1, 1)
+GENS = {"block_bootstrap": BlockBootstrapGenerator(rr, block_length=288),
+        "permutation": PermutationGenerator(rr)}
+
+real_sh = reps["clean 2020-09..2024-07"].sharpe          # account-level, pre-swap, from Cell 8
+print(f"real (account-level, pre-swap): Sharpe {real_sh:+.3f}")
+print(f"running {N_PATHS} paths x {len(GENS)} generators at ~8.8 s/path ...\n")
+
+MC = {}
+for gname, g in GENS.items():
+    t0 = time.time()
+    eng = MonteCarloEngine(strat["full"], {gname: g}, assets=["BTCUSD"], dates=dates,
+                           costs=mc_costs, initial_capital=CAP, warmup_bars=0)
+    out = eng.run(n_paths=N_PATHS, seed=7, n_jobs=-1)
+    pr = out.path_returns[gname] if isinstance(out.path_returns, dict) else out.path_returns
+    sh = (pr.mean() / pr.std() * np.sqrt(BPY)).replace([np.inf, -np.inf], np.nan).dropna()
+    eqp = out.path_equity[gname] if isinstance(out.path_equity, dict) else out.path_equity
+    dd = (eqp / eqp.cummax() - 1).min()
+    MC[gname] = dict(sh=sh, dd=dd, secs=time.time() - t0)
+    pct = (sh < real_sh).mean()
+    print(f"{gname:<17} {len(sh):>4} paths in {MC[gname]['secs']/60:>5.1f} min | "
+          f"null Sharpe mean {sh.mean():+.3f} sd {sh.std():.3f} | "
+          f"p95 {sh.quantile(.95):+.3f} p99 {sh.quantile(.99):+.3f} max {sh.max():+.3f}")
+    print(f"{'':<17} real {real_sh:+.3f} sits at the {pct*100:>5.1f}th percentile"
+          f"  ->  p-value {1-pct:.4f}  {'SIGNIFICANT' if (1-pct) < 0.05 else 'NOT significant'}")
+
+print("\n" + "=" * 92)
+print("READ")
+print("=" * 92)
+for g in MC:
+    s = MC[g]["sh"]
+    print(f"  {g:<17} {(s >= real_sh).sum():>3} of {len(s)} null paths matched or beat the real Sharpe")
+print(f"  drawdown: real -4.01%   null median {MC['block_bootstrap']['dd'].median()*100:.2f}%"
+      f"   null worst {MC['block_bootstrap']['dd'].min()*100:.2f}%")
+
+fig, ax = plt.subplots(1, 3, figsize=(15, 4.4))
+for i, g in enumerate(MC):
+    a = ax[i]
+    a.hist(MC[g]["sh"], bins=35, color=PAL[0] if i == 0 else PAL[3], alpha=.85)
+    a.axvline(real_sh, color=PAL[7], lw=2, label=f"real {real_sh:.2f}")
+    a.axvline(MC[g]["sh"].quantile(.95), color="k", ls="--", lw=1.2, label="null 95th pct")
+    a.axvline(0, color=GRAY, lw=.8)
+    p = 1 - (MC[g]["sh"] < real_sh).mean()
+    a.set_title(f"{g}  (p = {p:.3f})"); a.set_xlabel("Sharpe"); a.legend(fontsize=8)
+a = ax[2]
+a.hist(MC["block_bootstrap"]["dd"] * 100, bins=30, color=PAL[1], alpha=.85, label="null")
+a.axvline(-4.01, color=PAL[7], lw=2, label="real -4.01%")
+a.axvline(-10, color="k", ls="--", lw=1.4, label="FTMO limit")
+a.set_xlabel("max drawdown, %"); a.set_title("drawdown vs the null"); a.legend(fontsize=8)
+cellplot(fig, 9, "monte_carlo")

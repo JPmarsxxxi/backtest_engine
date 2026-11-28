@@ -1,0 +1,38 @@
+====================================================================================================
+cell 4  |  source nb_cell_04.py  |  run 2026-09-06 14:45:43 -> 14:46:50 (67.1s)
+====================================================================================================
+================================================================================================================
+ENGINE RUN
+================================================================================================================
+  bars run ............. 28,113   2020-09-09 20:00:00+00:00 -> 2023-11-30 23:00:00+00:00
+  final equity ......... $1,763,463  (from $1,000,000)
+  unfilled ............. 0.00 — no liquidity throttling, so the strategy's self-tracked
+                         position never drifted from what executed (cell 2 header)
+
+================================================================================================================
+RESULTS — reported SEPARATELY, as agreed
+================================================================================================================
+  period      n   hold  %long    gross    cost      net      t   shrunk    p(>0)     BETA   SIGNAL
+   TRAIN    859     10    64%    49.54    9.84    39.70   3.71    18.15    98.8%     6.27    39.68
+     VAL    195     12    60%     4.05   10.19    -6.13  -0.44    -8.43    17.9%     2.47     0.73
+
+  BETA   = mean(side) x mean(move) — free from an index fund, not from the signal
+  SIGNAL = cov(side, move) — the part that needed the crowd feature
+
+================================================================================================================
+PRE-REGISTERED VERDICT  (SPLITS.md, written 2026-09-06 before this run)
+================================================================================================================
+  VAL net edge ......... -6.13 bp/trade      (> 0 required)
+  VAL t ................ -0.44                 (> 2 for PASS)
+  VAL shrunk edge ...... -8.43 bp         (>= +5 for PASS)
+  VAL n ................ 195 trades
+
+  VERDICT: FAIL
+
+  TRAIN for comparison: net +39.70, shrunk +18.15, t +3.71
+  TRAIN is spent data and carries no evidential weight — shown only to see whether the
+  engine reproduces x099 (which reported +13.12 shrunk on its own price series).
+================================================================================================================
+[figure rendered inline]
+[plot] plots\cell_04_engine_run.png
+'plots\\cell_04_engine_run.png'

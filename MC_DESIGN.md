@@ -1,6 +1,17 @@
-# Monte Carlo Simulation Layer — Design
+# Monte Carlo Simulation Layer — Design (historical)
 
-Status: implemented in `backtest/simulation/` (10 chunks, 189 tests passing as of 2026-05-12).
+> **Removed 2026-11-21 (SPEC_ENGINE Part D).** The design below was built as `backtest/simulation/` and is kept as a
+> record. The mc_standard audit (`backtest_engine2/mc_standard/AUDIT.md`) found its validator, path cache and several
+> adapters gave wrong or misleading answers, so the package was removed; a read-only copy serves the audit only
+> (`backtest_engine2/mc_standard/audit/old_simulation`). Use instead:
+> - running a strategy's book over generated, no-edge paths: **`mc_generators.MonteCarloEngine`**
+>   (`backtest_engine2/mc_generators/engine.py`) — nulls chosen by `mc_generators.selection` from the known-answer
+>   record, refitted walk forward, sequential p-values (`mc_standard.sequential`), tail realism;
+> - generators: `mc_generators` (`mc_generators/SKILL.md`); the rules every Monte Carlo follows: `mc_standard/SKILL.md`;
+> - the batch fast path: `backtest/engine/batch.py` (moved unchanged);
+> - how to use them in a notebook: `backtest_engine2/skills/10-simulation.md`.
+
+Status (historical): implemented in `backtest/simulation/` (10 chunks, 189 tests passing as of 2026-05-12).
 Reference: López de Prado, *Advances in Financial Machine Learning*, Ch. 16.6.
 
 ## Goal

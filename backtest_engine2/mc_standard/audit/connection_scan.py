@@ -45,8 +45,15 @@ def _walk(root: Path, not_read: list[str] | None = None):
                 yield path
 
 
+NEW_MC = re.compile(r"mc_generators|\bmce\b|mce\.|mc_engine\(|MonteCarloEngine\.(from_frozen|train_returns)")
+
+
 def _classify(relative: str) -> str:
     rel = relative.replace("\\", "/")
+    if "backtest/engine/batch" in rel:
+        return "kept fast path, moved to backtest/engine/batch.py"
+    if "/mc_generators/" in rel or rel.startswith("routine:_prepared/_code/mc_generators"):
+        return "new Monte Carlo (mc_generators), not the old code"
     if rel.startswith("repo:backtest/simulation/") and rel.endswith("_test.py"):
         return "old test (backtest)"
     if rel.startswith("repo:backtest/simulation/"):
@@ -73,7 +80,10 @@ def scan(repo: Path, routine: Path, not_read: list[str] | None = None) -> list[d
             relative = f"{prefix}:{path.relative_to(root).as_posix()}"
             for number, line in enumerate(lines, 1):
                 if PATTERN.search(line):
-                    rows.append({"file": relative, "line": number, "kind": _classify(relative), "text": line.strip()[:160]})
+                    kind = _classify(relative)
+                    if NEW_MC.search(line) and "backtest.simulation" not in line and kind != "doc":
+                        kind = "new Monte Carlo (mc_generators), not the old code"
+                    rows.append({"file": relative, "line": number, "kind": kind, "text": line.strip()[:160]})
     return rows
 
 

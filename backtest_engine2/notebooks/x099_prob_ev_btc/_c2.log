@@ -1,0 +1,48 @@
+TRAIN 1m closes: 2,905,626 bars  2017-08-18 00:00:00+00:00 -> 2023-03-19 23:59:00+00:00
+[stage] loop start
+  [h] 1h ...
+  [h] 4h ...
+  [h] 6h ...
+  [h] 12h ...
+  [h] 24h ...
+  [h] 3d ...
+  [h] 5d ...
+  [h] 20d ...
+[stage] loop done
+
+EVENT x HORIZON PROBABILITY TABLE (TRAIN, %; cost is per-bar mean, rollover-aware)
+             n  cost_bp  roll/bar  med|move|_bp  cost/med  up-net  down-net  stall  |move|>1x  |move|>2x  continuation  mean_bp
+horizon                                                                                                                        
+1h       48829     6.97      0.04         29.57      0.24   43.94     42.20  13.86      50.00      26.75         45.87     0.79
+4h       12222     8.00      0.17         58.71      0.14   47.16     44.13   8.71      50.00      28.42         45.48     2.96
+6h        8153     8.68      0.25         74.44      0.12   48.44     44.46   7.10      49.99      27.88         46.17     4.36
+12h       4078    10.74      0.50        111.02      0.10   49.12     44.41   6.47      50.00      28.59         48.75     8.61
+24h       2039    14.85      1.00        173.50      0.09   49.34     45.76   4.90      49.98      26.73         45.73    17.73
+3d         679    31.29      3.00        380.57      0.08   50.22     44.92   4.86      49.93      22.83         48.67    52.66
+5d         407    47.73      5.00        464.23      0.10   50.37     44.23   5.41      49.88      26.29         50.74    86.75
+20d        101   171.03     20.00       1413.50      0.12   51.49     43.56   4.95      49.50      13.86         47.00   417.90
+
+95% Wilson CIs (pp) on the three cost-aware direction states
+    1h  up-net 43.94 [43.50,44.38]   stall 13.86 [13.56,14.17]   down-net 42.20 [41.76,42.63]
+    4h  up-net 47.16 [46.28,48.05]   stall  8.71 [ 8.22, 9.22]   down-net 44.13 [43.26,45.02]
+    6h  up-net 48.44 [47.35,49.52]   stall  7.10 [ 6.56, 7.68]   down-net 44.46 [43.39,45.54]
+   12h  up-net 49.12 [47.58,50.65]   stall  6.47 [ 5.76, 7.27]   down-net 44.41 [42.89,45.94]
+   24h  up-net 49.34 [47.17,51.51]   stall  4.90 [ 4.05, 5.93]   down-net 45.76 [43.61,47.93]
+    3d  up-net 50.22 [46.47,53.97]   stall  4.86 [ 3.48, 6.75]   down-net 44.92 [41.22,48.68]
+    5d  up-net 50.37 [45.53,55.20]   stall  5.41 [ 3.60, 8.05]   down-net 44.23 [39.48,49.08]
+   20d  up-net 51.49 [41.86,61.00]   stall  4.95 [ 2.13,11.07]   down-net 43.56 [34.31,53.29]
+
+Continuation vs the 50% null (is the next bar the same sign as the last?)
+    1h  45.87%  [45.42, 46.31]  n=48804  <-- CI excludes 50
+    4h  45.48%  [44.60, 46.37]  n=12218  <-- CI excludes 50
+    6h  46.17%  [45.09, 47.25]  n=8151  <-- CI excludes 50
+   12h  48.75%  [47.22, 50.28]  n=4076
+   24h  45.73%  [43.58, 47.90]  n=2038  <-- CI excludes 50
+    3d  48.67%  [44.93, 52.43]  n=678
+    5d  50.74%  [45.89, 55.57]  n=406
+   20d  47.00%  [37.51, 56.71]  n=100
+
+--- pre-committed decision rule ---
+  horizons with cost/med|move| < 25% and n >= 500: ['1h', '4h', '6h', '12h', '24h', '3d']
+  verdict: SUPPORTED
+[stage] plotting

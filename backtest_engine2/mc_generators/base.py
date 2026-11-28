@@ -4,10 +4,14 @@ Every generator is two objects. The spec holds settings, every judgement value s
 defaults. `fit` (or `direct`) returns a fitted generator that only samples:
 
     spec = SomeGenerator(**settings)
-    fitted = spec.fit(returns, dates=..., learning_window=..., sealed_dates=...)
+    fitted = spec.fit(returns, weights=..., dates=..., learning_window=..., sealed_dates=...)
     paths = fitted.sample(rng, n_steps=...)   # log returns, (n_steps, n_assets); only rng is used
     fitted.card                               # a filled mc_standard.GeneratorCard
     fitted.fit_record                         # parameters, standard errors, constraint checks, method
+
+`weights` is required and keyword-only: `None` states equal weights; otherwise one positive weight per
+row, and the fit maximises the weighted log-likelihood sum w_n l_n (Nystrup et al. 2018 eq. 3) or, for
+resamplers, draws rows with probability proportional to w_n (Boudoukh, Richardson, Whitelaw 1998).
 
 Refusals are structured: `FitRefused` names the problem, what was found and what may be done
 next. Rules that mc_standard owns are raised through it (Q6 sealed dates, B3 dates outside the
@@ -136,6 +140,31 @@ def _to_date(value: Any) -> dt.date:
         raise FitRefused("input_shape", "A date is not an ISO date.", value, "YYYY-MM-DD") from None
 
 
+def _to_stamp(value: Any) -> dt.datetime | dt.date:
+    """A row label: an ISO date (daily rows) or an ISO date-time (intraday bars, 2026-11-16: the routine's signal
+    specs are hourly or finer). Dates stay dates; anything with a time of day becomes a naive datetime."""
+    if isinstance(value, dt.datetime):
+        return value.replace(tzinfo=None)
+    if isinstance(value, dt.date):
+        return value
+    if isinstance(value, np.datetime64):
+        value = str(value)
+    elif hasattr(value, "to_pydatetime"):  # pandas Timestamp
+        return value.to_pydatetime().replace(tzinfo=None)
+    text = str(value)
+    if len(text) <= 10:
+        return _to_date(text)
+    try:
+        return dt.datetime.fromisoformat(text.replace("Z", "")).replace(tzinfo=None)
+    except ValueError:
+        raise FitRefused("input_shape", "A row label is not an ISO date or date-time.", value,
+                         "YYYY-MM-DD or YYYY-MM-DDTHH:MM:SS") from None
+
+
+def _key(stamp: dt.datetime | dt.date) -> dt.datetime:
+    return stamp if isinstance(stamp, dt.datetime) else dt.datetime.combine(stamp, dt.time())
+
+
 def _as_array(returns: Any) -> np.ndarray:
     raw = returns.to_numpy() if hasattr(returns, "to_numpy") else returns
     try:
@@ -149,6 +178,15 @@ def describe_time_step(dates: Sequence[dt.date]) -> str:
     """The card's time step, from the data. Gaps are not modelled: returns are per row (SPEC section 6)."""
     if len(dates) < 2:
         return "1 row (one date only)"
+    if any(isinstance(d, dt.datetime) for d in dates):
+        keys = [_key(d) for d in dates]
+        gaps = np.diff(np.array([k.timestamp() for k in keys])) / 60.0
+        median, low, high = float(np.median(gaps)), float(gaps.min()), float(gaps.max())
+        text = f"1 row; rows are {median:g} minutes apart at the median"
+        if low == high:
+            return text + " and evenly spaced"
+        return text + (f" (from {low:g} to {high:g}); returns are treated per row, so gaps such as closed hours "
+                       "and weekends are ignored")
     gaps = np.diff(np.array([d.toordinal() for d in dates]))
     median, low, high = float(np.median(gaps)), int(gaps.min()), int(gaps.max())
     text = f"1 row; rows are {median:g} calendar days apart at the median"
@@ -174,14 +212,16 @@ def prepare(returns: Any, *, dates: Any, learning_window: Any, sealed_dates: Any
         array = array.reshape(-1, 1)
     if array.ndim != 2 or array.shape[0] < 1 or array.shape[1] < 1:
         raise FitRefused("input_shape", "Returns must be (dates, assets).", array.shape, "(dates, assets)")
-    date_list = [_to_date(d) for d in list(dates)]
+    stamps = [_to_stamp(d) for d in list(dates)]
+    date_list = [_to_date(s) for s in stamps]  # Seals and the window are checked on the date part.
     if len(date_list) != array.shape[0]:
         raise FitRefused("input_shape", "There must be one date per row.",
                          {"rows": array.shape[0], "dates": len(date_list)}, "equal counts")
-    ordinals = np.array([d.toordinal() for d in date_list])
-    if ordinals.size > 1 and np.any(np.diff(ordinals) <= 0):
+    keys = [_key(s) for s in stamps]
+    increasing = [b > a for a, b in zip(keys, keys[1:])]
+    if not all(increasing):
         raise FitRefused("input_shape", "Dates must be strictly increasing and unique.",
-                         int(np.argmax(np.diff(ordinals) <= 0)), "increasing dates")
+                         increasing.index(False), "increasing dates")
     _refuse_sealed(date_list, sealed_dates)
     window = (_to_date(learning_window[0]), _to_date(learning_window[1]))
     outside = [d.isoformat() for d in date_list if not window[0] <= d <= window[1]]
@@ -196,8 +236,8 @@ def prepare(returns: Any, *, dates: Any, learning_window: Any, sealed_dates: Any
                          {"count": int(bad.shape[0]), "first": listed}, "finite values only")
     if array.shape[0] < min_dates:
         raise FitRefused("too_few_dates", "Too few dates for this generator.", array.shape[0], f">= {min_dates}")
-    return FitData(array.copy(), tuple(d.isoformat() for d in date_list),
-                   (window[0].isoformat(), window[1].isoformat()), describe_time_step(date_list), single)
+    return FitData(array.copy(), tuple(s.isoformat() for s in stamps),
+                   (window[0].isoformat(), window[1].isoformat()), describe_time_step(stamps), single)
 
 
 def _refuse_sealed(dates: list[dt.date], sealed_dates: Iterable[Any]) -> None:
@@ -209,6 +249,73 @@ def _refuse_sealed(dates: list[dt.date], sealed_dates: Iterable[Any]) -> None:
             raise CheckFailure("Q6", "Data holds a sealed date.", {"sealed": [str(pair[0]), str(pair[1])],
                                                                    "first_touched": touched[:3]},
                                "no sealed date in the data, not even one")
+
+
+# ------------------------------------------------------------------------------------------ weights (S10)
+def check_weights(weights: Any, n_rows: int) -> np.ndarray | None:
+    """`None` states equal weights and returns None. Otherwise one finite, positive weight per row."""
+    if weights is None:
+        return None
+    w = np.asarray(weights, dtype=float)
+    if w.ndim != 1 or w.size != n_rows:
+        raise FitRefused("input_shape", "There must be one weight per row.", {"rows": n_rows, "weights": w.shape},
+                         "a 1-D array with one weight per row, or weights=None for equal weights")
+    if not np.all(np.isfinite(w)) or np.any(w <= 0):
+        raise FitRefused("bad_setting", "Weights must be finite and positive.",
+                         {"min": float(np.nanmin(w)) if w.size else None, "non_finite": int(np.sum(~np.isfinite(w)))},
+                         "every weight > 0")
+    return w.copy()
+
+
+def exponential_weights(n_rows: int, n_effective: float) -> np.ndarray:
+    """w_n = f^(t - n) with f = 1 - 1/N_e, the newest row weighted 1 (Nystrup et al. 2018 eqs. 3-4). Their
+    effective memory is N_e = 1 / (1 - f)."""
+    n_rows = require_int("n_rows", n_rows, minimum=1)
+    n_effective = require_positive("n_effective", n_effective)
+    if n_effective <= 1:
+        raise FitRefused("bad_setting", "The effective memory must exceed one row (f = 1 - 1/N_e > 0).",
+                         n_effective, "> 1")
+    f = 1.0 - 1.0 / n_effective
+    return f ** np.arange(n_rows - 1, -1, -1, dtype=float)
+
+
+def weights_record(w: np.ndarray | None, n_rows: int) -> dict:
+    """The effective sample, reported with every fit (S10)."""
+    if w is None:
+        return {"given": False, "rows": int(n_rows), "effective_rows": float(n_rows),
+                "note": "weights=None: equal weights, stated explicitly"}
+    total = float(w.sum())
+    return {"given": True, "rows": int(n_rows),
+            "effective_rows": total / float(w.max()),
+            "effective_rows_note": "sum of weights over the largest weight; for exponential weights this tends to "
+                                   "N_e = 1/(1 - f) (Nystrup et al. 2018 eq. 4)",
+            "kish_effective_rows": total**2 / float(np.sum(w**2)),
+            "newest_weight_over_oldest": float(w[-1] / w[0])}
+
+
+def weights_text(w: np.ndarray | None) -> str:
+    """A sentence for the card when the fit was weighted; empty for equal weights."""
+    if w is None:
+        return ""
+    return (f" Fitted with row weights (effective sample {w.sum() / w.max():.4g} of {w.size} rows), so the "
+            "parameters describe the recent data more than the whole window.")
+
+
+def row_probabilities(w: np.ndarray | None) -> np.ndarray | None:
+    """Draw probabilities proportional to the weights; None when every weight is the same (a uniform draw)."""
+    if w is None or np.all(w == w[0]):
+        return None
+    return w / w.sum()
+
+
+def draw_rows(rng: np.random.Generator, n: int, size: Any, probabilities: np.ndarray | None) -> np.ndarray:
+    """Row indices in [0, n): uniform when probabilities is None (rng.integers, as before weighting existed),
+    otherwise by inverting the cumulative probabilities with uniform draws."""
+    if probabilities is None:
+        return rng.integers(0, n, size)
+    cumulative = np.cumsum(probabilities)
+    cumulative /= cumulative[-1]
+    return np.minimum(np.searchsorted(cumulative, rng.random(size), side="right"), n - 1)
 
 
 # ------------------------------------------------------------------------------------------ cards
@@ -259,15 +366,17 @@ class ModelFitted(Fitted):
     - `fixed`: every path comes from the one fit (as in Brock et al., V6).
     - `refit_per_path`: each path first simulates a dataset as long as the fitted one from the fit,
       refits it with the same settings, then simulates the path from that refit. A refit the model
-      refuses makes the path fail with the refusal (it is counted, never retried).
+      refuses makes the path fail with the refusal (it is counted, never retried). A weighted fit's
+      refit uses the same row weights.
 
     Subclasses implement `_simulate(params, rng, n_steps)` and `_refit(values) -> params`.
     """
 
-    def __init__(self, *, params: dict, n_fit_dates: int | None, **kwargs):
+    def __init__(self, *, params: dict, n_fit_dates: int | None, weights: np.ndarray | None = None, **kwargs):
         super().__init__(**kwargs)
         self.params = params
         self.n_fit_dates = n_fit_dates
+        self.weights = weights  # The fit's row weights; a refit per path reuses them on its simulated rows.
         if self.settings.get("parameter_uncertainty") == "refit_per_path" and not n_fit_dates:
             raise FitRefused("bad_setting", "refit_per_path needs a fit to data; a directly stated model has "
                              "no data length to refit on.", "direct", "parameter_uncertainty='fixed'")

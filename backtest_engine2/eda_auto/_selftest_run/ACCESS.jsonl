@@ -1,0 +1,108 @@
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "slice", "what": "metrics/btcusdt", "slice": "all", "rows_in": 267339, "rows_out": 267339, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00"}
+{"kind": "load", "cell": "selftest", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 267339, "n_cols": 2, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["count_long_short_ratio", "c"], "coverage": {"count_long_short_ratio": 97.85, "c": 100.0}}
+{"kind": "clip", "what": "metrics/ethusdt", "rows_in": 497521, "rows_kept": 136505, "dropped_sealed": 361016}
+{"kind": "slice", "what": "metrics/ethusdt", "slice": "all", "rows_in": 136505, "rows_out": 136505, "first": "2021-12-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00"}
+{"kind": "load", "cell": "selftest", "family": "metrics", "name": "ethusdt", "file": "ethusdt_metrics_5m.parquet", "rows": 136505, "n_cols": 1, "first": "2021-12-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["count_long_short_ratio"], "coverage": {"count_long_short_ratio": 95.79}}
+{"kind": "clip", "what": "funding/solusdt", "rows_in": 6517, "rows_kept": 2827, "dropped_sealed": 3690}
+{"kind": "slice", "what": "funding/solusdt", "slice": "all", "rows_in": 2827, "rows_out": 2827, "first": "2020-09-13 16:00:00.004000+00:00", "last": "2023-03-19 16:00:00+00:00"}
+{"kind": "load", "cell": "selftest", "family": "funding", "name": "solusdt", "file": "solusdt_funding_8h.parquet", "rows": 2827, "n_cols": 1, "first": "2020-09-13 16:00:00.004000+00:00", "last": "2023-03-19 16:00:00+00:00", "cols": ["funding"], "coverage": {"funding": 100.0}}
+{"kind": "clip", "what": "perp/btcusdt_5m", "rows_in": 338112, "rows_kept": 338112, "dropped_sealed": 0}
+{"kind": "slice", "what": "perp/btcusdt_5m", "slice": "all", "rows_in": 338112, "rows_out": 338112, "first": "2020-01-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00"}
+{"kind": "load", "cell": "selftest", "family": "perp", "name": "btcusdt_5m", "file": "binance_btcusdtperp_5m.parquet", "rows": 338112, "n_cols": 1, "first": "2020-01-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["close"], "coverage": {"close": 100.0}}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "slice", "what": "metrics/btcusdt", "slice": "explore", "rows_in": 267339, "rows_out": 244875, "first": "2020-09-01 00:00:00+00:00", "last": "2022-12-31 23:55:00+00:00"}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "slice", "what": "metrics/btcusdt", "slice": "all", "rows_in": 267339, "rows_out": 267339, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00"}
+{"kind": "load", "cell": "selftest", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 267339, "n_cols": 3, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["count_long_short_ratio", "sum_toptrader_long_short_ratio", "c"], "coverage": {"count_long_short_ratio": 97.85, "sum_toptrader_long_short_ratio": 65.53, "c": 100.0}}
+{"kind": "panel", "cell": "selftest", "coin": "btcusdt", "rows": 267339, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["count_long_short_ratio", "sum_toptrader_long_short_ratio", "bar_close"]}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "slice", "what": "metrics/btcusdt", "slice": "explore", "rows_in": 267339, "rows_out": 244875, "first": "2020-09-01 00:00:00+00:00", "last": "2022-12-31 23:55:00+00:00"}
+{"kind": "load", "cell": "selftest", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 244875, "n_cols": 2, "first": "2020-09-01 00:00:00+00:00", "last": "2022-12-31 23:55:00+00:00", "cols": ["count_long_short_ratio", "c"], "coverage": {"count_long_short_ratio": 97.65, "c": 100.0}}
+{"kind": "clip", "what": "funding/btcusdt", "rows_in": 7212, "rows_kept": 3522, "dropped_sealed": 3690}
+{"kind": "slice", "what": "funding/btcusdt", "slice": "all", "rows_in": 3522, "rows_out": 3522, "first": "2020-01-01 00:00:00+00:00", "last": "2023-03-19 16:00:00+00:00"}
+{"kind": "load", "cell": "selftest", "family": "funding", "name": "btcusdt", "file": "btcusdt_funding_8h.parquet", "rows": 3522, "n_cols": 1, "first": "2020-01-01 00:00:00+00:00", "last": "2023-03-19 16:00:00+00:00", "cols": ["funding"], "coverage": {"funding": 100.0}}
+{"kind": "funding_align", "cell": "selftest", "coin": "btcusdt", "method": "ffill_last_published", "non_null_pct": 100.0}
+{"kind": "panel", "cell": "selftest", "coin": "btcusdt", "rows": 244875, "first": "2020-09-01 00:00:00+00:00", "last": "2022-12-31 23:55:00+00:00", "cols": ["count_long_short_ratio", "bar_close", "funding"]}
+{"kind": "bar_close", "cell": "selftest", "col": "bar_close", "horizon_bars": 12, "horizon_hours": 1.0, "entry_lag": 1, "n_finite": 267326}
+{"kind": "bar_close", "cell": "s", "col": "bar_close", "horizon_bars": 10, "horizon_hours": 0.8333333333333334, "entry_lag": 1, "n_finite": 89}
+{"kind": "split", "explore_end": "2022-06-01 00:00:00+00:00", "cols": ["count_long_short_ratio"], "EXPLORE": {"first": "2020-09-01 00:00:00+00:00", "last": "2022-05-31 23:55:00+00:00", "rows": 183243, "usable": 177484, "usable_pct": 96.86}, "CONFIRM": {"first": "2022-06-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "rows": 84096, "usable": 84096, "usable_pct": 100.0}}
+{"kind": "split", "explore_end": "2022-12-01 00:00:00+00:00", "cols": ["sum_toptrader_long_short_ratio"], "EXPLORE": {"first": "2020-09-01 00:00:00+00:00", "last": "2022-11-30 23:55:00+00:00", "rows": 235947, "usable": 147734, "usable_pct": 62.61}, "CONFIRM": {"first": "2022-12-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "rows": 31392, "usable": 27460, "usable_pct": 87.47}}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "slice", "what": "metrics/btcusdt", "slice": "explore", "rows_in": 267339, "rows_out": 244875, "first": "2020-09-01 00:00:00+00:00", "last": "2022-12-31 23:55:00+00:00"}
+{"kind": "load", "cell": "selftest", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 244875, "n_cols": 2, "first": "2020-09-01 00:00:00+00:00", "last": "2022-12-31 23:55:00+00:00", "cols": ["count_long_short_ratio", "c"], "coverage": {"count_long_short_ratio": 97.65, "c": 100.0}}
+{"kind": "panel", "cell": "selftest", "coin": "btcusdt", "rows": 244875, "first": "2020-09-01 00:00:00+00:00", "last": "2022-12-31 23:55:00+00:00", "cols": ["count_long_short_ratio", "bar_close"]}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "slice", "what": "metrics/btcusdt", "slice": "confirm", "rows_in": 267339, "rows_out": 22464, "first": "2023-01-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00"}
+{"kind": "load", "cell": "selftest", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 22464, "n_cols": 2, "first": "2023-01-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["count_long_short_ratio", "c"], "coverage": {"count_long_short_ratio": 100.0, "c": 100.0}}
+{"kind": "panel", "cell": "selftest", "coin": "btcusdt", "rows": 22464, "first": "2023-01-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["count_long_short_ratio", "bar_close"]}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "bar_close", "cell": "s", "col": "bar_close", "horizon_bars": 288, "horizon_hours": 24.0, "entry_lag": 1, "n_finite": 244586}
+{"kind": "bar_close", "cell": "s", "col": "bar_close", "horizon_bars": 288, "horizon_hours": 24.0, "entry_lag": 1, "n_finite": 244586}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "slice", "what": "metrics/btcusdt", "slice": "explore", "rows_in": 267339, "rows_out": 244875, "first": "2020-09-01 00:00:00+00:00", "last": "2022-12-31 23:55:00+00:00"}
+{"kind": "load", "cell": "selftest", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 244875, "n_cols": 2, "first": "2020-09-01 00:00:00+00:00", "last": "2022-12-31 23:55:00+00:00", "cols": ["count_long_short_ratio", "c"], "coverage": {"count_long_short_ratio": 97.65, "c": 100.0}}
+{"kind": "clip", "what": "funding/btcusdt", "rows_in": 7212, "rows_kept": 3522, "dropped_sealed": 3690}
+{"kind": "slice", "what": "funding/btcusdt", "slice": "all", "rows_in": 3522, "rows_out": 3522, "first": "2020-01-01 00:00:00+00:00", "last": "2023-03-19 16:00:00+00:00"}
+{"kind": "load", "cell": "selftest", "family": "funding", "name": "btcusdt", "file": "btcusdt_funding_8h.parquet", "rows": 3522, "n_cols": 1, "first": "2020-01-01 00:00:00+00:00", "last": "2023-03-19 16:00:00+00:00", "cols": ["funding"], "coverage": {"funding": 100.0}}
+{"kind": "funding_align", "cell": "selftest", "coin": "btcusdt", "method": "ffill_last_published", "non_null_pct": 100.0}
+{"kind": "panel", "cell": "selftest", "coin": "btcusdt", "rows": 244875, "first": "2020-09-01 00:00:00+00:00", "last": "2022-12-31 23:55:00+00:00", "cols": ["count_long_short_ratio", "bar_close", "funding"]}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "slice", "what": "metrics/btcusdt", "slice": "explore", "rows_in": 267339, "rows_out": 244875, "first": "2020-09-01 00:00:00+00:00", "last": "2022-12-31 23:55:00+00:00"}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728, "agent_passed_run_dir": "made_up_folder"}
+{"kind": "slice", "what": "metrics/btcusdt", "slice": "explore", "rows_in": 267339, "rows_out": 244875, "first": "2020-09-01 00:00:00+00:00", "last": "2022-12-31 23:55:00+00:00", "agent_passed_run_dir": "made_up_folder"}
+{"kind": "load", "cell": "s", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 244875, "n_cols": 1, "first": "2020-09-01 00:00:00+00:00", "last": "2022-12-31 23:55:00+00:00", "cols": ["c"], "coverage": {"c": 100.0}, "agent_passed_run_dir": "made_up_folder"}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "slice", "what": "metrics/btcusdt", "slice": "all", "rows_in": 267339, "rows_out": 267339, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00"}
+{"kind": "load", "cell": "selftest", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 267339, "n_cols": 2, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["count_long_short_ratio", "c"], "coverage": {"count_long_short_ratio": 97.85, "c": 100.0}}
+{"kind": "clip", "what": "metrics/ethusdt", "rows_in": 497521, "rows_kept": 136505, "dropped_sealed": 361016}
+{"kind": "slice", "what": "metrics/ethusdt", "slice": "all", "rows_in": 136505, "rows_out": 136505, "first": "2021-12-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00"}
+{"kind": "load", "cell": "selftest", "family": "metrics", "name": "ethusdt", "file": "ethusdt_metrics_5m.parquet", "rows": 136505, "n_cols": 1, "first": "2021-12-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["count_long_short_ratio"], "coverage": {"count_long_short_ratio": 95.79}}
+{"kind": "clip", "what": "funding/solusdt", "rows_in": 6517, "rows_kept": 2827, "dropped_sealed": 3690}
+{"kind": "slice", "what": "funding/solusdt", "slice": "all", "rows_in": 2827, "rows_out": 2827, "first": "2020-09-13 16:00:00.004000+00:00", "last": "2023-03-19 16:00:00+00:00"}
+{"kind": "load", "cell": "selftest", "family": "funding", "name": "solusdt", "file": "solusdt_funding_8h.parquet", "rows": 2827, "n_cols": 1, "first": "2020-09-13 16:00:00.004000+00:00", "last": "2023-03-19 16:00:00+00:00", "cols": ["funding"], "coverage": {"funding": 100.0}}
+{"kind": "clip", "what": "perp/btcusdt_5m", "rows_in": 338112, "rows_kept": 338112, "dropped_sealed": 0}
+{"kind": "slice", "what": "perp/btcusdt_5m", "slice": "all", "rows_in": 338112, "rows_out": 338112, "first": "2020-01-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00"}
+{"kind": "load", "cell": "selftest", "family": "perp", "name": "btcusdt_5m", "file": "binance_btcusdtperp_5m.parquet", "rows": 338112, "n_cols": 1, "first": "2020-01-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["close"], "coverage": {"close": 100.0}}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "slice", "what": "metrics/btcusdt", "slice": "explore", "rows_in": 267339, "rows_out": 244875, "first": "2020-09-01 00:00:00+00:00", "last": "2022-12-31 23:55:00+00:00"}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "slice", "what": "metrics/btcusdt", "slice": "all", "rows_in": 267339, "rows_out": 267339, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00"}
+{"kind": "load", "cell": "selftest", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 267339, "n_cols": 3, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["count_long_short_ratio", "sum_toptrader_long_short_ratio", "c"], "coverage": {"count_long_short_ratio": 97.85, "sum_toptrader_long_short_ratio": 65.53, "c": 100.0}}
+{"kind": "panel", "cell": "selftest", "coin": "btcusdt", "rows": 267339, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["count_long_short_ratio", "sum_toptrader_long_short_ratio", "bar_close"]}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "slice", "what": "metrics/btcusdt", "slice": "explore", "rows_in": 267339, "rows_out": 244875, "first": "2020-09-01 00:00:00+00:00", "last": "2022-12-31 23:55:00+00:00"}
+{"kind": "load", "cell": "selftest", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 244875, "n_cols": 2, "first": "2020-09-01 00:00:00+00:00", "last": "2022-12-31 23:55:00+00:00", "cols": ["count_long_short_ratio", "c"], "coverage": {"count_long_short_ratio": 97.65, "c": 100.0}}
+{"kind": "clip", "what": "funding/btcusdt", "rows_in": 7212, "rows_kept": 3522, "dropped_sealed": 3690}
+{"kind": "slice", "what": "funding/btcusdt", "slice": "all", "rows_in": 3522, "rows_out": 3522, "first": "2020-01-01 00:00:00+00:00", "last": "2023-03-19 16:00:00+00:00"}
+{"kind": "load", "cell": "selftest", "family": "funding", "name": "btcusdt", "file": "btcusdt_funding_8h.parquet", "rows": 3522, "n_cols": 1, "first": "2020-01-01 00:00:00+00:00", "last": "2023-03-19 16:00:00+00:00", "cols": ["funding"], "coverage": {"funding": 100.0}}
+{"kind": "funding_align", "cell": "selftest", "coin": "btcusdt", "method": "ffill_last_published", "non_null_pct": 100.0}
+{"kind": "panel", "cell": "selftest", "coin": "btcusdt", "rows": 244875, "first": "2020-09-01 00:00:00+00:00", "last": "2022-12-31 23:55:00+00:00", "cols": ["count_long_short_ratio", "bar_close", "funding"]}
+{"kind": "bar_close", "cell": "selftest", "col": "bar_close", "horizon_bars": 12, "horizon_hours": 1.0, "entry_lag": 1, "n_finite": 267326}
+{"kind": "bar_close", "cell": "s", "col": "bar_close", "horizon_bars": 10, "horizon_hours": 0.8333333333333334, "entry_lag": 1, "n_finite": 89}
+{"kind": "split", "explore_end": "2022-06-01 00:00:00+00:00", "cols": ["count_long_short_ratio"], "EXPLORE": {"first": "2020-09-01 00:00:00+00:00", "last": "2022-05-31 23:55:00+00:00", "rows": 183243, "usable": 177484, "usable_pct": 96.86}, "CONFIRM": {"first": "2022-06-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "rows": 84096, "usable": 84096, "usable_pct": 100.0}}
+{"kind": "split", "explore_end": "2022-12-01 00:00:00+00:00", "cols": ["sum_toptrader_long_short_ratio"], "EXPLORE": {"first": "2020-09-01 00:00:00+00:00", "last": "2022-11-30 23:55:00+00:00", "rows": 235947, "usable": 147734, "usable_pct": 62.61}, "CONFIRM": {"first": "2022-12-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "rows": 31392, "usable": 27460, "usable_pct": 87.47}}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "slice", "what": "metrics/btcusdt", "slice": "explore", "rows_in": 267339, "rows_out": 244875, "first": "2020-09-01 00:00:00+00:00", "last": "2022-12-31 23:55:00+00:00"}
+{"kind": "load", "cell": "selftest", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 244875, "n_cols": 2, "first": "2020-09-01 00:00:00+00:00", "last": "2022-12-31 23:55:00+00:00", "cols": ["count_long_short_ratio", "c"], "coverage": {"count_long_short_ratio": 97.65, "c": 100.0}}
+{"kind": "panel", "cell": "selftest", "coin": "btcusdt", "rows": 244875, "first": "2020-09-01 00:00:00+00:00", "last": "2022-12-31 23:55:00+00:00", "cols": ["count_long_short_ratio", "bar_close"]}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "slice", "what": "metrics/btcusdt", "slice": "confirm", "rows_in": 267339, "rows_out": 22464, "first": "2023-01-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00"}
+{"kind": "load", "cell": "selftest", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 22464, "n_cols": 2, "first": "2023-01-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["count_long_short_ratio", "c"], "coverage": {"count_long_short_ratio": 100.0, "c": 100.0}}
+{"kind": "panel", "cell": "selftest", "coin": "btcusdt", "rows": 22464, "first": "2023-01-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["count_long_short_ratio", "bar_close"]}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "bar_close", "cell": "s", "col": "bar_close", "horizon_bars": 288, "horizon_hours": 24.0, "entry_lag": 1, "n_finite": 244586}
+{"kind": "bar_close", "cell": "s", "col": "bar_close", "horizon_bars": 288, "horizon_hours": 24.0, "entry_lag": 1, "n_finite": 244586}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "slice", "what": "metrics/btcusdt", "slice": "explore", "rows_in": 267339, "rows_out": 244875, "first": "2020-09-01 00:00:00+00:00", "last": "2022-12-31 23:55:00+00:00"}
+{"kind": "load", "cell": "selftest", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 244875, "n_cols": 2, "first": "2020-09-01 00:00:00+00:00", "last": "2022-12-31 23:55:00+00:00", "cols": ["count_long_short_ratio", "c"], "coverage": {"count_long_short_ratio": 97.65, "c": 100.0}}
+{"kind": "clip", "what": "funding/btcusdt", "rows_in": 7212, "rows_kept": 3522, "dropped_sealed": 3690}
+{"kind": "slice", "what": "funding/btcusdt", "slice": "all", "rows_in": 3522, "rows_out": 3522, "first": "2020-01-01 00:00:00+00:00", "last": "2023-03-19 16:00:00+00:00"}
+{"kind": "load", "cell": "selftest", "family": "funding", "name": "btcusdt", "file": "btcusdt_funding_8h.parquet", "rows": 3522, "n_cols": 1, "first": "2020-01-01 00:00:00+00:00", "last": "2023-03-19 16:00:00+00:00", "cols": ["funding"], "coverage": {"funding": 100.0}}
+{"kind": "funding_align", "cell": "selftest", "coin": "btcusdt", "method": "ffill_last_published", "non_null_pct": 100.0}
+{"kind": "panel", "cell": "selftest", "coin": "btcusdt", "rows": 244875, "first": "2020-09-01 00:00:00+00:00", "last": "2022-12-31 23:55:00+00:00", "cols": ["count_long_short_ratio", "bar_close", "funding"]}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "slice", "what": "metrics/btcusdt", "slice": "explore", "rows_in": 267339, "rows_out": 244875, "first": "2020-09-01 00:00:00+00:00", "last": "2022-12-31 23:55:00+00:00"}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728, "agent_passed_run_dir": "made_up_folder"}
+{"kind": "slice", "what": "metrics/btcusdt", "slice": "explore", "rows_in": 267339, "rows_out": 244875, "first": "2020-09-01 00:00:00+00:00", "last": "2022-12-31 23:55:00+00:00", "agent_passed_run_dir": "made_up_folder"}
+{"kind": "load", "cell": "s", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 244875, "n_cols": 1, "first": "2020-09-01 00:00:00+00:00", "last": "2022-12-31 23:55:00+00:00", "cols": ["c"], "coverage": {"c": 100.0}, "agent_passed_run_dir": "made_up_folder"}

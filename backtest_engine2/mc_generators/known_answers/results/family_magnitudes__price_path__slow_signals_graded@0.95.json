@@ -1,0 +1,16 @@
+{
+ "task": "family_magnitudes/price_path/slow_signals_graded@0.95",
+ "seconds": 4.2,
+ "code_hash": "0aa43a8b7a9332c50afd14ceec6fd9c83eceda0ec39e36885f3862d18746fef4",
+ "workers": 12,
+ "family": "slow_signals_graded",
+ "kind": "price_path",
+ "strength": 0.95,
+ "feature": "slow_signal",
+ "magnitude_median": 0.9414722340720815,
+ "magnitude_p05": 0.9053648917805227,
+ "magnitude_p95": 0.9629595381799037,
+ "measured": 200,
+ "not_measured": 0,
+ "first_failure": null
+}

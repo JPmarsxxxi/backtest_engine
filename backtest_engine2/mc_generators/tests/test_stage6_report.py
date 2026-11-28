@@ -30,7 +30,7 @@ def made_up():
     t_series = rng.standard_t(3, 4000) * 0.01  # Fat-tailed made-up returns.
     dates = business_dates(4000)
     fitted = Gbm(parameter_uncertainty="fixed", singular_covariance="refuse").fit(
-        t_series[:2000], dates=dates[:2000], learning_window=[dates[0], dates[1999]], sealed_dates=[])
+        t_series[:2000], weights=None, dates=dates[:2000], learning_window=[dates[0], dates[1999]], sealed_dates=[])
     held = [(t_series[s:s + 250], dates[s:s + 250]) for s in range(2000, 4000, 250)]
     report = build_report(
         fitted, real=t_series[:2000], dates=dates[:2000], sealed_dates=[],
@@ -95,7 +95,7 @@ def test_garch_without_a_finite_fourth_moment_marks_fourth_moment_statistics_unr
     dates = business_dates(3000)
     fitted = Garch(mean="constant", asymmetry="off", innovation="normal", nu_rule=None, nu=None,
                    start="unconditional", burn_in=500, parameter_uncertainty="fixed").fit(
-        y, dates=dates, learning_window=[dates[0], dates[-1]], sealed_dates=[])
+        y, weights=None, dates=dates, learning_window=[dates[0], dates[-1]], sealed_dates=[])
     assert fitted.fit_record["assets"][0]["fourth_moment_finite"] is False
     report = build_report(fitted, real=y, dates=dates, sealed_dates=[],
                           statistics=[RealismStat("kurtosis", _kurtosis, False), abs_return_autocorr(1)],

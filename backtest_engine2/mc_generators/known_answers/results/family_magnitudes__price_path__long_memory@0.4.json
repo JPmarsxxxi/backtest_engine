@@ -1,0 +1,16 @@
+{
+ "task": "family_magnitudes/price_path/long_memory@0.4",
+ "seconds": 3.6,
+ "code_hash": "24c938f1d3c6d4e019c8a96b55c7225dea048f13799b2fe489b77a68ee67d707",
+ "workers": 12,
+ "family": "long_memory",
+ "kind": "price_path",
+ "strength": 0.4,
+ "feature": "long_memory",
+ "magnitude_median": 0.24375663091469313,
+ "magnitude_p05": 0.08356557044619226,
+ "magnitude_p95": 0.3904434382091463,
+ "measured": 200,
+ "not_measured": 0,
+ "first_failure": null
+}

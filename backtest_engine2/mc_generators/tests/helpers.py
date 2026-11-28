@@ -19,7 +19,7 @@ def business_dates(n: int, start: str = "2010-01-04") -> list[str]:
 
 def fit_kwargs(n: int) -> dict:
     dates = business_dates(n)
-    return {"dates": dates, "learning_window": [dates[0], dates[-1]], "sealed_dates": []}
+    return {"weights": None, "dates": dates, "learning_window": [dates[0], dates[-1]], "sealed_dates": []}
 
 
 def garch_series(rng: np.random.Generator, n: int, *, omega=0.05, alpha=0.1, beta=0.85, dof=None, assets=1,

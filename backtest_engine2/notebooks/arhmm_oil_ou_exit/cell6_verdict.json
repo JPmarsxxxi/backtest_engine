@@ -1,0 +1,21 @@
+{
+  "tier": "KILL",
+  "spec": "arhmm-oil-spread-ou-optimal-exit",
+  "implementation_fidelity": "exploratory_proxy",
+  "reason": "Gross mid-to-mid ~0 bp/trade; net \u22128.9% after ~$102k costs. No economic edge on 2-leg PredI/z-exit approximation. Does NOT invalidate a future faithful Volterra/3-leg run \u2014 only this proxy.",
+  "sharpe": -0.8855354559360443,
+  "dsr_K1": 0.0004962339490824413,
+  "K": 1,
+  "K_note": "K=1 for first trial; any re-run or parameter sweep increments K.",
+  "deferred_stages": {
+    "risk": "skipped \u2014 no edge to tail-test",
+    "cpcv": "deferred \u2014 gross tripwire ~0",
+    "mc": "skipped"
+  },
+  "approximations": [
+    "2-leg Engle-Granger \u2260 Johansen 3-leg Shanghai",
+    "rolling AR(1) PredI \u2260 filter-EM AR-HMM",
+    "z-exit/time-stop \u2260 Volterra free boundaries",
+    "yfinance adj close \u2260 Datastream rolled nearest-month"
+  ]
+}

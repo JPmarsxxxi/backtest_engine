@@ -1,6 +1,6 @@
 """Run the known-answer record (SPEC 5.3), resumably, one JSON file per task.
 
-    python -m mc_generators.known_answers.run_record project <results_dir> <workers>
+    python -m mc_generators.known_answers.run_record project <results_dir> <workers> [task_prefix]
     python -m mc_generators.known_answers.run_record run     <results_dir> <workers> [task_prefix]
 
 Run from `backtest_engine2`. Finished tasks are skipped, so a stopped run resumes. A task that raises is
@@ -26,7 +26,7 @@ from mc_standard.known_answers.makers import CASES
 
 from ..claims import CLAIMS
 from ..provenance import code_hash
-from . import laws, linked_assets, recovery
+from . import families, laws, linked_assets, recovery
 from .battery import PANEL_GENERATORS, PATH_GENERATORS, NewGeneratorNull
 from .common import fit, garch_path, spec_for
 from .keeps_breaks import _engle_paths, measure_claim
@@ -88,6 +88,15 @@ def _battery_task(generator, kind, case, measure, workers, runs=None):
     return {"generator": generator, "kind": kind, "case": case, "measure": measure, **m.to_dict()}
 
 
+def _family_task(generator, kind, family, strength, measure, workers, runs=None):
+    """selection/SPEC.md S12: one generator on one new family at one strength, at the record's precision."""
+    full = RUNS_RATE if measure == "false_alarm" else RUNS_POWER
+    m = families.measure(NewGeneratorNull(generator), family, strength, kind, measure, runs=runs or full,
+                         master_seed=SEED, workers=workers)
+    return {"generator": generator, "kind": kind, "family": family, "strength": strength,
+            "strength_name": families.FAMILIES[family]["strength"], "measure": measure, **m.to_dict()}
+
+
 def tasks() -> dict:
     out = {"claims": _claims_task}
     for name, fn in laws.CHECKS.items():
@@ -104,6 +113,14 @@ def tasks() -> dict:
                     if (g, case) in NOT_RUN:
                         continue
                     out[f"battery/{g}/{kind}/{case}/{measure}"] = partial(_battery_task, g, kind, case, measure)
+    for family, kind, strength in families.cells():
+        out[f"family_magnitudes/{kind}/{family}@{strength}"] = (
+            lambda w, f=family, k=kind, st=strength: families.magnitudes(f, st, k, runs=families.MAGNITUDE_RUNS,
+                                                                        master_seed=RECORD_SEED, workers=w))
+        for g in (PATH_GENERATORS if kind == "price_path" else PANEL_GENERATORS):
+            for measure in ("false_alarm", "power"):
+                out[f"families/{g}/{kind}/{family}@{strength}/{measure}"] = partial(
+                    _family_task, g, kind, family, strength, measure)
     return out
 
 
@@ -116,14 +133,19 @@ def _path(results: Path, task_id: str) -> Path:
     return results / (task_id.replace("/", "__") + ".json")
 
 
-def project(results: Path, workers: int) -> dict:
+def project(results: Path, workers: int, prefix: str = "battery/") -> dict:
     rows = {}
     for task_id, fn in tasks().items():
-        if not task_id.startswith("battery/") or _path(results, task_id).exists():
+        if not task_id.startswith(prefix) or not task_id.startswith(("battery/", "families/"))                 or _path(results, task_id).exists():
             continue
         _, g, kind, case, measure = task_id.split("/")
         start = time.time()
-        _battery_task(g, kind, case, measure, 1, runs=2)
+        if task_id.startswith("battery/"):
+            _battery_task(g, kind, case, measure, 1, runs=2)
+        else:
+            family, strength = case.split("@")
+            _family_task(g, kind, family, type(families.FAMILIES[family]["strengths"][0])(strength), measure, 1,
+                         runs=2)
         per_run = (time.time() - start) / 2
         full = RUNS_RATE if measure == "false_alarm" else RUNS_POWER
         rows[task_id] = per_run * full / workers / 3600
@@ -133,7 +155,8 @@ def project(results: Path, workers: int) -> dict:
                "over_limit": sorted(t for t, h in rows.items() if h > LIMIT_HOURS), "tasks": rows,
                "not_run": {f"{g}/{c}": why for (g, c), why in NOT_RUN.items()}}
     results.mkdir(parents=True, exist_ok=True)
-    (results / "_projection.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
+    name = "_projection.json" if prefix == "battery/" else f"_projection_{prefix.strip('/').replace('/', '_')}.json"
+    (results / name).write_text(json.dumps(summary, indent=1), encoding="utf-8")
     print(f"projected {summary['projected_hours']:.2f} hours on {workers} workers; longest "
           f"{summary['longest_task_hours']:.2f} h; over the limit: {summary['over_limit']}")
     return summary
@@ -174,7 +197,7 @@ def main(argv: list[str]) -> int:
     os.environ.setdefault("OMP_NUM_THREADS", "1")
     results, workers = Path(argv[1]).resolve(), int(argv[2])
     if argv[0] == "project":
-        project(results, workers)
+        project(results, workers, argv[3] if len(argv) == 4 else "battery/")
     else:
         run(results, workers, argv[3] if len(argv) == 4 else "")
     return 0

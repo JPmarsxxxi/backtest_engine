@@ -1,0 +1,25 @@
+{
+ "source": "backtest/simulation (removed 2026-11-21, SPEC_ENGINE Part D)",
+ "note": "each file is byte-identical to the one the audit hashed (baseline_hashes.json repo:backtest/simulation/*)",
+ "sha256": {
+  "__init__.py": "e36a7e6c3e34a2433ebb627f857b07f542c86a9234bcaaeaa78a07a8277086f1",
+  "adapters.py": "f807785e6084e3232e2cd9a8b81bd094c199e9c7271a50ebc6fb23cc5cc7db98",
+  "adaptive.py": "94b731b2d4813e27d2519dd86ff3d2fa623be12a614edfc485962d9fb4584fff",
+  "adaptive_test.py": "934258c2d7479115238c5f4ec01112d04ae5bcbabe0f072706e9196aadb585b7",
+  "auto_select.py": "82a9abd6958bed89a320e4307fd6c1ae4c227fa06f195aa1372cb1f54bfde695",
+  "base.py": "af98fa11614c2869025da908d192a6cda083acf866e4ed04c78c16454550d3b7",
+  "batch.py": "7a737f097b6cc846d3f9440aa30d58aaffe6758c5cf633ded31b91544f4536df",
+  "batch_test.py": "c3591b743fd115fa341c03c9b675e48b02a8d6ca58e97155e73e4c1164c60d69",
+  "cache.py": "a4d9787ade374cd7afa58c116a839d0f26a8daab4558b80bfda067978549ee86",
+  "cache_test.py": "3e93176db855847465cb1080a951e1d33bc77f2ca84d469b3bbfeb2ad0024a22",
+  "fingerprint.py": "04c84225f436e68b77897fffcd80a59154dc1190299e8e4cf16b168f2f369fa4",
+  "generators.py": "a542d3fdcf52175e247c2c21d489f61bb9bbddb0e923d4db6e1d9a702a46fcd9",
+  "mc.py": "cebfbce56018208755d03130919215181619bf24d0c224ea3b160f9b924e48c0",
+  "mc_test.py": "086e586523b65f31d587dd278a63e39134f7aeaa07725ba59347200c633971b0",
+  "probes.py": "9e5307437e47ba3c04e5e29cf3056ea477ca792aadab488698e685ce5769f219",
+  "probes_test.py": "5161b4ec1e0cecbb267d7163414c870886eda961157cf4c584cc150116d24c4d",
+  "simulation_test.py": "bd429318aeb816141254b446db5ce783b6b69b578931c13447e4dd94ad4b8a95",
+  "validator.py": "c65c09f7ca01b8fda2bf480b9da1ad09a3ea80b14b8cdad7d6642d0b1813368a",
+  "validator_test.py": "442d2e74aea0b3b99765a7548c3274beff8edb5cb53f556c738e713058fd94a8"
+ }
+}

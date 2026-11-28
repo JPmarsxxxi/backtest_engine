@@ -1,0 +1,44 @@
+====================================================================================================
+cell 1  |  source nb_cell_01.py  |  run 2026-09-06 14:39:47 -> 14:39:49 (2.0s)
+====================================================================================================
+C:\Users\User\AppData\Local\Temp\ipykernel_15888\3502516877.py:107: UserWarning: DataPanel: 308 bar(s) with |return - median| > 10.0*MAD detected.
+  Top examples:
+    2021-01-29 BTCUSD: ret=+12.32%, mad_score=47.5
+    2021-02-08 BTCUSD: ret=+9.03%, mad_score=34.8
+    2021-05-19 BTCUSD: ret=-8.95%, mad_score=34.6
+    2021-05-21 BTCUSD: ret=-7.97%, mad_score=30.8
+    2021-01-02 BTCUSD: ret=-7.15%, mad_score=27.6
+  Verify these are real moves, not bad ticks. Pass check_outliers=False to silence.
+  panel = DataPanel(
+========================================================================================================
+PANEL
+========================================================================================================
+  asset ................ BTCUSD  (Binance BTCUSDT hourly close = last TRADE PRINT)
+  span ................. 2020-09-01 00:00:00+00:00  ->  2023-11-30 23:00:00+00:00
+  bars ................. 28,325
+  TRAIN bars ........... 22,301   (2020-09-01 -> 2023-03-19)
+  embargo dropped ...... 119 bars  (2023-03-20 -> 2023-03-24)
+  VAL bars ............. 6,024   (2023-03-25 -> 2023-11-30)
+  unaccounted bars ..... 0   (must be 0)
+
+  price   NaN      0   min    9,946.1   max   68,633.7
+  ratio   NaN    490   coverage 98.27% of bars
+  z7      NaN    656   (2.32% — the 3.5-day rolling warmup)
+  half_bp NaN      0   median 0.1686 bp/leg -> round trip 0.3372 bp
+  z7      mean +0.0546  sd 1.3233  min -5.53  max +5.38
+
+  panel.available_fields() -> ['prices', 'half_bp', 'retail_z']
+  panel.has_field('retail_z') -> True
+  panel.has_field('volume')   -> False   (by decision 3(a))
+
+PIT AUDIT at t = 2021-03-28 16:00:00+00:00
+    view.prices last bar ......... 2021-03-28 16:00:00+00:00   (inclusive of t)
+    raw z7 at t .................. -1.517835
+    raw z7 at t-1h ............... -1.528229
+    view.feature at t ............ -1.528229
+    rows matching raw UNSHIFTED ..     86 of 5,001
+    rows matching raw.shift(1) ...  5,001 of 5,001
+    -> lag=1 CONFIRMED on every row. No feature value is visible before its own bar closes.
+[figure rendered inline]
+[plot] plots\cell_01_panel.png
+'plots\\cell_01_panel.png'

@@ -1,0 +1,15 @@
+{
+  "components": [
+    "Spread(half_bps=per-leg)"
+  ],
+  "half_bps": {
+    "BZ=F": 5.8,
+    "CL=F": 20.24,
+    "SHANGHAI_CRUDE_FUTURES": 53.71
+  },
+  "liquidity": {
+    "cap_pct": 0.1,
+    "adv_lookback": 20
+  },
+  "note": "Mapped paper c_*_bps 1:1 into Spread.half_bps. Effective round-trip per leg \u2248 2\u00d7 listed bps if paper meant one-way."
+}

@@ -103,6 +103,7 @@ def overlap_task(runs, workers):
 
 
 def old_validator_task(case, runs, workers):
+    from . import old_code  # noqa: F401  (backtest.simulation = the audit's read-only copy)
     from backtest.simulation import DEFAULT_THRESHOLDS
     run = _run(partial(A.old_validator_repetition, case), f"old_validator/{case}", runs, workers)
     out = {"correct_generator_passes": _rate(np.sum(run.values[:, 0]), run.completed, "power", None),

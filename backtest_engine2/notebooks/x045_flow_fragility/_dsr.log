@@ -1,0 +1,54 @@
+########## cell_07 (grid + walk-forward) ##########
+grid: 3z x 3adv x 4hold = 36 combinations
+precomputed 36 combos in 1s   trades range 47-1236
+union rebalance dates 7,008  (59x fewer than all bars)
+
+walk-forward: warm-up to 2022-03, then 8 blocks of ~110 days
+block  test window               fitted (z, adv, hold)      OOS trades  OOS net bp
+0      2022-03-01 to 2022-06-19  z=-2.0  adv=1.5  hold=12h                2      247.90
+1      2022-06-19 to 2022-10-07  z=-2.0  adv=1.5  hold=12h               10      -24.06
+2      2022-10-07 to 2023-01-26  z=-2.0  adv=1.0  hold=12h                4      143.24
+3      2023-01-26 to 2023-05-16  z=-1.5  adv=1.5  hold=24h                8      257.06
+4      2023-05-16 to 2023-09-04  z=-2.0  adv=1.0  hold=12h                8       77.75
+5      2023-09-04 to 2023-12-23  z=-2.0  adv=1.0  hold=12h                2      116.35
+6      2023-12-23 to 2024-04-12  z=-2.0  adv=1.0  hold=12h                4      171.20
+7      2024-04-12 to 2024-07-31  z=-2.0  adv=1.0  hold=12h                8      -32.11
+
+============================================================================================
+OUT-OF-SAMPLE (walk-forward, params chosen on train only, costs + swap included)
+============================================================================================
+  OOS Sharpe                +1.861
+  OOS total return          +15.5%
+  OOS max drawdown          -2.5%
+  distinct params chosen    3 of 36  -> [(-2.0, 1.0, 144), (-2.0, 1.5, 144), (-1.5, 1.5, 288)]
+  times the fit picked 12h  7 of 8
+  IN-SAMPLE reference       +1.28 (Cell 6, no fitting, whole window)
+<Figure size 1650x484 with 3 Axes>
+[plot] plots\cell_07_walkforward.png
+'plots\\cell_07_walkforward.png'
+########## cell_10 (Stage 9 DSR) ##########
+====================================================================================================
+post-swap (tradable)   trials=36   effective_k=1   (corr threshold 0.5)
+====================================================================================================
+  selected -1.5|1.0|144   ann Sharpe +0.935   rank 8 of 36
+  family   ann Sharpe  min -0.499  median +0.687  max +1.399   sd(trial SR) 0.443
+      K   luck-max SR (ann)       DSR
+      1               0.000    0.9694   <- effective_k
+     10               0.697    0.6828
+     36               0.951    0.4870
+     45               0.990    0.4559
+
+====================================================================================================
+pre-swap (Cell-9 basis)   trials=36   effective_k=1   (corr threshold 0.5)
+====================================================================================================
+  selected -1.5|1.0|144   ann Sharpe +1.057   rank 7 of 36
+  family   ann Sharpe  min -0.376  median +0.808  max +1.514   sd(trial SR) 0.437
+      K   luck-max SR (ann)       DSR
+      1               0.000    0.9830   <- effective_k
+     10               0.689    0.7699
+     36               0.939    0.5932
+     45               0.978    0.5629
+
+<Figure size 1650x484 with 4 Axes>
+[plot] plots\cell_10_deflated_sharpe.png
+'plots\\cell_10_deflated_sharpe.png'

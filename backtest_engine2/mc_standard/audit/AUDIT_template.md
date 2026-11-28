@@ -54,7 +54,7 @@ Rule IDs refer to `STANDARD.md`. Nothing here is a verdict on any strategy. Kill
 
 ### 1.2 Who calls them
 
-Counts are lines in the caller scan (`audit/results/connection_callers.json`, 924 lines in all). The scan covers this repo and `backtest-routine`, excluding `data/`, run folders and this build. Sealed files were never opened, so any caller inside them is missing; they are listed in `connection_not_read.json`. The table counts lines per name; the 16 engine and routine lines follow with their code; every other caller line outside the old packages (747) is listed by file and line in the appendix at the end.
+Counts are lines in the caller scan (`audit/results/connection_callers.json`, 805 lines in all; rescanned 2026-11-21 after `backtest/simulation` was removed (SPEC_ENGINE Part D): no live engine or routine line imports it any more; the old package's own files now sit in the read-only copy `audit/old_simulation`, outside the scan; lines naming `MonteCarloEngine` or `mc_generators` are the new runner, and the batch fast path moved to `backtest/engine/batch.py`, each in its own kind). The scan covers this repo and `backtest-routine`, excluding `data/`, run folders and this build. Sealed files were never opened, so any caller inside them is missing; they are listed in `connection_not_read.json`. The table counts lines per name; the 42 engine and routine lines follow with their code (none imports `backtest.simulation`; they are signal_eval's own simulation package, still live, and names shared with the new code); every other caller line outside the old packages (310) is listed by file and line in the appendix at the end.
 
 <!-- CALLER_TABLE -->
 
