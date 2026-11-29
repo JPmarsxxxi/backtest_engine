@@ -1,0 +1,9 @@
+BtcPropagationStrategy(hold_hours=48)
+Rebalances: 6,818 of 6,818 bars (MATCH -> every bar)
+required_data(): {'prices': None, 'dist': None, 'thresh_lo': None}
+risk: RiskConfig(max_position=0.4, max_gross=1.0, max_net=1.0, max_leverage=None, target_vol=None, vol_lookback=60)
+
+STATE-MACHINE SANITY: entries=31  bars-in-position=1,444 (21.18% of bars)  avg hold=46.6h (target 48h)
+<Figure size 1430x330 with 1 Axes>
+[plot] plots\cell_11_strategy_sanity.png
+'plots\\cell_11_strategy_sanity.png'

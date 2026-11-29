@@ -1,0 +1,19 @@
+{
+ "task": "old_path/PermutationGenerator/slow_signals/false_alarm",
+ "kind": "price_path",
+ "seed": 20261109,
+ "mc_standard_code_hash": "236242b93020bc50eabf8ebf710758b38ddf6741ad2248d261504d8dc062d45c",
+ "measure": "false_alarm",
+ "events": 807,
+ "n": 1900,
+ "nominal": 0.05,
+ "outcome": "fail",
+ "rate": 0.42473684210526313,
+ "se": 0.011340088579058853,
+ "lower": 0.39548372369521295,
+ "upper": 0.454371030441711,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

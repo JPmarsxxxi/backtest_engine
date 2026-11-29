@@ -1,0 +1,87 @@
+====================================================================================================
+cell 9  |  source nb_cell_09.py  |  run 2026-09-05 15:16:07 -> 15:16:09 (2.6s)
+====================================================================================================
+================================================================================================================
+COVERAGE ON TRAIN  (2017-08-18 -> 2023-03-19, 48810 hourly bars)
+================================================================================================================
+         feature   non-null bars   % of TRAIN         first          last
+            dvol          17,198        35.2%    2021-04-01    2023-03-19
+      halfspread          21,583        44.2%    2017-08-20    2023-03-13
+         funding          28,122        57.6%    2020-01-01    2023-03-19
+   open_interest          22,266        45.6%    2020-09-01    2023-03-19
+    toptrader_ls          14,591        29.9%    2020-09-01    2023-03-19
+       retail_ls          21,788        44.6%    2020-09-01    2023-03-19
+        taker_ls          19,164        39.3%    2020-09-01    2023-03-19
+          rv_24h          48,786       100.0%    2017-08-19    2023-03-19
+         ret_24h          48,786       100.0%    2017-08-19    2023-03-19
+          volume          48,810       100.0%    2017-08-18    2023-03-19
+
+cells computed: 834   (10 features x 7 windows x 6 horizons x 2 targets, minus thin coverage)
+
+================================================================================================================
+GLOBAL TEST — is there MORE signal here than noise would produce?
+================================================================================================================
+  target    cells   |t|>2 obs     exp   |t|>3 obs     exp   |t|>4 obs     exp   ratio@3
+     DIR      417         107    19.0          32     1.1           8     0.0      28.4x
+    DIST      417         174    19.0         127     1.1         103     0.0     112.8x
+
+================================================================================================================
+TOP 12 — DIR   (which way it goes)
+================================================================================================================
+  feature window  H_h target     n      IC       t
+retail_ls     d1    6    DIR  3621 -0.0864 -5.2163
+retail_ls     d1   12    DIR  1810 -0.1153 -4.9360
+   volume    z90    1    DIR 47730  0.0212  4.6353
+retail_ls     z7    6    DIR  3603 -0.0732 -4.4074
+ taker_ls   z365    1    DIR 14784 -0.0357 -4.3463
+  ret_24h   z365    1    DIR 44406 -0.0206 -4.3315
+retail_ls     d1   24    DIR   905 -0.1373 -4.1646
+retail_ls     z7   12    DIR  1801 -0.0977 -4.1622
+   volume    z30    1    DIR 48450  0.0178  3.9132
+retail_ls    lvl    6    DIR  3631 -0.0645 -3.8922
+  ret_24h    z30    1    DIR 48426 -0.0170 -3.7364
+  ret_24h    z90    1    DIR 47706 -0.0170 -3.7171
+
+================================================================================================================
+TOP 12 — DIST   (how far it travels)
+================================================================================================================
+      feature window  H_h target     n      IC        t
+       rv_24h    lvl    1   DIST 48785  0.4148 100.6725
+       rv_24h   z365    1   DIST 44406  0.3245  72.3004
+       volume    z90    1   DIST 47730  0.2830  64.4690
+       rv_24h    z90    1   DIST 47706  0.2766  62.8680
+       volume   z365    1   DIST 44430  0.2586  56.4364
+   halfspread    lvl    1   DIST 21583  0.3574  56.2085
+       rv_24h    z30    1   DIST 48426  0.2207  49.7981
+       volume    z30    1   DIST 48450  0.2197  49.5796
+         dvol    lvl    1   DIST 17197  0.3095  42.6812
+open_interest    lvl    1   DIST 22265 -0.2191 -33.5124
+       rv_24h    lvl    6   DIST  8130  0.3446  33.0957
+       volume     z7    1   DIST 48726  0.1445  32.2441
+
+================================================================================================================
+DIST — best |IC| per feature vs the free price-derived baseline (rv_24h)
+================================================================================================================
+         feature   best window   H(h)       n       IC        t   vs baseline
+          rv_24h           lvl      1   48785   0.4148   100.67      BASELINE
+          volume           z90      1   47730   0.2830    64.47              
+      halfspread           lvl      1   21583   0.3574    56.21              
+            dvol           lvl      1   17197   0.3095    42.68              
+   open_interest           lvl      1   22265  -0.2191   -33.51              
+    toptrader_ls           lvl      1   14590   0.1103    13.40              
+         funding           lvl      1   28121   0.0790    13.29              
+         ret_24h          z365      1   44406  -0.0546   -11.52              
+       retail_ls           lvl      1   21787   0.0709    10.49              
+        taker_ls            d1     48     397   0.1553     3.13              
+
+================================================================================================================
+--- pre-committed decision rule ---
+  DIST  |t|>3 observed 127 vs 1.1 expected  ->  SIGNAL EXISTS
+  DIR   |t|>3 observed 32 vs 1.1 expected  ->  SIGNAL EXISTS
+  non-price features beating the free rv_24h baseline on DIST with |t|>3: 0 (none)
+================================================================================================================
+C:\Users\User\AppData\Local\Temp\ipykernel_7596\2523287963.py:154: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  best = dd.loc[dd.groupby("feature").apply(lambda g: g.t.abs().idxmax()).values]
+[figure rendered inline]
+[plot] plots\cell_09_feature_scan.png
+'plots\\cell_09_feature_scan.png'

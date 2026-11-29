@@ -1,0 +1,22 @@
+{
+ "task": "battery/panel_stock_resample/panel/linked_assets/power",
+ "seconds": 121.1,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "panel_stock_resample",
+ "kind": "panel",
+ "case": "linked_assets",
+ "measure": "power",
+ "events": 2227,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.8908,
+ "se": 0.006237799612042695,
+ "lower": 0.8737799254707439,
+ "upper": 0.9063090002375628,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

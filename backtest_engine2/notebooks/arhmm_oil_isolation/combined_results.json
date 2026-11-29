@@ -1,0 +1,137 @@
+[
+  {
+    "arm": "6_weekly+switchvar",
+    "change": "weekly Johansen + regime-dependent variance",
+    "sharpe": -0.5252101133656023,
+    "ann_return": -0.012462847199749438,
+    "ann_vol": 0.02509456391261184,
+    "total_return": -0.049906344045918205,
+    "max_drawdown": 0.05139175078306467,
+    "psr": 0.15577725137920267,
+    "turnover": 62.41666823120468,
+    "total_costs": 137542.59035890206,
+    "n_obs": 956,
+    "max_position_weight": 0.2002553823925023,
+    "mean_gross_in_position": 0.4683420965863697,
+    "bars_in_position": 121,
+    "unfilled_usd": 149141.85671549398,
+    "risk_max_position": 0.2,
+    "lambda": [
+      -0.5214683462496159,
+      1.0,
+      -0.2491076359849509,
+      -0.8066886540263046
+    ],
+    "ar_regimes": [
+      [
+        -0.280239406451511,
+        0.09684656256658106,
+        0.5407585636940736
+      ],
+      [
+        0.47613133920299194,
+        0.9837869612307908,
+        1.9561563801574269
+      ]
+    ],
+    "raw_alpha": [
+      0.09684656256658106,
+      0.9837869612307908
+    ],
+    "johansen_rank": null,
+    "johansen_trace": null,
+    "johansen_cv95": null,
+    "n_boundary_solves": 2,
+    "elapsed_s": 7.40521502494812
+  },
+  {
+    "arm": "7_switchvar+noclip",
+    "change": "regime-dependent variance + no position clip",
+    "sharpe": -0.5339924138100973,
+    "ann_return": -0.036253085596625434,
+    "ann_vol": 0.06985763768353653,
+    "total_return": -0.1399280281673525,
+    "max_drawdown": 0.18324259285060787,
+    "psr": 0.15655888172692822,
+    "turnover": 313.5521372287247,
+    "total_costs": 668815.4060972321,
+    "n_obs": 956,
+    "max_position_weight": 0.5237222263436135,
+    "mean_gross_in_position": 0.6704706789232218,
+    "bars_in_position": 437,
+    "unfilled_usd": 47509868.154029526,
+    "risk_max_position": null,
+    "lambda": [
+      -0.9794796432883723,
+      1.0,
+      -0.42153328725700695,
+      -0.6163304537832348
+    ],
+    "ar_regimes": [
+      [
+        -1.0137613848742282,
+        0.04075542061166146,
+        0.6882226672215438
+      ],
+      [
+        1.6575727815796522,
+        0.886547686045535,
+        1.6270679880123893
+      ]
+    ],
+    "raw_alpha": [
+      0.04075542061166146,
+      0.886547686045535
+    ],
+    "johansen_rank": null,
+    "johansen_trace": null,
+    "johansen_cv95": null,
+    "n_boundary_solves": 2,
+    "elapsed_s": 6.816501617431641
+  },
+  {
+    "arm": "8_all_three",
+    "change": "weekly Johansen + regime-dependent variance + no position clip",
+    "sharpe": 0.23597405674170116,
+    "ann_return": 0.009937091129968323,
+    "ann_vol": 0.05040597914758661,
+    "total_return": 0.041190043110981955,
+    "max_drawdown": 0.059290978997899965,
+    "psr": 0.6838626615647736,
+    "turnover": 98.31005590491009,
+    "total_costs": 193998.97112755929,
+    "n_obs": 956,
+    "max_position_weight": 0.5218148816312347,
+    "mean_gross_in_position": 0.6781474110182343,
+    "bars_in_position": 151,
+    "unfilled_usd": 19831571.6427847,
+    "risk_max_position": null,
+    "lambda": [
+      -0.5214683462496159,
+      1.0,
+      -0.2491076359849509,
+      -0.8066886540263046
+    ],
+    "ar_regimes": [
+      [
+        -0.280239406451511,
+        0.09684656256658106,
+        0.5407585636940736
+      ],
+      [
+        0.47613133920299194,
+        0.9837869612307908,
+        1.9561563801574269
+      ]
+    ],
+    "raw_alpha": [
+      0.09684656256658106,
+      0.9837869612307908
+    ],
+    "johansen_rank": null,
+    "johansen_trace": null,
+    "johansen_cv95": null,
+    "n_boundary_solves": 2,
+    "elapsed_s": 6.618851184844971
+  }
+]

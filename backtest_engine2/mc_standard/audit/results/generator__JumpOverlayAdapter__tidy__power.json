@@ -1,0 +1,19 @@
+{
+ "measure": "power",
+ "events": 2359,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.9436,
+ "se": 0.004613850452713005,
+ "lower": 0.9306456096062001,
+ "upper": 0.9548293804788639,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null,
+ "task": "generator/JumpOverlayAdapter/tidy/power",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 21.761669300001813
+}

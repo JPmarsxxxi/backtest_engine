@@ -1,0 +1,22 @@
+{
+ "task": "battery/panel_date_blocks/panel/tidy/false_alarm",
+ "seconds": 69.4,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "panel_date_blocks",
+ "kind": "panel",
+ "case": "tidy",
+ "measure": "false_alarm",
+ "events": 89,
+ "n": 1900,
+ "nominal": 0.05,
+ "outcome": "pass",
+ "rate": 0.04684210526315789,
+ "se": 0.004847567074950459,
+ "lower": 0.03524195177883257,
+ "upper": 0.06077279235003411,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

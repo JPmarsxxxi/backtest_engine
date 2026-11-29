@@ -1,0 +1,36 @@
+{
+ "skills/10-simulation.md": {
+  "source_references": 44,
+  "broken": [
+   {
+    "doc_line": 83,
+    "reference": "backtest/simulation/generators.py:12-498",
+    "problem": "file has 497 lines"
+   },
+   {
+    "doc_line": 144,
+    "reference": "backtest/simulation/validator.py:263-425",
+    "problem": "file has 424 lines"
+   },
+   {
+    "doc_line": 229,
+    "reference": "backtest/simulation/fingerprint.py:20-84",
+    "problem": "file has 83 lines"
+   },
+   {
+    "doc_line": 289,
+    "reference": "backtest/simulation/auto_select.py:14-61",
+    "problem": "file has 56 lines"
+   },
+   {
+    "doc_line": 384,
+    "reference": "backtest/simulation/batch.py:13-248",
+    "problem": "file has 246 lines"
+   }
+  ]
+ },
+ "skills/00-overview.md": {
+  "source_references": 16,
+  "broken": []
+ }
+}

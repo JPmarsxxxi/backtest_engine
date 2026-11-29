@@ -1,0 +1,2 @@
+# Numba compile cache for the read-only regime-switch import (machine-specific).
+.numba_cache/

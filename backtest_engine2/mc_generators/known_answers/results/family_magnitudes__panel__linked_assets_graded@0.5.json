@@ -1,0 +1,16 @@
+{
+ "task": "family_magnitudes/panel/linked_assets_graded@0.5",
+ "seconds": 3.0,
+ "code_hash": "24c938f1d3c6d4e019c8a96b55c7225dea048f13799b2fe489b77a68ee67d707",
+ "workers": 12,
+ "family": "linked_assets_graded",
+ "kind": "panel",
+ "strength": 0.5,
+ "feature": "linked_assets",
+ "magnitude_median": 0.006835380152711146,
+ "magnitude_p05": 0.0058242535173550145,
+ "magnitude_p95": 0.008191072910301418,
+ "measured": 200,
+ "not_measured": 0,
+ "first_failure": null
+}

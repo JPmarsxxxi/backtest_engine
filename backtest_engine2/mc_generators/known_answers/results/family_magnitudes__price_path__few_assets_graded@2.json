@@ -1,0 +1,16 @@
+{
+ "task": "family_magnitudes/price_path/few_assets_graded@2",
+ "seconds": 2.8,
+ "code_hash": "0aa43a8b7a9332c50afd14ceec6fd9c83eceda0ec39e36885f3862d18746fef4",
+ "workers": 12,
+ "family": "few_assets_graded",
+ "kind": "price_path",
+ "strength": 2,
+ "feature": "few_assets",
+ "magnitude_median": 2.0,
+ "magnitude_p05": 2.0,
+ "magnitude_p95": 2.0,
+ "measured": 200,
+ "not_measured": 0,
+ "first_failure": null
+}

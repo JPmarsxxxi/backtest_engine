@@ -1,0 +1,22 @@
+{
+ "task": "battery/permutation/price_path/few_assets/false_alarm",
+ "seconds": 5.6,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "permutation",
+ "kind": "price_path",
+ "case": "few_assets",
+ "measure": "false_alarm",
+ "events": 91,
+ "n": 1900,
+ "nominal": 0.05,
+ "outcome": "pass",
+ "rate": 0.04789473684210526,
+ "se": 0.004899024125429727,
+ "lower": 0.03615957908720139,
+ "upper": 0.06195436937852729,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

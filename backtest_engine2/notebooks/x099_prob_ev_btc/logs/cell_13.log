@@ -1,0 +1,52 @@
+====================================================================================================
+cell 13  |  source nb_cell_13.py  |  run 2026-09-06 01:08:59 -> 01:09:00 (1.9s)
+====================================================================================================
+================================================================================================================
+A — CORRELATION.  Does retail positioning just follow recent price?
+================================================================================================================
+    retail_ls window      ret_6h     ret_24h      ret_7d   max |rho|           reading
+                 lvl      -0.139      -0.338      -0.383       0.383    mostly its own
+                  z7      -0.195      -0.430      -0.004       0.430      partly price
+                  d1      -0.209      -0.439       0.057       0.439      partly price
+
+================================================================================================================
+B — THE CHEAP THING.  Same rule, same costs, feature = trailing return instead of the crowd.
+================================================================================================================
+       feature    H      n    gross    cost      net      t   shrunk    p(>0)
+        ret_6h    6   3125     3.51    9.66    -6.15  -1.49    -6.51     4.8%
+        ret_6h   12   1566   -20.27   11.61   -31.88  -3.86   -25.50     0.0%
+        ret_6h   24    763    -6.56   15.70   -22.26  -1.28   -17.87     3.7%
+       ret_24h    6   3187    -1.06    9.49   -10.55  -2.47   -10.43     0.5%
+       ret_24h   12   1588    -7.05   11.52   -18.57  -2.30   -16.43     0.7%
+       ret_24h   24    805   -12.08   15.70   -27.77  -1.69   -19.97     2.1%
+        ret_7d    6   3267    -9.07    9.47   -18.54  -4.37   -17.56     0.0%
+        ret_7d   12   1632   -18.04   11.56   -29.59  -3.70   -24.17     0.0%
+        ret_7d   24    834   -31.37   15.66   -47.03  -2.96   -27.30     0.2%
+
+  best REVERSION cell ....... ret_6h 6h   net -6.15  shrunk -6.51  p(>0) 4.8%
+  best CROWD cell ........... retail_ls z7 6h   net +10.68  shrunk +7.69  p(>0) 94.7%
+  does the crowd beat the free thing? YES
+
+================================================================================================================
+C — DISAGREEMENT.  Crowd rule restricted to bars where it points AGAINST the reversion rule.
+================================================================================================================
+            crowd cell        vs   agree%    subset      n    gross    cost      net      t   shrunk    p(>0)
+          retail z7 6h    ret_6h    28.9%  disagree    415    14.15    9.24     4.91   0.52    -0.39    47.9%
+          retail z7 6h   ret_24h    15.9%  disagree    571    25.84    8.82    17.02   2.13     9.26    91.7%
+          retail z7 6h    ret_7d    58.4%  disagree    235    35.42    8.91    26.51   2.30     9.82    88.0%
+          retail d1 6h    ret_6h    31.2%  disagree    450    19.56    9.23    10.34   1.13     3.31    67.4%
+          retail d1 6h   ret_24h    21.7%  disagree    623    18.39    8.79     9.60   1.27     4.48    75.7%
+          retail d1 6h    ret_7d    56.2%  disagree    239    37.32    8.45    28.87   2.06     7.67    79.8%
+
+================================================================================================================
+--- pre-committed decision rule ---
+  A  max |rho| crowd vs trailing return .... 0.439  (not a simple price proxy)
+  B  best reversion shrunk edge ........... -6.51 bp  (p 4.8%)
+     best crowd shrunk edge ............... +7.69 bp  (p 94.7%)
+     crowd beats the free thing? .......... YES
+  C  disagreement trades: 6 tested, net>0 in 6, t>2 in 3, best p(>0) 91.7%
+  VERDICT: INDEPENDENT OF REVERSION
+================================================================================================================
+[figure rendered inline]
+[plot] plots\cell_13_reversion_proxy.png
+'plots\\cell_13_reversion_proxy.png'

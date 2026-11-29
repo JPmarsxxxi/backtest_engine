@@ -1,0 +1,635 @@
+{
+ "task": "recovery/garch",
+ "seconds": 96.6,
+ "code_hash": "889c91d2370be9405bdb1ca3ff515365b2895b60f11d175ece513017f775ce89",
+ "workers": 12,
+ "note": "Gaussian QML with robust SEs; refusals include fits breaking alpha + beta < 1 or on a bound",
+ "results": {
+  "normal/n=250": {
+   "truth": {
+    "omega": 0.05,
+    "alpha": 0.1,
+    "beta": 0.85,
+    "dof": null
+   },
+   "alpha_bias": {
+    "kind": "bias",
+    "value": 0.008943874566296917,
+    "se": 0.0012851806894779957,
+    "lower": 0.005633468485984311,
+    "upper": 0.012254280646609522,
+    "confidence": 0.99,
+    "n": 1797,
+    "status": "ok",
+    "method": "sqrt(var/n_sim)"
+   },
+   "beta_bias": {
+    "kind": "bias",
+    "value": -0.0666514471579901,
+    "se": 0.003399200067643043,
+    "lower": -0.0754072063008504,
+    "upper": -0.05789568801512979,
+    "confidence": 0.99,
+    "n": 1797,
+    "status": "ok",
+    "method": "sqrt(var/n_sim)"
+   },
+   "persistence_bias": {
+    "kind": "bias",
+    "value": -0.057707572591693124,
+    "se": 0.0028087852812342714,
+    "lower": -0.06494252402647316,
+    "upper": -0.05047262115691309,
+    "confidence": 0.99,
+    "n": 1797,
+    "status": "ok",
+    "method": "sqrt(var/n_sim)"
+   },
+   "alpha_robust_se_coverage_95": {
+    "kind": "rate",
+    "value": 0.9126321647189761,
+    "se": 0.006661156458463089,
+    "lower": 0.894080434475219,
+    "upper": 0.9289540930245241,
+    "confidence": 0.99,
+    "n": 1797,
+    "status": "ok",
+    "method": "exact"
+   },
+   "beta_robust_se_coverage_95": {
+    "kind": "rate",
+    "value": 0.8697829716193656,
+    "se": 0.007938990861846391,
+    "lower": 0.8480687680615151,
+    "upper": 0.8895056693631577,
+    "confidence": 0.99,
+    "n": 1797,
+    "status": "ok",
+    "method": "exact"
+   },
+   "refused": 103,
+   "attempted": 1900,
+   "by_reason": {
+    "constraint": 103
+   },
+   "refused_share": {
+    "kind": "rate",
+    "value": 0.05421052631578947,
+    "se": 0.005194721265626774,
+    "lower": 0.041698888001168985,
+    "upper": 0.06901074495026574,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "exact"
+   }
+  },
+  "normal/n=2500": {
+   "truth": {
+    "omega": 0.05,
+    "alpha": 0.1,
+    "beta": 0.85,
+    "dof": null
+   },
+   "alpha_bias": {
+    "kind": "bias",
+    "value": 0.000614603948149009,
+    "se": 0.00035786708314692575,
+    "lower": -0.0003072005713964099,
+    "upper": 0.0015364084676944278,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sqrt(var/n_sim)"
+   },
+   "beta_bias": {
+    "kind": "bias",
+    "value": -0.0045614566727617545,
+    "se": 0.0005791365184498005,
+    "lower": -0.006053213487740017,
+    "upper": -0.003069699857783492,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sqrt(var/n_sim)"
+   },
+   "persistence_bias": {
+    "kind": "bias",
+    "value": -0.003946852724612704,
+    "se": 0.0003584510664213891,
+    "lower": -0.004870161485389324,
+    "upper": -0.003023543963836084,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sqrt(var/n_sim)"
+   },
+   "alpha_robust_se_coverage_95": {
+    "kind": "rate",
+    "value": 0.9473684210526315,
+    "se": 0.00512278171991882,
+    "lower": 0.9327483122102016,
+    "upper": 0.9596910430498299,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "exact"
+   },
+   "beta_robust_se_coverage_95": {
+    "kind": "rate",
+    "value": 0.9415789473684211,
+    "se": 0.005380668772804187,
+    "lower": 0.9263133999549364,
+    "upper": 0.9545794788825113,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "exact"
+   },
+   "refused": 0,
+   "attempted": 1900,
+   "by_reason": {},
+   "refused_share": {
+    "kind": "rate",
+    "value": 0.0,
+    "se": null,
+    "lower": 0.0,
+    "upper": 0.0024208388141372383,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "too_few_runs",
+    "method": "exact"
+   }
+  },
+  "t5/n=250": {
+   "truth": {
+    "omega": 0.05,
+    "alpha": 0.1,
+    "beta": 0.85,
+    "dof": 5
+   },
+   "alpha_bias": {
+    "kind": "bias",
+    "value": 0.014044202429829844,
+    "se": 0.001890333107706491,
+    "lower": 0.009175027017530799,
+    "upper": 0.01891337784212889,
+    "confidence": 0.99,
+    "n": 1672,
+    "status": "ok",
+    "method": "sqrt(var/n_sim)"
+   },
+   "beta_bias": {
+    "kind": "bias",
+    "value": -0.08668327616848581,
+    "se": 0.004181405191260439,
+    "lower": -0.09745386219014596,
+    "upper": -0.07591269014682567,
+    "confidence": 0.99,
+    "n": 1672,
+    "status": "ok",
+    "method": "sqrt(var/n_sim)"
+   },
+   "persistence_bias": {
+    "kind": "bias",
+    "value": -0.07263907373865597,
+    "se": 0.0032077347185570926,
+    "lower": -0.08090165082472656,
+    "upper": -0.06437649665258538,
+    "confidence": 0.99,
+    "n": 1672,
+    "status": "ok",
+    "method": "sqrt(var/n_sim)"
+   },
+   "alpha_robust_se_coverage_95": {
+    "kind": "rate",
+    "value": 0.8845693779904307,
+    "se": 0.007814628409097944,
+    "lower": 0.8630335912841103,
+    "upper": 0.9038757655484924,
+    "confidence": 0.99,
+    "n": 1672,
+    "status": "ok",
+    "method": "exact"
+   },
+   "beta_robust_se_coverage_95": {
+    "kind": "rate",
+    "value": 0.8241626794258373,
+    "se": 0.009309875309047541,
+    "lower": 0.7989645365100737,
+    "upper": 0.8474874463985452,
+    "confidence": 0.99,
+    "n": 1672,
+    "status": "ok",
+    "method": "exact"
+   },
+   "refused": 228,
+   "attempted": 1900,
+   "by_reason": {
+    "constraint": 228
+   },
+   "refused_share": {
+    "kind": "rate",
+    "value": 0.12,
+    "se": 0.0074551289303687466,
+    "lower": 0.10150837554658002,
+    "upper": 0.14042758441099165,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "exact"
+   }
+  },
+  "t5/n=2500": {
+   "truth": {
+    "omega": 0.05,
+    "alpha": 0.1,
+    "beta": 0.85,
+    "dof": 5
+   },
+   "alpha_bias": {
+    "kind": "bias",
+    "value": 0.001868120335653048,
+    "se": 0.000590957561668792,
+    "lower": 0.0003459145311527634,
+    "upper": 0.0033903261401533324,
+    "confidence": 0.99,
+    "n": 1897,
+    "status": "ok",
+    "method": "sqrt(var/n_sim)"
+   },
+   "beta_bias": {
+    "kind": "bias",
+    "value": -0.007586479158478765,
+    "se": 0.0008522797288754319,
+    "lower": -0.009781806258936765,
+    "upper": -0.005391152058020765,
+    "confidence": 0.99,
+    "n": 1897,
+    "status": "ok",
+    "method": "sqrt(var/n_sim)"
+   },
+   "persistence_bias": {
+    "kind": "bias",
+    "value": -0.005718358822825675,
+    "se": 0.0005399444388804633,
+    "lower": -0.007109163530782281,
+    "upper": -0.00432755411486907,
+    "confidence": 0.99,
+    "n": 1897,
+    "status": "ok",
+    "method": "sqrt(var/n_sim)"
+   },
+   "alpha_robust_se_coverage_95": {
+    "kind": "rate",
+    "value": 0.9214549288350027,
+    "se": 0.006176790223045135,
+    "lower": 0.9041986708898007,
+    "upper": 0.9365526574939347,
+    "confidence": 0.99,
+    "n": 1897,
+    "status": "ok",
+    "method": "exact"
+   },
+   "beta_robust_se_coverage_95": {
+    "kind": "rate",
+    "value": 0.9346336320506062,
+    "se": 0.005674978415472352,
+    "lower": 0.9186297152546689,
+    "upper": 0.9484073481775196,
+    "confidence": 0.99,
+    "n": 1897,
+    "status": "ok",
+    "method": "exact"
+   },
+   "refused": 3,
+   "attempted": 1900,
+   "by_reason": {
+    "constraint": 3
+   },
+   "refused_share": {
+    "kind": "rate",
+    "value": 0.0015789473684210526,
+    "se": 0.0009108857151807936,
+    "lower": 0.0001779006680568709,
+    "upper": 0.005765503146417533,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "exact"
+   }
+  },
+  "near_integrated_0.98/n=250": {
+   "truth": {
+    "omega": 0.02,
+    "alpha": 0.08,
+    "beta": 0.9,
+    "dof": null
+   },
+   "alpha_bias": {
+    "kind": "bias",
+    "value": 0.00856214304275596,
+    "se": 0.0011474233976030489,
+    "lower": 0.005606576231632382,
+    "upper": 0.011517709853879537,
+    "confidence": 0.99,
+    "n": 1746,
+    "status": "ok",
+    "method": "sqrt(var/n_sim)"
+   },
+   "beta_bias": {
+    "kind": "bias",
+    "value": -0.062178261065190976,
+    "se": 0.002931179615507804,
+    "lower": -0.06972847941278115,
+    "upper": -0.0546280427176008,
+    "confidence": 0.99,
+    "n": 1746,
+    "status": "ok",
+    "method": "sqrt(var/n_sim)"
+   },
+   "persistence_bias": {
+    "kind": "bias",
+    "value": -0.05361611802243493,
+    "se": 0.0023584771387456225,
+    "lower": -0.05969115254816604,
+    "upper": -0.04754108349670383,
+    "confidence": 0.99,
+    "n": 1746,
+    "status": "ok",
+    "method": "sqrt(var/n_sim)"
+   },
+   "alpha_robust_se_coverage_95": {
+    "kind": "rate",
+    "value": 0.911225658648339,
+    "se": 0.006806668184164997,
+    "lower": 0.8922626091055916,
+    "upper": 0.927901333833391,
+    "confidence": 0.99,
+    "n": 1746,
+    "status": "ok",
+    "method": "exact"
+   },
+   "beta_robust_se_coverage_95": {
+    "kind": "rate",
+    "value": 0.8974799541809851,
+    "se": 0.007259298497512825,
+    "lower": 0.8773944515460836,
+    "upper": 0.9153574416652918,
+    "confidence": 0.99,
+    "n": 1746,
+    "status": "ok",
+    "method": "exact"
+   },
+   "refused": 154,
+   "attempted": 1900,
+   "by_reason": {
+    "constraint": 154
+   },
+   "refused_share": {
+    "kind": "rate",
+    "value": 0.08105263157894736,
+    "se": 0.006261120737622937,
+    "lower": 0.06573038955794595,
+    "upper": 0.09851649085725571,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "exact"
+   }
+  },
+  "near_integrated_0.98/n=2500": {
+   "truth": {
+    "omega": 0.02,
+    "alpha": 0.08,
+    "beta": 0.9,
+    "dof": null
+   },
+   "alpha_bias": {
+    "kind": "bias",
+    "value": 0.000169817723791571,
+    "se": 0.0002630672403175293,
+    "lower": -0.0005077985826220655,
+    "upper": 0.0008474340302052075,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sqrt(var/n_sim)"
+   },
+   "beta_bias": {
+    "kind": "bias",
+    "value": -0.002923321699009107,
+    "se": 0.0003479876038116782,
+    "lower": -0.0038196783661790246,
+    "upper": -0.0020269650318391896,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sqrt(var/n_sim)"
+   },
+   "persistence_bias": {
+    "kind": "bias",
+    "value": -0.002753503975217564,
+    "se": 0.00019462496535398348,
+    "lower": -0.0032548246641785905,
+    "upper": -0.002252183286256537,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sqrt(var/n_sim)"
+   },
+   "alpha_robust_se_coverage_95": {
+    "kind": "rate",
+    "value": 0.9394736842105263,
+    "se": 0.005470633605487363,
+    "lower": 0.923983119736185,
+    "upper": 0.9527109242134068,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "exact"
+   },
+   "beta_robust_se_coverage_95": {
+    "kind": "rate",
+    "value": 0.9542105263157895,
+    "se": 0.0047954363054851425,
+    "lower": 0.9404104920067617,
+    "upper": 0.9656739431711284,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "exact"
+   },
+   "refused": 0,
+   "attempted": 1900,
+   "by_reason": {},
+   "refused_share": {
+    "kind": "rate",
+    "value": 0.0,
+    "se": null,
+    "lower": 0.0,
+    "upper": 0.0024208388141372383,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "too_few_runs",
+    "method": "exact"
+   }
+  },
+  "near_integrated_0.99/n=250": {
+   "truth": {
+    "omega": 0.01,
+    "alpha": 0.05,
+    "beta": 0.94,
+    "dof": null
+   },
+   "alpha_bias": {
+    "kind": "bias",
+    "value": 0.009090899408558728,
+    "se": 0.000953607708647757,
+    "lower": 0.006634568728533713,
+    "upper": 0.011547230088583743,
+    "confidence": 0.99,
+    "n": 1540,
+    "status": "ok",
+    "method": "sqrt(var/n_sim)"
+   },
+   "beta_bias": {
+    "kind": "bias",
+    "value": -0.07750319422159935,
+    "se": 0.003267248057641482,
+    "lower": -0.08591906751043554,
+    "upper": -0.06908732093276315,
+    "confidence": 0.99,
+    "n": 1540,
+    "status": "ok",
+    "method": "sqrt(var/n_sim)"
+   },
+   "persistence_bias": {
+    "kind": "bias",
+    "value": -0.06841229481304056,
+    "se": 0.0027772573239634754,
+    "lower": -0.07556603561160147,
+    "upper": -0.06125855401447966,
+    "confidence": 0.99,
+    "n": 1540,
+    "status": "ok",
+    "method": "sqrt(var/n_sim)"
+   },
+   "alpha_robust_se_coverage_95": {
+    "kind": "rate",
+    "value": 0.9681818181818181,
+    "se": 0.004472555933021356,
+    "lower": 0.954802970183938,
+    "upper": 0.9785647641418613,
+    "confidence": 0.99,
+    "n": 1540,
+    "status": "ok",
+    "method": "exact"
+   },
+   "beta_robust_se_coverage_95": {
+    "kind": "rate",
+    "value": 0.9201298701298701,
+    "se": 0.006908064749800812,
+    "lower": 0.9006798819039787,
+    "upper": 0.9369243065469743,
+    "confidence": 0.99,
+    "n": 1540,
+    "status": "ok",
+    "method": "exact"
+   },
+   "refused": 360,
+   "attempted": 1900,
+   "by_reason": {
+    "constraint": 360
+   },
+   "refused_share": {
+    "kind": "rate",
+    "value": 0.18947368421052632,
+    "se": 0.008990445431334197,
+    "lower": 0.16685782859448797,
+    "upper": 0.2136667082118705,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "exact"
+   }
+  },
+  "near_integrated_0.99/n=2500": {
+   "truth": {
+    "omega": 0.01,
+    "alpha": 0.05,
+    "beta": 0.94,
+    "dof": null
+   },
+   "alpha_bias": {
+    "kind": "bias",
+    "value": -5.6981001378061946e-05,
+    "se": 0.0001974624908433182,
+    "lower": -0.0005656106716440401,
+    "upper": 0.0004516486688879162,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sqrt(var/n_sim)"
+   },
+   "beta_bias": {
+    "kind": "bias",
+    "value": -0.002554841824128351,
+    "se": 0.00026236699900685173,
+    "lower": -0.0032306544284543826,
+    "upper": -0.0018790292198023195,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sqrt(var/n_sim)"
+   },
+   "persistence_bias": {
+    "kind": "bias",
+    "value": -0.002611822825506427,
+    "se": 0.00014012411131215214,
+    "lower": -0.002972758617557969,
+    "upper": -0.0022508870334548847,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sqrt(var/n_sim)"
+   },
+   "alpha_robust_se_coverage_95": {
+    "kind": "rate",
+    "value": 0.9357894736842105,
+    "se": 0.005623612559932534,
+    "lower": 0.9199164712759715,
+    "upper": 0.949429484582336,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "exact"
+   },
+   "beta_robust_se_coverage_95": {
+    "kind": "rate",
+    "value": 0.9447368421052632,
+    "se": 0.005241993457406617,
+    "lower": 0.9298182961293957,
+    "upper": 0.9573727232959562,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "exact"
+   },
+   "refused": 0,
+   "attempted": 1900,
+   "by_reason": {},
+   "refused_share": {
+    "kind": "rate",
+    "value": 0.0,
+    "se": null,
+    "lower": 0.0,
+    "upper": 0.0024208388141372383,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "too_few_runs",
+    "method": "exact"
+   }
+  }
+ }
+}

@@ -1,0 +1,47 @@
+====================================================================================================
+cell 6  |  source nb_cell_06.py  |  run 2026-09-06 16:02:52 -> 16:03:00 (8.8s)
+====================================================================================================
+==============================================================================================================
+THE MIXTURE ON REAL TRAIN DATA — who earns the weight?
+==============================================================================================================
+   lambda    memory    final b   mean weight   final weight   max weight
+    1.000       inf     -24.47         0.079          0.000        1.000
+    0.999     ~1000     -51.22         0.047          0.000        0.980
+    0.995      ~200    -109.03         0.071          0.016        0.749
+    0.990      ~100    -137.16         0.803          0.984        1.000
+
+  mixture forecast at the last bar: +108.18 bp,  sd 22.93
+  single-filter sd at lambda=1.0 ... 22.93 vs the mixture's —
+  the mixture's variance also carries DISAGREEMENT between memories, so it widens exactly
+  when the filters stop agreeing. A single filter cannot express that.
+
+==============================================================================================================
+SYNTHETIC SIGN FLIP — the test our lambda selection never ran
+==============================================================================================================
+  feature sign reversed at bar 13,380 of 22,301  (2022-03-13)
+  b BEFORE the flip (bar 13,379): lam1.0=-28.7  lam0.999=-22.6  lam0.995=-13.4  lam0.99=+12.3
+
+   lambda    memory   bars to cross 0    days   b at +2000 bars
+    1.000       inf             NEVER       -            -26.54
+    0.999     ~1000               641      27            -15.93
+    0.995      ~200               422      18            -15.56
+    0.990      ~100                31       1             -6.22
+
+  weight on the FAST memories (0.995 + 0.99) after the flip:
+    at flip .......... 0.405
+    +500 bars ........ 0.998
+    +2000 bars ....... 0.442
+    crosses 0.50 after 17 bars (1 days)
+
+==============================================================================================================
+--- what this says ---
+  lambda=1.0 (what we shipped) NEVER changes sign after the flip — which is what happened to us on VAL.
+  The mixture does not need anyone to have guessed right: the memories that predict better
+  after a break take the weight on their own.
+
+  SCOPE: TRAIN + synthetic flips only. VAL is closed (SPLITS.md crossings #1, #2).
+  This is a NEW variant. Its real test would be TEST, pre-registered first.
+==============================================================================================================
+[figure rendered inline]
+[plot] plots\cell_06_dynamic_model_averaging.png
+'plots\\cell_06_dynamic_model_averaging.png'

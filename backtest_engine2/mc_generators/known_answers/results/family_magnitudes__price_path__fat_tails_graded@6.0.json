@@ -1,0 +1,16 @@
+{
+ "task": "family_magnitudes/price_path/fat_tails_graded@6.0",
+ "seconds": 6.9,
+ "code_hash": "0aa43a8b7a9332c50afd14ceec6fd9c83eceda0ec39e36885f3862d18746fef4",
+ "workers": 12,
+ "family": "fat_tails_graded",
+ "kind": "price_path",
+ "strength": 6.0,
+ "feature": "fat_tails",
+ "magnitude_median": 0.16620667580585682,
+ "magnitude_p05": 0.09071157354076761,
+ "magnitude_p95": 0.23938819688261911,
+ "measured": 200,
+ "not_measured": 0,
+ "first_failure": null
+}

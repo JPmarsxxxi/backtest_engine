@@ -1,0 +1,22 @@
+{
+ "task": "battery/iid_resample/price_path/linked_assets/power",
+ "seconds": 115.4,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "iid_resample",
+ "kind": "price_path",
+ "case": "linked_assets",
+ "measure": "power",
+ "events": 95,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.038,
+ "se": 0.0038239246854508,
+ "lower": 0.028838336662539384,
+ "upper": 0.04896617760724825,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

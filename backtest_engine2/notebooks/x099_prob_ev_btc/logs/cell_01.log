@@ -1,0 +1,15 @@
+====================================================================================================
+cell 1  |  source nb_cell_01.py  |  run 2026-09-05 13:45:47 -> 13:46:08 (21.0s)
+====================================================================================================
+1m panel:  2,905,626 bars   2017-08-18 00:00:00+00:00 -> 2023-03-19 23:59:00+00:00
+daily:     2,039 days   dropped for no valid close: ['2018-02-08']
+
+returns:   2,038
+cost bp:   mean 15.69   min 14.87   max 17.83   (spread part: 0.15 -> 3.14 bp)
+           at the OLD fixed 14.85 bp the sample would have been mispriced by up to 2.98 bp
+    up:   999   49.02%  [46.85, 51.19]
+  side:   108    5.30%  [4.41, 6.36]
+  down:   931   45.68%  [43.53, 47.85]
+[figure rendered inline]
+[plot] plots\cell_01_sample_splits_and_cost.png
+'plots\\cell_01_sample_splits_and_cost.png'

@@ -1,0 +1,4 @@
+real_ret_4 shape: (6818, 4)  (expect (6818, 4))
+gaussian           n=10  wall=82.4s  (8.24s/path)  Sharpe mean=+0.490 sd=0.746
+block_bootstrap    n=10  wall=78.8s  (7.88s/path)  Sharpe mean=-0.503 sd=1.088
+permutation        n=10  wall=85.8s  (8.58s/path)  Sharpe mean=-0.570 sd=0.816

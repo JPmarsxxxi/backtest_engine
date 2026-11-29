@@ -1,0 +1,2 @@
+n_total,n_buckets_present,min_bucket_n,buckets_trustworthy,rho_decile_headline,p_decile_headline,rho_quintile_robustness,p_quintile_robustness,rho_raw_barlevel_context,p_raw_barlevel_context,spearman_bar,verdict
+235791,10,19078,True,0.2727272727272727,0.44583834154275137,0.3,0.6238376647810728,0.061755345656423634,4.067297055836551e-205,0.6,REFUTED

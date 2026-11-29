@@ -1,0 +1,36 @@
+FTMO max per order (coins): {'BTC': 5.0, 'ETH': 50.0, 'XRP': 50000.0, 'LTC': 500.0, 'ADA': 500000.0, 'DOGE': 100000.0, 'DOT': 50000.0}
+ran hump_0.05  [26s]
+ran hump_0.10  [27s]
+ran hump_0.15  [27s]
+ran ema_0.5  [20s]
+ran ema_0.2  [19s]
+ran ema_0.05  [18s]
+ran ema_0.02 (NEW)  [20s]
+ran ema_0.01 (NEW)  [18s]
+ran every_4h  [5s]
+ran every_24h  [2s]
+ran every_48h (NEW)  [1s]
+ran every_168h (NEW)  [1s]
+
+checks: $0 traded on closed/stale coin-bars, engine gross == hand mid-to-mid, $0 unfilled — all 12 runs
+
+TRAIN 2022-04-01 -> 2023-03-20, rank book, $100k, costs on, NO liquidity cap (D32):
+            new  gross bp/h  of which market  cost bp/h  net bp/h  net Sharpe  gross t  turnover x/day  avg |net w|  orders/trade max  final equity $
+hump_0.05             0.766            0.046     19.418   -18.652     -70.477    3.126          27.020        0.017               3.0           0.013
+hump_0.10             0.839            0.146     16.993   -16.154     -56.813    3.157          24.483        0.084               3.0           0.109
+hump_0.15             0.789            0.054     14.815   -14.026     -47.206    2.800          21.988        0.136               3.0           0.664
+ema_0.5               0.811           -0.000     13.609   -12.798     -50.728    3.402          18.559        0.000               3.0           1.896
+ema_0.2               0.806           -0.000      7.962    -7.157     -28.218    3.239          10.641        0.000               3.0         226.616
+ema_0.05              0.623            0.000      3.519    -2.896     -11.939    2.568           4.397        0.000               3.0        8400.824
+ema_0.02    NEW       0.533           -0.000      1.988    -1.454      -6.099    2.221           2.292        0.000               3.0       28521.269
+ema_0.01    NEW       0.410           -0.000      1.417    -1.008      -4.351    1.753           1.472        0.000               3.0       41695.767
+every_4h              0.387            0.005      5.494    -5.107     -19.192    1.575           7.228        0.001               4.0        1284.669
+every_24h             0.608            0.019      1.246    -0.638      -2.541    2.443           1.273        0.005               8.0       56851.936
+every_48h   NEW       0.256            0.001      0.794    -0.538      -2.191    1.040           0.633        0.007               7.0       61903.426
+every_168h  NEW       0.332           -0.006      0.462    -0.130      -0.536    1.357           0.182        0.013               7.0       87531.213
+
+PICK (D29 rule over 12): every_168h | net Sharpe -0.54, net -0.130 bp/h, gross +0.332 (t 1.36), turnover 0.18x/day | BEST AT EDGE OF TESTED RANGE (D34: no further extension)
+K_cum_train after this cell: 1,439
+<IPython.core.display.Image object>
+[plot] plots\cell_05_nocap_gross_vs_turnover.png
+'plots\\cell_05_nocap_gross_vs_turnover.png'

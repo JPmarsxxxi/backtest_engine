@@ -81,12 +81,24 @@ def gross_tripwire(mid_entry, mid_exit, side, label="GROSS mid-to-mid (zero-cost
     return m, t, len(r)
 
 
-def spread_by_hour(sym, freq="1m", tz="Europe/London", data_dir=DATA):
+def spread_by_hour(sym, freq="1m", tz="Europe/London", data_dir=DATA, col="half_o_bp"):
     """Median half-spread (bp) by hour of day — run ONCE per new instrument so you know where the
-    data's spread moves on a clock (that's where clock-anchored signals get manufactured)."""
+    data's spread moves on a clock (that's where clock-anchored signals get manufactured).
+
+    col: which half-spread column to profile. Defaults to "half_o_bp" (minute OPEN) so existing
+    callers are unchanged. Pass "half_c_bp" for feeds that carry only the minute CLOSE — e.g. the
+    Dukascopy bi5 re-exports, where open/high/low are NaN by construction and the open-based
+    profile would silently come back all-NaN rather than erroring.
+    """
     df = load_mid_panel(sym, freq, data_dir)
+    if col not in df.columns:
+        raise KeyError(f"{col!r} not in mid panel; available: {sorted(df.columns)}")
+    if df[col].isna().all():
+        raise ValueError(
+            f"{sym}: {col} is entirely NaN — this feed has no {col.split('_')[1]} prices. "
+            f"Use col='half_c_bp' for close-only feeds.")
     hr = df.index.tz_convert(tz).hour
-    return df.groupby(hr)["half_o_bp"].median().rename(f"{sym} median half bp by {tz} hour")
+    return df.groupby(hr)[col].median().rename(f"{sym} median {col} by {tz} hour")
 
 
 if __name__ == "__main__":

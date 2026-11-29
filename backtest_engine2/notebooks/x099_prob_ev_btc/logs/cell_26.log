@@ -1,0 +1,73 @@
+====================================================================================================
+cell 26  |  source nb_cell_26.py  |  run 2026-09-06 11:13:26 -> 11:21:04 (458.1s)
+====================================================================================================
+========================================================================================================================
+THE FIVE CANDIDATES, shift-1 spec — the same set cell 10 chose from
+========================================================================================================================
+             retail_ls  non-null  21,788  (44.6% of TRAIN bars)
+              taker_ls  non-null  19,165  (39.3% of TRAIN bars)
+               funding  non-null  28,122  (57.6% of TRAIN bars)
+          toptrader_ls  non-null  14,594  (29.9% of TRAIN bars)
+    toptrader_count_ls  non-null  14,594  (29.9% of TRAIN bars)
+
+========================================================================================================================
+REAL — the pipeline run on the true series, choosing the feature by the same criterion
+========================================================================================================================
+  stage 1 picked : toptrader_count_ls  window z7  horizon 6h   (|IC t| 4.89)
+  stage 2 picked : lambda 1.0  q_out 0.9  MAXH 24.0h
+  RESULT         : shrunk +7.32 bp   net +18.63   t +1.88   n 703
+  NOTE: stage 1 did NOT pick retail_ls — the IC criterion and the arc's actual choice differ.
+
+========================================================================================================================
+NULL — 30 draws, each replaying BOTH stages
+========================================================================================================================
+ draw   offset                      stage-1 pick  |IC t|  best shrunk      net       t      n
+    0    23203              toptrader_ls lvl 12h    2.33        -2.90     8.30    0.61    740
+    1    37775                    funding lvl 6h    2.39         2.47    13.23    1.19    777
+    2    41261                 retail_ls lvl 12h    1.90        -2.10     2.61    0.30    952
+    3    32528         toptrader_count_ls lvl 6h    3.23         2.45    13.16    1.16    509
+    4     5613                    funding d1 12h    2.36        -0.64     3.79    0.48   1286
+    5    11964                   funding lvl 12h    1.99       -10.08    -9.48   -1.04   1111
+    6    34475                    taker_ls d1 6h    1.97         3.06    11.74    1.17    784
+    7     9221                   funding lvl 12h    1.71        -9.69    -8.86   -1.02   1238
+    8    40997        toptrader_count_ls lvl 12h    2.70        -0.11     8.44    0.80    640
+    9    17139               toptrader_ls lvl 6h    2.57        -6.84    -2.53   -0.15    395
+   10     2101                  taker_ls lvl 12h    2.79        -5.98    10.42    0.61    492
+   11     7925                    taker_ls d1 6h    1.67        -5.67    -5.02   -0.85   1123
+   12     6982                 retail_ls lvl 12h    2.14        -7.50    -5.33   -0.56    939
+   13    15472                    funding z7 12h    2.79         1.70     8.33    0.96   1165
+   14    45445                    funding lvl 6h    1.62        -1.37    18.55    0.85     64
+   15    12041                    funding d1 12h    2.24        -0.87     4.26    0.49   1182
+   16    44301                toptrader_ls z7 6h    2.32         6.36    24.42    1.92    513
+   17    26468         toptrader_count_ls lvl 6h    1.99        -1.16     5.26    0.50    451
+   18    45005          toptrader_count_ls d1 6h    2.99         3.92    13.51    1.26    587
+   19    44191         toptrader_count_ls d1 12h    2.43         1.05    10.27    0.98    726
+   20     2128                   taker_ls z7 12h    2.05        -3.54    16.03    0.97    539
+   21    21764              toptrader_ls lvl 12h    2.44         0.16    10.18    0.93    756
+   22    26233          toptrader_count_ls z7 6h    1.79         4.18    14.11    1.40    467
+   23    36734        toptrader_count_ls lvl 12h    3.09        -1.70     8.48    0.67    642
+   24    35400                     funding d1 6h    2.12         0.92    11.24    0.98    809
+   25    27971                   taker_ls z7 12h    1.97         3.55    16.40    1.47    742
+   26    31771         toptrader_count_ls lvl 6h    1.84        -0.87     7.78    0.65    413
+   27    24967                   taker_ls d1 12h    2.06        -5.11    -0.27   -0.02    826
+   28     2757        toptrader_count_ls lvl 12h    1.84        -4.90     1.75    0.14    640
+   29    31849         toptrader_count_ls z7 12h    2.28        -1.30     6.68    0.59    498
+
+========================================================================================================================
+VERDICT — our best against a null that also had to FIND the feature
+========================================================================================================================
+  null best-of-pipeline : mean -1.42  sd 4.17  max +6.36   (n=30)
+  our real              : +7.32 bp
+  nulls beating ours .... 0 of 30
+  WIDE-NULL p ........... 0.032   (cell 25's narrow null: 0.032)
+
+  which feature did noise pick? toptrader_count_ls 10, funding 8, taker_ls 6, toptrader_ls 4, retail_ls 2
+  how often did noise land on retail_ls? 7%  (1 in 5 = 20% if the criterion is uninformative)
+
+  VERDICT: SURVIVES THE WIDE NULL
+  Still not replayed: cell 9's 7 windows x 6 horizons x 2 targets, the cost/gate variants,
+  and the cadence test. A wider lower bound, not the whole search.
+========================================================================================================================
+[figure rendered inline]
+[plot] plots\cell_26_wide_null.png
+'plots\\cell_26_wide_null.png'

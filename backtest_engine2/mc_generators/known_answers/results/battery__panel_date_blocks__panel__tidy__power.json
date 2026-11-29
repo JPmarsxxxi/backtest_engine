@@ -1,0 +1,22 @@
+{
+ "task": "battery/panel_date_blocks/panel/tidy/power",
+ "seconds": 89.2,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "panel_date_blocks",
+ "kind": "panel",
+ "case": "tidy",
+ "measure": "power",
+ "events": 2383,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.9532,
+ "se": 0.0042242045405022684,
+ "lower": 0.9412257337630903,
+ "upper": 0.9634084276530257,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

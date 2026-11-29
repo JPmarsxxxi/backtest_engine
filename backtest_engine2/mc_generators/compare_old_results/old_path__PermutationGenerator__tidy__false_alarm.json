@@ -1,0 +1,19 @@
+{
+ "task": "old_path/PermutationGenerator/tidy/false_alarm",
+ "kind": "price_path",
+ "seed": 20261109,
+ "mc_standard_code_hash": "236242b93020bc50eabf8ebf710758b38ddf6741ad2248d261504d8dc062d45c",
+ "measure": "false_alarm",
+ "events": 93,
+ "n": 1900,
+ "nominal": 0.05,
+ "outcome": "pass",
+ "rate": 0.04894736842105263,
+ "se": 0.004949828468357388,
+ "lower": 0.037078884758793965,
+ "upper": 0.0631342917645138,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

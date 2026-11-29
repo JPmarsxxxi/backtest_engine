@@ -1,0 +1,91 @@
+====================================================================================================
+cell 12  |  source nb_cell_12.py  |  run 2026-09-06 01:02:58 -> 01:03:00 (1.4s)
+====================================================================================================
+================================================================================================================
+THE PRIOR, built from the whole search
+================================================================================================================
+  combos traded ............. 45 of 45
+  observed GROSS edge ....... mean +17.40  sd 19.48 bp
+  mean se ................... 13.26 bp
+  EMPIRICAL tau ............. sqrt(379.5 - 230.7) = 12.20 bp
+  mean cost ................. 11.68 bp
+  (prior mean on gross is 0: zero-sum before costs, and cell 11 measured beta ~ 0.)
+  NOTE the observed gross mean is +17.40, not 0 — a family-wide tilt this
+       prior deliberately refuses to credit. That makes the shrinkage conservative.
+
+  nominal trials ............ 45
+  distinct data series ...... 4 (retail & toptrader-count are one series, cell 11 rho 0.97)
+  windows x horizons ........ 3 x 3, nested and overlapping
+
+================================================================================================================
+THE COUNT-RATIO FAMILY, before and after
+================================================================================================================
+             feature     role  win   H     n      net     se      t   shrunk   p(>0)     verdict
+           retail_ls   signal   d1  24   370    64.33  20.53   3.13     5.64   70.5%   ambiguous
+  toptrader_count_ls  CONTROL   d1  24   237    57.69  23.96   2.41    -0.09   49.7%        dies
+  toptrader_count_ls  CONTROL  lvl  24   260    38.76  28.02   1.38    -6.45   28.2%        dies
+  toptrader_count_ls  CONTROL   z7  12   411    32.25  13.43   2.40     8.39   82.4%   ambiguous
+           retail_ls   signal  lvl  24   460    26.97  19.14   1.41    -2.93   38.8%        dies
+           retail_ls   signal   d1  12   756    20.98   9.83   2.13     8.42   86.4%   ambiguous
+  toptrader_count_ls  CONTROL  lvl  12   532    18.62  12.87   1.45     3.05   63.5%   ambiguous
+  toptrader_count_ls  CONTROL   z7  24   201    18.39  27.13   0.68    -9.42   19.9%        dies
+  toptrader_count_ls  CONTROL   d1  12   463    17.89  12.55   1.43     2.94   63.1%   ambiguous
+           retail_ls   signal   z7  12   714    16.31   9.68   1.68     5.80   77.8%   ambiguous
+           retail_ls   signal  lvl  12   900    15.24   9.21   1.66     5.77   78.4%   ambiguous
+  toptrader_count_ls  CONTROL   d1   6   944    15.03   6.67   2.25     9.49   94.8%    SURVIVES
+           retail_ls   signal   z7  24   363    14.50  19.08   0.76    -6.51   26.3%        dies
+  toptrader_count_ls  CONTROL   z7   6   817    14.29   6.79   2.10     8.77   93.0%    SURVIVES
+           retail_ls   signal   z7   6  1421    10.68   5.17   2.07     7.69   94.7%    SURVIVES
+           retail_ls   signal   d1   6  1507     9.08   5.13   1.77     6.38   91.1%    SURVIVES
+  toptrader_count_ls  CONTROL  lvl   6  1055     7.55   6.75   1.12     3.71   73.5%   ambiguous
+           retail_ls   signal  lvl   6  1779     5.95   4.61   1.29     4.10   82.9%   ambiguous
+
+  best of all 45: retail_ls d1 24h — classical +64.33 bp, shrunk +5.64 bp, p(>0) 70.5%
+
+================================================================================================================
+THE BOOK'S TABLE (ch3 p.43) for the best cell, prior N(-15.1, 12.2)
+================================================================================================================
+  true net edge bp   prior p(B)   lik p(A|B)   posterior
+               -60        0.07%     0.000000       0.00%
+               -40        8.13%     0.000000       0.01%
+               -20       60.31%     0.000004       3.84%
+                 0       30.44%     0.000143      65.95%
+                20        1.05%     0.001887      29.85%
+                40        0.00%     0.009625       0.36%
+                60        0.00%     0.019006       0.00%
+                80        0.00%     0.014525       0.00%
+               100        0.00%     0.004296       0.00%
+               120        0.00%     0.000492       0.00%
+  classical MLE +64.33 bp   posterior mode +0 bp   posterior mean +5.34 bp
+
+================================================================================================================
+SENSITIVITY — how much does the answer depend on the prior width?
+================================================================================================================
+   tau bp   best shrunk   best p(>0)   #p>50%   #p>90%
+     5.00        -10.64         1.4%        1        0
+    10.00          0.15        50.6%       13        2
+    12.20          5.64        70.5%       13        4
+    20.00         23.59        95.0%       20        7
+    40.00         47.78        99.6%       24       11
+  * = empirical prior
+
+================================================================================================================
+CONVERGENCE — trades needed for p(edge>0) > 90%   [cell 8 solved this for p>50%; this is the right bar]
+================================================================================================================
+   tau bp    n for p>90%   x current n   years @ 24h    status now
+     5.00          2,202          6.0x           6.0       not yet
+    10.00            751          2.0x           2.1       not yet
+    12.20            569          1.5x           1.6       not yet
+    20.00            299          0.8x           0.8 ALREADY THERE
+    40.00            147          0.4x           0.4 ALREADY THERE
+
+================================================================================================================
+--- pre-committed decision rule (empirical prior) ---
+  best cell p(true net edge > 0) ..... 70.5%   (survives >90%, dies <50%)
+  combos with p > 90% ................ 4 of 45
+  combos with p > 50% ................ 13 of 45
+  VERDICT: AMBIGUOUS
+================================================================================================================
+[figure rendered inline]
+[plot] plots\cell_12_crowd_shrinkage.png
+'plots\\cell_12_crowd_shrinkage.png'

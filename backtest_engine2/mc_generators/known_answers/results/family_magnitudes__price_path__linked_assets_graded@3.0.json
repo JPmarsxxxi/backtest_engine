@@ -1,0 +1,16 @@
+{
+ "task": "family_magnitudes/price_path/linked_assets_graded@3.0",
+ "seconds": 4.0,
+ "code_hash": "0aa43a8b7a9332c50afd14ceec6fd9c83eceda0ec39e36885f3862d18746fef4",
+ "workers": 12,
+ "family": "linked_assets_graded",
+ "kind": "price_path",
+ "strength": 3.0,
+ "feature": "linked_assets",
+ "magnitude_median": 0.22675535312959816,
+ "magnitude_p05": 0.18892419142947947,
+ "magnitude_p95": 0.25963060180921826,
+ "measured": 200,
+ "not_measured": 0,
+ "first_failure": null
+}

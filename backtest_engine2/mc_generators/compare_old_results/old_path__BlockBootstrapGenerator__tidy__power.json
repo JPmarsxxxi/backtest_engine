@@ -1,0 +1,19 @@
+{
+ "task": "old_path/BlockBootstrapGenerator/tidy/power",
+ "kind": "price_path",
+ "seed": 20261109,
+ "mc_standard_code_hash": "236242b93020bc50eabf8ebf710758b38ddf6741ad2248d261504d8dc062d45c",
+ "measure": "power",
+ "events": 2384,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.9536,
+ "se": 0.0042069960779634675,
+ "lower": 0.9416690497232262,
+ "upper": 0.9637633841562047,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

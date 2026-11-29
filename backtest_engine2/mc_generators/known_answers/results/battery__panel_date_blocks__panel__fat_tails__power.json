@@ -1,0 +1,22 @@
+{
+ "task": "battery/panel_date_blocks/panel/fat_tails/power",
+ "seconds": 102.5,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "panel_date_blocks",
+ "kind": "panel",
+ "case": "fat_tails",
+ "measure": "power",
+ "events": 2481,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.9924,
+ "se": 0.0017369214144572057,
+ "lower": 0.9866852154221808,
+ "upper": 0.9961357511214057,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

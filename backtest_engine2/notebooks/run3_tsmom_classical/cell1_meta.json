@@ -1,0 +1,66 @@
+{
+  "run_id": "run3-tsmom",
+  "specs_passed_gateE": [
+    "a-1904-04912",
+    "a-2607-00475"
+  ],
+  "merge": "skipped (pairing score 0)",
+  "implemented": "Classical 12m-sign TSMOM baseline (Moskowitz-style / Pollok baseline)",
+  "not_implemented": [
+    "a-1904-04912 Sharpe-optimised LSTM Deep Momentum Network",
+    "a-2607-00475 Portfolio Transformer / LSTM end-to-end Sharpe policy"
+  ],
+  "engine_gap": "(b) classical baseline only \u2014 neural primaries need training stack",
+  "universe": [
+    "ES=F",
+    "NQ=F",
+    "RTY=F",
+    "ZT=F",
+    "ZF=F",
+    "ZN=F",
+    "ZB=F",
+    "6E=F",
+    "6J=F",
+    "CL=F",
+    "NG=F",
+    "GC=F",
+    "HG=F",
+    "SI=F",
+    "ZC=F",
+    "ZW=F"
+  ],
+  "price_source": "yfinance continuous futures (\u2260 paper Barchart volume/OI rolls)",
+  "costs": "Spread half_bps=1 (~2bp round-trip proxy for Pollok \u03bb=2bp) + LiquidityCap",
+  "oos_start": "2011-01-01",
+  "dropped_extreme_ret_days": 8,
+  "dropped_extreme_ret_dates": [
+    "2000-11-17",
+    "2000-12-29",
+    "2003-02-24",
+    "2009-09-29",
+    "2020-04-20",
+    "2020-04-21",
+    "2020-04-22",
+    "2022-01-27"
+  ],
+  "universe_loaded": [
+    "ES=F",
+    "NQ=F",
+    "ZT=F",
+    "ZF=F",
+    "ZN=F",
+    "ZB=F",
+    "6E=F",
+    "6J=F",
+    "CL=F",
+    "NG=F",
+    "GC=F",
+    "HG=F",
+    "SI=F",
+    "ZC=F",
+    "ZW=F"
+  ],
+  "universe_dropped": [
+    "RTY=F"
+  ]
+}

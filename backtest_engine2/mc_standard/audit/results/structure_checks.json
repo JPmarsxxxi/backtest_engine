@@ -1,0 +1,119 @@
+{
+ "engine_agrees_with_tensor": {
+  "paths": 60,
+  "correlation": 0.9061198260967324,
+  "note": "Weights set at t earn the return of t+1 in Engine, so the tensor score uses the signal lagged one row.",
+  "risk_config_used": "<class 'backtest.risk.config.RiskConfig'"
+ },
+ "engine_reproducibility": {
+  "same_seed_identical": true,
+  "one_and_two_jobs_identical": true,
+  "result_fields": [
+   "path_returns",
+   "path_equity",
+   "initial_capital",
+   "n_paths",
+   "seed",
+   "generator_configs"
+  ],
+  "note": "The result stores one seed and no per-path state, failures or plan."
+ },
+ "nonfinite_paths_are_dropped_silently": {
+  "paths": 5,
+  "paths_with_no_data": 1,
+  "raised": false,
+  "sharpe_mean": 0.1289513481649714,
+  "fields_reporting_a_failed_count": [
+   "max_drawdown_mean",
+   "max_drawdown_std",
+   "max_drawdown_min",
+   "max_drawdown_max",
+   "ann_return_mean",
+   "ann_return_std",
+   "ann_return_min",
+   "ann_return_max",
+   "ann_vol_mean",
+   "ann_vol_std",
+   "ann_vol_min",
+   "ann_vol_max",
+   "total_return_mean",
+   "total_return_std",
+   "total_return_min",
+   "total_return_max",
+   "information_ratio_mean",
+   "information_ratio_std",
+   "information_ratio_min",
+   "information_ratio_max"
+  ],
+  "table_columns": [
+   "sharpe_mean",
+   "sharpe_q05",
+   "sharpe_q50",
+   "sharpe_q95"
+  ]
+ },
+ "cache_key_collision": {
+  "different_inputs": true,
+  "same_config": true,
+  "cache_hit": true,
+  "served_wrong_paths": true
+ },
+ "replay_is_degenerate_at_full_length": {
+  "n_steps_equals_history": true,
+  "all_paths_identical_to_real": true
+ },
+ "sobol_and_multivariate_limits": {
+  "sobol_250_steps_200_assets": "ValueError: Maximum supported dimensionality is 21201.",
+  "multivariate_fit_one_asset": "ValueError: cov must be (1, 1) to match mu, got ()"
+ },
+ "antithetic_error_if_treated_as_independent": {
+  "even_metric_plain_se": 0.010121193796388338,
+  "even_metric_pair_se": 0.014313887403810819,
+  "understated_by": 1.4142489208060227,
+  "odd_metric_plain_se": 0.007061031336713645,
+  "odd_metric_pair_se": 0.0
+ },
+ "lambert_w_forces_sample_moments": {
+  "tensor_mean_equals_base_mean": true,
+  "tensor_std_equals_base_std": true,
+  "note": "Rescaled across the whole tensor, so paths depend on each other (B4, O6)."
+ },
+ "permutation_preserves_assets": {
+  "cross_section_kept_by_row": true
+ },
+ "_block_lengths": {
+  "tidy": {
+   "old_fit_median": 2.0,
+   "corrected_median": 0.8887538063689744
+  },
+  "fat_tails": {
+   "old_fit_median": 2.0,
+   "corrected_median": 1.3490514982404922
+  },
+  "slow_signals": {
+   "old_fit_median": 100.0,
+   "corrected_median": 35.54416273831252
+  }
+ },
+ "fingerprint_noise": {
+  "runs": 300,
+  "failed": 0,
+  "threshold": 0.5,
+  "share_above_threshold": {
+   "momentum": 0.13,
+   "mean_reversion": 0.09666666666666666,
+   "vol_clustering": 0.1,
+   "jump_diffusion": 0.38,
+   "cross_section": 0.11333333333333333
+  },
+  "sd_of_score_across_seeds": {
+   "momentum": 1.0702418570621461,
+   "mean_reversion": 0.7693515587791665,
+   "vol_clustering": 1.0717373841312503,
+   "jump_diffusion": 1.0189036733647565,
+   "cross_section": 1.009625904581033
+  },
+  "any_axis_routes": 0.4533333333333333,
+  "select_generators_default_threshold": 0.5
+ }
+}

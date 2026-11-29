@@ -1,0 +1,166 @@
+{
+ "task": "recovery/dcc",
+ "seconds": 171.5,
+ "code_hash": "889c91d2370be9405bdb1ca3ff515365b2895b60f11d175ece513017f775ce89",
+ "workers": 12,
+ "design": "Engle (2002) sec. 5: h1 = .01 + .05 r^2 + .94 h, h2 = .5 + .2 r^2 + .5 h, 1,000 rows; ramp clipped at 0.999",
+ "note": "DCC is wrong by construction on most paths, so this measures tracking error, not recovery (M1)",
+ "results": {
+  "constant": {
+   "mean_abs_correlation_error": {
+    "kind": "mean",
+    "value": 0.006978751812122493,
+    "se": 0.00012680526282875994,
+    "lower": 0.006652123100283952,
+    "upper": 0.007305380523961033,
+    "confidence": 0.99,
+    "n": 792,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "a_median": 0.014144628876925996,
+   "b_median": 0.7910715225649294,
+   "refused": 1108,
+   "attempted": 1900,
+   "by_reason": {
+    "constraint": 1107,
+    "no_convergence": 1
+   },
+   "refused_share": {
+    "kind": "rate",
+    "value": 0.5831578947368421,
+    "se": 0.011311027794123758,
+    "lower": 0.5535784177156571,
+    "upper": 0.612316316448385,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "exact"
+   }
+  },
+  "sine": {
+   "mean_abs_correlation_error": {
+    "kind": "mean",
+    "value": 0.13854753330869066,
+    "se": 0.0002660807540865985,
+    "lower": 0.13786215470520402,
+    "upper": 0.1392329119121773,
+    "confidence": 0.99,
+    "n": 1885,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "a_median": 0.08541508627341615,
+   "b_median": 0.8978212343381224,
+   "refused": 15,
+   "attempted": 1900,
+   "by_reason": {
+    "constraint": 15
+   },
+   "refused_share": {
+    "kind": "rate",
+    "value": 0.007894736842105263,
+    "se": 0.0020303499792036334,
+    "lower": 0.0036348915273519394,
+    "upper": 0.014771859501725798,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "exact"
+   }
+  },
+  "fast_sine": {
+   "mean_abs_correlation_error": {
+    "kind": "mean",
+    "value": 0.2261583723381235,
+    "se": 0.0001322361175827697,
+    "lower": 0.22581775467146625,
+    "upper": 0.22649899000478074,
+    "confidence": 0.99,
+    "n": 1881,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "a_median": 0.140094249603059,
+   "b_median": 0.4590927885153292,
+   "refused": 19,
+   "attempted": 1900,
+   "by_reason": {
+    "constraint": 19
+   },
+   "refused_share": {
+    "kind": "rate",
+    "value": 0.01,
+    "se": 0.0022826577307580465,
+    "lower": 0.005087235816690181,
+    "upper": 0.017503496558466697,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "exact"
+   }
+  },
+  "step": {
+   "mean_abs_correlation_error": {
+    "kind": "mean",
+    "value": 0.07183353616077062,
+    "se": 0.00019963754982937112,
+    "lower": 0.07131930390983142,
+    "upper": 0.07234776841170983,
+    "confidence": 0.99,
+    "n": 1889,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "a_median": 0.03919996633333489,
+   "b_median": 0.9584180709843434,
+   "refused": 11,
+   "attempted": 1900,
+   "by_reason": {
+    "constraint": 11
+   },
+   "refused_share": {
+    "kind": "rate",
+    "value": 0.005789473684210527,
+    "se": 0.001740531630621784,
+    "lower": 0.0022778062774282165,
+    "upper": 0.011951944273877262,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "exact"
+   }
+  },
+  "ramp": {
+   "mean_abs_correlation_error": {
+    "kind": "mean",
+    "value": 0.15549239930409842,
+    "se": 0.0002620330368066568,
+    "lower": 0.15481744692939392,
+    "upper": 0.1561673516788029,
+    "confidence": 0.99,
+    "n": 1883,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "a_median": 0.09111270564557282,
+   "b_median": 0.8829486350650142,
+   "refused": 17,
+   "attempted": 1900,
+   "by_reason": {
+    "constraint": 17
+   },
+   "refused_share": {
+    "kind": "rate",
+    "value": 0.008947368421052631,
+    "se": 0.002160325635711161,
+    "lower": 0.004351328132697512,
+    "upper": 0.01614677863113163,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "exact"
+   }
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "task": "old_path/GaussianGenerator/slow_signals/false_alarm",
+ "kind": "price_path",
+ "seed": 20261109,
+ "mc_standard_code_hash": "236242b93020bc50eabf8ebf710758b38ddf6741ad2248d261504d8dc062d45c",
+ "measure": "false_alarm",
+ "events": 783,
+ "n": 1900,
+ "nominal": 0.05,
+ "outcome": "fail",
+ "rate": 0.41210526315789475,
+ "se": 0.011292161119799155,
+ "lower": 0.3830073368070601,
+ "upper": 0.4416482379485395,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

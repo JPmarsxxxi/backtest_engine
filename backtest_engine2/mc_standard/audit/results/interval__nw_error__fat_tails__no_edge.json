@@ -1,0 +1,22 @@
+{
+ "measure": "coverage",
+ "events": 1779,
+ "n": 1900,
+ "nominal": 0.95,
+ "outcome": "fail",
+ "rate": 0.9363157894736842,
+ "se": 0.005602092271546769,
+ "lower": 0.9204965716867759,
+ "upper": 0.9498991202758785,
+ "full_precision": true,
+ "truth": 0.0,
+ "truth_se": 0.0,
+ "runs": 1900,
+ "completed": 1900,
+ "failed": 0,
+ "first_failure": null,
+ "task": "interval/nw_error/fat_tails/no_edge",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 6.558444700000109
+}

@@ -1,0 +1,38 @@
+====================================================================================================
+cell 7  |  source nb_cell_07.py  |  run 2026-09-06 16:09:08 -> 16:09:12 (3.5s)
+====================================================================================================
+======================================================================================================================
+DECOMPOSING THE LIKELIHOOD — what is actually earning the weight?
+======================================================================================================================
+   lambda   mean ACCURACY   mean CONFIDENCE        sum   vs lam=1.0  mean weight
+    1.000         -0.5039           -6.4731    -6.9771      +0.0000        0.079
+    0.999         -0.6126           -6.3726    -6.9853      -0.0082        0.047
+    0.995         -0.5237           -6.3313    -6.8550      +0.1221        0.071
+    0.990         -0.5111           -6.2855    -6.7967      +0.1804        0.803
+
+  lam=0.99 beats lam=1.0 by +0.1804 nats per observation, split as:
+    ACCURACY term   -0.0072   (4% of the gap)
+    CONFIDENCE term +0.1876   (96% of the gap)
+    -> DRIVER: CONFIDENCE — the weighting rewards small variance, not good forecasts
+
+======================================================================================================================
+IS THE FAST FILTER OVERCONFIDENT?  a calibrated forecast has |resid|/sqrt(S) ~ 0.798
+======================================================================================================================
+   lambda   mean |z|                           reading     mean s2   mean sd(b)   final b   b / sd(b)
+    1.000      0.692       under-confident — too vague       71076         6.71     -24.5         3.6
+    0.999      0.749                        calibrated       64080        10.18     -51.2         5.0
+    0.995      0.736                        calibrated       62749        17.59    -109.0         6.2
+    0.990      0.748                        calibrated       60665        23.91    -137.2         5.7
+
+  |z| ~ 0.798 is the mean of a half-normal — what a correctly calibrated forecast gives.
+  Above that: the filter's stated uncertainty is too small for the errors it actually makes.
+
+======================================================================================================================
+--- verdict ---
+  the weight is driven by: CONFIDENCE — the weighting rewards small variance, not good forecasts
+  filters that are overconfident: none
+  No fix proposed here. Cause first.
+======================================================================================================================
+[figure rendered inline]
+[plot] plots\cell_07_likelihood_decomposition.png
+'plots\\cell_07_likelihood_decomposition.png'

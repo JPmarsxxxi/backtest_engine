@@ -1,0 +1,31 @@
+====================================================================================================
+cell 3  |  source nb_cell_03.py  |  run 2026-09-06 14:44:26 -> 14:44:28 (1.3s)
+====================================================================================================
+============================================================================================================
+SPREAD — FTMO's contractual level, shaped by measured Binance widening
+============================================================================================================
+  FTMO $1.00 as half-bp   median 0.1680   min 0.0729 (at $68,634)   max 0.5027 (at $9,946)
+  widening multiplier     median 1.00   p95 3.72   max 8.99
+  charged half-bp         median 0.1686   p95 0.6529
+  -> ROUND TRIP spread    median 0.3372 bp (#044 measured 0.16 bp at ~$62k)
+
+============================================================================================================
+RECONCILIATION — engine's CompositeCostModel vs the strategy's cost_bp() assumption
+============================================================================================================
+                     t     price  engine RT bp  cost_bp() bp     diff  nights
+2021-01-04 06:00:00+00:00    33,100         7.629         7.629   +0.000     0.0
+2021-09-11 17:00:00+00:00    45,626        14.775        14.775   +0.000     1.0
+2022-05-19 19:00:00+00:00    29,967        14.787        14.787   +0.000     1.0
+2023-01-24 19:00:00+00:00    23,019        15.381        15.381   -0.000     1.0
+2023-08-26 03:00:00+00:00    26,087         7.206         7.206   +0.000     0.0
+
+  max |engine - assumed| = 0.000 bp   mean 0.000 bp
+  AGREE — the strategy decides against the bill it pays
+
+  component breakdown on a $1m round trip at the median price:
+      commission    6.500 bp
+          spread    0.308 bp
+      swap/night    8.220 bp  (x3 on the Friday roll, BOTH sides)
+[figure rendered inline]
+[plot] plots\cell_03_costs.png
+'plots\\cell_03_costs.png'

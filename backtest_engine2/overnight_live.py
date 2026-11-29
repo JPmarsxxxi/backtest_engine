@@ -204,8 +204,103 @@ def log_rows(rows):
     df.to_parquet(LOG, index=False)
 
 
-def step(sym, st):
-    now = datetime.now(timezone.utc).astimezone(NY)
+# ---- trade lifecycle logging (added 2026-11-01, live-trading BACKLOG step 4a, option b) ---------------
+# Every position now leaves TWO append-only rows keyed by trade_id (= MT5 position ticket):
+#   action="open"  written the moment an entry is CONFIRMED
+#   action="trade" written when it is closed, by the scheduled 09:30 exit OR the daytime watchdog
+# An "open" row with no matching "trade" row = a position the code entered but never closed itself;
+# the MT5 reconciliation (step 4b) picks those up. Before this, a watchdog close wrote NOTHING, so the
+# log was survivorship-biased toward clean exits (first seen 2026-08-13: raw +31.7bp vs true +16.1bp).
+
+def deal_summary(position_ticket, tries=6, wait_s=0.5):
+    """Real fills and account P&L for one position from MT5's own deal history. order_send's result.price
+    is not reliably populated on this broker (the #045 0.00-fill bug, ops-live-scheduling.md 2026-09-08).
+    Retries briefly because the closing deal can lag the order by a moment. None if not found."""
+    for _ in range(tries):
+        try:
+            deals = mt5.history_deals_get(position=position_ticket) or ()
+        except Exception:
+            deals = ()
+        outs = [d for d in deals if d.entry in (mt5.DEAL_ENTRY_OUT, mt5.DEAL_ENTRY_OUT_BY)]
+        if outs:
+            ins = [d for d in deals if d.entry == mt5.DEAL_ENTRY_IN]
+            vol = sum(d.volume for d in outs)
+            return {"entry_fill_deal": (ins[0].price if ins else None),
+                    "exit_fill_deal": (sum(d.price * d.volume for d in outs) / vol if vol else None),
+                    "deal_profit": float(sum(d.profit for d in deals)),
+                    "deal_commission": float(sum(d.commission for d in deals)),
+                    "deal_swap": float(sum(d.swap for d in deals)),
+                    "deal_fee": float(sum(getattr(d, "fee", 0.0) for d in deals))}
+        time.sleep(wait_s)
+    return None
+
+
+def minutes_late(rec, now):
+    """Minutes between the scheduled exit (09:30 NY on the day after entry) and now. 0 = on time."""
+    try:
+        et = datetime.fromisoformat(rec["entry_time"]).astimezone(NY)
+        sched = (et + pd.Timedelta(days=1)).replace(hour=EXIT[0], minute=EXIT[1], second=0, microsecond=0)
+        return round((now - sched).total_seconds() / 60.0, 1)
+    except Exception:
+        return None
+
+
+def close_and_log(sym, st, now, tag, reason):
+    """Close every leg of the open position BY TICKET and log one 'trade' row per closed leg.
+    reason = 'scheduled' (09:30 window) or 'watchdog' (daytime safety close). State is cleared only once
+    every leg is truly closed; a rejected close keeps the state so the next tick retries."""
+    rec = st["open"]
+    positions = [p for p in our_positions() if (rec.get("ticket") and p.ticket == rec["ticket"])
+                 or (not rec.get("ticket") and p.symbol == sym)]
+    acct = mt5.account_info()
+    base = {"date": str(now.date()), "action": "trade", "symbol": sym, "side": "BUY",
+            "entry_time": rec["entry_time"], "exit_time": str(now), "sma200": rec.get("sma200"),
+            "entry_half_bp": rec.get("entry_half_bp"), "dry": DRY,
+            "account": (acct.login if acct else None), "trade_id": rec.get("ticket"),
+            "exit_reason": reason, "exit_delay_min": minutes_late(rec, now)}
+    if not positions:
+        # Closed by something other than this code (by hand, broker, stop-out). Log it from deal history
+        # if MT5 has it, so the trade is not lost; else just say so.
+        ds = deal_summary(rec["ticket"], tries=1) if (rec.get("ticket") and not DRY) else None
+        print(f"{tag}: {reason} exit — no open position found (already flat)"
+              + ("; logged from deal history" if ds else ""))
+        if ds and ds["exit_fill_deal"]:
+            ef = rec["entry_fill"]
+            log_rows([{**base, "exit_reason": f"{reason}_found_flat", "entry_fill": ef,
+                       "exit_fill": ds["exit_fill_deal"], "fill_source": "deal",
+                       "net_bp": (ds["exit_fill_deal"] - ef) / ef * 1e4 if ef else float("nan"), **ds}])
+        st["open"] = None
+        return
+    rows, all_closed = [], True
+    for p in positions:
+        xfill, xmid, xhalf, rc = close_position(p)
+        if not (DRY or rc == str(mt5.TRADE_RETCODE_DONE)):   # honest: don't log/clear a rejected close
+            all_closed = False
+            alert(f"#023 {reason} close REJECTED rc={rc} — position {p.ticket} STILL OPEN, will retry")
+            continue
+        try:
+            ds = None if DRY else deal_summary(p.ticket)
+            src = "deal" if (ds and ds["exit_fill_deal"]) else "quote"
+            if src == "deal":
+                xfill = ds["exit_fill_deal"]
+            ef, emid = rec["entry_fill"], rec["entry_mid"]
+            net_bp = (xfill - ef) / ef * 1e4 if ef else float("nan")       # LONG
+            gross_bp = (xmid - emid) / emid * 1e4 if emid else float("nan")
+            rows.append({**base, "trade_id": p.ticket, "entry_fill": ef, "exit_fill": xfill,
+                         "exit_half_bp": xhalf, "gross_bp": gross_bp, "net_bp": net_bp,
+                         "fill_source": src, **(ds or {})})
+            print(f"{tag}: EXIT ({reason}) close {xfill:.1f} | gross {gross_bp:+.2f}bp "
+                  f"net {net_bp:+.2f}bp rc={rc} fill={src}")
+        except Exception as e:
+            print(f"{tag}: EXIT ({reason}) closed (rc={rc}) but metric/log failed: {e}")
+    if rows:
+        log_rows(rows)
+    if all_closed:
+        st["open"] = None
+
+
+def step(sym, st, now=None):
+    now = now or datetime.now(timezone.utc).astimezone(NY)
     tag = f"{now:%Y-%m-%d %H:%M:%S} NY (wd {now.weekday()})"
     eh, em = ENTER
     xh, xm = EXIT
@@ -237,6 +332,14 @@ def step(sym, st):
                 st["entered_on"] = now.date()
                 print(f"{tag}: ENTER LONG (regime ON, px {price:.1f} > 200d {sma:.1f}) "
                       f"fill {p.price_open:.1f} half {half:.3f}bp ticket {p.ticket} rc={rc}")
+                try:                                       # lifecycle: the 'open' half of the trade record
+                    acct = mt5.account_info()
+                    log_rows([{"date": str(now.date()), "action": "open", "symbol": sym, "side": "BUY",
+                               "entry_time": str(now), "entry_fill": p.price_open, "sma200": sma,
+                               "entry_half_bp": half, "dry": DRY, "trade_id": p.ticket,
+                               "account": (acct.login if acct else None)}])
+                except Exception as e:
+                    print(f"{tag}: entry logged to state but 'open' row failed: {e}")
             else:                                          # reopen edge rejected / no fill -> retry next loop
                 print(f"{tag}: entry not filled (rc={rc}) — market reopening, retrying...", flush=True)
                 if now.minute >= em + ENTER_RETRY_MIN - 1:  # window nearly over -> give up tonight (no phantom)
@@ -245,45 +348,15 @@ def step(sym, st):
 
     # EXIT: next morning ~09:30 NY, position open
     if st["open"] is not None and now.hour == xh and now.minute >= xm and now.minute < xm + 20:
-        rec = st["open"]
-        positions = [p for p in our_positions() if (rec.get("ticket") and p.ticket == rec["ticket"])
-                     or (not rec.get("ticket") and p.symbol == sym)]
-        if not positions:
-            print(f"{tag}: EXIT — no open position found (already flat)")
-            st["open"] = None
-        else:
-            rows = []
-            all_closed = True
-            for p in positions:
-                xfill, xmid, xhalf, rc = close_position(p)
-                if not (DRY or rc == str(mt5.TRADE_RETCODE_DONE)):   # honest: don't log/clear a rejected close
-                    all_closed = False
-                    alert(f"#023 EXIT close REJECTED rc={rc} — position {p.ticket} STILL OPEN, will retry")
-                    continue
-                try:
-                    ef, emid = rec["entry_fill"], rec["entry_mid"]
-                    net_bp = (xfill - ef) / ef * 1e4 if ef else float("nan")       # LONG
-                    gross_bp = (xmid - emid) / emid * 1e4 if emid else float("nan")
-                    acct = mt5.account_info()
-                    rows.append({"date": str(now.date()), "action": "trade", "symbol": sym, "side": "BUY",
-                                 "entry_time": rec["entry_time"], "exit_time": str(now),
-                                 "entry_fill": ef, "exit_fill": xfill, "sma200": rec.get("sma200"),
-                                 "entry_half_bp": rec["entry_half_bp"], "exit_half_bp": xhalf,
-                                 "gross_bp": gross_bp, "net_bp": net_bp, "dry": DRY,
-                                 "account": (acct.login if acct else None)})
-                    print(f"{tag}: EXIT close {xfill:.1f} | gross {gross_bp:+.2f}bp net {net_bp:+.2f}bp rc={rc}")
-                except Exception as e:
-                    print(f"{tag}: EXIT closed (rc={rc}) but metric/log failed: {e}")
-            if rows:
-                log_rows(rows)
-            if all_closed:               # only mark flat once every leg truly closed; else retry next loop + watchdog
-                st["open"] = None
+        close_and_log(sym, st, now, tag, "scheduled")
 
-    # watchdog: between 10:00 and 17:59 NY we must be flat (missed exit / orphan into rollover)
+    # watchdog: between 10:00 and 17:59 NY we must be flat (missed exit / orphan into rollover).
+    # Now closes by ticket AND logs the trade (exit_reason='watchdog'); keeps state if a close is rejected.
     if st["open"] is not None and 10 <= now.hour < 18:
-        print(f"{tag}: watchdog — position open in daytime, flattening (missed exit?)")
-        flatten("watchdog")
-        st["open"] = None
+        print(f"{tag}: watchdog — position open in daytime, closing + logging (missed exit?)")
+        alert(f"#023 missed the 09:30 exit — watchdog closing ticket {st['open'].get('ticket')} "
+              f"{minutes_late(st['open'], now)} min late")
+        close_and_log(sym, st, now, tag, "watchdog")
 
 
 def main():

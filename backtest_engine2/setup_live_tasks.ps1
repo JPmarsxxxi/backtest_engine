@@ -21,10 +21,17 @@ $pyw  = "C:\ProgramData\anaconda3\pythonw.exe"
 
 $tasks = @(
   # FX_016_v1_tick REMOVED 2026-07-15 (killed on its pre-committed criterion — do not re-add)
-  @{ Name = "FX_016_v2_tick";     Args = "strat_tick.py --kind fx --module fx_seasonal_live_v2" },
-  @{ Name = "FX_016_v3_tick";     Args = "strat_tick.py --kind fx --module fx_seasonal_live_v3" },
+  # FX_016_v2_tick REMOVED 2026-08-13 (control group's job done: 10 B-only nights reproduced the
+  #   EUR > GBP > JPY ranking that drove the drop — decision confirmed, no reason to keep paying)
+  # FX_016_v3_tick REMOVED 2026-08-13 (FTMO commission $0.50/leg round-trip ~= 2.00 bp/night on
+  #   {EUR,AUD,NZD} vs a +1.24 bp/night expectation -> expected-negative before the test even runs;
+  #   never modelled in any x016* script. Commission recompute pending — do not re-add without it)
   @{ Name = "US500_023_tick";     Args = "strat_tick.py --kind overnight --module overnight_live" },
-  @{ Name = "US500_023_v2_tick";  Args = "strat_tick.py --kind overnight --module overnight_live_v2" }
+  @{ Name = "US500_023_v2_tick";  Args = "strat_tick.py --kind overnight --module overnight_live_v2" },
+  # #045 funding-squeeze on BTCUSD, added 2026-09-02. Candidate (a) - the hand-written rule, the only
+  # one of the three that fits FTMO's 10% drawdown limit at 1x. Magic 160165. Pre-committed kill line
+  # is in the module docstring; the tick writes KILL= into data/crypto_squeeze_status.txt if breached.
+  @{ Name = "BTC_045_squeeze_tick"; Args = "strat_tick.py --kind crypto --module crypto_squeeze_live" }
 )
 
 foreach ($t in $tasks) {

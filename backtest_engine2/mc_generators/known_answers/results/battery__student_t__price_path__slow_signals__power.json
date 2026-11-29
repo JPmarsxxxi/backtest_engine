@@ -1,0 +1,22 @@
+{
+ "task": "battery/student_t/price_path/slow_signals/power",
+ "seconds": 16.8,
+ "code_hash": "2a54bd1baac9518aa05beddb430b262e5768d6a687be928b6b3c6ca332a32f74",
+ "workers": 12,
+ "generator": "student_t",
+ "kind": "price_path",
+ "case": "slow_signals",
+ "measure": "power",
+ "events": 444,
+ "n": 471,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.9426751592356688,
+ "se": 0.010711295642603634,
+ "lower": 0.9092708959743582,
+ "upper": 0.966735904949044,
+ "full_precision": false,
+ "failed_repetitions": 2029,
+ "bias": null,
+ "first_failure": "FitRefused: [not_identified] The multivariate t likelihood still rises at nu = 400: the data show no tails heavier than the normal. Found: {'best_grid_nu': 400.0}. Expected: 'an interior maximum in nu'."
+}

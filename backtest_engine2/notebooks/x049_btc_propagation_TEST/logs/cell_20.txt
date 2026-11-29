@@ -1,0 +1,98 @@
+Timeline: 6818 bars   Splits: 15   Paths: 5   Purge: 48   Embargo: 68
+
+BASKET: splits=15 paths=5 path_returns shape=(6818, 5)
+Final equity per path: {'path_0': 1782942.0, 'path_1': 1782942.0, 'path_2': 1782942.0, 'path_3': 1782942.0, 'path_4': 1719283.0}
+
+ADA-ONLY: splits=15 paths=5 path_returns shape=(6818, 5)
+Final equity per path: {'path_0': 1733306.0, 'path_1': 1733306.0, 'path_2': 1733306.0, 'path_3': 1733306.0, 'path_4': 1676090.0}
+
+CPCV aggregate metrics (5 paths each):
+               basket_mean  basket_std  basket_min  basket_max  ada_mean  ada_std  ada_min  ada_max
+sharpe              0.326       0.008       0.310       0.329     0.292    0.007    0.280    0.296
+calmar              0.106       0.003       0.101       0.107     0.109    0.003    0.104    0.110
+max_drawdown        0.225       0.000       0.225       0.225     0.214    0.000    0.214    0.214
+psr                 0.949       0.004       0.941       0.951     0.931    0.005    0.923    0.933
+total_return        0.770       0.028       0.719       0.783     0.722    0.026    0.676    0.733
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:83: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  eq.index = eq.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:83: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  eq.index = eq.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:83: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  eq.index = eq.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:83: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  eq.index = eq.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:83: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  eq.index = eq.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:83: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  eq.index = eq.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:83: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  eq.index = eq.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:83: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  eq.index = eq.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:83: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  eq.index = eq.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:24: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  out.index = out.index.to_period("M")
+C:\Users\User\backtest_engine\backtest\metrics\period.py:83: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  eq.index = eq.index.to_period("M")
+<Figure size 1430x462 with 2 Axes>
+[plot] plots\cell_20_cpcv_paths.png
+'plots\\cell_20_cpcv_paths.png'

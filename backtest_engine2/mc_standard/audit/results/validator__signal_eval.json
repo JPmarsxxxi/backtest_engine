@@ -1,0 +1,34 @@
+{
+ "same_maker_trusted": {
+  "measure": "power",
+  "events": 2500,
+  "n": 2500,
+  "nominal": null,
+  "outcome": "reported",
+  "rate": 1.0,
+  "se": 8e-06,
+  "lower": 0.997882917241065,
+  "upper": 1.0,
+  "full_precision": true
+ },
+ "wrong_overlap_trusted": {
+  "measure": "power",
+  "events": 0,
+  "n": 2500,
+  "nominal": null,
+  "outcome": "reported",
+  "rate": 0.0,
+  "se": 8e-06,
+  "lower": 0.0,
+  "upper": 0.0021170827589349823,
+  "full_precision": true
+ },
+ "runs": 2500,
+ "completed": 2500,
+ "failed": 0,
+ "first_failure": null,
+ "task": "validator/signal_eval",
+ "seed": 20261109,
+ "code_hash": "02b04d541c7cd80a9ba98fcbecf81b9d44a029b6ff0e1e45cb2611f659b26370",
+ "seconds": 23.081000000005588
+}

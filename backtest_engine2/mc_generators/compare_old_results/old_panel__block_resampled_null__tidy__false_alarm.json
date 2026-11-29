@@ -1,0 +1,19 @@
+{
+ "task": "old_panel/block_resampled_null/tidy/false_alarm",
+ "kind": "panel",
+ "seed": 20261109,
+ "mc_standard_code_hash": "236242b93020bc50eabf8ebf710758b38ddf6741ad2248d261504d8dc062d45c",
+ "measure": "false_alarm",
+ "events": 104,
+ "n": 1900,
+ "nominal": 0.05,
+ "outcome": "pass",
+ "rate": 0.05473684210526316,
+ "se": 0.0052184248592244695,
+ "lower": 0.04216290877268629,
+ "upper": 0.06959639584432555,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

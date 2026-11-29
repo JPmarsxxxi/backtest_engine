@@ -47,6 +47,31 @@ Decomposes into:
 
 Each row → one or more announced cells. If C1-C3 fail in your data, the hypothesis is dead — there is no signal to construct, and you stop the hunt before writing `signal_construction.py`.
 
+### The decomposition floor — ten questions every decomposition must have considered
+
+Step 2 below has a menu of tools. This is its counterpart for Step 1: the *minimum set of questions* a
+decomposition is answerable for. It exists because the decomposition decides everything downstream —
+tools are only chosen once the sub-claims exist, so a hole here cannot be recovered later.
+
+| # | question | what it catches |
+|---|---|---|
+| 1 | **Existence** — does the input exist, vary, and have enough usable coverage in our window? | degenerate columns, duplicate columns, coverage holes — before cells are spent on them |
+| 2 | **Assumption** — what does the claim's story take for granted? Test that directly | a mechanism resting on something that isn't true here |
+| 3 | **Impostor** — is this secretly something we already have for free: price, trailing return, volatility, a twin series? | the #045 artifacts — "volatility clustering wearing a positioning label" |
+| 4 | **Attribution** — which component is doing the work? Drop a leg or a term and see what survives | a composite signal whose edge lives entirely in one part, with the story told about the whole |
+| 5 | **The effect** — does X predict Y, at the stated horizon, in the stated direction? | the actual test |
+| 6 | **The mechanism's side bets** — what else must be true if the stated *reason* is the real reason? Test at least one thing the correlation alone would not require | a pattern with a story attached; this is what the Step-1 "no economic reason → drop it" gate is protecting, and nothing re-checks it later |
+| 7 | **Shape** — monotone across the range, or carried by one tail or bucket? | an effect that is one outlier cluster |
+| 8 | **Stability** — era by era, never pooled first | crowding (monotone decay) and noise (alternating) |
+| 9 | **Economics** — is the effect the same order of magnitude as the round trip? | cost-gate-first; stops expression of something cost can never rescue |
+| 10 | **Replication** — out-of-symbol or out-of-period, pre-declared before looking | #024's false breadth, where one instrument carried the whole book |
+
+**This is a floor, not a form.** Any row that does not apply is dropped **in writing, with the
+reason** — a dropped row is a decision, not an omission. And the list is deliberately generic: the
+sub-claims that actually kill or save a hunt are usually the ones specific to *this* claim and on no
+list at all. **A decomposition containing only these ten has probably not thought hard enough.** The
+floor is what you are answerable for; everything above it is the work.
+
 ---
 
 ## Step 2 — pick the right tools per claim type
@@ -58,17 +83,23 @@ Don't memorise; recognise what kind of claim you have, then pick from this menu 
 | "X is stationary / mean-reverting" | ADF, KPSS, Phillips-Perron; Hurst exponent; variance-ratio test; OU half-life from AR(1) |
 | "X has long memory / momentum" | Hurst (>0.5); ACF/PACF; rescaled-range |
 | "X and Y are cointegrated" | Engle-Granger (OLS residual ADF); Johansen for >2 series |
-| "X has fat tails" | sample kurtosis; tail-index Hill estimator; Q-Q vs normal |
+| "X has fat tails" | sample kurtosis; tail-index Hill estimator; Q-Q vs normal; `scipy.stats` skewtest / kurtosistest / normaltest (D'Agostino-Pearson) for p-values rather than eyeball; **VaR curve** — `scoreatpercentile` across the whole confidence range, empirical overlaid on a fitted normal (where the two curves separate says more than one kurtosis number) |
 | "X has heteroskedasticity / vol clustering" | ARCH-LM; rolling-std plots; ACF of squared returns |
 | "X has regime changes" | rolling mean/std plots; Markov-switching; CUSUM; Chow test |
+| "The RELATIONSHIP between X and Y is stable / drifts over time" | rolling-window regression of the coefficient itself; Chow test at a candidate break; **Bayesian random-walk coefficient** — put a prior on the DRIFT RATE and let the posterior estimate how fast β moves, with credible intervals ⚠ heavy dep (PyMC), ask first |
 | "X predicts forward Y" | IC (Pearson/Spearman) at horizons τ ∈ {1, 5, 20}; lead-lag cross-correlation |
 | "Effect is concentrated in time-of-day / day-of-week" | groupby calendar column; ANOVA across groups |
-| "X is monotone in Y" | quantile sorts of Y, plot mean(X) by quantile bin |
+| "X is monotone in Y" | quantile sorts of Y, plot mean(X) by quantile bin; least-squares fit on a **custom basis matrix** you have a reason to expect (`np.linalg.lstsq`, `rcond=None`), judged by MSE and `np.allclose` — the parametric twin of the quantile sort |
 | "Distribution differs between groups" | KS test, Mann-Whitney, Welch's t |
 | "Most variance lives in K factors" | PCA on returns; scree plot |
 | "Outliers exist beyond `data_clamp`" | run-length of clipped bars; gap detection; flag-count summaries |
 
 For tools not in this table (e.g. wavelet decompositions, fractal dimension, copulas), use them only if you can articulate **which claim** they're testing. If you can't, you're running diagnostics for the sake of running diagnostics.
+
+**Two standing cautions on the tools above.**
+
+- **Run them on returns, not levels.** PCA and regression on price levels look impressive and mean nothing — two non-stationary series fit each other by construction. The same applies to any cointegration-adjacent claim tested on prices.
+- **Never resample or diagnose one side of the book.** Tick data is irregular and resampling it is legitimate, but `resample().mean()` + `ffill` on a bid column is the exact shape of the #016 bid-quote artifact. Returns come from the **mid** (`data_hygiene.load_mid_panel`), spread is charged separately and time-varyingly. See `finding-alphas/data-hygiene.md` and PROTOCOL §6.
 
 ---
 

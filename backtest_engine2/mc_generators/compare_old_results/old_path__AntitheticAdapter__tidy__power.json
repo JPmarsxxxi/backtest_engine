@@ -1,0 +1,19 @@
+{
+ "task": "old_path/AntitheticAdapter/tidy/power",
+ "kind": "price_path",
+ "seed": 20261109,
+ "mc_standard_code_hash": "236242b93020bc50eabf8ebf710758b38ddf6741ad2248d261504d8dc062d45c",
+ "measure": "power",
+ "events": 2383,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.9532,
+ "se": 0.0042242045405022684,
+ "lower": 0.9412257337630903,
+ "upper": 0.9634084276530257,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

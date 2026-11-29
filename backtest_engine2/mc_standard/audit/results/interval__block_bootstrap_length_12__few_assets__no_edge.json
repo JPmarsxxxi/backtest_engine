@@ -1,0 +1,29 @@
+{
+ "measure": "coverage",
+ "events": 1745,
+ "n": 1900,
+ "nominal": 0.95,
+ "outcome": "fail",
+ "rate": 0.9184210526315789,
+ "se": 0.006279617098395723,
+ "lower": 0.9009111134187922,
+ "upper": 0.9337921972683844,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": {
+  "kind": "bias",
+  "value": 0.0006060685079057117,
+  "se": 0.0005875948293721389,
+  "lower": -0.0005455961951656387,
+  "upper": 0.0017577332109770622,
+  "confidence": 0.95,
+  "n": 1900,
+  "status": "ok",
+  "method": "sqrt(var/n_sim)"
+ },
+ "first_failure": null,
+ "task": "interval/block_bootstrap_length_12/few_assets/no_edge",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 14.75856789998943
+}

@@ -1,0 +1,110 @@
+====================================================================================================
+cell 4  |  source nb_cell_04.py  |  run 2026-09-05 13:46:21 -> 13:46:47 (26.2s)
+====================================================================================================
+========================================================================================================
+A. THE FULL HORIZON LADDER — does a bigger move outrun a fixed toll?
+========================================================================================================
+ horizon       n   mean bp  median bp  cost bp  mean/cost  med|move|  P(|m|>3x)  up-dn pp
+      1h  48,829      0.79       0.95     7.81       0.10       29.6       58.1      1.77
+      6h   8,153      4.36       4.62     9.52       0.46       74.4       76.6      4.01
+     12h   4,078      8.61       7.82    11.58       0.74      111.0       79.2      4.44
+     24h   2,039     17.73      10.12    15.69       1.13      173.5       83.2      3.38
+     48h   1,019     35.81      20.63    23.91       1.50      269.2       83.6      5.30
+      7d     291    126.40      82.43    65.01       1.94      531.9       76.6      6.19
+
+========================================================================================================
+B. CALENDAR CONCENTRATION — where in time does the top EV decile come from?
+   a skill-free calendar artifact piles into one or two years
+========================================================================================================
+   12h/ 1mo/mean    top decile n=  402  most-loaded year 2017 at  28.6%  (that year is  5.3% of all bars)   
+   12h/ 1mo/median  top decile n=  402  most-loaded year 2018 at  23.4%  (that year is 18.1% of all bars)   
+   12h/ 3mo/mean    top decile n=  390  most-loaded year 2021 at  45.6%  (that year is 18.7% of all bars)   <-- CONCENTRATED
+   12h/ 3mo/median  top decile n=  390  most-loaded year 2021 at  42.6%  (that year is 18.7% of all bars)   <-- CONCENTRATED
+   12h/ 1yr/mean    top decile n=  335  most-loaded year 2021 at  99.4%  (that year is 21.8% of all bars)   <-- CONCENTRATED
+   12h/ 1yr/median  top decile n=  335  most-loaded year 2021 at  99.1%  (that year is 21.8% of all bars)   <-- CONCENTRATED
+   24h/ 1mo/mean    top decile n=  201  most-loaded year 2017 at  28.9%  (that year is  5.2% of all bars)   
+   24h/ 1mo/median  top decile n=  201  most-loaded year 2019 at  30.3%  (that year is 18.2% of all bars)   
+   24h/ 3mo/mean    top decile n=  195  most-loaded year 2021 at  45.1%  (that year is 18.7% of all bars)   <-- CONCENTRATED
+   24h/ 3mo/median  top decile n=  195  most-loaded year 2019 at  35.4%  (that year is 18.7% of all bars)   
+   24h/ 1yr/mean    top decile n=  168  most-loaded year 2021 at 100.0%  (that year is 21.8% of all bars)   <-- CONCENTRATED
+   24h/ 1yr/median  top decile n=  168  most-loaded year 2021 at  81.5%  (that year is 21.8% of all bars)   <-- CONCENTRATED
+
+========================================================================================================
+C. CONSTANT COST — freeze cost at its sample mean so it cannot drive the sort
+========================================================================================================
+cost     const   real  delta
+horizon                     
+1h       0.235  0.560 -0.325
+6h       0.199  0.385 -0.186
+12h      0.282  0.527 -0.245
+24h      0.234  0.196  0.038
+48h      0.283  0.333 -0.051
+7d       0.192  0.224 -0.032
+
+  mean rho across the whole grid:  real cost +0.393   frozen cost +0.240   change -0.152
+  cells with rho > 0:  real 93%   frozen 80%
+
+========================================================================================================
+D. WITHIN-YEAR TEST (decisive) — rank INSIDE each year, so any slow confound differences out
+========================================================================================================
+                         yrs  mean_spread  pct_pos     t
+horizon lookback fcst                                   
+1h      1mo      mean      7         0.23    57.14  0.18
+                 median    7        -0.20    42.86 -0.11
+                 trim10    7         2.07    42.86  1.40
+        3mo      mean      7        -1.08    57.14 -0.25
+                 median    7        -5.95    42.86 -1.08
+                 trim10    7        -4.85    57.14 -0.64
+        1yr      mean      6         0.29    50.00  0.17
+                 median    6         0.34    33.33  0.20
+                 trim10    6        -0.08    66.67 -0.04
+6h      1mo      mean      7         9.02    71.43  0.78
+                 median    7         2.48    57.14  0.25
+                 trim10    7        10.72    42.86  1.13
+        3mo      mean      7         3.52    57.14  0.25
+                 median    7       -12.55    71.43 -0.46
+                 trim10    7       -12.33    85.71 -0.30
+        1yr      mean      6         3.07    50.00  0.36
+                 median    6        -8.80    50.00 -0.67
+                 trim10    6         8.07    50.00  0.59
+12h     1mo      mean      7        15.29    57.14  0.81
+                 median    7       -35.41    42.86 -0.98
+                 trim10    7        13.70    42.86  0.51
+        3mo      mean      7        12.40    57.14  0.38
+                 median    7       -21.10    28.57 -0.59
+                 trim10    7         6.19    71.43  0.16
+        1yr      mean      6        -1.40    50.00 -0.10
+                 median    6         3.46    50.00  0.17
+                 trim10    6         5.24    66.67  0.25
+24h     1mo      mean      7        42.63    57.14  0.64
+                 median    7        63.95    57.14  1.07
+                 trim10    7        42.35    42.86  0.85
+        3mo      mean      6        89.60    66.67  1.38
+                 median    6        36.47    50.00  0.60
+                 trim10    6        72.57    83.33  1.81
+        1yr      mean      6        15.40    66.67  0.53
+                 median    6         9.03    33.33  0.20
+                 trim10    6         9.24    50.00  0.22
+48h     3mo      mean      5       122.49    40.00  0.78
+                 median    5        52.22    60.00  0.53
+                 trim10    5       106.31    60.00  1.17
+        1yr      mean      5       -62.94    40.00 -0.90
+                 median    5       107.28    60.00  1.28
+                 trim10    5       -10.67    60.00 -0.12
+
+  mean_spread = top-decile minus bottom-decile realised bp, averaged over years
+  pct_pos     = share of years where that spread was positive (want >= 70%)
+
+  ACROSS ALL 42 COMBOS: mean spread +16.39 bp   combos with t>2: 0   combos with pct_pos>=70: 5
+
+========================================================================================================
+--- pre-committed decision rule ---
+  worst calendar concentration in a top decile ..... 100.0%  (confound flag at >40%)
+  mean rho with cost FROZEN ........................ +0.240  (confound flag at <0.20)
+  combos with >=70% positive years ................. 5 of 42
+  combos with within-year t > 2 .................... 0 of 42
+  VERDICT: INCONCLUSIVE
+========================================================================================================
+[figure rendered inline]
+[plot] plots\cell_04_confound_check_and_coarse_horizons.png
+'plots\\cell_04_confound_check_and_coarse_horizons.png'

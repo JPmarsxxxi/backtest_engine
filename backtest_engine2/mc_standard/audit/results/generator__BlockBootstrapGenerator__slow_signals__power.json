@@ -1,0 +1,19 @@
+{
+ "measure": "power",
+ "events": 1667,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.6668,
+ "se": 0.009427147182472544,
+ "lower": 0.6420143410774422,
+ "upper": 0.6909442998975288,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null,
+ "task": "generator/BlockBootstrapGenerator/slow_signals/power",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 18.006665599998087
+}

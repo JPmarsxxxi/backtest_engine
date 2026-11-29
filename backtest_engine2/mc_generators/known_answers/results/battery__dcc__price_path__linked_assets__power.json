@@ -1,0 +1,22 @@
+{
+ "task": "battery/dcc/price_path/linked_assets/power",
+ "seconds": 6.2,
+ "code_hash": "f872cf49d4f027f09402a3aa472ee38234d5cf1ce9c5240d536661d49e084a70",
+ "workers": 12,
+ "generator": "dcc",
+ "kind": "price_path",
+ "case": "linked_assets",
+ "measure": "power",
+ "events": 0,
+ "n": 1,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.0,
+ "se": 1.0,
+ "lower": 0.0,
+ "upper": 0.995,
+ "full_precision": false,
+ "failed_repetitions": 2500,
+ "bias": null,
+ "first_failure": "FitRefused: [constraint] Asset 0: The likelihood's maximum lies on a constraint's edge, so the unconstrained fit breaks it (alpha, beta >= 0, omega > 0, alpha + gamma >= 0 for positive variance, |phi| < 1). Found: {'on_bound': ['a_free at its lower limit 0'], 'values': {'c': -0.13130413979331232, 'o"
+}

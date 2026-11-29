@@ -1,0 +1,58 @@
+====================================================================================================
+cell 11  |  source nb_cell_11.py  |  run 2026-09-06 00:54:36 -> 00:54:36 (0.8s)
+====================================================================================================
+================================================================================================================
+KILL 1 — BETA vs SIGNAL.  Rows: the 7 combos that cleared all three gates.
+================================================================================================================
+             feature     role  win   H     n  %long  mean fwd    gross     BETA   SIGNAL   sig_t   cost  sig-cost   verdict
+           retail_ls   signal   z7   6  1421   49.2      5.11    19.62    -0.08    19.72    3.80   8.94     10.78  SURVIVES
+           retail_ls   signal   d1  12   756   49.2      0.35    31.89    -0.01    31.94    3.23  10.91     21.02  SURVIVES
+           retail_ls   signal   d1  24   370   48.9    -15.61    79.42     0.34    79.30    3.84  15.09     64.21  SURVIVES
+  toptrader_count_ls  CONTROL   z7   6   817   43.9     12.60    23.33    -1.53    24.89    3.54   9.04     15.85  SURVIVES
+  toptrader_count_ls  CONTROL   z7  12   411   44.0     10.01    43.55    -1.19    44.85    3.27  11.30     33.55  SURVIVES
+  toptrader_count_ls  CONTROL   d1   6   944   49.3     10.24    24.03    -0.15    24.21    3.62   9.01     15.20  SURVIVES
+  toptrader_count_ls  CONTROL   d1  24   237   48.1     38.47    72.76    -1.46    74.53    3.07  15.07     59.46  SURVIVES
+
+  BETA   = mean(side) x mean(forward return).  Pure market exposure — free from an index fund.
+  SIGNAL = cov(side, forward return).  The part that needed the feature.
+  sig_t is computed on a DE-MEANED side, so the directional tilt cannot inflate it.
+
+  survivors of KILL 1: 7 of 7   (signals 3, controls 4)
+
+================================================================================================================
+KILL 2 — ONE SIGNAL OR TWO?  retail vs top-trader COUNT ratio, on the transforms cell 10 traded
+================================================================================================================
+                                        pair   window   n both   spearman                   reading
+             retail_ls vs toptrader_count_ls      lvl   14,591      0.972               SAME SERIES
+             retail_ls vs toptrader_count_ls       z7   14,315      0.944               SAME SERIES
+             retail_ls vs toptrader_count_ls       d1   14,479      0.892               SAME SERIES
+                   retail_ls vs toptrader_ls      lvl   14,591      0.273               independent
+                   retail_ls vs toptrader_ls       z7   14,315     -0.065               independent
+                   retail_ls vs toptrader_ls       d1   14,479     -0.147               independent
+          toptrader_count_ls vs toptrader_ls      lvl   14,591      0.275               independent
+          toptrader_count_ls vs toptrader_ls       z7   14,315      0.008               independent
+          toptrader_count_ls vs toptrader_ls       d1   14,479     -0.018               independent
+
+  Do the two count-ratio rules take the SAME positions?
+   window   H  bars both act   same side   agreement
+       z7   6          4,004       4,004     100.0%
+       z7  12          4,004       4,004     100.0%
+       z7  24          4,004       4,004     100.0%
+       d1   6          4,437       4,430      99.8%
+       d1  12          4,437       4,430      99.8%
+       d1  24          4,437       4,430      99.8%
+
+================================================================================================================
+--- verdict ---
+  KILL 1  combos where the SIGNAL term alone still beats cost: 7 of 7
+  feature window  H    n  pct_long  beta_bp  signal_bp  signal_t  cost  net_signal_only
+retail_ls     z7  6 1421     49.19    -0.08      19.72      3.80  8.94            10.78
+retail_ls     d1 12  756     49.21    -0.01      31.94      3.23 10.91            21.02
+retail_ls     d1 24  370     48.92     0.34      79.30      3.84 15.09            64.21
+  KILL 2  max |rho| retail vs toptrader-count: 0.972  -> ONE SIGNAL, not two
+  VERDICT: STILL STANDING
+  Reminder: anything still standing owes cell 8's shrinkage before it is a finding.
+================================================================================================================
+[figure rendered inline]
+[plot] plots\cell_11_beta_and_duplication.png
+'plots\\cell_11_beta_and_duplication.png'

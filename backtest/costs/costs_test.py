@@ -9,6 +9,7 @@ from backtest.costs import (
     MarketImpact,
     ShortBorrow,
     Spread,
+    Swap,
 )
 from backtest.data import DataPanel
 
@@ -137,6 +138,37 @@ def test_short_borrow_long_only_zero(view):
     sb = ShortBorrow(annual_bps=500)
     positions = pd.Series([10_000.0, 10_000.0, 10_000.0], index=["A", "B", "C"])
     assert sb.holding_cost(positions, view) == 0.0
+
+
+def test_swap_per_side_signed(view):
+    # A long earns +5%/yr (credit); B short pays -3%/yr on the short side (cost). C flat.
+    sw = Swap(swap_long={"A": 5.0, "B": 0.0, "C": 0.0},
+              swap_short={"A": 0.0, "B": -3.0, "C": 0.0}, trading_days=252)
+    positions = pd.Series([10_000.0, -10_000.0, 0.0], index=["A", "B", "C"])
+    earned = 10_000 * 0.05 / 252 + 10_000 * (-0.03) / 252   # A credit + B pays
+    assert sw.holding_cost(positions, view) == pytest.approx(-earned)
+    assert sw.trade_cost(positions, view) == 0.0
+
+
+def test_swap_scalar_broadcast_and_missing_zero(view):
+    sw = Swap(swap_long=-2.0, swap_short=-2.0)               # scalar both sides = symmetric borrow
+    positions = pd.Series([10_000.0, -10_000.0, 0.0], index=["A", "B", "C"])
+    # long A pays 2%/yr, short B pays 2%/yr -> both positive cost
+    expected = 10_000 * 0.02 / 252 + 10_000 * 0.02 / 252
+    assert sw.holding_cost(positions, view) == pytest.approx(expected)
+
+
+def test_swap_from_specs_points_and_interest():
+    specs = pd.DataFrame(
+        {"swap_mode": ["points", "interest_current"],
+         "swap_long": [-10.42, -30.0], "swap_short": [0.2, -30.0],
+         "point": [1e-5, 0.01], "price": [1.157, 60000.0]},
+        index=["EURUSD", "BTCUSD"],
+    )
+    sw = Swap.from_specs(specs)
+    # points decode: -10.42 * 1e-5 / 1.157 * 364 * 100 ~= -3.28 %/yr
+    assert sw.swap_long["EURUSD"] == pytest.approx(-10.42 * 1e-5 / 1.157 * 364 * 100, rel=1e-6)
+    assert sw.swap_long["BTCUSD"] == pytest.approx(-30.0)    # interest mode passthrough
 
 
 def test_composite_sums_trade_costs(view):

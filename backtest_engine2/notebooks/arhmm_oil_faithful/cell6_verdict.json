@@ -1,0 +1,15 @@
+{
+  "spec": "arhmm-oil-spread-ou-optimal-exit",
+  "faithful": true,
+  "K": 1,
+  "sharpe": 1.2213966015929991,
+  "dsr_K1": 0.9940019105415573,
+  "total_return": 0.26517978862172775,
+  "max_drawdown": 0.05086231142410787,
+  "registry_action": "HOLD_FOR_CORR",
+  "gaps_vs_spec": [
+    "AR-HMM: IS MarkovAutoregression fit + online Hamilton filter; not full filter-EM re-estimation every m=10.",
+    "Short-long free boundaries via sign-flip of long-short (not full Section 4 solve).",
+    "Price series are free proxies for Datastream continuous nearest-month rolls."
+  ]
+}

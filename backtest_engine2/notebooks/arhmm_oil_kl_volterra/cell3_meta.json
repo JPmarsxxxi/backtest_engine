@@ -1,0 +1,58 @@
+{
+  "T_days": 252.0,
+  "r_daily": 3.968253968253968e-05,
+  "N_volterra": 500,
+  "h_days": 0.504,
+  "bars_per_year": 252,
+  "validation": {
+    "0": {
+      "terminal_ok": true,
+      "monotone_ok": true,
+      "ordering_ok": true,
+      "solver_ok": true,
+      "solver_rel_err": 0.01998433394608194,
+      "half_life_days": 0.6965155060902072,
+      "bars_per_half_life": 1.435718216258186,
+      "daily_boundary_value": 2.717526654796589,
+      "daily_best_constant": 4.4017013508745695,
+      "daily_best_constant_sd": 2.2,
+      "boundary_beats_constant_daily": false
+    },
+    "1": {
+      "terminal_ok": true,
+      "monotone_ok": true,
+      "ordering_ok": true,
+      "solver_ok": true,
+      "solver_rel_err": 0.0122354809531359,
+      "half_life_days": 4.170356468461874,
+      "bars_per_half_life": 0.2397876554588207,
+      "daily_boundary_value": 3.091458071914166,
+      "daily_best_constant": 3.0966473556045395,
+      "daily_best_constant_sd": 1.9000000000000001,
+      "boundary_beats_constant_daily": false
+    }
+  },
+  "all_ok": true,
+  "entry_boundary_is_constant_xstar": true,
+  "entry_boundary_note": "b^E is CONSTANT at x*: the entry driver (d_t+L-r)(V-x) = -H(x) is time-independent, so with zero entry fee the entry region is exactly {x <= x*}. a-1701 sec.6 leaves the c>0 case unsolved.",
+  "regimes": {
+    "0": {
+      "mu": 0.9951640336779155,
+      "theta": -1.3298946844145685,
+      "sigma": 3.3293159147361227,
+      "s": 2.359894961764354,
+      "xstar": -1.329841656478953,
+      "bL_long_at_T": 6.5087028758042464,
+      "bL_short_at_T": -9.157723483039703
+    },
+    "1": {
+      "mu": 0.16620813731436113,
+      "theta": 0.10028560687778264,
+      "sigma": 0.8720673378365985,
+      "s": 1.5125470113835071,
+      "xstar": 0.10026166919500275,
+      "bL_long_at_T": 4.0771385354883325,
+      "bL_short_at_T": -3.87735388614726
+    }
+  }
+}

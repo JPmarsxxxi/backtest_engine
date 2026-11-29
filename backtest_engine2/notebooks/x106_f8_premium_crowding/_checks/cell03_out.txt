@@ -1,0 +1,32 @@
+  BTCUSD: 65,290,394 ticks read, 116 crossed/zero dropped (0.0002%) [52s]
+  ETHUSD: 95,489,880 ticks read, 0 crossed/zero dropped (0.0000%) [127s]
+  XRPUSD: 59,080,171 ticks read, 655 crossed/zero dropped (0.0011%) [176s]
+  LTCUSD: 16,965,663 ticks read, 11 crossed/zero dropped (0.0001%) [195s]
+  ADAUSD: 14,663,929 ticks read, 0 crossed/zero dropped (0.0000%) [212s]
+  DOGEUSD: 19,983,409 ticks read, 0 crossed/zero dropped (0.0000%) [237s]
+  DOTUSD: 16,601,900 ticks read, 0 crossed/zero dropped (0.0000%) [258s]
+
+bar-close spread validation (bars with a panel price):
+      crossed dropped  spread med bp    p90     max  no quote  age>60s  age med s  |mid-panel| med bp  |mid-panel|>10bp
+BTC               116           4.23   5.46   30.04         0      561       0.50                0.00               158
+ETH                 0          10.49  14.24  179.49         0      472       0.28                0.00               191
+XRP               655          52.77  64.43  526.73         0      539       0.73                0.00               488
+LTC                11          21.25  28.91  380.90         0      666       3.76                0.00               222
+ADA                 0          30.39  36.42   99.14         0      842       3.33                2.53               334
+DOGE                0          31.54  36.59  118.45         0      515       1.52                2.45               354
+DOT                 0          31.83  38.89   88.59         0      857       2.70                1.68               275
+ERROR: AssertionError non-positive spread survived
+---------------------------------------------------------------------------
+AssertionError                            Traceback (most recent call last)
+Cell In[10], line 80
+     72 val = pd.DataFrame({
+     73     "crossed dropped": [int(BADCNT.loc[c + "__bad", "bid"]) for c in COINS],
+     74     "spread med bp": spread_bp[live].median(), "p90": spread_bp[live].quantile(.9), "max": spread_bp[live].max(),
+   (...)     77     "|mid-panel| med bp": gap_bp[live].abs().median(), "|mid-panel|>10bp": ((gap_bp.abs() > 10) & live).sum(),
+     78 }, index=COINS)
+     79 print(val.round(2).to_string())
+---> 80 assert (spread_bp[live] > 0).all().all(), "non-positive spread survived"
+     81 nq = int((spread_bp.isna() & live).sum().sum())
+     82 print(f"\nbars with a price but NO quote: {nq} (RealizedSpread would charge 0 there -> must be 0)")
+
+AssertionError: non-positive spread survived

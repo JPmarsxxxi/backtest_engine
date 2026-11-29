@@ -1,0 +1,19 @@
+{
+ "measure": "false_alarm",
+ "events": 783,
+ "n": 1900,
+ "nominal": 0.05,
+ "outcome": "fail",
+ "rate": 0.41210526315789475,
+ "se": 0.011292161119799155,
+ "lower": 0.3830073368070601,
+ "upper": 0.4416482379485395,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null,
+ "task": "generator/GaussianGenerator/slow_signals/false_alarm",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 4.0613262000115355
+}

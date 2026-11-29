@@ -1,0 +1,19 @@
+{
+ "measure": "power",
+ "events": 2473,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.9892,
+ "se": 0.002067206811134293,
+ "lower": 0.9826586768172016,
+ "upper": 0.9937906711294257,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null,
+ "task": "generator/GaussianGenerator/fat_tails/power",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 4.517154400004074
+}

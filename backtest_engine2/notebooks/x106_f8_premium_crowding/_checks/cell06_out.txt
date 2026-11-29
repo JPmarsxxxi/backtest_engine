@@ -1,0 +1,201 @@
+
+Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+
+  BTCUSD: 26,318,371 ticks, 0 crossed/zero dropped
+  ETHUSD: 28,324,857 ticks, 0 crossed/zero dropped
+  XRPUSD: 21,572,611 ticks, 4 crossed/zero dropped
+  LTCUSD: 11,056,540 ticks, 0 crossed/zero dropped
+  ADAUSD: 3,769,731 ticks, 0 crossed/zero dropped
+  DOGEUSD: 9,621,354 ticks, 0 crossed/zero dropped
+  DOTUSD: 5,561,885 ticks, 0 crossed/zero dropped
+
+VAL window 2023-03-25 01:00:00 -> 2023-12-01 00:00:00: 6,024 bars | live coin-bars 40,785
+VAL price audit (|tick mid - panel| > 10 bp: 111 bars): {'both close to Binance (small gap)': 108, 'both far from Binance': 2, 'TICK wrong/stale': 1}
+bar-close spread median (bp): BTC 4.3, ETH 9.3, XRP 40.3, LTC 19.4, ADA 33.1, DOGE 28.3, DOT 39.2 | live bars with no quote: 0
+STOP conditions (D41): panel wrong 0 > 50? tick wrong 1 > 100? no-quote 0 > 0? -> proceed
+
+frozen spec: F8StrategyTC(FROZEN every 168h (VAL), hold=closed|stale>600s, risk=none, feature=f004@cef9dc81, scheme='rank', gross=1.0, delay=0, min_coins=6, rebalance='hourly') | weekly rebalances in VAL: 35 (first 2023-03-31 01:00:00, last 2023-11-24 01:00:00)
+
+VAL 2023-03-25 -> 2023-11-30, frozen spec, $100k, costs on (TRAIN in brackets):
+  gross bp/h             +0.020   [+0.332]
+  of which market        +0.008
+  cost bp/h              +0.462   [+0.462]
+  net bp/h               -0.442   [-0.130]
+  gross t                +0.077   [+1.357]
+  net t                  -1.681
+  net Sharpe             -2.027   [-0.536]
+  turnover x/day         +0.187   [+0.182]
+  final equity $     +75680.661
+
+VAL VERDICT (D40): REFUTED  | K_val for x106: 1 (VAL now spent for this spec)
+ERROR: TypeError Type is not JSON serializable: Timestamp
+---------------------------------------------------------------------------
+TypeError                                 Traceback (most recent call last)
+File ~\AppData\Roaming\Python\Python313\site-packages\kaleido\_kaleido_tab\_tab.py:32, in _orjson_default(obj)
+     31     return obj.tolist()
+---> 32 raise TypeError(f"Type is not JSON serializable: {type(obj).__name__}")
+
+TypeError: Type is not JSON serializable: Timestamp
+
+The above exception was the direct cause of the following exception:
+
+TypeError                                 Traceback (most recent call last)
+Cell In[25], line 162
+    158 fig.add_hline(y=CAPITAL, line=dict(color=GRAY, width=1))
+    159 fig.update_layout(title=f"VAL (one shot): frozen weekly F8 book, net {VAL['net bp/h']:+.2f} bp/h, gross t "
+    160                         f"{VAL['gross t']:.2f} -> {VERDICT}", yaxis_title="equity, $",
+    161                   legend=dict(orientation="h", y=1.1))
+--> 162 cellplot(fig, 6, "val_equity")
+
+File ~\backtest_engine\backtest_engine2\cellplot.py:71, in cellplot(fig, cell, slug, width, height)
+     69         fig.update_layout(title_text=t[:cut] + "<br><sup>" + t[cut:].lstrip("; ") + "</sup>")
+     70 fig.update_layout(title_font_size=15, title_x=0.02, title_xanchor="left")
+---> 71 fig.write_image(path, width=width, height=height, scale=2)
+     72 try:
+     73     from IPython.display import Image, display
+
+File C:\ProgramData\anaconda3\Lib\site-packages\plotly\basedatatypes.py:3895, in BaseFigure.write_image(self, *args, **kwargs)
+   3891     if kwargs.get("engine", None):
+   3894         )
+-> 3895 return pio.write_image(self, *args, **kwargs)
+
+File C:\ProgramData\anaconda3\Lib\site-packages\plotly\io\_kaleido.py:510, in write_image(fig, file, format, scale, width, height, validate, engine)
+    506 format = infer_format(path, format)
+    508 # Request image
+    509 # Do this first so we don't create a file if image conversion fails
+--> 510 img_data = to_image(
+    511     fig,
+    512     format=format,
+    513     scale=scale,
+    514     width=width,
+    515     height=height,
+    516     validate=validate,
+    517     engine=engine,
+    518 )
+    520 # Open file
+    521 if path is None:
+    522     # We previously failed to make sense of `file` as a pathlib object.
+    523     # Attempt to write to `file` as an open file descriptor.
+
+File C:\ProgramData\anaconda3\Lib\site-packages\plotly\io\_kaleido.py:380, in to_image(fig, format, width, height, scale, validate, engine)
+    377         kopts["mathjax"] = defaults.mathjax
+    379     # TODO: Refactor to make it possible to use a shared Kaleido instance here
+--> 380     img_bytes = kaleido.calc_fig_sync(
+    381         fig_dict,
+    382         opts=dict(
+    383             format=format or defaults.default_format,
+    384             width=width or defaults.default_width,
+    385             height=height or defaults.default_height,
+    386             scale=scale or defaults.default_scale,
+    387         ),
+    388         topojson=defaults.topojson,
+    389         kopts=kopts,
+    390     )
+    391 except ChromeNotFoundError:
+    392     raise RuntimeError(PLOTLY_GET_CHROME_ERROR_MSG)
+
+File ~\AppData\Roaming\Python\Python313\site-packages\kaleido\__init__.py:170, in calc_fig_sync(*args, **kwargs)
+    168     return _global_server.call_function("calc_fig", *args, **kwargs)
+    169 else:
+--> 170     return _sync_server.oneshot_async_run(calc_fig, args=args, kwargs=kwargs)
+
+File ~\AppData\Roaming\Python\Python313\site-packages\kaleido\_sync_server.py:161, in oneshot_async_run(func, args, kwargs)
+    159 res = q.get()
+    160 if isinstance(res, BaseException):
+--> 161     raise res
+    162 else:
+    163     return res
+
+File ~\AppData\Roaming\Python\Python313\site-packages\kaleido\_sync_server.py:152, in oneshot_async_run.<locals>.run(func, q, *args, **kwargs)
+    149 def run(func, q, *args, **kwargs):
+    150     # func is a closure
+    151     try:
+--> 152         q.put(asyncio.run(func(*args, **kwargs)))
+    153     except BaseException as e:  # noqa: BLE001
+    154         q.put(e)
+
+File C:\ProgramData\anaconda3\Lib\asyncio\runners.py:195, in run(main, debug, loop_factory)
+    191     raise RuntimeError(
+    192         "asyncio.run() cannot be called from a running event loop")
+    194 with Runner(debug=debug, loop_factory=loop_factory) as runner:
+--> 195     return runner.run(main)
+
+File C:\ProgramData\anaconda3\Lib\asyncio\runners.py:118, in Runner.run(self, coro, context)
+    116 self._interrupt_count = 0
+    117 try:
+--> 118     return self._loop.run_until_complete(task)
+    119 except exceptions.CancelledError:
+    120     if self._interrupt_count > 0:
+
+File C:\ProgramData\anaconda3\Lib\asyncio\base_events.py:725, in BaseEventLoop.run_until_complete(self, future)
+    722 if not future.done():
+    723     raise RuntimeError('Event loop stopped before Future completed.')
+--> 725 return future.result()
+
+File ~\AppData\Roaming\Python\Python313\site-packages\kaleido\__init__.py:104, in calc_fig(fig, opts, topojson, kopts)
+    102 kopts["n"] = 1  # should we force this?
+    103 async with Kaleido(**kopts) as k:
+--> 104     return await k.calc_fig(
+    105         fig,
+    106         opts=opts,
+    107         topojson=topojson,
+    108     )
+
+File ~\AppData\Roaming\Python\Python313\site-packages\kaleido\kaleido.py:618, in Kaleido.calc_fig(self, fig, opts, path, topojson, stepper)
+    611 spec: FigureDict = {
+    612     "fig": fig,
+    613     "opts": opts,
+    614     "topojson": topojson,
+    615 }
+    616 # pyright > mypy, but:
+    617 # pyright doesn't understand literals in overloads as well
+--> 618 return await self.write_fig_from_object(  # type: ignore[reportCallIssue]
+    619     fig_dicts=spec,
+    620     cancel_on_error=True,
+    621     _write=False,
+    622     stepper=stepper,
+    623 )
+
+File ~\AppData\Roaming\Python\Python313\site-packages\kaleido\kaleido.py:493, in Kaleido.write_fig_from_object(self, fig_dicts, cancel_on_error, _write, stepper)
+    490     tasks.add(t)
+    491     await asyncio.sleep(0)  # this forces the added task to run
+--> 493 res = await asyncio.gather(*tasks, return_exceptions=not cancel_on_error)
+    494 if not _write:
+    495     return cast("bytes", res[0])
+
+File ~\AppData\Roaming\Python\Python313\site-packages\kaleido\kaleido.py:358, in Kaleido._render_task(self, fig_arg, topojson, _write, profiler, stepper)
+    355 profiler.renders.append(render_prof)
+    357 try:
+--> 358     img_bytes = await asyncio.wait_for(
+    359         tab._calc_fig(  # noqa: SLF001
+    360             spec,
+    361             topojson=topojson,
+    362             render_prof=render_prof,
+    363             stepper=stepper,
+    364         ),
+    365         self._timeout,
+    366     )
+    367     if _write and full_path:
+    368         render_prof.profile_log.tick("starting file write")
+
+File C:\ProgramData\anaconda3\Lib\asyncio\tasks.py:507, in wait_for(fut, timeout)
+    504         raise TimeoutError from exc
+    506 async with timeouts.timeout(timeout):
+--> 507     return await fut
+
+File ~\AppData\Roaming\Python\Python313\site-packages\kaleido\_kaleido_tab\_tab.py:151, in _KaleidoTab._calc_fig(self, spec, topojson, render_prof, stepper)
+    142 async def _calc_fig(
+    143     self,
+    144     spec: fig_tools.Spec,
+   (...)    148     stepper,
+    149 ) -> bytes:
+    150     render_prof.profile_log.tick("serializing spec")
+--> 151     spec_str = orjson.dumps(
+    152         spec,
+    153         default=_orjson_default,
+    154         option=orjson.OPT_SERIALIZE_NUMPY,
+    155     ).decode()
+    156     render_prof.profile_log.tick("spec serialized")
+    158     render_prof.profile_log.tick("sending javascript")
+
+TypeError: Type is not JSON serializable: Timestamp

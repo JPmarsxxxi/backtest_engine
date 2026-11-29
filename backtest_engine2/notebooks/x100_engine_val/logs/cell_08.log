@@ -1,0 +1,43 @@
+====================================================================================================
+cell 8  |  source nb_cell_08.py  |  run 2026-09-06 16:23:18 -> 16:23:41 (22.8s)
+====================================================================================================
+====================================================================================================================
+GATE + WEIGHT — calibration decides who votes, recent P&L decides how loudly
+====================================================================================================================
+  gate band |resid|/sqrt(S) in [0.65, 0.95]   (0.798 = calibrated)
+  cell 7 calibration on TRAIN: lam1.0=0.692  lam0.999=0.749  lam0.995=0.736  lam0.99=0.748
+  -> under this band, 4 of 4 filters are eligible to vote
+
+  P&L half-life   mean filters voting   mean |mixture b|   final forecast   final sd
+            250                  3.58              24.13            83.96      30.80
+          1,000                  3.58              23.75            82.32      31.14
+          4,000                  3.58              23.48            79.60      31.24
+
+  for comparison, cell 6's ungated likelihood mixture: forecast +108.18 bp, sd 22.93,
+  driven by lam=0.99 at b = -137 — a filter that won on error bars, not on calls.
+
+====================================================================================================================
+SYNTHETIC SIGN FLIP — does gating cost us the adaptation we built this for?
+====================================================================================================================
+  P&L half-life   bars to flip the mixture call    days   mean filters voting after
+            250                             425      18                        4.00
+          1,000                             441      18                        4.00
+          4,000                             442      18                        4.00
+
+  cell 6 reference — single filters: lam=1.0 NEVER, lam=0.999 641 bars, lam=0.995 422, lam=0.99 31
+
+====================================================================================================================
+--- what this is and is not ---
+  The gate guards the DENOMINATOR: only filters whose stated uncertainty matches their
+  errors may vote, so the 'am I sure enough' test keeps meaning something.
+  The weight guards the NUMERATOR: among those, the ones whose CALLS paid count more.
+  Neither half is now graded by a test it does not sit for.
+
+  OURS, NOT THE BOOK'S. Ch3 gives sequential updating; nothing in Chen & Ankenman
+  arbitrates between memories. The band and the half-life are free parameters of the same
+  kind that produced the lambda failure — swept above, not asserted, and untested on any
+  holdout. TRAIN only. VAL closed. A real test is TEST, pre-registered first.
+====================================================================================================================
+[figure rendered inline]
+[plot] plots\cell_08_gated_pnl_mixture.png
+'plots\\cell_08_gated_pnl_mixture.png'

@@ -1,0 +1,48 @@
+====================================================================================================
+cell 14  |  source nb_cell_14.py  |  run 2026-09-06 01:28:57 -> 01:28:58 (0.8s)
+====================================================================================================
+look-ahead audit PASSED — first tradeable bar 2020-09-25 14:00:00+00:00, built on 500 pairs all of whose forward windows closed before it
+
+======================================================================================================================
+A = my invented 20% quintile   B = derived indifference   C = indifference, terms move (eq 12.3)
+======================================================================================================================
+     feature  win   H  rule  chances  traded  select%    gross    cost      net      t   shrunk    p(>0)
+   retail_ls   z7   6     A     3483    1410    40.5%    19.64    8.84    10.81   2.14     7.92    95.5%
+   retail_ls   z7   6     B     3518    2544    72.3%    16.80    8.35     8.45   2.12     6.82    96.4%
+   retail_ls   z7   6     C     3518    2330    66.2%    18.39    8.40    10.00   2.31     7.93    97.4%
+   retail_ls   z7  12     A     1741     704    40.4%    35.44   10.80    24.64   2.53    10.83    92.3%
+   retail_ls   z7  12     B     1758    1399    79.6%    32.76   10.55    22.21   3.02    13.46    98.4%
+   retail_ls   z7  12     C     1758    1319    75.0%    32.79   10.48    22.31   2.86    12.81    97.5%
+   retail_ls   d1   6     A     3499    1477    42.2%    17.88    8.92     8.96   1.70     6.15    89.9%
+   retail_ls   d1   6     B     3535    2093    59.2%    17.25    8.21     9.04   1.97     6.89    94.5%
+   retail_ls   d1   6     C     3535    1862    52.7%    14.23    8.27     5.96   1.17     3.85    79.3%
+   retail_ls   d1  12     A     1749     740    42.3%    34.68   10.86    23.81   2.24     8.88    86.6%
+   retail_ls   d1  12     B     1767    1227    69.4%    25.73   10.34    15.39   1.88     7.38    86.1%
+   retail_ls   d1  12     C     1767    1106    62.6%    29.11   10.34    18.78   2.11     8.64    88.5%
+
+======================================================================================================================
+DID DERIVING THE THRESHOLD BEAT PICKING ONE?
+======================================================================================================================
+            cell                A quintile            B indifference              C terms-move
+           z7 6h       +7.92bp p96% sel40%       +6.82bp p96% sel72%       +7.93bp p97% sel66%
+          z7 12h      +10.83bp p92% sel40%      +13.46bp p98% sel80%      +12.81bp p97% sel75%
+           d1 6h       +6.15bp p90% sel42%       +6.89bp p95% sel59%       +3.85bp p79% sel53%
+          d1 12h       +8.88bp p87% sel42%       +7.38bp p86% sel69%       +8.64bp p88% sel63%
+
+  cells where a DERIVED threshold beat the invented 20%: 3 of 4
+  best overall: rule B, z7 12h — trades 80% of chances, shrunk +13.46 bp, p(>0) 98.4%
+
+======================================================================================================================
+THE eq-12.3 QUESTION — does the cutoff actually move, and when does it say fold?
+======================================================================================================================
+  using z7 6h rule C
+    year   chances   traded   select%  median |E[r]|  median cost
+    2020       388      241     62.1%          14.24         7.25
+    2021      1451     1175     81.0%          23.87         6.74
+    2022      1372      774     56.4%          10.66         7.00
+    2023       307      140     45.6%           7.06         6.96
+
+  overall it declines 33.8% of chances — the poker answer to bad terms
+[figure rendered inline]
+[plot] plots\cell_14_indifference_threshold.png
+'plots\\cell_14_indifference_threshold.png'

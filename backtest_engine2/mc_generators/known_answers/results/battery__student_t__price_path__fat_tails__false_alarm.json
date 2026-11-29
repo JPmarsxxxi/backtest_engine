@@ -1,0 +1,22 @@
+{
+ "task": "battery/student_t/price_path/fat_tails/false_alarm",
+ "seconds": 18.8,
+ "code_hash": "2a54bd1baac9518aa05beddb430b262e5768d6a687be928b6b3c6ca332a32f74",
+ "workers": 12,
+ "generator": "student_t",
+ "kind": "price_path",
+ "case": "fat_tails",
+ "measure": "false_alarm",
+ "events": 85,
+ "n": 1885,
+ "nominal": 0.05,
+ "outcome": "pass",
+ "rate": 0.04509283819628647,
+ "se": 0.004779458374677324,
+ "lower": 0.033679338439394566,
+ "upper": 0.058865851989262766,
+ "full_precision": false,
+ "failed_repetitions": 15,
+ "bias": null,
+ "first_failure": "FitRefused: [constraint] The multivariate t likelihood is largest at nu = 2.02, at the nu > 2 limit, so no finite covariance can be matched. Found: {'best_grid_nu': 2.02}. Expected: 'nu > 2 with an interior maximum'."
+}

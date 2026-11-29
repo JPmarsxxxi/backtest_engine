@@ -1,0 +1,16 @@
+{
+ "task": "family_magnitudes/price_path/regimes@4.0",
+ "seconds": 7.0,
+ "code_hash": "1cf1fcfcfb7a7aee653a6f24c52c4f62850492059988f17afee9a8a00c6e512f",
+ "workers": 12,
+ "family": "regimes",
+ "kind": "price_path",
+ "strength": 4.0,
+ "feature": "regimes",
+ "magnitude_median": 4.009922219239131,
+ "magnitude_p05": 3.5921241771937873,
+ "magnitude_p95": 4.5107859174056735,
+ "measured": 200,
+ "not_measured": 0,
+ "first_failure": null
+}

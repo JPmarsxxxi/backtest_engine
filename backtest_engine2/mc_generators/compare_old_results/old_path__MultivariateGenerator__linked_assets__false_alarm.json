@@ -1,0 +1,19 @@
+{
+ "task": "old_path/MultivariateGenerator/linked_assets/false_alarm",
+ "kind": "price_path",
+ "seed": 20261109,
+ "mc_standard_code_hash": "236242b93020bc50eabf8ebf710758b38ddf6741ad2248d261504d8dc062d45c",
+ "measure": "false_alarm",
+ "events": 0,
+ "n": 1900,
+ "nominal": 0.05,
+ "outcome": "too_cautious",
+ "rate": 0.0,
+ "se": 1.2074512308976935e-05,
+ "lower": 0.0,
+ "upper": 0.0027847035874914326,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

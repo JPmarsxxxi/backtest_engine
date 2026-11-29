@@ -1,0 +1,47 @@
+====================================================================================================
+cell 14  |  source nb_cell_14.py  |  run 2026-09-08 05:34:26 -> 05:35:00 (33.4s)
+====================================================================================================
+==========================================================================================================
+FIT — one basis function, non-overlapping observations
+==========================================================================================================
+C:\Users\User\AppData\Local\Temp\ipykernel_15888\2221547351.py:47: RuntimeWarning: Mean of empty slice
+  ac = ac_nonoverlap(np.nanmean(ek, axis=1), n, hf)
+  copy 0   (REAL TRAIN)   rows  1,487   lam*<1.0 on  54.1%
+  copy 1    (synthetic)   rows  1,487   lam*<1.0 on  54.2%
+  copy 2    (synthetic)   rows  1,487   lam*<1.0 on  54.1%
+  copy 3    (synthetic)   rows  1,487   lam*<1.0 on  57.5%
+  copy 4    (synthetic)   rows  1,487   lam*<1.0 on  58.2%
+  copy 5    (synthetic)   rows  1,487   lam*<1.0 on  56.6%
+  copy 6    (synthetic)   rows  1,487   lam*<1.0 on  54.7%
+
+         fit    intercept   a1 (resid_ac)      R^2          lambda range    spread
+   real only      0.99747        -0.00883   0.0359      0.9960 -> 0.9989   0.00282
+   augmented      0.99742        -0.00799   0.0257      0.9961 -> 0.9987   0.00256
+
+  sign of a1: NEGATIVE as predicted — patterned mistakes -> forget faster
+  cells 10/12 for comparison: R^2 0.0165 (5 feats, error label), 0.0099 (5 feats, P&L label)
+
+==========================================================================================================
+HELD-OUT BREAK — the test cells 10 and 12 both failed
+==========================================================================================================
+         fit   pre-break      +200      +500     +1000     +2000   reacts?   first drop
+   real only     0.99687   0.99626   0.99623   0.99617   0.99631       YES        never
+   augmented     0.99689   0.99634   0.99630   0.99625   0.99637       YES        never
+
+  reference — cell 10 (error label, 5 feats): no reaction at any window
+  reference — cell 12 (P&L label, 5 feats):   lambda drifted UP after the break
+  reference — cell 8 gated mixture:           425-442 bars (18 days)
+  reference — single filters: lam=1.0 NEVER, 0.999 641, 0.995 422, 0.99 31 bars
+  evidence floor (cell: IC 0.09, shift 0.176): ~129 observations = ~65 days.
+  Anything materially faster than that is reacting to noise, not to evidence.
+
+==========================================================================================================
+--- verdict ---
+  R^2 (augmented) ........ 0.0257   vs 0.0099 with five guessed features
+  lambda before break .... 0.99689
+  lambda after  break .... 0.99637   (DROPS)
+  TRAIN + synthetic only. VAL closed. Any real test is TEST, pre-registered.
+==========================================================================================================
+[figure rendered inline]
+[plot] plots\cell_14_lambda_regression_one_feature.png
+'plots\\cell_14_lambda_regression_one_feature.png'

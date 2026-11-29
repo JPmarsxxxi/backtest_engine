@@ -1,0 +1,45 @@
+closed coin-bars (price carried, no trading): 1,476 | stale coin-bars: 145
+ran rank_d0: F8StrategyV3(hold=closed|stale>600s, risk=none, feature=f004@cef9dc81, scheme='rank', gross=1.0, delay=0, min_coins=6, rebalance='hourly')  [30s]
+ran top3_d0: F8StrategyV3(hold=closed|stale>600s, risk=none, feature=f004@cef9dc81, scheme='top3', gross=1.0, delay=0, min_coins=6, rebalance='hourly')  [52s]
+ran rank_d1: F8StrategyV3(hold=closed|stale>600s, risk=none, feature=f004@cef9dc81, scheme='rank', gross=1.0, delay=1, min_coins=6, rebalance='hourly')  [32s]
+ran top3_d1: F8StrategyV3(hold=closed|stale>600s, risk=none, feature=f004@cef9dc81, scheme='top3', gross=1.0, delay=1, min_coins=6, rebalance='hourly')  [57s]
+
+[rank_d0] $ traded on closed/stale coin-bars: 0 bars (must be 0) | engine gross vs hand mid-to-mid: max |diff| $0.000000 (must be ~0) | max |net weight| 0.448
+[top3_d0] $ traded on closed/stale coin-bars: 0 bars (must be 0) | engine gross vs hand mid-to-mid: max |diff| $0.000000 (must be ~0) | max |net weight| 0.396
+[rank_d1] $ traded on closed/stale coin-bars: 0 bars (must be 0) | engine gross vs hand mid-to-mid: max |diff| $0.000000 (must be ~0) | max |net weight| 0.462
+[top3_d1] $ traded on closed/stale coin-bars: 0 bars (must be 0) | engine gross vs hand mid-to-mid: max |diff| $0.000000 (must be ~0) | max |net weight| 0.381
+
+gap example ETH: last bar 2022-06-04 21:00:00 pos $1,851 @ 1774.66 | closed 2022-06-04 22:00:00 -> reopen 2022-06-05 00:00:00 @ 1803.25 (+161.1 bp) | positions during closure: [1851.17] | gap P&L booked at reopen $29.82 = pos x move $29.82
+
+TRAIN 2022-04-01 -> 2023-03-20, $100k, costs + liquidity on:
+                    rank_d0      top3_d0      rank_d1      top3_d1
+gross bp/h            0.708        0.514        0.677        0.654
+spread bp/h          15.843       13.346       15.877       13.383
+comm bp/h             3.699        3.140        3.701        3.143
+swap bp/h             0.340        0.340        0.339        0.339
+net bp/h            -19.173      -16.312      -19.241      -16.211
+gross Sharpe          2.940        2.248        2.850        2.988
+net Sharpe          -72.645      -64.370      -74.915      -67.573
+gross t               2.891        2.210        2.802        2.939
+turnover x/h          1.138        0.966        1.139        0.967
+unfilled $      2707930.785  2355808.602  2497301.057  2236279.369
+final equity $        0.008        0.096        0.008        0.105
+
+unfilled $ by coin (liquidity cap 1% of 20h median Binance volume):
+        rank_d0    top3_d0    rank_d1    top3_d1
+BTC         0.0        0.0        0.0        0.0
+ETH         0.0        0.0        0.0        0.0
+XRP     10514.0     2899.0     9794.0     3227.0
+LTC   2000837.0  1819010.0  1847670.0  1732690.0
+ADA    385596.0   290208.0   358544.0   271327.0
+DOGE    29304.0    17831.0    14028.0    13836.0
+DOT    281680.0   225860.0   267266.0   215200.0
+
+GROSS TRIPWIRE (mid-to-mid, zero cost), bp per hour of the book:
+  rank_d0: +0.708 bp/h (t +2.89, n 8,471)
+  top3_d0: +0.514 bp/h (t +2.21, n 8,471)
+  rank_d1: +0.677 bp/h (t +2.80, n 8,471)
+  top3_d1: +0.654 bp/h (t +2.94, n 8,471)
+<IPython.core.display.Image object>
+[plot] plots\cell_04_equity_gross_net.png
+'plots\\cell_04_equity_gross_net.png'

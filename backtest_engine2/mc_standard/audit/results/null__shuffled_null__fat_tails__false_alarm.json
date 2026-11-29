@@ -1,0 +1,19 @@
+{
+ "measure": "false_alarm",
+ "events": 83,
+ "n": 1900,
+ "nominal": 0.05,
+ "outcome": "pass",
+ "rate": 0.04368421052631579,
+ "se": 0.004689063439032098,
+ "lower": 0.032499695710731184,
+ "upper": 0.05721759135770987,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null,
+ "task": "null/shuffled_null/fat_tails/false_alarm",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 333.48237230000086
+}

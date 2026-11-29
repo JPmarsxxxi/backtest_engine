@@ -1,0 +1,29 @@
+{
+  "n_bars": 957,
+  "n_rebalances": 957,
+  "start": "2022-07-01",
+  "end": "2026-07-31",
+  "fit_called": true,
+  "initial_capital": 1000000.0,
+  "final_equity": 1204123.291279542,
+  "total_return": 0.2041232912795421,
+  "total_costs": 530975.887732672,
+  "gross_pnl": 735099.1790122142,
+  "net_pnl": 204123.29127954203,
+  "max_position_weight": 0.5198773050496949,
+  "max_gross_exposure": 0.9982187848315143,
+  "unfilled_usd": 0.0,
+  "bars_with_trades": 285,
+  "entry_exit_events": 217,
+  "total_traded_notional": 237207572.18478537,
+  "gross_tripwire_bp_per_trade": 62.875568529510524,
+  "gross_tripwire_t": 7.767350561049219,
+  "gross_tripwire_n": 108,
+  "round_trip_cost_bp": 44.57058887179987,
+  "n_entries": 109,
+  "n_exits": 108,
+  "exit_reasons": {
+    "predi_recross": 107,
+    "ou_boundary": 1
+  }
+}

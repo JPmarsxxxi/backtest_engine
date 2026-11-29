@@ -35,9 +35,9 @@ md("""# Backtest Engine — End-to-End Walkthrough
 
 This notebook demonstrates every category of the engine with detailed plots:
 data + strategy + Engine + costs + risk + multi-path CPCV + all 21
-`MetricsReport` fields + the entire Monte Carlo simulation layer
-(8 generators, 3 adapters, validator, probes/fingerprint, cache, adaptive,
-batch) + DSR.
+`MetricsReport` fields + Monte Carlo nulls (`mc_generators`: generators chosen
+from the known-answer record, `MonteCarloEngine`, tail realism) + the batch
+fast path + DSR.
 
 Start Jupyter from the **repo root** or from `examples/` — the data-loading
 cell tries both.
@@ -68,15 +68,15 @@ from backtest.risk import RiskConfig
 from backtest.registry import TrialRegistry
 from backtest.selection import dsr
 
-from backtest.simulation import (
-    GaussianGenerator, SobolGaussianGenerator, PermutationGenerator,
-    HistoricalReplayGenerator, BlockBootstrapGenerator, GarchGenerator,
-    MultivariateGenerator, SobolMultivariateGenerator,
-    JumpOverlayAdapter, AntitheticAdapter, LambertWTailAdapter,
-    MonteCarloEngine, PathTensorCache,
-    GeneratorValidator, ProbeBattery, fingerprint,
-    select_generators, run_until_converged, run_batch,
-)
+import sys
+for _p in (Path("backtest_engine2"), Path("../backtest_engine2")):   # mc_generators lives here
+    if _p.exists() and str(_p.resolve()) not in sys.path:
+        sys.path.insert(0, str(_p.resolve()))
+import mc_generators.selection as SEL
+from mc_generators import MonteCarloEngine, sample_paths
+from mc_generators.selection.select import null_variants
+from mc_generators.selection.walk_forward import make_spec
+from backtest.engine.batch import run_batch
 
 plt.rcParams["figure.figsize"] = (10, 5)
 plt.rcParams["figure.dpi"] = 100""")
@@ -277,213 +277,86 @@ plt.show()""")
 
 # === Section 8 — MC Layer ==================================================
 
-md("""## 8. Monte Carlo Simulation Layer
+md("""## 8. Monte Carlo nulls
 
-### 8.1 Generator Tour
+Could the strategy's result come from returns with no edge? `mc_generators`
+answers with nulls chosen by a frozen rule from the known-answer record (not by
+hand), refitted walk forward before each block, each with its own sequential
+p-value (`skills/10-simulation.md`). The old `backtest.simulation` package was
+removed on 2026-11-21.
 
-Each generator preserves a different set of statistical properties. Sample
-paths from the same seed:""")
+### 8.1 Which generators may serve as a null here
 
-code("""real_returns = panel._prices.pct_change().dropna().values  # (T, K)
-K = real_returns.shape[1]
+The selection diagnoses the real returns' features and keeps only the
+generators whose record holds 5% false alarms on data with those features.
+Three assets keep this quick.""")
 
-generators = {
-    "Gaussian":          GaussianGenerator.fit(real_returns),
-    "SobolGaussian":     SobolGaussianGenerator.fit(real_returns),
-    "Permutation":       PermutationGenerator(real_returns),
-    "HistoricalReplay":  HistoricalReplayGenerator(real_returns),
-    "BlockBootstrap":    BlockBootstrapGenerator.fit(real_returns),
-    "Garch":             GarchGenerator.fit(real_returns),
-    "Multivariate":      MultivariateGenerator.fit(real_returns),
-    "SobolMultivariate": SobolMultivariateGenerator.fit(real_returns),
-}
+code("""mc_assets = list(panel.assets_all[:3])
+r_log, mc_dates_iso = MonteCarloEngine.train_returns(panel._prices[mc_assets])
+td = SEL.train_data(r_log.to_numpy(), dates=mc_dates_iso,
+                    learning_window=[mc_dates_iso[0][:10], mc_dates_iso[-1][:10]],
+                    sealed_dates=[], kind="price_path",
+                    hold_rows=21, nw_lag=21)   # XSMomentum rebalances monthly: ~21 bars held
+selection = SEL.select(td, master_seed=0)
+print("eligible nulls:", sorted(selection["nulls"]))
+for name, d in selection["dropped"].items():
+    print(f"  {name} not run: {d['reason'][:100]}")""")
 
-fig, axes = plt.subplots(4, 2, figsize=(13, 10), sharex=True)
-for ax, (name, gen) in zip(axes.flat, generators.items()):
-    paths = gen.sample(n_paths=1, n_steps=500, n_assets=K, seed=0)
-    prices_synth = 100.0 * np.cumprod(1 + paths[0, :, 0])
-    ax.plot(prices_synth, lw=1.0)
-    ax.set_title(name)
-    ax.set_ylabel("price")
-fig.suptitle("Sample path (asset 0) from each generator", y=1.01)
-fig.tight_layout()
-plt.show()""")
+md("""### 8.2 Sample paths from each eligible null""")
 
-code("""# Adapters: same Gaussian base, different tail behavior
-base = GaussianGenerator.fit(real_returns)
-adapters = {
-    "Plain Gaussian":          base.sample(2, 500, K, seed=0)[0, :, 0],
-    "+ JumpOverlay":           JumpOverlayAdapter(base, jump_intensity=0.02, jump_sigma=0.05).sample(2, 500, K, seed=0)[0, :, 0],
-    "+ LambertWTail (delta=0.18)": LambertWTailAdapter(base, delta=0.18).sample(2, 500, K, seed=0)[0, :, 0],
-    "+ Antithetic":            AntitheticAdapter(base).sample(2, 500, K, seed=0)[0, :, 0],
-}
-
-fig, axes = plt.subplots(2, 2, figsize=(13, 6))
-for ax, (name, returns) in zip(axes.flat, adapters.items()):
-    ax.hist(returns, bins=60, alpha=0.7, color="C0")
-    ax.set_title(name)
-    ax.set_xlabel("daily return")
-fig.suptitle("Return distributions: same base, different adapters", y=1.01)
-fig.tight_layout()
-plt.show()""")
-
-
-md("""### 8.2 Generator Validation
-
-`GeneratorValidator` scores each generator on 10 stylized-facts metrics:
-mean_z, std_ratio, skew_diff, kurt_ratio, ks_pvalue, hill_tail_diff,
-acf_r_lag1_diff, acf_abs_r_lag1_diff, ljung_box_r2_pvalue,
-corr_frobenius_ratio. Pass/fail vs default thresholds.""")
-
-code("""val = GeneratorValidator(real_returns, n_paths=10, seed=0)
-
-val_results = {}
-for name, gen in generators.items():
-    val_results[name] = val.validate(gen)
-
-score_summary = pd.DataFrame({name: r.passed for name, r in val_results.items()}).T
-score_summary["overall_passed"] = score_summary.all(axis=1)
-score_summary""")
-
-code("""fig = val_results["BlockBootstrap"].plot()
-fig.suptitle("BlockBootstrap — validator tearsheet", y=1.02)
-plt.show()""")
-
-code("""fig = val_results["Gaussian"].plot()
-fig.suptitle("Gaussian — validator tearsheet (note: ljung_box_r2_pvalue FAIL)", y=1.02)
-plt.show()""")
-
-
-md("""### 8.3 Probe Battery + Strategy Fingerprint
-
-The probe battery is 6 deterministic synthetic datasets, each isolating one
-market property: `iid_gaussian` (no signal), `momentum` (persistent alphas),
-`mean_reversion` (price reversion), `vol_clustering` (GARCH-like),
-`jump_diffusion` (Poisson jumps), `cross_section` (block correlation).
-Running the strategy on each tells us what kind of edge it has.""")
-
-code("""battery = ProbeBattery(n_assets=5, n_steps=520, seed=42)
-probes = battery.probes()
-
-fig, axes = plt.subplots(2, 3, figsize=(13, 6))
-for ax, probe in zip(axes.flat, probes):
-    p = probe.panel._prices
-    for col in p.columns:
-        ax.plot(p.index, p[col] / p[col].iloc[0], lw=0.8, alpha=0.7)
-    ax.set_title(f"{probe.name}\\n({probe.isolates})")
-    ax.set_ylabel("normalized price")
-fig.suptitle("Probe battery — 6 deterministic synthetic datasets", y=1.01)
-fig.tight_layout()
-plt.show()""")
-
-code("""scores = fingerprint(XSMomentum(60), battery=battery)
-
-fig, ax = plt.subplots(figsize=(10, 4))
-names = list(scores.keys())
-vals = list(scores.values())
-colors = ["gray" if v == 0 else ("C2" if v > 0 else "C3") for v in vals]
-ax.bar(names, vals, color=colors)
-ax.axhline(0, color="black", lw=0.8)
-ax.set_ylabel("Sharpe relative to IID baseline")
-ax.set_title("XSMomentum(60) fingerprint — delta-Sharpe per probe")
-plt.xticks(rotation=15)
-plt.show()
-print({k: round(v, 3) for k, v in scores.items()})""")
-
-code("""auto_gens = select_generators(scores, real_returns, threshold=0.5)
-print(f"Auto-selected: {list(auto_gens.keys())}")""")
-
-
-md("""### 8.4 MonteCarloEngine + Path Cache
-
-Run the strategy on N synthetic paths from multiple generators.
-`PathTensorCache` memoizes path tensors keyed by (generator config, seed,
-dims) so reruns hit the cache.""")
-
-code("""cache = PathTensorCache(Path("./mc_cache"))
-cache.clear()
-
-# Use a date slice shorter than the real-returns history so HistoricalReplay
-# has multiple distinct windows to sample from (otherwise it returns the same
-# window every time).
-mc_dates = panel.dates[:1000]
-
-mc_gens = {
-    "gaussian":        GaussianGenerator.fit(real_returns),
-    "historical":      HistoricalReplayGenerator(real_returns),
-    "block_bootstrap": BlockBootstrapGenerator.fit(real_returns),
-}
-mc_engine = MonteCarloEngine(
-    strategy=XSMomentum(60),
-    generators=mc_gens,
-    assets=list(panel.assets_all),
-    dates=mc_dates,
-    initial_capital=1_000_000,
-    warmup_bars=252,
-    path_cache=cache,
-)
-mc_result = mc_engine.run(n_paths=50, seed=0, n_jobs=1)
-print(f"Cache after first run: {cache.stats()}")""")
-
-code("""mc_result.summary()  # sensitivity table per generator""")
-
-code("""fig = mc_result.plot()  # equity overlays + Sharpe dist + MaxDD dist
-plt.show()""")
-
-
-md("""### 8.5 Adaptive Convergence
-
-Stop sampling when the metric's standard error drops below a threshold
-instead of running a fixed N. Typically 2–5× cheaper on average.""")
-
-code("""adaptive = run_until_converged(
-    mc_engine,
-    metric="sharpe",
-    target_se=0.10,
-    batch_size=20,
-    min_paths=40,
-    max_paths=200,
-    seed=100,
-    n_jobs=1,
-)
-print(f"Converged: {adaptive.converged}, paths used: {adaptive.n_paths_used}")
-
-fig, ax = plt.subplots(figsize=(10, 4))
-for name, trace in adaptive.se_trace.items():
-    xs = np.arange(1, len(trace) + 1) * 20 + 20
-    ax.plot(xs, trace, marker="o", label=name)
-ax.axhline(adaptive.target_se, color="gray", ls="--", lw=0.8, label="target SE")
-ax.set_xlabel("paths accumulated")
-ax.set_ylabel(f"SE of {adaptive.metric}")
-ax.set_title("Adaptive convergence trace")
+code("""fig, ax = plt.subplots(figsize=(10, 4))
+for name, variant, settings in null_variants(selection):
+    fitted = make_spec(name, settings).fit(
+        r_log.to_numpy(), weights=None, dates=mc_dates_iso, sealed_dates=[],
+        learning_window=[mc_dates_iso[0][:10], mc_dates_iso[-1][:10]])
+    path = sample_paths(fitted, master_seed=0, namespace=name, n_paths=1,
+                        n_steps=500, workers=1)[0, :, 0]      # log returns
+    ax.plot(100 * np.exp(np.cumsum(path)), lw=1.0, label=f"{name}/{variant}")
+ax.set_title(f"One generated path of {mc_assets[0]} per eligible null")
 ax.legend()
 plt.show()""")
 
+md("""### 8.3 The book against each null, block by block
 
-md("""### 8.6 Batch Fast Path
+Fixed-signal null: the real positions stay, the returns are redrawn. One
+p-value per null and block beside the 5% and K-deflated lines; never combined.
+Tail realism checks that each null's generated returns have the real tails.""")
 
-For strategies that implement `generate_weights_batch`, `run_batch` runs all
-paths in vectorized matrix operations. Bit-equivalent to per-path Engine
-when there are no costs / liquidity / risk overlay.""")
+code("""W = result.weights[mc_assets]
+mce = MonteCarloEngine(selection, workers=4)
+mc_out = mce.price_nulls(r_log, {"xs_momentum": W}, block="1Y", fit_only="2Y",
+                         k_cum=1, bars_per_year=252)
+mc_out["realism"] = mce.realism(r_log, draws=50, block_length=5, stretches=8)
+for name, t in mce.tables(mc_out).items():
+    print(name)
+    print(t.to_string(index=False))""")
 
-code("""gen = BlockBootstrapGenerator.fit(real_returns)
-paths_tensor = gen.sample(
-    n_paths=20, n_steps=len(mc_dates), n_assets=K, seed=0,
-)
+code("""from IPython.display import Markdown
+Markdown(mce.report_md({**mc_out, "no_null": selection["no_null"]}))""")
 
+md("""### 8.4 Batch fast path
+
+For strategies that implement `generate_weights_batch`, `run_batch`
+(`backtest.engine.batch`) runs all paths in vectorized matrix operations.
+Bit-equivalent to per-path Engine when there are no costs / liquidity / risk
+overlay. Exploration only: no costs.""")
+
+code("""name, variant, settings = null_variants(selection)[0]
+fitted = make_spec(name, settings).fit(
+    r_log.to_numpy(), weights=None, dates=mc_dates_iso, sealed_dates=[],
+    learning_window=[mc_dates_iso[0][:10], mc_dates_iso[-1][:10]])
+mc_dates = panel.dates[:1000]
+paths_tensor = np.expm1(sample_paths(fitted, master_seed=0, namespace="batch",
+                                     n_paths=20, n_steps=len(mc_dates), workers=1))
 t0 = time.perf_counter()
 batch_result = run_batch(
     XSMomentum(60), paths_tensor,
-    assets=list(panel.assets_all), dates=mc_dates,
+    assets=mc_assets, dates=mc_dates,
     warmup_bars=252, initial_capital=1_000_000,
 )
-batch_time = time.perf_counter() - t0
-print(f"Batch (N=20): {batch_time:.2f}s")""")
+print(f"Batch (N=20) on {name} paths: {time.perf_counter() - t0:.2f}s")""")
 
 code("""batch_agg = batch_result.summary()""")
-
-code("""fig = batch_result.plot()
-plt.show()""")
 
 
 # === Section 9 — Selection / DSR ===========================================
@@ -549,8 +422,8 @@ with tempfile.TemporaryDirectory() as tmpdir:
 
 md("""## 10. Takeaways
 
-You've now seen every category of the engine + the full Monte Carlo
-simulation layer end-to-end:
+You've now seen every category of the engine + Monte Carlo nulls
+end-to-end:
 
 - **Data**: `DataPanel` with PIT enforcement, missing-data policies,
   universe filtering.
@@ -567,14 +440,14 @@ simulation layer end-to-end:
 - **MultiPathEngine**: parallel CPCV paths via joblib.
 - **Metrics**: 21-field `MetricsReport`; PSR, DSR, MinTRL with confidence
   intervals.
-- **MC layer**: 8 generators × 3 adapters, `GeneratorValidator`
-  (10 stylized facts), `ProbeBattery` + `fingerprint` + `select_generators`,
-  `MonteCarloEngine` + `PathTensorCache`, `run_until_converged`,
-  `run_batch` (bit-equivalent vectorized fast path).
+- **Monte Carlo nulls**: `mc_generators.selection` (nulls chosen from the
+  known-answer record), `mc_generators.MonteCarloEngine` (walk-forward nulls,
+  sequential p-values, tail realism); `backtest.engine.batch.run_batch`
+  (bit-equivalent vectorized fast path).
 - **Selection**: DSR-deflated Sharpe accounting for multiple trials,
   effective-K via correlation clustering in the registry.
 
-For deeper documentation see `MC_DESIGN.md` (Monte Carlo design) and
+For deeper documentation see `backtest_engine2/skills/10-simulation.md` (Monte Carlo) and
 `STRATEGY_GUIDE.md` (strategy-authoring patterns).""")
 
 

@@ -1,0 +1,19 @@
+{
+ "task": "old_path/GarchGenerator/fat_tails/power",
+ "kind": "price_path",
+ "seed": 20261109,
+ "mc_standard_code_hash": "236242b93020bc50eabf8ebf710758b38ddf6741ad2248d261504d8dc062d45c",
+ "measure": "power",
+ "events": 2473,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.9892,
+ "se": 0.002067206811134293,
+ "lower": 0.9826586768172016,
+ "upper": 0.9937906711294257,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

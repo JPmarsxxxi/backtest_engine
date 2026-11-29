@@ -1,0 +1,19 @@
+{
+ "measure": "power",
+ "events": 2180,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.872,
+ "se": 0.006681796165702752,
+ "lower": 0.853875756936701,
+ "upper": 0.888687425024088,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null,
+ "task": "null/signflip_test/slow_signals/power",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 39.04141279999749
+}

@@ -1,0 +1,12 @@
+{
+ "shell_port": 63345,
+ "iopub_port": 63346,
+ "stdin_port": 63347,
+ "control_port": 63348,
+ "hb_port": 63349,
+ "ip": "127.0.0.1",
+ "key": "a96b4671-14d2-494f-8a30-27ce51792bb4",
+ "transport": "tcp",
+ "signature_scheme": "hmac-sha256",
+ "kernel_name": "python3"
+}

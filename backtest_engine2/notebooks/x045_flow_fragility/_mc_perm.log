@@ -1,0 +1,26 @@
+carried over: block_bootstrap 250 paths, real_sh +1.263
+padded history T=411211 vs n_steps=411211  -> permutation can sample
+
+  permutation       chunk  1/10    1.9 min elapsed
+  permutation       chunk  2/10    3.9 min elapsed
+  permutation       chunk  3/10    5.8 min elapsed
+  permutation       chunk  4/10    7.7 min elapsed
+  permutation       chunk  5/10    9.5 min elapsed
+  permutation       chunk  6/10   11.5 min elapsed
+  permutation       chunk  7/10   13.3 min elapsed
+  permutation       chunk  8/10   15.0 min elapsed
+  permutation       chunk  9/10   16.9 min elapsed
+  permutation       chunk 10/10   18.6 min elapsed
+
+permutation        250 paths in  18.6 min | null Sharpe mean +0.061 sd 0.497 | p95 +0.862 p99 +1.154 max +1.495
+                  real +1.263 sits at the  99.2th percentile  ->  p-value 0.0080  SIGNIFICANT
+
+============================================================================================
+READ
+============================================================================================
+  block_bootstrap     3 of 250 null paths matched or beat real +1.263   (p = 0.0120)
+  permutation         2 of 250 null paths matched or beat real +1.263   (p = 0.0080)
+  drawdown: real 4.01%   null median -6.65%   null worst -16.22%
+<Figure size 1650x484 with 3 Axes>
+[plot] plots\cell_09_monte_carlo.png
+'plots\\cell_09_monte_carlo.png'

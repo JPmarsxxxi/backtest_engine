@@ -1,0 +1,21 @@
+{
+ "check_type": "what_if_risk",
+ "plain_question": "If the market really behaved like this made-up regime model, how deep would the 1-year drawdown get?",
+ "randomised": "the price path, redrawn from the stated model; the model is not refitted",
+ "kept": "the rules and settings of whatever the drawdown is measured on",
+ "estimand": "the 95th percentile of the 1-year maximum drawdown",
+ "run_count": {"mode": "pilot_fixed", "pilot_size": 500, "target_error": 0.002},
+ "max_failed_share": 0.01,
+ "master_seed": 505,
+ "generator_card": {"name": "made_up_regime_model", "measure": "real_world", "time_step": "1 day", "discretization": "exact on the daily grid", "keeps": "fat tails and volatility clusters", "breaks": "links between assets", "known_bias": "none known", "learning_window": ["2015-01-01", "2019-12-31"]},
+ "learning_window": ["2015-01-01", "2019-12-31"],
+ "sealed_dates": [["2024-01-01", "2024-12-31"]],
+ "uses_blocks": false,
+ "chunk_length": null,
+ "comparison_lengths": null,
+ "realism_limits": null,
+ "stretch_length": null,
+ "uses_opened_test_data": false,
+ "price_free": false,
+ "actor": "agent_assisted"
+}

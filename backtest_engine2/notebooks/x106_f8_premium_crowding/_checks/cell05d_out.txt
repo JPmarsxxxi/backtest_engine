@@ -1,0 +1,22 @@
+PIT check: IC used at 2022-08-04 01:00:00 averages signal hours up to 2022-08-03 01:00:00 for H=24 (their returns end by 2022-08-04 01:00:00)
+ran gate_H24: F8EdgeGate(feature=f004@cef9dc81, H=24h, edge=IC_trail720h(clip0) x vol720h x sqrt(H) x z, gate=RT_live + |beta| x RT_BTC, unit=0.1, hedge=BTC beta720h tol 0.05, hold=closed|stale)  [24s]
+ran gate_H168: F8EdgeGate(feature=f004@cef9dc81, H=168h, edge=IC_trail720h(clip0) x vol720h x sqrt(H) x z, gate=RT_live + |beta| x RT_BTC, unit=0.1, hedge=BTC beta720h tol 0.05, hold=closed|stale)  [23s]
+checks: $0 traded on closed/stale coin-bars, engine gross == hand mid-to-mid (both runs)
+
+H=24h: trailing IC (clipped) median 0.0303, share of hours IC>0 72% | gate pass rate by coin (hours after warm-up): BTC 21.8%, ETH 5.2%, XRP 0.1%, LTC 1.3%, ADA 0.4%, DOGE 0.6%, DOT 0.6%
+   median |expected edge| vs gate (bp over 24h): BTC 4.4/10.8, ETH 6.3/29.3, XRP 6.3/73.5, LTC 7.4/41.6, ADA 7.6/48.6, DOGE 10.1/51.1, DOT 9.6/51.7
+
+H=168h: trailing IC (clipped) median 0.0215, share of hours IC>0 60% | gate pass rate by coin (hours after warm-up): BTC 42.1%, ETH 27.2%, XRP 6.3%, LTC 20.5%, ADA 16.1%, DOGE 20.3%, DOT 19.7%
+   median |expected edge| vs gate (bp over 168h): BTC 8.1/10.9, ETH 11.8/29.6, XRP 12.3/73.6, LTC 13.6/41.9, ADA 13.5/48.6, DOGE 17.3/50.8, DOT 17.1/51.7
+
+TRAIN 2022-04-01 -> 2023-03-20 (first ~720h+H = warm-up, no trades), $100k, costs on, no cap:
+           gross bp/h  cost bp/h  net bp/h  net Sharpe  gross t  turnover x/day  avg gross  avg |book beta|  hours invested  market part bp/h  final equity $
+gate_H24        0.044      0.181    -0.137      -5.341    1.767           0.471      0.037            0.004           0.264            -0.002       89027.757
+gate_H168       0.129      1.819    -1.690     -23.854    2.040           3.453      0.176            0.003           0.408            -0.035       23843.520
+
+frozen weekly book (Cell 5b every_168h) for comparison: net Sharpe -0.54, net -0.130 bp/h
+best gate run: gate_H24 (net Sharpe -5.34) -> does NOT beat the frozen weekly book -> no VAL (D44)
+K_cum_train after this cell: 1,445
+<IPython.core.display.Image object>
+[plot] plots\cell_05_edge_gate_equity.png
+'plots\\cell_05_edge_gate_equity.png'

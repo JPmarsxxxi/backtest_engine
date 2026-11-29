@@ -1,0 +1,19 @@
+{
+ "task": "old_path/JumpOverlayAdapter/linked_assets/power",
+ "kind": "price_path",
+ "seed": 20261109,
+ "mc_standard_code_hash": "236242b93020bc50eabf8ebf710758b38ddf6741ad2248d261504d8dc062d45c",
+ "measure": "power",
+ "events": 94,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.0376,
+ "se": 0.0038045362398063712,
+ "lower": 0.02848898806257321,
+ "upper": 0.048517323715932564,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

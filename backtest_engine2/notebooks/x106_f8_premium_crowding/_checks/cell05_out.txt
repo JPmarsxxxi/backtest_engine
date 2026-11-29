@@ -1,0 +1,29 @@
+one-way cost, trailing-168h median (bp): BTC 5.4, ETH 8.7, XRP 31.7, LTC 14.9, ADA 18.3, DOGE 19.2, DOT 19.3 | window mean 16.6
+ran hump_0.05: F8StrategyTC(hump avg band 0.05, k=0.00302/bp, hold=closed|stale>600s, risk=none, feature=f004@cef9dc81, scheme='rank', gross=1.0, delay=0, min_coins=6, rebalance='hourly')  [28s]
+ran hump_0.10: F8StrategyTC(hump avg band 0.1, k=0.00604/bp, hold=closed|stale>600s, risk=none, feature=f004@cef9dc81, scheme='rank', gross=1.0, delay=0, min_coins=6, rebalance='hourly')  [29s]
+ran hump_0.15: F8StrategyTC(hump avg band 0.15, k=0.00906/bp, hold=closed|stale>600s, risk=none, feature=f004@cef9dc81, scheme='rank', gross=1.0, delay=0, min_coins=6, rebalance='hourly')  [28s]
+ran ema_0.5: F8StrategyTC(ema lam=0.5, hold=closed|stale>600s, risk=none, feature=f004@cef9dc81, scheme='rank', gross=1.0, delay=0, min_coins=6, rebalance='hourly')  [23s]
+ran ema_0.2: F8StrategyTC(ema lam=0.2, hold=closed|stale>600s, risk=none, feature=f004@cef9dc81, scheme='rank', gross=1.0, delay=0, min_coins=6, rebalance='hourly')  [24s]
+ran ema_0.05: F8StrategyTC(ema lam=0.05, hold=closed|stale>600s, risk=none, feature=f004@cef9dc81, scheme='rank', gross=1.0, delay=0, min_coins=6, rebalance='hourly')  [24s]
+ran every_4h: F8StrategyTC(rebalance every 4h, hold=closed|stale>600s, risk=none, feature=f004@cef9dc81, scheme='rank', gross=1.0, delay=0, min_coins=6, rebalance='hourly')  [6s]
+ran every_24h: F8StrategyTC(rebalance every 24h, hold=closed|stale>600s, risk=none, feature=f004@cef9dc81, scheme='rank', gross=1.0, delay=0, min_coins=6, rebalance='hourly')  [2s]
+
+checks: $0 traded on closed/stale coin-bars and engine gross == hand mid-to-mid, for all 9 runs
+
+TRAIN 2022-04-01 -> 2023-03-20, rank book, $100k, costs + liquidity on:
+                           gross bp/h  cost bp/h  net bp/h  gross Sharpe  net Sharpe  turnover x/day  max |net w|   unfilled $  final equity $
+baseline (Cell 4 rank_d0)       0.708     19.881   -19.173         2.940     -72.645          27.314        0.448  2707930.785           0.008
+hump_0.05                       0.763     19.335   -18.572         3.163     -70.130          26.864        0.433  2817538.911           0.014
+hump_0.10                       0.842     16.898   -16.056         3.219     -56.464          24.301        0.477  3137339.326           0.119
+hump_0.15                       0.781     14.696   -13.914         2.822     -46.877          21.774        0.670  3550211.432           0.730
+ema_0.5                         0.809     13.568   -12.759         3.452     -50.596          18.478        0.323  1943325.273           1.961
+ema_0.2                         0.810      7.946    -7.136         3.311     -28.149          10.606        0.285  1002916.223         230.586
+ema_0.05                        0.618      3.508    -2.890         2.591     -11.914           4.381        0.282   475095.873        8442.956
+every_4h                        0.430      5.387    -4.957         1.776     -18.661           7.066        0.613  2809949.004        1458.578
+every_24h                       0.605      0.989    -0.384         2.385      -1.490           1.003        0.662  6197896.986       70409.260
+
+PICK (D29 rule): every_24h | net Sharpe -1.49, net -0.38 bp/h, turnover 1.00x/day
+K_cum_train after this cell: 1,427
+<IPython.core.display.Image object>
+[plot] plots\cell_05_gross_vs_turnover.png
+'plots\\cell_05_gross_vs_turnover.png'

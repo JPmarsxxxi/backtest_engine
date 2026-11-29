@@ -1,0 +1,28 @@
+{
+  "spec": "arhmm-oil-spread-ou-optimal-exit",
+  "universe_planned": [
+    "BZ=F",
+    "CL=F",
+    "SHANGHAI_CRUDE_FUTURES"
+  ],
+  "universe_loaded": [
+    "BZ=F",
+    "CL=F",
+    "SHANGHAI_CRUDE_FUTURES"
+  ],
+  "scope_notes": [
+    "BZ=F/CL=F: yfinance Adj Close (\u2260 Datastream LLCC.01/NCLC.01 nearest-month roll).",
+    "SHANGHAI_CRUDE_FUTURES: akshare SC0 CNY\u2192USD via CNY=X (\u2260 Datastream SICC.01).",
+    "Aligned intersection from 2018-03-26; no price ffill."
+  ],
+  "costs_bps": {
+    "BZ=F": 5.8,
+    "CL=F": 20.24,
+    "SHANGHAI_CRUDE_FUTURES": 53.71
+  },
+  "t_B": "2022-07-01",
+  "N_volterra": 500,
+  "start_date": "2018-03-26",
+  "end_date": "2026-07-31",
+  "n_obs": 1957
+}

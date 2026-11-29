@@ -1,0 +1,22 @@
+{
+ "task": "battery/garch/price_path/fat_tails/power",
+ "seconds": 8.4,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "garch",
+ "kind": "price_path",
+ "case": "fat_tails",
+ "measure": "power",
+ "events": 2387,
+ "n": 2424,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.9847359735973598,
+ "se": 0.002490165135336564,
+ "lower": 0.9770908131845231,
+ "upper": 0.9904001379155476,
+ "full_precision": false,
+ "failed_repetitions": 76,
+ "bias": null,
+ "first_failure": "FitRefused: [constraint] Asset 0: The likelihood's maximum lies on a constraint's edge, so the unconstrained fit breaks it (alpha, beta >= 0, omega > 0, alpha + gamma >= 0 for positive variance, |phi| < 1). Found: {'on_bound': ['a_free at its lower limit 0'], 'values': {'c': -0.020745254257950842, '"
+}

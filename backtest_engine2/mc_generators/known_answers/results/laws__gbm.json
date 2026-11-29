@@ -1,0 +1,93 @@
+{
+ "task": "laws/gbm",
+ "seconds": 2.5,
+ "code_hash": "889c91d2370be9405bdb1ca3ff515365b2895b60f11d175ece513017f775ce89",
+ "workers": 12,
+ "checks": [
+  {
+   "check": "gbm: mean log return per step",
+   "closed_form": 0.00019345238095238096,
+   "estimate": {
+    "kind": "mean",
+    "value": 0.00018948638996954073,
+    "se": 2.2971375865327e-05,
+    "lower": 0.00013031604687279547,
+    "upper": 0.000248656733066286,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "passed": true,
+   "rule": "the closed form lies inside the estimate's 99% interval"
+  },
+  {
+   "check": "gbm: variance of log returns per step",
+   "closed_form": 0.000248015873015873,
+   "estimate": {
+    "kind": "mean",
+    "value": 0.0002467521269833277,
+    "se": 4.942206700729401e-07,
+    "lower": 0.00024547909889893423,
+    "upper": 0.00024802515506772117,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "passed": true,
+   "rule": "the closed form lies inside the estimate's 99% interval"
+  },
+  {
+   "check": "gbm: normality of standardized log returns (KS)",
+   "gate": {
+    "measure": "false_alarm",
+    "events": 83,
+    "n": 1900,
+    "nominal": 0.05,
+    "outcome": "pass",
+    "rate": 0.04368421052631579,
+    "se": 0.004689063439032098,
+    "lower": 0.032499695710731184,
+    "upper": 0.05721759135770987,
+    "full_precision": true
+   },
+   "passed": true,
+   "rule": "KS rejection rate at 5% through mc_standard's gate (exact 99% interval)"
+  },
+  {
+   "check": "gbm: mean growth E[S_T/S_0] = exp(mu T) (P4)",
+   "closed_form": 1.0832870676749586,
+   "estimate": {
+    "kind": "mean",
+    "value": 1.082822792411072,
+    "se": 0.006377185201328843,
+    "lower": 1.0663962518953307,
+    "upper": 1.0992493329268134,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "passed": true,
+   "rule": "the closed form lies inside the estimate's 99% interval"
+  },
+  {
+   "check": "gbm: median growth = exp((mu - sigma^2/2) T) (P4)",
+   "closed_form": 1.0499578284689943,
+   "estimate": {
+    "kind": "quantile",
+    "value": 1.0539665649911847,
+    "se": null,
+    "lower": 1.0315208528189128,
+    "upper": 1.0787507993745864,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "order_statistic"
+   },
+   "passed": true,
+   "rule": "the closed form lies inside the order-statistic 99% interval"
+  }
+ ]
+}

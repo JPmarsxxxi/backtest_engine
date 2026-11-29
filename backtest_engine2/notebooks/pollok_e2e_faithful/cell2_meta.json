@@ -1,0 +1,71 @@
+{
+  "cell": 2,
+  "strategy": "PollokPortfolioTransformerStrategy(lookback=60,d_model=64,n_enc=4,n_dec=4,epochs=8,seed=0)",
+  "assumed_hyperparams": {
+    "lookback": 60,
+    "d_model": 64,
+    "n_heads": 4,
+    "n_enc": 4,
+    "n_dec": 4,
+    "d_hidden": 128,
+    "dropout": 0.1,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 64,
+    "epochs_smoke": 8,
+    "onecycle_pct_start": 0.3,
+    "grad_clip": 1.0,
+    "seed": 0,
+    "n_seeds": 1,
+    "tokenization": "time_axis_L_with_asset_feature_mix"
+  },
+  "approximations": [
+    "architecture: Portfolio Transformer in-notebook (4 enc + 4 dec MHA, Time2Vec, GRN, causal time-mask; tokens=L time steps with N-return feature mix not LxN flat tokens) \u2014 engine has Strategy hooks only",
+    "tokenization: causal MHA over lookback L; cross-section via Linear(N->d) feature mix (tractable stand-in for joint asset-time attention)",
+    "hyperparam_source=assumed: lookback, d_model, n_heads, AdamW lr, batch_size, epochs, OneCycleLR pct_start, dropout, GRN dims \u2014 paper names AdamW/OneCycleLR qualitatively, no numeric values in spec.json",
+    "walk_forward: single early-window smoke fit only; full expanding 40%/4y blocks + 90/10 chronological val deferred to Stage 5\u20136",
+    "seed_ensemble: n_seeds=1 this cell; paper headline uses average of 3 transformer seeds \u2014 deferred",
+    "features: raw daily return cross-section (headline OOS); feature_zscore_window_days=252 not applied",
+    "price_source: yfinance =F continuous \u2260 Barchart volume/OI roll (Cell 1)",
+    "data: RTY ~30% coverage; MAD extreme bars retained per Cell 1 judge (a)",
+    "risk: RiskConfig(max_position=None) so signed-softmax unit-gross is not clipped by default max_position=0.20",
+    "NOT Pollok OOS / NOT comparable to paper cross_asset_transformer_sharpe=0.55"
+  ],
+  "smoke_train_end": "2010-03-08",
+  "smoke_train_bars": 2485,
+  "train_loss_history": [
+    0.020342240759514664,
+    0.00539345044250551,
+    -0.003540066591660051,
+    0.0040199615575961375,
+    -0.00548637354452359,
+    -0.020486363393597697,
+    -0.04207686739238469,
+    -0.031522535008231274
+  ],
+  "gross_abs_w": 1.0,
+  "net_w": 0.9922112226486206,
+  "weights": {
+    "ES=F": -0.0008597616688348353,
+    "NQ=F": -0.0005413590115495026,
+    "ZT=F": 0.0004703159211203456,
+    "ZF=F": 0.002041824860498309,
+    "ZN=F": -0.0003392822400201112,
+    "ZB=F": 0.01293021161109209,
+    "6E=F": 0.9614848494529724,
+    "6J=F": 0.015919364988803864,
+    "CL=F": 0.00044637444079853594,
+    "NG=F": 0.001553530222736299,
+    "GC=F": 0.0006421811995096505,
+    "HG=F": 0.000616912089753896,
+    "SI=F": -0.0009623516234569252,
+    "ZC=F": -0.0007018134347163141,
+    "ZW=F": -0.0004898132174275815
+  },
+  "n_seeds": 1,
+  "claims_forbidden": [
+    "not classical TSMOM",
+    "not paper OOS Sharpe 0.55",
+    "not full expanding walk-forward yet"
+  ]
+}

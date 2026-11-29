@@ -1,0 +1,18 @@
+{
+  "n_paths": 200,
+  "elapsed_min": 16.5,
+  "liquidity": "omitted (panel_from_returns has no volume); costs on",
+  "validator": {
+    "gaussian": {"overall_passed": false, "failed": ["skew_diff", "kurt_ratio", "ks_pvalue", "hill_tail_diff", "acf_r_lag1_diff", "acf_abs_r_lag1_diff", "ljung_box_r2_pvalue", "corr_frobenius_ratio"]},
+    "block_bootstrap": {"overall_passed": false, "failed": ["ljung_box_r2_pvalue"]},
+    "permutation": {"overall_passed": false, "failed": ["acf_r_lag1_diff", "acf_abs_r_lag1_diff", "ljung_box_r2_pvalue"]}
+  },
+  "sensitivity_headline": {
+    "gaussian": {"sharpe_mean": -0.578, "sharpe_q05": -1.494, "sharpe_q50": -0.541, "sharpe_q95": 0.267},
+    "block_bootstrap": {"sharpe_mean": -0.342, "sharpe_q05": -1.592, "sharpe_q50": -0.268, "sharpe_q95": 0.455},
+    "permutation": {"sharpe_mean": -0.179, "sharpe_q05": -1.290, "sharpe_q50": -0.015, "sharpe_q95": 0.498}
+  },
+  "real_oos_sharpe": 1.221,
+  "interpretation": "Mean MC Sharpe negative on all generators. Real-path edge does not survive synthetic price paths that break (gaussian/permutation) or only locally preserve (block bootstrap) cointegration structure. sharpe_q05 < 0 everywhere.",
+  "csv": "cell8_mc_sensitivity.csv"
+}

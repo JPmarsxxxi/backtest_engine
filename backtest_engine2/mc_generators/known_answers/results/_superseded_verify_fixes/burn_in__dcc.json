@@ -1,0 +1,85 @@
+{
+ "task": "burn_in/dcc",
+ "seconds": 2.8,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "data": "Engle sine design, 2,000 rows",
+ "results": {
+  "burn_in=100": {
+   "check": {
+    "stated_burn_in": 100,
+    "doubled_burn_in": 200,
+    "n_paths": 1900,
+    "n_steps": 250,
+    "master_seed": 20261114,
+    "change_when_doubled": {
+     "mean_squared_return": {
+      "kind": "mean",
+      "value": 0.004843433213042128,
+      "se": 0.004907238366684619,
+      "lower": -0.007796775171363557,
+      "upper": 0.01748364159744781,
+      "confidence": 0.99,
+      "n": 1900,
+      "status": "ok",
+      "method": "sd/sqrt(n)",
+      "beyond_mc_error": false
+     },
+     "max_drawdown": {
+      "kind": "mean",
+      "value": 0.2553524906594681,
+      "se": 0.2092373360662834,
+      "lower": -0.28360717097657384,
+      "upper": 0.79431215229551,
+      "confidence": 0.99,
+      "n": 1900,
+      "status": "ok",
+      "method": "sd/sqrt(n)",
+      "beyond_mc_error": false
+     }
+    },
+    "flagged": false
+   },
+   "card_known_bias": "Normal innovations understate tails (V3). Fits are biased: alpha slightly up, beta down, so persistence slightly below the data's (V9). Fourth moment finite for every asset (Bollerslev Theorem 2 condition, generalised to the law). Parameters fixed at one fit (their estimation error is not in the paths). Real data are more complicated than DCC: structural breaks in correlation are missed (Engle 2002, 7.3-7.4); tail dependence beyond the innovation law is not modelled. Burn-in doubling check (1900 paths of 250 rows): no change beyond Monte Carlo error at 99%.",
+   "card_discretization": "exact recursion on the grid (V1); started at the unconditional state, 100 burn-in rows discarded; share of the start left after burn-in (persistence^burn_in) up to 0.332; correlation by DCC(1,1) from S (a = 0.0733, b = 0.907)"
+  },
+  "burn_in=1000": {
+   "check": {
+    "stated_burn_in": 1000,
+    "doubled_burn_in": 2000,
+    "n_paths": 1900,
+    "n_steps": 250,
+    "master_seed": 20261114,
+    "change_when_doubled": {
+     "mean_squared_return": {
+      "kind": "mean",
+      "value": -0.016199953402203232,
+      "se": 0.010350978663546995,
+      "lower": -0.04286230756417701,
+      "upper": 0.010462400759770552,
+      "confidence": 0.99,
+      "n": 1900,
+      "status": "ok",
+      "method": "sd/sqrt(n)",
+      "beyond_mc_error": false
+     },
+     "max_drawdown": {
+      "kind": "mean",
+      "value": -0.1039214149972222,
+      "se": 0.3052082862578325,
+      "lower": -0.8900858624260882,
+      "upper": 0.6822430324316439,
+      "confidence": 0.99,
+      "n": 1900,
+      "status": "ok",
+      "method": "sd/sqrt(n)",
+      "beyond_mc_error": false
+     }
+    },
+    "flagged": false
+   },
+   "card_known_bias": "Normal innovations understate tails (V3). Fits are biased: alpha slightly up, beta down, so persistence slightly below the data's (V9). Fourth moment finite for every asset (Bollerslev Theorem 2 condition, generalised to the law). Parameters fixed at one fit (their estimation error is not in the paths). Real data are more complicated than DCC: structural breaks in correlation are missed (Engle 2002, 7.3-7.4); tail dependence beyond the innovation law is not modelled. Burn-in doubling check (1900 paths of 250 rows): no change beyond Monte Carlo error at 99%.",
+   "card_discretization": "exact recursion on the grid (V1); started at the unconditional state, 1000 burn-in rows discarded; share of the start left after burn-in (persistence^burn_in) up to 1.62e-05; correlation by DCC(1,1) from S (a = 0.0733, b = 0.907)"
+  }
+ }
+}

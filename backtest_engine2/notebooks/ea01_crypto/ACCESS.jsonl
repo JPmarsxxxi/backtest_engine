@@ -1,0 +1,108 @@
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "load", "cell": "C4.1", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 267339, "n_cols": 2, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["sum_open_interest", "c"], "coverage": {"sum_open_interest": 100.0, "c": 100.0}}
+{"kind": "panel", "cell": "C4.1", "coin": "btcusdt", "rows": 267339, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["sum_open_interest", "bar_close"]}
+{"kind": "clip", "what": "funding/btcusdt", "rows_in": 7212, "rows_kept": 3522, "dropped_sealed": 3690}
+{"kind": "load", "cell": "C3.1", "family": "funding", "name": "btcusdt", "file": "btcusdt_funding_8h.parquet", "rows": 3522, "n_cols": 1, "first": "2020-01-01 00:00:00+00:00", "last": "2023-03-19 16:00:00+00:00", "cols": ["funding"], "coverage": {"funding": 100.0}}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "load", "cell": "C3.1", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 267339, "n_cols": 1, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["c"], "coverage": {"c": 100.0}}
+{"kind": "panel", "cell": "C3.1", "coin": "btcusdt", "rows": 267339, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["bar_close"]}
+{"kind": "bar_close", "cell": "C3.1", "col": "bar_close", "horizon": 96, "entry_lag": 1, "n_finite": 244778}
+{"kind": "bar_close", "cell": "C3.1", "col": "bar_close", "horizon": 288, "entry_lag": 1, "n_finite": 244586}
+{"kind": "bar_close", "cell": "C3.1", "col": "bar_close", "horizon": 576, "entry_lag": 1, "n_finite": 244298}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "load", "cell": "C4.1_investigate", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 267339, "n_cols": 2, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["sum_open_interest", "c"], "coverage": {"sum_open_interest": 100.0, "c": 100.0}}
+{"kind": "panel", "cell": "C4.1_investigate", "coin": "btcusdt", "rows": 267339, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["sum_open_interest", "bar_close"]}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "load", "cell": "C4.1_investigate2", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 267339, "n_cols": 2, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["sum_open_interest", "c"], "coverage": {"sum_open_interest": 100.0, "c": 100.0}}
+{"kind": "panel", "cell": "C4.1_investigate2", "coin": "btcusdt", "rows": 267339, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["sum_open_interest", "bar_close"]}
+{"kind": "clip", "what": "funding/btcusdt", "rows_in": 7212, "rows_kept": 3522, "dropped_sealed": 3690}
+{"kind": "load", "cell": "C6.1", "family": "funding", "name": "btcusdt", "file": "btcusdt_funding_8h.parquet", "rows": 3522, "n_cols": 1, "first": "2020-01-01 00:00:00+00:00", "last": "2023-03-19 16:00:00+00:00", "cols": ["funding"], "coverage": {"funding": 100.0}}
+{"kind": "clip", "what": "metrics/ethusdt", "rows_in": 497521, "rows_kept": 136505, "dropped_sealed": 361016}
+{"kind": "load", "cell": "C6.1", "family": "metrics", "name": "ethusdt", "file": "ethusdt_metrics_5m.parquet", "rows": 136505, "n_cols": 1, "first": "2021-12-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["c"], "coverage": {"c": 100.0}}
+{"kind": "panel", "cell": "C6.1", "coin": "ethusdt", "rows": 136505, "first": "2021-12-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["bar_close"]}
+{"kind": "bar_close", "cell": "C6.1", "col": "bar_close", "horizon": 144, "entry_lag": 1, "n_finite": 136360}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "load", "cell": "C6.1", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 267339, "n_cols": 1, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["c"], "coverage": {"c": 100.0}}
+{"kind": "panel", "cell": "C6.1", "coin": "btcusdt", "rows": 267339, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["bar_close"]}
+{"kind": "bar_close", "cell": "C6.1", "col": "bar_close", "horizon": 96, "entry_lag": 1, "n_finite": 267242}
+{"kind": "bar_close", "cell": "C6.1", "col": "bar_close", "horizon": 288, "entry_lag": 1, "n_finite": 267050}
+{"kind": "bar_close", "cell": "C6.1", "col": "bar_close", "horizon": 576, "entry_lag": 1, "n_finite": 266762}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "load", "cell": "C7.1", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 267339, "n_cols": 5, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["sum_open_interest", "o", "h", "l", "c"], "coverage": {"sum_open_interest": 100.0, "o": 100.0, "h": 100.0, "l": 100.0, "c": 100.0}}
+{"kind": "panel", "cell": "C7.1", "coin": "btcusdt", "rows": 267339, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["sum_open_interest", "o", "h", "l", "bar_close"]}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "load", "cell": "C7.1_check", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 267339, "n_cols": 2, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["sum_open_interest", "c"], "coverage": {"sum_open_interest": 100.0, "c": 100.0}}
+{"kind": "panel", "cell": "C7.1_check", "coin": "btcusdt", "rows": 267339, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["sum_open_interest", "bar_close"]}
+{"kind": "clip", "what": "funding/btcusdt", "rows_in": 7212, "rows_kept": 3522, "dropped_sealed": 3690}
+{"kind": "load", "cell": "C3.3", "family": "funding", "name": "btcusdt", "file": "btcusdt_funding_8h.parquet", "rows": 3522, "n_cols": 1, "first": "2020-01-01 00:00:00+00:00", "last": "2023-03-19 16:00:00+00:00", "cols": ["funding"], "coverage": {"funding": 100.0}}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "load", "cell": "C1.4", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 267339, "n_cols": 5, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["count_long_short_ratio", "o", "h", "l", "c"], "coverage": {"count_long_short_ratio": 97.85, "o": 100.0, "h": 100.0, "l": 100.0, "c": 100.0}}
+{"kind": "panel", "cell": "C1.4", "coin": "btcusdt", "rows": 267339, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["count_long_short_ratio", "o", "h", "l", "bar_close"]}
+{"kind": "bar_close", "cell": "C1.4", "col": "bar_close", "horizon": 144, "entry_lag": 1, "n_finite": 244730}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "load", "cell": "C1.4", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 267339, "n_cols": 5, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["count_long_short_ratio", "o", "h", "l", "c"], "coverage": {"count_long_short_ratio": 97.85, "o": 100.0, "h": 100.0, "l": 100.0, "c": 100.0}}
+{"kind": "panel", "cell": "C1.4", "coin": "btcusdt", "rows": 267339, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["count_long_short_ratio", "o", "h", "l", "bar_close"]}
+{"kind": "bar_close", "cell": "C1.4", "col": "bar_close", "horizon": 144, "entry_lag": 1, "n_finite": 244730}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "load", "cell": "C1.1", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 267339, "n_cols": 5, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["count_long_short_ratio", "o", "h", "l", "c"], "coverage": {"count_long_short_ratio": 97.85, "o": 100.0, "h": 100.0, "l": 100.0, "c": 100.0}}
+{"kind": "panel", "cell": "C1.1", "coin": "btcusdt", "rows": 267339, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["count_long_short_ratio", "o", "h", "l", "bar_close"]}
+{"kind": "bar_close", "cell": "C1.1", "col": "bar_close", "horizon": 72, "entry_lag": 1, "n_finite": 244802}
+{"kind": "bar_close", "cell": "C1.1", "col": "bar_close", "horizon": 144, "entry_lag": 1, "n_finite": 244730}
+{"kind": "bar_close", "cell": "C1.1", "col": "bar_close", "horizon": 288, "entry_lag": 1, "n_finite": 244586}
+{"kind": "clip", "what": "funding/btcusdt", "rows_in": 7212, "rows_kept": 3522, "dropped_sealed": 3690}
+{"kind": "load", "cell": "C3.6", "family": "funding", "name": "btcusdt", "file": "btcusdt_funding_8h.parquet", "rows": 3522, "n_cols": 1, "first": "2020-01-01 00:00:00+00:00", "last": "2023-03-19 16:00:00+00:00", "cols": ["funding"], "coverage": {"funding": 100.0}}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "load", "cell": "C3.6", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 267339, "n_cols": 1, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["c"], "coverage": {"c": 100.0}}
+{"kind": "panel", "cell": "C3.6", "coin": "btcusdt", "rows": 267339, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["bar_close"]}
+{"kind": "bar_close", "cell": "C3.6", "col": "bar_close", "horizon": 96, "entry_lag": 1, "n_finite": 244778}
+{"kind": "bar_close", "cell": "C3.6", "col": "bar_close", "horizon": 288, "entry_lag": 1, "n_finite": 244586}
+{"kind": "bar_close", "cell": "C3.6", "col": "bar_close", "horizon": 576, "entry_lag": 1, "n_finite": 244298}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "load", "cell": "C5.4", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 267339, "n_cols": 2, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["sum_taker_long_short_vol_ratio", "c"], "coverage": {"sum_taker_long_short_vol_ratio": 86.06, "c": 100.0}}
+{"kind": "panel", "cell": "C5.4", "coin": "btcusdt", "rows": 267339, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["sum_taker_long_short_vol_ratio", "bar_close"]}
+{"kind": "bar_close", "cell": "C5.4", "col": "bar_close", "horizon": 1, "entry_lag": 1, "n_finite": 244873}
+{"kind": "bar_close", "cell": "C5.4", "col": "bar_close", "horizon": 3, "entry_lag": 1, "n_finite": 244871}
+{"kind": "bar_close", "cell": "C5.4", "col": "bar_close", "horizon": 6, "entry_lag": 1, "n_finite": 244868}
+{"kind": "bar_close", "cell": "C5.4", "col": "bar_close", "horizon": 12, "entry_lag": 1, "n_finite": 244862}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "load", "cell": "C1.5", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 267339, "n_cols": 5, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["count_long_short_ratio", "o", "h", "l", "c"], "coverage": {"count_long_short_ratio": 97.85, "o": 100.0, "h": 100.0, "l": 100.0, "c": 100.0}}
+{"kind": "panel", "cell": "C1.5", "coin": "btcusdt", "rows": 267339, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["count_long_short_ratio", "o", "h", "l", "bar_close"]}
+{"kind": "bar_close", "cell": "C1.5", "col": "bar_close", "horizon": 72, "entry_lag": 1, "n_finite": 244802}
+{"kind": "bar_close", "cell": "C1.5", "col": "bar_close", "horizon": 144, "entry_lag": 1, "n_finite": 244730}
+{"kind": "bar_close", "cell": "C1.5", "col": "bar_close", "horizon": 288, "entry_lag": 1, "n_finite": 244586}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "load", "cell": "C1.6", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 267339, "n_cols": 5, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["count_long_short_ratio", "o", "h", "l", "c"], "coverage": {"count_long_short_ratio": 97.85, "o": 100.0, "h": 100.0, "l": 100.0, "c": 100.0}}
+{"kind": "panel", "cell": "C1.6", "coin": "btcusdt", "rows": 267339, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["count_long_short_ratio", "o", "h", "l", "bar_close"]}
+{"kind": "bar_close", "cell": "C1.6", "col": "bar_close", "horizon": 144, "entry_lag": 1, "n_finite": 244730}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "load", "cell": "C5.5", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 267339, "n_cols": 3, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["sum_taker_long_short_vol_ratio", "v", "c"], "coverage": {"sum_taker_long_short_vol_ratio": 86.06, "v": 100.0, "c": 100.0}}
+{"kind": "panel", "cell": "C5.5", "coin": "btcusdt", "rows": 267339, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["sum_taker_long_short_vol_ratio", "v", "bar_close"]}
+{"kind": "bar_close", "cell": "C5.5", "col": "bar_close", "horizon": 1, "entry_lag": 1, "n_finite": 244873}
+{"kind": "bar_close", "cell": "C5.5", "col": "bar_close", "horizon": 3, "entry_lag": 1, "n_finite": 244871}
+{"kind": "bar_close", "cell": "C5.5", "col": "bar_close", "horizon": 6, "entry_lag": 1, "n_finite": 244868}
+{"kind": "bar_close", "cell": "C5.5", "col": "bar_close", "horizon": 12, "entry_lag": 1, "n_finite": 244862}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "load", "cell": "C1.6", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 267339, "n_cols": 5, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["count_long_short_ratio", "o", "h", "l", "c"], "coverage": {"count_long_short_ratio": 97.85, "o": 100.0, "h": 100.0, "l": 100.0, "c": 100.0}}
+{"kind": "panel", "cell": "C1.6", "coin": "btcusdt", "rows": 267339, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["count_long_short_ratio", "o", "h", "l", "bar_close"]}
+{"kind": "bar_close", "cell": "C1.6", "col": "bar_close", "horizon": 144, "entry_lag": 1, "n_finite": 244730}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "load", "cell": "C5.5", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 267339, "n_cols": 3, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["sum_taker_long_short_vol_ratio", "v", "c"], "coverage": {"sum_taker_long_short_vol_ratio": 86.06, "v": 100.0, "c": 100.0}}
+{"kind": "panel", "cell": "C5.5", "coin": "btcusdt", "rows": 267339, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["sum_taker_long_short_vol_ratio", "v", "bar_close"]}
+{"kind": "bar_close", "cell": "C5.5", "col": "bar_close", "horizon": 1, "entry_lag": 1, "n_finite": 244873}
+{"kind": "bar_close", "cell": "C5.5", "col": "bar_close", "horizon": 3, "entry_lag": 1, "n_finite": 244871}
+{"kind": "bar_close", "cell": "C5.5", "col": "bar_close", "horizon": 6, "entry_lag": 1, "n_finite": 244868}
+{"kind": "bar_close", "cell": "C5.5", "col": "bar_close", "horizon": 12, "entry_lag": 1, "n_finite": 244862}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "load", "cell": "C5.5", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 267339, "n_cols": 3, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["sum_taker_long_short_vol_ratio", "v", "c"], "coverage": {"sum_taker_long_short_vol_ratio": 86.06, "v": 100.0, "c": 100.0}}
+{"kind": "panel", "cell": "C5.5", "coin": "btcusdt", "rows": 267339, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["sum_taker_long_short_vol_ratio", "v", "bar_close"]}
+{"kind": "bar_close", "cell": "C5.5", "col": "bar_close", "horizon": 1, "entry_lag": 1, "n_finite": 244873}
+{"kind": "bar_close", "cell": "C5.5", "col": "bar_close", "horizon": 3, "entry_lag": 1, "n_finite": 244871}
+{"kind": "bar_close", "cell": "C5.5", "col": "bar_close", "horizon": 6, "entry_lag": 1, "n_finite": 244868}
+{"kind": "bar_close", "cell": "C5.5", "col": "bar_close", "horizon": 12, "entry_lag": 1, "n_finite": 244862}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "load", "cell": "C4.5", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 267339, "n_cols": 5, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["sum_open_interest", "o", "h", "l", "c"], "coverage": {"sum_open_interest": 100.0, "o": 100.0, "h": 100.0, "l": 100.0, "c": 100.0}}
+{"kind": "panel", "cell": "C4.5", "coin": "btcusdt", "rows": 267339, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["sum_open_interest", "o", "h", "l", "bar_close"]}
+{"kind": "clip", "what": "metrics/btcusdt", "rows_in": 628067, "rows_kept": 267339, "dropped_sealed": 360728}
+{"kind": "load", "cell": "C4.5", "family": "metrics", "name": "btcusdt", "file": "btcusdt_metrics_5m.parquet", "rows": 267339, "n_cols": 5, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["sum_open_interest", "o", "h", "l", "c"], "coverage": {"sum_open_interest": 100.0, "o": 100.0, "h": 100.0, "l": 100.0, "c": 100.0}}
+{"kind": "panel", "cell": "C4.5", "coin": "btcusdt", "rows": 267339, "first": "2020-09-01 00:00:00+00:00", "last": "2023-03-19 23:55:00+00:00", "cols": ["sum_open_interest", "o", "h", "l", "bar_close"]}
+{"kind": "bar_close", "cell": "C4.5", "col": "bar_close", "horizon": 144, "entry_lag": 1, "n_finite": 244730}

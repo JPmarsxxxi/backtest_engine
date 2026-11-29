@@ -1,0 +1,42 @@
+{
+ "task": "laws/garch",
+ "seconds": 3.2,
+ "code_hash": "889c91d2370be9405bdb1ca3ff515365b2895b60f11d175ece513017f775ce89",
+ "workers": 12,
+ "checks": [
+  {
+   "check": "garch: unconditional variance omega/(1-alpha-beta) (Theorem 1)",
+   "closed_form": 0.6666666666666666,
+   "estimate": {
+    "kind": "mean",
+    "value": 0.6661318532517811,
+    "se": 0.0006770291523984252,
+    "lower": 0.6643879417216764,
+    "upper": 0.6678757647818859,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "passed": true,
+   "rule": "the closed form lies inside the estimate's 99% interval"
+  },
+  {
+   "check": "garch: fourth moment, Bollerslev Theorem 2 closed form (condition 0.510 < 1)",
+   "closed_form": 1.3877551020408165,
+   "estimate": {
+    "kind": "mean",
+    "value": 1.38501630163281,
+    "se": 0.003464840936324755,
+    "lower": 1.376091462816889,
+    "upper": 1.3939411404487312,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "passed": true,
+   "rule": "the closed form lies inside the estimate's 99% interval"
+  }
+ ]
+}

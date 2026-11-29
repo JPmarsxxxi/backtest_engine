@@ -1,0 +1,22 @@
+{
+ "measure": "coverage",
+ "events": 1782,
+ "n": 1900,
+ "nominal": 0.95,
+ "outcome": "pass",
+ "rate": 0.9378947368421052,
+ "se": 0.005536871596563657,
+ "lower": 0.9222385517616034,
+ "upper": 0.9513063304244622,
+ "full_precision": true,
+ "truth": 0.02801836965186074,
+ "truth_se": 0.00014011712808995383,
+ "runs": 1900,
+ "completed": 1900,
+ "failed": 0,
+ "first_failure": null,
+ "task": "interval/nw_error/tidy/planted",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 13.307866999995895
+}

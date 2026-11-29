@@ -1,0 +1,19 @@
+{
+ "task": "old_panel/block_resampled_null/fat_tails/false_alarm",
+ "kind": "panel",
+ "seed": 20261109,
+ "mc_standard_code_hash": "236242b93020bc50eabf8ebf710758b38ddf6741ad2248d261504d8dc062d45c",
+ "measure": "false_alarm",
+ "events": 91,
+ "n": 1900,
+ "nominal": 0.05,
+ "outcome": "pass",
+ "rate": 0.04789473684210526,
+ "se": 0.004899024125429727,
+ "lower": 0.03615957908720139,
+ "upper": 0.06195436937852729,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

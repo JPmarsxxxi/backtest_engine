@@ -1,0 +1,22 @@
+{
+ "measure": "coverage",
+ "events": 23,
+ "n": 1900,
+ "nominal": 0.95,
+ "outcome": "fail",
+ "rate": 0.012105263157894737,
+ "se": 0.0025087977579722853,
+ "lower": 0.006606342329613289,
+ "upper": 0.020172387834489727,
+ "full_precision": true,
+ "true_power": 0.99975,
+ "mean_reps": 50.0,
+ "runs": 1900,
+ "completed": 1900,
+ "failed": 0,
+ "first_failure": null,
+ "task": "stop_rule/power_curve/fat_tails",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 182.9022219000035
+}

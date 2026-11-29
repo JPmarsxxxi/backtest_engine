@@ -1,0 +1,22 @@
+{
+ "task": "battery/block_bootstrap/price_path/few_assets/false_alarm",
+ "seconds": 90.2,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "block_bootstrap",
+ "kind": "price_path",
+ "case": "few_assets",
+ "measure": "false_alarm",
+ "events": 90,
+ "n": 1900,
+ "nominal": 0.05,
+ "outcome": "pass",
+ "rate": 0.04736842105263158,
+ "se": 0.0048733784747021875,
+ "lower": 0.03570055233261919,
+ "upper": 0.061363790920075094,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

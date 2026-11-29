@@ -1,0 +1,39 @@
+{
+  "repr": "KLVolterraOilStrategy(t_B=2022-07-01, numeraire='BZ=F', var_lags=2, bandwidth_alpha=0.2, m=10, n_states=2, ols_init=20, decay=0.99863, T_years=1, r_annual=0.01, n_volterra=500, regime_rule='live', use_ou_exit=True)",
+  "decay": 0.99863,
+  "regime_rule": "live",
+  "n_entries": 109,
+  "n_exits": 108,
+  "n_entry_rejected": 11,
+  "exit_reasons": {
+    "predi_recross": 107,
+    "ou_boundary": 1
+  },
+  "direction": {
+    "long": 70,
+    "short": 39
+  },
+  "holding_bars": {
+    "mean": 1.6111111111111112,
+    "median": 1.0,
+    "min": 1,
+    "max": 10
+  },
+  "time_in_market": 0.18495297805642633,
+  "mean_gross_in_position": 0.994909598769222,
+  "max_abs_leg_weight": 0.5198088225918381,
+  "lam": {
+    "BZ=F": 1.0,
+    "CL=F": -0.4978350654874491,
+    "SHANGHAI_CRUDE_FUTURES": -0.5634557088241348
+  },
+  "l0": 0.8925376155877445,
+  "alpha_decayed": [
+    0.2391871440658106,
+    0.828378704022948
+  ],
+  "eta_decayed": [
+    0.37722472750209873,
+    1.3774904948542026
+  ]
+}

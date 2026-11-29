@@ -1,0 +1,42 @@
+{
+ "task": "laws/regime_switch",
+ "seconds": 4.1,
+ "code_hash": "889c91d2370be9405bdb1ca3ff515365b2895b60f11d175ece513017f775ce89",
+ "workers": 12,
+ "checks": [
+  {
+   "check": "regime: first state drawn from the stationary distribution (Hamilton 4.1)",
+   "gate": {
+    "measure": "coverage",
+    "events": 521,
+    "n": 1900,
+    "nominal": 0.2857142857142857,
+    "outcome": "pass",
+    "rate": 0.27421052631578946,
+    "se": 0.01023459339108011,
+    "lower": 0.24818086379288995,
+    "upper": 0.3013848815174957,
+    "full_precision": false
+   },
+   "passed": true,
+   "rule": "the rate of starting in state 1 matches pi_1 = 2/7 (exact 99% interval)"
+  },
+  {
+   "check": "regime: share of time in state 1 = pi_1",
+   "closed_form": 0.2857142857142857,
+   "estimate": {
+    "kind": "mean",
+    "value": 0.28686842105263155,
+    "se": 0.0012489756458278344,
+    "lower": 0.2836512729846893,
+    "upper": 0.2900855691205738,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "passed": true,
+   "rule": "the closed form lies inside the estimate's 99% interval"
+  }
+ ]
+}

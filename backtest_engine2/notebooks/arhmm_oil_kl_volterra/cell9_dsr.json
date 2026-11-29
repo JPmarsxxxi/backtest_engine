@@ -1,0 +1,78 @@
+{
+  "ledger": [
+    {
+      "fork": "var_lags reading",
+      "options": "k_ar_diff=1 (rank 1) | k_ar_diff=2 (rank 0, no trades)",
+      "n": 2,
+      "status": "both evaluated"
+    },
+    {
+      "fork": "price floor",
+      "options": "unfloored | floored at 0.01",
+      "n": 2,
+      "status": "both run end-to-end"
+    },
+    {
+      "fork": "regime rule",
+      "options": "live | frozen-at-entry",
+      "n": 2,
+      "status": "live run, frozen planned"
+    },
+    {
+      "fork": "forgetting half-life",
+      "options": "1y | 2y | 4y",
+      "n": 3,
+      "status": "2y chosen of 3 offered"
+    },
+    {
+      "fork": "entry gate scope",
+      "options": "full Volterra entry | exit-only",
+      "n": 2,
+      "status": "full chosen of 2"
+    },
+    {
+      "fork": "cost basis",
+      "options": "per-side | round-trip",
+      "n": 2,
+      "status": "per-side chosen of 2"
+    },
+    {
+      "fork": "CPCV geometry",
+      "options": "6/2 | 8/2 | 5/2",
+      "n": 3,
+      "status": "6/2 chosen of 3"
+    },
+    {
+      "fork": "ann_factor",
+      "options": "234 | 252",
+      "n": 2,
+      "status": "both reported"
+    }
+  ],
+  "K_additive": 8,
+  "K_executed": 2,
+  "K_multiplicative": 576,
+  "K_headline": 8,
+  "dsr_headline": 0.4722858401794595,
+  "psr_vs_0": 0.9175419162110472,
+  "dsr_curve": {
+    "1": 0.9175419162110472,
+    "2": 0.8076426905900982,
+    "3": 0.7041476630824974,
+    "5": 0.5779906135425328,
+    "8": 0.4722858401794595,
+    "16": 0.34061450816408323,
+    "32": 0.23883844754529665,
+    "64": 0.16368556838816256,
+    "128": 0.11006657757658694,
+    "576": 0.04414674396608973
+  },
+  "dsr_below_095_at_K": 1,
+  "dsr_below_050_at_K": 8,
+  "sr_per_bar": 0.042803531469186626,
+  "sr_variance": 0.0009490120338396046,
+  "sidak_alpha": 0.006391150954545011,
+  "bonferroni_alpha": 0.00625,
+  "effective_k_cpcv_paths": 1,
+  "effective_k_note": "path-independence diagnostic, not a trial count"
+}

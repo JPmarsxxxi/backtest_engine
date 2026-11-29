@@ -1,0 +1,21 @@
+{
+ "check_type": "tool_check",
+ "plain_question": "Is this new predictive-power test's false-alarm rate really 5% on made-up slowly drifting data with nothing in it?",
+ "randomised": "the made-up slowly drifting data, drawn fresh for each repetition; no fitting is rerun",
+ "kept": "the test's settings",
+ "estimand": "the false-alarm rate of the test at its nominal 5% level",
+ "run_count": {"mode": "pilot_fixed", "pilot_size": 100, "target_error": 0.005},
+ "max_failed_share": 0.01,
+ "master_seed": 101,
+ "generator_card": {"name": "made_up_slow_drift", "measure": "real_world", "time_step": "1 row", "discretization": "not stated by the user; confirm with the data maker's author", "keeps": "slow drift in the data", "breaks": "any predictive link: the data has nothing in it", "known_bias": "not stated by the user; confirm with the data maker's author", "learning_window": null},
+ "learning_window": null,
+ "sealed_dates": [],
+ "uses_blocks": false,
+ "chunk_length": null,
+ "comparison_lengths": null,
+ "realism_limits": null,
+ "stretch_length": null,
+ "uses_opened_test_data": false,
+ "price_free": true,
+ "actor": "agent_assisted"
+}

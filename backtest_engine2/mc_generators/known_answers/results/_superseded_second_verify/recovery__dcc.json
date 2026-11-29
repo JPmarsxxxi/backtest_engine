@@ -1,0 +1,165 @@
+{
+ "task": "recovery/dcc",
+ "seconds": 207.8,
+ "code_hash": "2a54bd1baac9518aa05beddb430b262e5768d6a687be928b6b3c6ca332a32f74",
+ "workers": 12,
+ "design": "Engle (2002) sec. 5: h1 = .01 + .05 r^2 + .94 h, h2 = .5 + .2 r^2 + .5 h, 1,000 rows; ramp clipped at 0.999",
+ "note": "DCC is wrong by construction on most paths, so this measures tracking error, not recovery (M1)",
+ "results": {
+  "constant": {
+   "mean_abs_correlation_error": {
+    "kind": "mean",
+    "value": 0.006991163264039991,
+    "se": 0.00012552940476554572,
+    "lower": 0.006667820944787847,
+    "upper": 0.007314505583292135,
+    "confidence": 0.99,
+    "n": 801,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "a_median": 0.013742702433723903,
+   "b_median": 0.8118760227348092,
+   "refused": 1099,
+   "attempted": 1900,
+   "by_reason": {
+    "constraint": 1099
+   },
+   "refused_share": {
+    "kind": "rate",
+    "value": 0.578421052631579,
+    "se": 0.011328820687083085,
+    "lower": 0.5488078328492718,
+    "upper": 0.6076372087885602,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "exact"
+   }
+  },
+  "sine": {
+   "mean_abs_correlation_error": {
+    "kind": "mean",
+    "value": 0.1385475335604377,
+    "se": 0.00026608076007319403,
+    "lower": 0.1378621549415306,
+    "upper": 0.1392329121793448,
+    "confidence": 0.99,
+    "n": 1885,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "a_median": 0.08541509859357901,
+   "b_median": 0.8978212213822543,
+   "refused": 15,
+   "attempted": 1900,
+   "by_reason": {
+    "constraint": 15
+   },
+   "refused_share": {
+    "kind": "rate",
+    "value": 0.007894736842105263,
+    "se": 0.0020303499792036334,
+    "lower": 0.0036348915273519394,
+    "upper": 0.014771859501725798,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "exact"
+   }
+  },
+  "fast_sine": {
+   "mean_abs_correlation_error": {
+    "kind": "mean",
+    "value": 0.22615837209274628,
+    "se": 0.00013223612153655573,
+    "lower": 0.22581775441590476,
+    "upper": 0.2264989897695878,
+    "confidence": 0.99,
+    "n": 1881,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "a_median": 0.1400942576259368,
+   "b_median": 0.45909277013112065,
+   "refused": 19,
+   "attempted": 1900,
+   "by_reason": {
+    "constraint": 19
+   },
+   "refused_share": {
+    "kind": "rate",
+    "value": 0.01,
+    "se": 0.0022826577307580465,
+    "lower": 0.005087235816690181,
+    "upper": 0.017503496558466697,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "exact"
+   }
+  },
+  "step": {
+   "mean_abs_correlation_error": {
+    "kind": "mean",
+    "value": 0.0717474466916045,
+    "se": 0.0001998068997175897,
+    "lower": 0.07123277822426068,
+    "upper": 0.07226211515894833,
+    "confidence": 0.99,
+    "n": 1887,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "a_median": 0.03919999521392541,
+   "b_median": 0.9584309505580153,
+   "refused": 13,
+   "attempted": 1900,
+   "by_reason": {
+    "constraint": 13
+   },
+   "refused_share": {
+    "kind": "rate",
+    "value": 0.006842105263157895,
+    "se": 0.0018911554333299943,
+    "lower": 0.0029418806007110014,
+    "upper": 0.01337520396748064,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "exact"
+   }
+  },
+  "ramp": {
+   "mean_abs_correlation_error": {
+    "kind": "mean",
+    "value": 0.15549295830907134,
+    "se": 0.00026203430628845165,
+    "lower": 0.15481800266439844,
+    "upper": 0.15616791395374424,
+    "confidence": 0.99,
+    "n": 1883,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "a_median": 0.09113410862172491,
+   "b_median": 0.8829486359302801,
+   "refused": 17,
+   "attempted": 1900,
+   "by_reason": {
+    "constraint": 17
+   },
+   "refused_share": {
+    "kind": "rate",
+    "value": 0.008947368421052631,
+    "se": 0.002160325635711161,
+    "lower": 0.004351328132697512,
+    "upper": 0.01614677863113163,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "exact"
+   }
+  }
+ }
+}

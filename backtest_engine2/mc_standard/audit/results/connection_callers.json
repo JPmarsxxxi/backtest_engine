@@ -1,0 +1,4850 @@
+[
+{
+"file": "repo:MC_DESIGN.md",
+"line": 7,
+"kind": "doc",
+"text": "> - running a strategy's book over generated, no-edge paths: **`mc_generators.MonteCarloEngine`**"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 43,
+"kind": "doc",
+"text": "\u2502   \u251c\u2500 fingerprint(strategy)  \u2192  score vector      \u2502"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 58,
+"kind": "doc",
+"text": "class PathGenerator:"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 66,
+"kind": "doc",
+"text": "| `GaussianGenerator` | \u03bc, \u03c3 only | baseline / null |"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 67,
+"kind": "doc",
+"text": "| `BlockBootstrapGenerator` | autocorr, vol clustering, tails | **cheap default** |"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 70,
+"kind": "doc",
+"text": "| `MultivariateGenerator` | empirical \u03a3 + random shocks | HRP / portfolio strategies |"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 72,
+"kind": "doc",
+"text": "| `PermutationGenerator` | marginal dist only (autocorr destroyed) | **null \u2014 always include** |"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 76,
+"kind": "doc",
+"text": "- `LambertWTailAdapter(base, delta)` \u2014 wraps a Gaussian-based generator to"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 84,
+"kind": "doc",
+"text": "fingerprint(strategy) -> dict[str, float]"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 191,
+"kind": "doc",
+"text": "class GeneratorValidator:"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 231,
+"kind": "doc",
+"text": "### LambertWTailAdapter (Goerg's framework)"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 238,
+"kind": "doc",
+"text": "class LambertWTailAdapter(PathGenerator):"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 241,
+"kind": "doc",
+"text": "def __init__(self, base: PathGenerator, delta: float = 0.0):"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 257,
+"kind": "doc",
+"text": "def fit(cls, returns: np.ndarray, base: PathGenerator) -> \"LambertWTailAdapter\":"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 263,
+"kind": "doc",
+"text": "- Wrap `GaussianGenerator` \u2192 heavy-tail Gaussian without rebuilding sampler."
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 264,
+"kind": "doc",
+"text": "- Wrap `MultivariateGenerator` per-asset \u2192 preserves marginals, **distorts"
+},
+{
+"file": "repo:MC_DESIGN.md",
+"line": 304,
+"kind": "doc",
+"text": "weights for all paths at once. `BatchDataView` exposes `prices` as"
+},
+{
+"file": "repo:prd.md",
+"line": 194,
+"kind": "doc",
+"text": "regime-switching; selection from the known-answer record; `MonteCarloEngine` for a strategy's statistic over generated"
+},
+{
+"file": "repo:backtest/engine/batch.py",
+"line": 5,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "it needs from the old package: `MonteCarloResult` (the per-path result container, from simulation/mc.py) and"
+},
+{
+"file": "repo:backtest/engine/batch.py",
+"line": 6,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "`panel_from_returns` (from simulation/base.py). For Monte Carlo nulls use mc_generators.MonteCarloEngine."
+},
+{
+"file": "repo:backtest/engine/batch.py",
+"line": 21,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "class MonteCarloResult:"
+},
+{
+"file": "repo:backtest/engine/batch.py",
+"line": 178,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "def panel_from_returns("
+},
+{
+"file": "repo:backtest/engine/batch.py",
+"line": 206,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "class BatchDataView:"
+},
+{
+"file": "repo:backtest/engine/batch.py",
+"line": 227,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "class BatchResult:"
+},
+{
+"file": "repo:backtest/engine/batch.py",
+"line": 240,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": ") -> MonteCarloResult:"
+},
+{
+"file": "repo:backtest/engine/batch.py",
+"line": 241,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "\"\"\"Repackage as MonteCarloResult for downstream sensitivity_table etc.\"\"\""
+},
+{
+"file": "repo:backtest/engine/batch.py",
+"line": 246,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "return MonteCarloResult("
+},
+{
+"file": "repo:backtest/engine/batch.py",
+"line": 280,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "print(f\"BatchResult: {self.n_paths} paths \u00d7 {len(self.dates)} bars\")"
+},
+{
+"file": "repo:backtest/engine/batch.py",
+"line": 340,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "def run_batch("
+},
+{
+"file": "repo:backtest/engine/batch.py",
+"line": 348,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": ") -> BatchResult:"
+},
+{
+"file": "repo:backtest/engine/batch.py",
+"line": 355,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "MonteCarloEngine."
+},
+{
+"file": "repo:backtest/engine/batch.py",
+"line": 378,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "# bar IS a rebalance \u2014 matches MonteCarloEngine's behavior under start=."
+},
+{
+"file": "repo:backtest/engine/batch.py",
+"line": 409,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "view = BatchDataView(prices, t, assets)"
+},
+{
+"file": "repo:backtest/engine/batch.py",
+"line": 432,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "return BatchResult("
+},
+{
+"file": "repo:backtest/engine/batch_test.py",
+"line": 9,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "from backtest.engine.batch import BatchDataView, BatchResult, panel_from_returns, run_batch"
+},
+{
+"file": "repo:backtest/engine/batch_test.py",
+"line": 91,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "view = BatchDataView(prices, t=10, assets=[\"A\", \"B\", \"C\", \"D\", \"E\"])"
+},
+{
+"file": "repo:backtest/engine/batch_test.py",
+"line": 98,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "view = BatchDataView(prices, t=0, assets=[\"A\", \"B\", \"C\", \"D\", \"E\"])"
+},
+{
+"file": "repo:backtest/engine/batch_test.py",
+"line": 103,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "result = run_batch(_MomBoth(60), paths, assets, dates, warmup_bars=120)"
+},
+{
+"file": "repo:backtest/engine/batch_test.py",
+"line": 106,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "assert isinstance(result, BatchResult)"
+},
+{
+"file": "repo:backtest/engine/batch_test.py",
+"line": 116,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "run_batch(_MomNoBatch(), paths, assets, dates, warmup_bars=120)"
+},
+{
+"file": "repo:backtest/engine/batch_test.py",
+"line": 121,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "run_batch(_MomBoth(60), np.zeros((10, 5)), assets, dates)"
+},
+{
+"file": "repo:backtest/engine/batch_test.py",
+"line": 126,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "run_batch(_MomBoth(60), paths, assets, dates, warmup_bars=-1)"
+},
+{
+"file": "repo:backtest/engine/batch_test.py",
+"line": 128,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "run_batch(_MomBoth(60), paths, assets, dates, warmup_bars=10000)"
+},
+{
+"file": "repo:backtest/engine/batch_test.py",
+"line": 133,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "run_batch("
+},
+{
+"file": "repo:backtest/engine/batch_test.py",
+"line": 140,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "a = run_batch(_MomBoth(60), paths, assets, dates, warmup_bars=120)"
+},
+{
+"file": "repo:backtest/engine/batch_test.py",
+"line": 141,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "b = run_batch(_MomBoth(60), paths, assets, dates, warmup_bars=120)"
+},
+{
+"file": "repo:backtest/engine/batch_test.py",
+"line": 152,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "panel = panel_from_returns(paths[p], assets, dates)"
+},
+{
+"file": "repo:backtest/engine/batch_test.py",
+"line": 157,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "batch_result = run_batch(_MomBoth(60), paths, assets, dates, warmup_bars=120)"
+},
+{
+"file": "repo:backtest/engine/batch_test.py",
+"line": 164,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "result = run_batch(_MomBoth(60), paths, assets, dates, warmup_bars=120)"
+},
+{
+"file": "repo:backtest/engine/batch_test.py",
+"line": 179,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "panel = panel_from_returns(paths[p], assets, dates)"
+},
+{
+"file": "repo:backtest/engine/batch_test.py",
+"line": 184,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "run_batch(_MomBoth(60), paths, assets, dates, warmup_bars=120)"
+},
+{
+"file": "repo:backtest/engine/batch_test.py",
+"line": 203,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "run_batch(_BadShape(), paths, assets, dates, warmup_bars=120)"
+},
+{
+"file": "repo:backtest/engine/batch_test.py",
+"line": 209,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "result = run_batch(_MomBoth(60), paths, assets, dates, warmup_bars=120)"
+},
+{
+"file": "repo:backtest/engine/batch_test.py",
+"line": 214,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "assert \"BatchResult\" in captured.out"
+},
+{
+"file": "repo:backtest/engine/batch_test.py",
+"line": 222,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "result = run_batch(_MomBoth(60), paths, assets, dates, warmup_bars=120)"
+},
+{
+"file": "repo:backtest_engine2/pmm_strategy.ipynb",
+"line": 7,
+"kind": "research notebook or example",
+"text": "\"> NOTE (2026-11-21): this notebook used the old Monte Carlo package `backtest.simulation`, which was removed from the engine (SPEC_ENGINE Part D). The code bel"
+},
+{
+"file": "repo:backtest_engine2/pmm_strategy.ipynb",
+"line": 4157,
+"kind": "research notebook or example",
+"text": "\"<module 'backtest.simulation.mc' from 'C:\\\\\\\\Users\\\\\\\\User\\\\\\\\backtest_engine\\\\\\\\backtest\\\\\\\\simulation\\\\\\\\mc.py'>\""
+},
+{
+"file": "repo:backtest_engine2/pmm_strategy.ipynb",
+"line": 4169,
+"kind": "research notebook or example",
+"text": "\"import backtest.simulation.mc as simulation_mc\\n\","
+},
+{
+"file": "repo:backtest_engine2/pmm_strategy.ipynb",
+"line": 4210,
+"kind": "research notebook or example",
+"text": "\"from backtest.simulation import (\\n\","
+},
+{
+"file": "repo:backtest_engine2/pmm_strategy.ipynb",
+"line": 4211,
+"kind": "research notebook or example",
+"text": "\"    MonteCarloEngine,\\n\","
+},
+{
+"file": "repo:backtest_engine2/pmm_strategy.ipynb",
+"line": 4212,
+"kind": "research notebook or example",
+"text": "\"    GaussianGenerator,\\n\","
+},
+{
+"file": "repo:backtest_engine2/pmm_strategy.ipynb",
+"line": 4213,
+"kind": "research notebook or example",
+"text": "\"    BlockBootstrapGenerator,\\n\","
+},
+{
+"file": "repo:backtest_engine2/pmm_strategy.ipynb",
+"line": 4214,
+"kind": "research notebook or example",
+"text": "\"    PermutationGenerator,\\n\","
+},
+{
+"file": "repo:backtest_engine2/pmm_strategy.ipynb",
+"line": 4215,
+"kind": "research notebook or example",
+"text": "\"    GeneratorValidator,\\n\","
+},
+{
+"file": "repo:backtest_engine2/pmm_strategy.ipynb",
+"line": 4231,
+"kind": "research notebook or example",
+"text": "\"    \\\"gaussian\\\": GaussianGenerator.fit(real_returns),\\n\","
+},
+{
+"file": "repo:backtest_engine2/pmm_strategy.ipynb",
+"line": 4232,
+"kind": "research notebook or example",
+"text": "\"    \\\"block_bootstrap\\\": BlockBootstrapGenerator.fit(real_returns),\\n\","
+},
+{
+"file": "repo:backtest_engine2/pmm_strategy.ipynb",
+"line": 4233,
+"kind": "research notebook or example",
+"text": "\"    \\\"permutation\\\": PermutationGenerator(real_returns),\\n\","
+},
+{
+"file": "repo:backtest_engine2/pmm_strategy.ipynb",
+"line": 4236,
+"kind": "research notebook or example",
+"text": "\"validator = GeneratorValidator(real_returns, n_paths=20, seed=MC_SEED)\\n\","
+},
+{
+"file": "repo:backtest_engine2/pmm_strategy.ipynb",
+"line": 4242,
+"kind": "research notebook or example",
+"text": "\"mc_res = MonteCarloEngine(\\n\","
+},
+{
+"file": "repo:backtest_engine2/PROTOCOL.md",
+"line": 85,
+"kind": "doc",
+"text": "| **MC scope** | Spec wants stress tests / synthetic paths / a no-edge null. Which question (`skills/10-simulation.md` \u00a71)? Which generators apply is decided by"
+},
+{
+"file": "repo:backtest_engine2/PROTOCOL.md",
+"line": 188,
+"kind": "doc",
+"text": "| 8 | MC nulls | `skills/10-simulation.md` | Optional | selection, `MonteCarloEngine` nulls, tail realism, batch |"
+},
+{
+"file": "repo:backtest_engine2/README.md",
+"line": 43,
+"kind": "doc",
+"text": "| `skills/10-simulation.md` | Monte Carlo \u2014 no-edge nulls on a strategy's book with `mc_generators.MonteCarloEngine` (generators chosen by `mc_generators.select"
+},
+{
+"file": "repo:backtest_engine2/tfg_cell_12_mc.py",
+"line": 1,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "# Cell 12 \u2014 Stage 8: Monte Carlo nulls (skills/10-simulation.md \u00a76.1), on mc_generators.MonteCarloEngine."
+},
+{
+"file": "repo:backtest_engine2/tfg_cell_12_mc.py",
+"line": 2,
+"kind": "research notebook or example",
+"text": "# Ported 2026-11-21 (SPEC_ENGINE Part D): the old backtest.simulation package (fit-your-own generators, the"
+},
+{
+"file": "repo:backtest_engine2/tfg_cell_12_mc.py",
+"line": 13,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "from mc_generators import MonteCarloEngine"
+},
+{
+"file": "repo:backtest_engine2/tfg_cell_12_mc.py",
+"line": 24,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "r_log, dates = MonteCarloEngine.train_returns(prices[[ASSET]].loc[eval_dates])"
+},
+{
+"file": "repo:backtest_engine2/tfg_cell_12_mc.py",
+"line": 31,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "mce = MonteCarloEngine(selection, workers=4)"
+},
+{
+"file": "repo:backtest_engine2/trend_following_gold.ipynb",
+"line": 7,
+"kind": "research notebook or example",
+"text": "\"> NOTE (2026-11-21): this notebook used the old Monte Carlo package `backtest.simulation`, which was removed from the engine (SPEC_ENGINE Part D). The code bel"
+},
+{
+"file": "repo:backtest_engine2/trend_following_gold.ipynb",
+"line": 310,
+"kind": "research notebook or example",
+"text": "\"source\": \"# Cell 12 \u2014 Stage 8: Monte Carlo stress test (skills/10-simulation.md \u00a715.1).\\n# Generators fit on real OOS GC returns (2015 -> 2025-10): gaussian (d"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/BUILD_LOG.md",
+"line": 42,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "The signal_eval reuse candidates (`block_resampled`, `window_replay`) were read, not wrapped: each seeds its own `default_rng(seed)` from an integer and resampl"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old.py",
+"line": 11,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "`PathTensorCache` is not used), so no temporary copy is needed; the hash check confirms nothing changed."
+},
+{
+"file": "repo:backtest_engine2/mc_generators/COMPARISON.md",
+"line": 11,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `AntitheticAdapter` | pass 5.2% (3.9%-6.6%) | pass 4.8% (3.6%-6.2%) | fail 41.2% (38.2%-44.1%) | pass 4.7% (3.6%-6.1%) | too_cautious 1.3% (0.7%-2.1%) |"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/COMPARISON.md",
+"line": 12,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `BlockBootstrapGenerator` | pass 5.0% (3.8%-6.4%) | pass 4.9% (3.8%-6.4%) | pass 5.9% (4.6%-7.4%) | pass 4.9% (3.7%-6.3%) | too_cautious 0.0% (0.0%-0.3%) "
+},
+{
+"file": "repo:backtest_engine2/mc_generators/COMPARISON.md",
+"line": 13,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `GarchGenerator` | pass 4.8% (3.7%-6.3%) | pass 5.0% (3.8%-6.4%) | fail 41.4% (38.5%-44.4%) | pass 4.8% (3.7%-6.3%) | fail 36.7% (33.8%-39.6%) |"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/COMPARISON.md",
+"line": 14,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `GaussianGenerator` | pass 5.2% (3.9%-6.6%) | pass 4.7% (3.6%-6.1%) | fail 41.2% (38.3%-44.2%) | pass 5.0% (3.8%-6.4%) | too_cautious 1.3% (0.7%-2.1%) |"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/COMPARISON.md",
+"line": 15,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `HistoricalReplayGenerator` | too_cautious 0.0% (0.0%-0.3%) | too_cautious 0.0% (0.0%-0.3%) | too_cautious 0.0% (0.0%-0.3%) | too_cautious 0.0% (0.0%-0.3%"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/COMPARISON.md",
+"line": 16,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `JumpOverlayAdapter` | pass 4.3% (3.2%-5.7%) | pass 4.4% (3.3%-5.8%) | pass 5.7% (4.4%-7.2%) | pass 4.2% (3.1%-5.5%) | too_cautious 0.0% (0.0%-0.3%) |"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/COMPARISON.md",
+"line": 17,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `LambertWTailAdapter` | pass 5.1% (3.9%-6.5%) | pass 4.7% (3.5%-6.1%) | fail 41.3% (38.4%-44.2%) | pass 5.0% (3.8%-6.4%) | too_cautious 1.3% (0.7%-2.1%) |"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/COMPARISON.md",
+"line": 18,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `MultivariateGenerator` | inconclusive (1900 failed: ValueError: cov must be (1, 1) to match mu, got ()) | inconclusive (1900 failed: ValueError: cov must"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/COMPARISON.md",
+"line": 19,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `PermutationGenerator` | pass 4.9% (3.7%-6.3%) | pass 5.2% (4.0%-6.7%) | fail 42.5% (39.5%-45.4%) | pass 4.5% (3.4%-5.9%) | pass 4.5% (3.4%-5.9%) |"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/COMPARISON.md",
+"line": 20,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `SobolGaussianGenerator` | pass 4.8% (3.7%-6.3%) | pass 4.8% (3.7%-6.3%) | fail 40.9% (38.0%-43.9%) | pass 4.7% (3.6%-6.1%) | inconclusive (1900 failed: V"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/COMPARISON.md",
+"line": 21,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `SobolMultivariateGenerator` | inconclusive (1900 failed: ValueError: cov must be (1, 1) to match mu, got ()) | inconclusive (1900 failed: ValueError: cov"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/COMPARISON.md",
+"line": 36,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `AntitheticAdapter` | reported 95.3% (94.1%-96.3%) | reported 98.9% (98.3%-99.4%) | reported 95.3% (94.1%-96.3%) | reported 80.9% (78.8%-82.9%) | reported"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/COMPARISON.md",
+"line": 37,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `BlockBootstrapGenerator` | reported 95.4% (94.2%-96.4%) | reported 98.8% (98.1%-99.3%) | reported 66.7% (64.2%-69.1%) | reported 81.2% (79.1%-83.1%) | re"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/COMPARISON.md",
+"line": 38,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `GarchGenerator` | reported 95.2% (94.0%-96.3%) | reported 98.9% (98.3%-99.4%) | reported 95.2% (94.0%-96.3%) | reported 81.3% (79.2%-83.2%) | reported 89"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/COMPARISON.md",
+"line": 39,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `GaussianGenerator` | reported 95.2% (93.9%-96.2%) | reported 98.9% (98.3%-99.4%) | reported 95.2% (94.0%-96.2%) | reported 81.0% (78.9%-82.9%) | reported"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/COMPARISON.md",
+"line": 40,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `HistoricalReplayGenerator` | reported 0.0% (0.0%-0.2%) | reported 0.0% (0.0%-0.2%) | reported 0.0% (0.0%-0.2%) | reported 0.0% (0.0%-0.2%) | reported 0.0"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/COMPARISON.md",
+"line": 41,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `JumpOverlayAdapter` | reported 94.4% (93.1%-95.5%) | reported 98.7% (98.0%-99.2%) | reported 66.4% (63.9%-68.8%) | reported 79.3% (77.2%-81.4%) | reporte"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/COMPARISON.md",
+"line": 42,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `LambertWTailAdapter` | reported 95.2% (94.0%-96.2%) | reported 98.9% (98.3%-99.4%) | reported 95.2% (94.0%-96.2%) | reported 80.9% (78.8%-82.9%) | report"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/COMPARISON.md",
+"line": 43,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `MultivariateGenerator` | inconclusive (2500 failed: ValueError: cov must be (1, 1) to match mu, got ()) | inconclusive (2500 failed: ValueError: cov must"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/COMPARISON.md",
+"line": 44,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `PermutationGenerator` | reported 95.0% (93.8%-96.1%) | reported 98.8% (98.2%-99.3%) | reported 95.6% (94.5%-96.6%) | reported 80.9% (78.8%-82.9%) | repor"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/COMPARISON.md",
+"line": 45,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `SobolGaussianGenerator` | reported 95.5% (94.3%-96.5%) | reported 99.0% (98.4%-99.5%) | reported 95.3% (94.1%-96.3%) | reported 81.4% (79.3%-83.4%) | inc"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/COMPARISON.md",
+"line": 46,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `SobolMultivariateGenerator` | inconclusive (2500 failed: ValueError: cov must be (1, 1) to match mu, got ()) | inconclusive (2500 failed: ValueError: cov"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/engine.py",
+"line": 1,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"\"\"MonteCarloEngine: run a strategy's statistic over generated paths, with the frozen generator selection"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/engine.py",
+"line": 7,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "mce = MonteCarloEngine.from_frozen(spec_dir, sha256, workers=4)      # the frozen selection, sha-checked"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/engine.py",
+"line": 8,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "r, dates = MonteCarloEngine.train_returns(mid, live)                 # rows the nulls redraw"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/engine.py",
+"line": 40,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "__all__ = [\"MonteCarloEngine\", \"MC_REPORT_HEADING\", \"book_gross_stat\", \"rank_ic_stat\", \"recomputed_stat\"]"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/engine.py",
+"line": 112,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "class MonteCarloEngine:"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/GENERATOR_BRIEF.md",
+"line": 213,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "- `MultivariateGenerator` had 0.0% false alarms and 3.3% power."
+},
+{
+"file": "repo:backtest_engine2/mc_generators/GENERATOR_BRIEF.md",
+"line": 296,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "- The old `LambertWTailAdapter` forced moments (E5)."
+},
+{
+"file": "repo:backtest_engine2/mc_generators/GENERATOR_BRIEF.md",
+"line": 304,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "- `HistoricalReplayGenerator` is degenerate at full length."
+},
+{
+"file": "repo:backtest_engine2/mc_generators/GENERATOR_BRIEF.md",
+"line": 307,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "- `LambertWTailAdapter` forces moments."
+},
+{
+"file": "repo:backtest_engine2/mc_generators/GENERATOR_BRIEF.md",
+"line": 308,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "- Reuse candidates: the `PathGenerator` interface, `panel_from_returns`, the permutation null for data with no time structure, and the block sampler with an exp"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/SKILL.md",
+"line": 14,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "**Status.** The backtest-routine runs the frozen selection through `MonteCarloEngine` (below) in every run with a"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/SKILL.md",
+"line": 27,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "**Running a strategy over generated paths: `MonteCarloEngine`** (`source: mc_generators/engine.py:112` (`class MonteCarloEngine`))."
+},
+{
+"file": "repo:backtest_engine2/mc_generators/SKILL.md",
+"line": 29,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "copy). `MonteCarloEngine.from_frozen(folder, sha256, workers=)` -> `price_nulls(returns, {label: weights}, block=,"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/SPEC.md",
+"line": 79,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "- **Plugs into the existing tools:** `panel_from_returns` from the old engine, and the `PathGenerator` interface as a reuse candidate (E5). The build reads them"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/__init__.py",
+"line": 5,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "Importing this package runs nothing and touches no old code. `MonteCarloEngine` (engine.py) runs any strategy's"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/__init__.py",
+"line": 12,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "if name == \"MonteCarloEngine\":"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/__init__.py",
+"line": 13,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "from .engine import MonteCarloEngine"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/__init__.py",
+"line": 14,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "return MonteCarloEngine"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/__init__.py",
+"line": 18,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "__all__ = [\"FitRefused\", \"Fitted\", \"REFUSALS\", \"MonteCarloEngine\", \"prepare\", \"sample_paths\", \"to_prices\"]"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/audit/baseline_hashes.json",
+"line": 849,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"repo:backtest_engine2/mc_standard/audit/results/stop_rule__power_curve__fat_tails.json\": \"b7b603a4245708cb172367231256644ddc5848cf2ebd7c01d5d5e5834f05f6c4\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/audit/baseline_hashes.json",
+"line": 850,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"repo:backtest_engine2/mc_standard/audit/results/stop_rule__power_curve__few_assets.json\": \"f83af8ca4a1802a94839182252d2116703f8a9237daa2298d997bd40dd40ef77\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/audit/baseline_hashes.json",
+"line": 851,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"repo:backtest_engine2/mc_standard/audit/results/stop_rule__power_curve__linked_assets.json\": \"4ed7d2c6b8686e034c44254fd160bc3dff0cd30b15c9c05779cb654bb94c1c4a\""
+},
+{
+"file": "repo:backtest_engine2/mc_generators/audit/baseline_hashes.json",
+"line": 852,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"repo:backtest_engine2/mc_standard/audit/results/stop_rule__power_curve__slow_signals.json\": \"d81d1a0dcece417a955df73e84f08bee0a55df60d0adce347dcefdd6c31cac8e\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/audit/baseline_hashes.json",
+"line": 853,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"repo:backtest_engine2/mc_standard/audit/results/stop_rule__power_curve__tidy.json\": \"cbce20b66995579188e401a585de5c5c050b2db8a16e3c05e457d72cff252aae\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__AntitheticAdapter__fat_tails__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/AntitheticAdapter/fat_tails/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__AntitheticAdapter__fat_tails__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/AntitheticAdapter/fat_tails/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__AntitheticAdapter__few_assets__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/AntitheticAdapter/few_assets/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__AntitheticAdapter__few_assets__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/AntitheticAdapter/few_assets/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__AntitheticAdapter__linked_assets__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/AntitheticAdapter/linked_assets/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__AntitheticAdapter__linked_assets__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/AntitheticAdapter/linked_assets/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__AntitheticAdapter__slow_signals__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/AntitheticAdapter/slow_signals/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__AntitheticAdapter__slow_signals__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/AntitheticAdapter/slow_signals/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__AntitheticAdapter__tidy__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/AntitheticAdapter/tidy/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__AntitheticAdapter__tidy__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/AntitheticAdapter/tidy/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__BlockBootstrapGenerator__fat_tails__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/BlockBootstrapGenerator/fat_tails/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__BlockBootstrapGenerator__fat_tails__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/BlockBootstrapGenerator/fat_tails/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__BlockBootstrapGenerator__few_assets__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/BlockBootstrapGenerator/few_assets/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__BlockBootstrapGenerator__few_assets__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/BlockBootstrapGenerator/few_assets/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__BlockBootstrapGenerator__linked_assets__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/BlockBootstrapGenerator/linked_assets/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__BlockBootstrapGenerator__linked_assets__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/BlockBootstrapGenerator/linked_assets/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__BlockBootstrapGenerator__slow_signals__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/BlockBootstrapGenerator/slow_signals/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__BlockBootstrapGenerator__slow_signals__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/BlockBootstrapGenerator/slow_signals/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__BlockBootstrapGenerator__tidy__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/BlockBootstrapGenerator/tidy/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__BlockBootstrapGenerator__tidy__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/BlockBootstrapGenerator/tidy/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__GarchGenerator__fat_tails__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/GarchGenerator/fat_tails/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__GarchGenerator__fat_tails__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/GarchGenerator/fat_tails/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__GarchGenerator__few_assets__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/GarchGenerator/few_assets/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__GarchGenerator__few_assets__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/GarchGenerator/few_assets/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__GarchGenerator__linked_assets__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/GarchGenerator/linked_assets/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__GarchGenerator__linked_assets__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/GarchGenerator/linked_assets/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__GarchGenerator__slow_signals__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/GarchGenerator/slow_signals/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__GarchGenerator__slow_signals__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/GarchGenerator/slow_signals/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__GarchGenerator__tidy__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/GarchGenerator/tidy/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__GarchGenerator__tidy__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/GarchGenerator/tidy/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__GaussianGenerator__fat_tails__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/GaussianGenerator/fat_tails/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__GaussianGenerator__fat_tails__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/GaussianGenerator/fat_tails/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__GaussianGenerator__few_assets__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/GaussianGenerator/few_assets/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__GaussianGenerator__few_assets__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/GaussianGenerator/few_assets/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__GaussianGenerator__linked_assets__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/GaussianGenerator/linked_assets/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__GaussianGenerator__linked_assets__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/GaussianGenerator/linked_assets/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__GaussianGenerator__slow_signals__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/GaussianGenerator/slow_signals/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__GaussianGenerator__slow_signals__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/GaussianGenerator/slow_signals/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__GaussianGenerator__tidy__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/GaussianGenerator/tidy/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__GaussianGenerator__tidy__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/GaussianGenerator/tidy/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__HistoricalReplayGenerator__fat_tails__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/HistoricalReplayGenerator/fat_tails/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__HistoricalReplayGenerator__fat_tails__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/HistoricalReplayGenerator/fat_tails/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__HistoricalReplayGenerator__few_assets__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/HistoricalReplayGenerator/few_assets/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__HistoricalReplayGenerator__few_assets__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/HistoricalReplayGenerator/few_assets/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__HistoricalReplayGenerator__linked_assets__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/HistoricalReplayGenerator/linked_assets/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__HistoricalReplayGenerator__linked_assets__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/HistoricalReplayGenerator/linked_assets/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__HistoricalReplayGenerator__slow_signals__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/HistoricalReplayGenerator/slow_signals/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__HistoricalReplayGenerator__slow_signals__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/HistoricalReplayGenerator/slow_signals/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__HistoricalReplayGenerator__tidy__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/HistoricalReplayGenerator/tidy/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__HistoricalReplayGenerator__tidy__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/HistoricalReplayGenerator/tidy/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__JumpOverlayAdapter__fat_tails__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/JumpOverlayAdapter/fat_tails/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__JumpOverlayAdapter__fat_tails__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/JumpOverlayAdapter/fat_tails/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__JumpOverlayAdapter__few_assets__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/JumpOverlayAdapter/few_assets/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__JumpOverlayAdapter__few_assets__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/JumpOverlayAdapter/few_assets/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__JumpOverlayAdapter__linked_assets__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/JumpOverlayAdapter/linked_assets/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__JumpOverlayAdapter__linked_assets__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/JumpOverlayAdapter/linked_assets/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__JumpOverlayAdapter__slow_signals__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/JumpOverlayAdapter/slow_signals/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__JumpOverlayAdapter__slow_signals__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/JumpOverlayAdapter/slow_signals/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__JumpOverlayAdapter__tidy__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/JumpOverlayAdapter/tidy/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__JumpOverlayAdapter__tidy__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/JumpOverlayAdapter/tidy/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__LambertWTailAdapter__fat_tails__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/LambertWTailAdapter/fat_tails/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__LambertWTailAdapter__fat_tails__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/LambertWTailAdapter/fat_tails/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__LambertWTailAdapter__few_assets__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/LambertWTailAdapter/few_assets/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__LambertWTailAdapter__few_assets__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/LambertWTailAdapter/few_assets/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__LambertWTailAdapter__linked_assets__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/LambertWTailAdapter/linked_assets/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__LambertWTailAdapter__linked_assets__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/LambertWTailAdapter/linked_assets/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__LambertWTailAdapter__slow_signals__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/LambertWTailAdapter/slow_signals/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__LambertWTailAdapter__slow_signals__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/LambertWTailAdapter/slow_signals/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__LambertWTailAdapter__tidy__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/LambertWTailAdapter/tidy/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__LambertWTailAdapter__tidy__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/LambertWTailAdapter/tidy/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__MultivariateGenerator__fat_tails__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/MultivariateGenerator/fat_tails/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__MultivariateGenerator__fat_tails__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/MultivariateGenerator/fat_tails/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__MultivariateGenerator__few_assets__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/MultivariateGenerator/few_assets/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__MultivariateGenerator__few_assets__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/MultivariateGenerator/few_assets/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__MultivariateGenerator__linked_assets__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/MultivariateGenerator/linked_assets/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__MultivariateGenerator__linked_assets__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/MultivariateGenerator/linked_assets/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__MultivariateGenerator__slow_signals__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/MultivariateGenerator/slow_signals/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__MultivariateGenerator__slow_signals__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/MultivariateGenerator/slow_signals/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__MultivariateGenerator__tidy__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/MultivariateGenerator/tidy/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__MultivariateGenerator__tidy__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/MultivariateGenerator/tidy/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__PermutationGenerator__fat_tails__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/PermutationGenerator/fat_tails/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__PermutationGenerator__fat_tails__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/PermutationGenerator/fat_tails/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__PermutationGenerator__few_assets__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/PermutationGenerator/few_assets/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__PermutationGenerator__few_assets__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/PermutationGenerator/few_assets/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__PermutationGenerator__linked_assets__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/PermutationGenerator/linked_assets/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__PermutationGenerator__linked_assets__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/PermutationGenerator/linked_assets/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__PermutationGenerator__slow_signals__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/PermutationGenerator/slow_signals/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__PermutationGenerator__slow_signals__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/PermutationGenerator/slow_signals/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__PermutationGenerator__tidy__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/PermutationGenerator/tidy/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__PermutationGenerator__tidy__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/PermutationGenerator/tidy/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__SobolGaussianGenerator__fat_tails__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/SobolGaussianGenerator/fat_tails/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__SobolGaussianGenerator__fat_tails__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/SobolGaussianGenerator/fat_tails/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__SobolGaussianGenerator__few_assets__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/SobolGaussianGenerator/few_assets/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__SobolGaussianGenerator__few_assets__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/SobolGaussianGenerator/few_assets/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__SobolGaussianGenerator__linked_assets__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/SobolGaussianGenerator/linked_assets/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__SobolGaussianGenerator__linked_assets__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/SobolGaussianGenerator/linked_assets/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__SobolGaussianGenerator__slow_signals__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/SobolGaussianGenerator/slow_signals/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__SobolGaussianGenerator__slow_signals__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/SobolGaussianGenerator/slow_signals/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__SobolGaussianGenerator__tidy__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/SobolGaussianGenerator/tidy/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__SobolGaussianGenerator__tidy__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/SobolGaussianGenerator/tidy/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__SobolMultivariateGenerator__fat_tails__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/SobolMultivariateGenerator/fat_tails/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__SobolMultivariateGenerator__fat_tails__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/SobolMultivariateGenerator/fat_tails/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__SobolMultivariateGenerator__few_assets__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/SobolMultivariateGenerator/few_assets/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__SobolMultivariateGenerator__few_assets__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/SobolMultivariateGenerator/few_assets/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__SobolMultivariateGenerator__linked_assets__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/SobolMultivariateGenerator/linked_assets/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__SobolMultivariateGenerator__linked_assets__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/SobolMultivariateGenerator/linked_assets/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__SobolMultivariateGenerator__slow_signals__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/SobolMultivariateGenerator/slow_signals/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__SobolMultivariateGenerator__slow_signals__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/SobolMultivariateGenerator/slow_signals/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__SobolMultivariateGenerator__tidy__false_alarm.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/SobolMultivariateGenerator/tidy/false_alarm\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/old_path__SobolMultivariateGenerator__tidy__power.json",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"task\": \"old_path/SobolMultivariateGenerator/tidy/power\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 1,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/GaussianGenerator/tidy/false_alarm: pass 0.052"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/GaussianGenerator/tidy/power: reported 0.952"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 3,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/GaussianGenerator/fat_tails/false_alarm: pass 0.047"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 4,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/GaussianGenerator/fat_tails/power: reported 0.989"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 5,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/GaussianGenerator/slow_signals/false_alarm: fail 0.412"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 6,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/GaussianGenerator/slow_signals/power: reported 0.952"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 7,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/GaussianGenerator/few_assets/false_alarm: pass 0.050"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 8,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/GaussianGenerator/few_assets/power: reported 0.810"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 9,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/GaussianGenerator/linked_assets/false_alarm: too_cautious 0.013"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 10,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/GaussianGenerator/linked_assets/power: reported 1.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 11,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/SobolGaussianGenerator/tidy/false_alarm: pass 0.048"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 12,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/SobolGaussianGenerator/tidy/power: reported 0.955"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 13,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/SobolGaussianGenerator/fat_tails/false_alarm: pass 0.048"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 14,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/SobolGaussianGenerator/fat_tails/power: reported 0.990"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 15,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/SobolGaussianGenerator/slow_signals/false_alarm: fail 0.409"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 16,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/SobolGaussianGenerator/slow_signals/power: reported 0.953"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 17,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/SobolGaussianGenerator/few_assets/false_alarm: pass 0.047"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 18,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/SobolGaussianGenerator/few_assets/power: reported 0.814"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 19,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/SobolGaussianGenerator/linked_assets/false_alarm: pass 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 20,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/SobolGaussianGenerator/linked_assets/power: reported 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 21,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/PermutationGenerator/tidy/false_alarm: pass 0.049"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 22,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/PermutationGenerator/tidy/power: reported 0.950"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 23,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/PermutationGenerator/fat_tails/false_alarm: pass 0.052"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 24,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/PermutationGenerator/fat_tails/power: reported 0.988"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 25,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/PermutationGenerator/slow_signals/false_alarm: fail 0.425"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 26,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/PermutationGenerator/slow_signals/power: reported 0.956"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 27,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/PermutationGenerator/few_assets/false_alarm: pass 0.045"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 28,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/PermutationGenerator/few_assets/power: reported 0.809"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 29,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/PermutationGenerator/linked_assets/false_alarm: pass 0.045"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 30,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/PermutationGenerator/linked_assets/power: reported 1.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 31,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/HistoricalReplayGenerator/tidy/false_alarm: too_cautious 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 32,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/HistoricalReplayGenerator/tidy/power: reported 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 33,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/HistoricalReplayGenerator/fat_tails/false_alarm: too_cautious 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 34,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/HistoricalReplayGenerator/fat_tails/power: reported 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 35,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/HistoricalReplayGenerator/slow_signals/false_alarm: too_cautious 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 36,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/HistoricalReplayGenerator/slow_signals/power: reported 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 37,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/HistoricalReplayGenerator/few_assets/false_alarm: too_cautious 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 38,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/HistoricalReplayGenerator/few_assets/power: reported 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 39,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/HistoricalReplayGenerator/linked_assets/false_alarm: too_cautious 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 40,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/HistoricalReplayGenerator/linked_assets/power: reported 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 41,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/BlockBootstrapGenerator/tidy/false_alarm: pass 0.050"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 42,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/BlockBootstrapGenerator/tidy/power: reported 0.954"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 43,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/BlockBootstrapGenerator/fat_tails/false_alarm: pass 0.049"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 44,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/BlockBootstrapGenerator/fat_tails/power: reported 0.988"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 45,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/BlockBootstrapGenerator/slow_signals/false_alarm: pass 0.059"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 46,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/BlockBootstrapGenerator/slow_signals/power: reported 0.667"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 47,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/BlockBootstrapGenerator/few_assets/false_alarm: pass 0.049"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 48,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/BlockBootstrapGenerator/few_assets/power: reported 0.812"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 49,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/BlockBootstrapGenerator/linked_assets/false_alarm: too_cautious 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 50,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/BlockBootstrapGenerator/linked_assets/power: reported 0.038"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 51,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/GarchGenerator/tidy/false_alarm: pass 0.048"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 52,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/GarchGenerator/tidy/power: reported 0.952"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 53,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/GarchGenerator/fat_tails/false_alarm: pass 0.050"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 54,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/GarchGenerator/fat_tails/power: reported 0.989"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 55,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/GarchGenerator/slow_signals/false_alarm: fail 0.414"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 56,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/GarchGenerator/slow_signals/power: reported 0.952"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 57,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/GarchGenerator/few_assets/false_alarm: pass 0.048"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 58,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/GarchGenerator/few_assets/power: reported 0.813"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 59,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/GarchGenerator/linked_assets/false_alarm: fail 0.367"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 60,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/GarchGenerator/linked_assets/power: reported 0.892"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 61,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/MultivariateGenerator/tidy/false_alarm: pass 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 62,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/MultivariateGenerator/tidy/power: reported 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 63,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/MultivariateGenerator/fat_tails/false_alarm: pass 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 64,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/MultivariateGenerator/fat_tails/power: reported 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 65,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/MultivariateGenerator/slow_signals/false_alarm: pass 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 66,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/MultivariateGenerator/slow_signals/power: reported 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 67,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/MultivariateGenerator/few_assets/false_alarm: pass 0.048"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 68,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/MultivariateGenerator/few_assets/power: reported 0.810"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 69,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/MultivariateGenerator/linked_assets/false_alarm: too_cautious 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 70,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/MultivariateGenerator/linked_assets/power: reported 0.033"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 71,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/SobolMultivariateGenerator/tidy/false_alarm: pass 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 72,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/SobolMultivariateGenerator/tidy/power: reported 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 73,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/SobolMultivariateGenerator/fat_tails/false_alarm: pass 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 74,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/SobolMultivariateGenerator/fat_tails/power: reported 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 75,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/SobolMultivariateGenerator/slow_signals/false_alarm: pass 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 76,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/SobolMultivariateGenerator/slow_signals/power: reported 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 77,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/SobolMultivariateGenerator/few_assets/false_alarm: pass 0.046"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 78,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/SobolMultivariateGenerator/few_assets/power: reported 0.812"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 79,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/SobolMultivariateGenerator/linked_assets/false_alarm: pass 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 80,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/SobolMultivariateGenerator/linked_assets/power: reported 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 81,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/JumpOverlayAdapter/tidy/false_alarm: pass 0.043"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 82,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/JumpOverlayAdapter/tidy/power: reported 0.944"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 83,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/JumpOverlayAdapter/fat_tails/false_alarm: pass 0.044"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 84,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/JumpOverlayAdapter/fat_tails/power: reported 0.987"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 85,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/JumpOverlayAdapter/slow_signals/false_alarm: pass 0.057"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 86,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/JumpOverlayAdapter/slow_signals/power: reported 0.664"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 87,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/JumpOverlayAdapter/few_assets/false_alarm: pass 0.042"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 88,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/JumpOverlayAdapter/few_assets/power: reported 0.793"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 89,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/JumpOverlayAdapter/linked_assets/false_alarm: too_cautious 0.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 90,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/JumpOverlayAdapter/linked_assets/power: reported 0.038"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 91,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/AntitheticAdapter/tidy/false_alarm: pass 0.052"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 92,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/AntitheticAdapter/tidy/power: reported 0.953"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 93,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/AntitheticAdapter/fat_tails/false_alarm: pass 0.048"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 94,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/AntitheticAdapter/fat_tails/power: reported 0.989"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 95,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/AntitheticAdapter/slow_signals/false_alarm: fail 0.412"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 96,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/AntitheticAdapter/slow_signals/power: reported 0.953"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 97,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/AntitheticAdapter/few_assets/false_alarm: pass 0.047"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 98,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/AntitheticAdapter/few_assets/power: reported 0.809"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 99,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/AntitheticAdapter/linked_assets/false_alarm: too_cautious 0.013"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 100,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/AntitheticAdapter/linked_assets/power: reported 1.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 101,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/LambertWTailAdapter/tidy/false_alarm: pass 0.051"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 102,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/LambertWTailAdapter/tidy/power: reported 0.952"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 103,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/LambertWTailAdapter/fat_tails/false_alarm: pass 0.047"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 104,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/LambertWTailAdapter/fat_tails/power: reported 0.989"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 105,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/LambertWTailAdapter/slow_signals/false_alarm: fail 0.413"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 106,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/LambertWTailAdapter/slow_signals/power: reported 0.952"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 107,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/LambertWTailAdapter/few_assets/false_alarm: pass 0.050"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 108,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/LambertWTailAdapter/few_assets/power: reported 0.809"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 109,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/LambertWTailAdapter/linked_assets/false_alarm: too_cautious 0.013"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/compare_old_results/_run_log.txt",
+"line": 110,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "done old_path/LambertWTailAdapter/linked_assets/power: reported 1.000"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/selection/BUILD_LOG.md",
+"line": 218,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "- `prep.py`: `select_generators` after the window's data is prepared (TRAIN: select + freeze into `spec/montecarlo_selection.json`, sha256 into `frozen_sha256`;"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/selection/BUILD_LOG.md",
+"line": 275,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "- **E4:** `mc_generators/engine.py`: `MonteCarloEngine` (from the routine's lib/montecarlo.py, made generic: the"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/selection/BUILD_LOG.md",
+"line": 276,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "price input's name is the caller's `price_key`), exported lazily as `mc_generators.MonteCarloEngine`. SKILL.md"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/selection/BUILD_LOG.md",
+"line": 278,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "- **E3:** `MonteCarloEngine.realism`: per selected null, fitted with equal weights on all rows, `draws` generated"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/selection/BUILD_LOG.md",
+"line": 290,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "- **Part D (backtest/simulation removed):** `backtest/engine/batch.py` (moved unchanged with `MonteCarloResult` and"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/selection/BUILD_LOG.md",
+"line": 291,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "`panel_from_returns`; its 14 tests moved to `backtest/engine/batch_test.py`); `mc_standard/audit/old_simulation/`"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/selection/BUILD_LOG.md",
+"line": 296,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "connection_scan classifies `MonteCarloEngine` / mc_generators lines and the moved batch file as not the old code."
+},
+{
+"file": "repo:backtest_engine2/mc_generators/selection/BUILD_LOG.md",
+"line": 297,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "`backtest/simulation` and `build/lib/backtest/simulation` deleted; `import backtest.simulation` fails."
+},
+{
+"file": "repo:backtest_engine2/mc_generators/selection/BUILD_LOG.md",
+"line": 298,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "- Live references switched: `tfg_cell_12_mc.py` (ported to MonteCarloEngine; not run - its data is in the off-limits"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/selection/BUILD_LOG.md",
+"line": 315,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "AUDIT.md were regenerated (805 lines; 42 engine/routine lines, none importing `backtest.simulation`; template"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/selection/SPEC.md",
+"line": 59,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| backtest-routine | `prep.py` | `select_generators(...)` after the window is prepared: runs `mc_generators.selection.select` on TRAIN, writes `montecarlo_selec"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/selection/SPEC.md",
+"line": 60,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| | `lib/montecarlo.py` | the cell's functions: load the frozen selection, run each null per block, return tables (since 2026-11-21, SPEC_ENGINE E4, these live "
+},
+{
+"file": "repo:backtest_engine2/mc_generators/selection/audit/baseline_hashes.json",
+"line": 784,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"repo:backtest_engine2/mc_standard/audit/results/stop_rule__power_curve__fat_tails.json\": \"b7b603a4245708cb172367231256644ddc5848cf2ebd7c01d5d5e5834f05f6c4\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/selection/audit/baseline_hashes.json",
+"line": 785,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"repo:backtest_engine2/mc_standard/audit/results/stop_rule__power_curve__few_assets.json\": \"f83af8ca4a1802a94839182252d2116703f8a9237daa2298d997bd40dd40ef77\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/selection/audit/baseline_hashes.json",
+"line": 786,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"repo:backtest_engine2/mc_standard/audit/results/stop_rule__power_curve__linked_assets.json\": \"4ed7d2c6b8686e034c44254fd160bc3dff0cd30b15c9c05779cb654bb94c1c4a\""
+},
+{
+"file": "repo:backtest_engine2/mc_generators/selection/audit/baseline_hashes.json",
+"line": 787,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"repo:backtest_engine2/mc_standard/audit/results/stop_rule__power_curve__slow_signals.json\": \"d81d1a0dcece417a955df73e84f08bee0a55df60d0adce347dcefdd6c31cac8e\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/selection/audit/baseline_hashes.json",
+"line": 788,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"repo:backtest_engine2/mc_standard/audit/results/stop_rule__power_curve__tidy.json\": \"cbce20b66995579188e401a585de5c5c050b2db8a16e3c05e457d72cff252aae\","
+},
+{
+"file": "repo:backtest_engine2/mc_generators/tests/test_engine.py",
+"line": 1,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"\"\"MonteCarloEngine (engine.py): a strategy's statistic over generated paths with a frozen selection. Moved from the"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/tests/test_engine.py",
+"line": 11,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "from mc_generators import MonteCarloEngine"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/tests/test_engine.py",
+"line": 43,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "r, dates = MonteCarloEngine.train_returns(mid)"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/tests/test_engine.py",
+"line": 53,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "r, _ = MonteCarloEngine.train_returns(mid)"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/tests/test_engine.py",
+"line": 54,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "held = MonteCarloEngine.weights_into_rows(w, r.index).to_numpy()"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/tests/test_engine.py",
+"line": 65,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "ok, why = MonteCarloEngine.reads_prices_only(ns[\"signal\"], {\"venue_mid\": mid}, ns[\"signal\"]({\"venue_mid\": mid}),"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/tests/test_engine.py",
+"line": 70,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "ok, why = MonteCarloEngine.reads_prices_only(ns2[\"signal\"], data, ns2[\"signal\"](data), \"venue_mid\")"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/tests/test_engine.py",
+"line": 94,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "r, _ = MonteCarloEngine.train_returns(mid)"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/tests/test_engine.py",
+"line": 96,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "mce = MonteCarloEngine(_selection(), sha256=\"a\" * 64, workers=workers)"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/tests/test_engine.py",
+"line": 128,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "out = MonteCarloEngine(sel).score_nulls(answer, {\"sig\": sig}, ranges, k_cum=2, bars_per_year=52)"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/tests/test_engine.py",
+"line": 144,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "mce = MonteCarloEngine(_selection())"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/tests/test_engine.py",
+"line": 154,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "r, dates = MonteCarloEngine.train_returns(mid)"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/tests/test_engine.py",
+"line": 155,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "mce = MonteCarloEngine(_selection())"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/tests/test_engine.py",
+"line": 176,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "mce = MonteCarloEngine(_selection(5))"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/tests/test_engine.py",
+"line": 190,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "out = MonteCarloEngine(_selection(5, (\"gbm\",))).realism(r, draws=5, block_length=24, stretches=8)"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/tests/test_engine.py",
+"line": 192,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "panel = MonteCarloEngine({\"kind\": \"panel\", \"master_seed\": 1, \"nulls\": {\"panel_two_way\": {\"settings\": {}}}})"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/tests/test_engine.py",
+"line": 194,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "none = MonteCarloEngine({\"kind\": \"price_path\", \"master_seed\": 1, \"nulls\": {}})"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/tests/test_engine.py",
+"line": 212,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "r, _ = MonteCarloEngine.train_returns(mid)"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/tests/test_engine.py",
+"line": 213,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "out = MonteCarloEngine(_selection(k)).price_nulls(r, {\"book\": W}, block=\"1M\", fit_only=\"1Y\", k_cum=1,"
+},
+{
+"file": "repo:backtest_engine2/mc_generators/tests/test_engine.py",
+"line": 230,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "out = MonteCarloEngine(_selection(5)).realism(r, draws=30, block_length=24, stretches=8)"
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/cell8_mc.json",
+"line": 4,
+"kind": "research notebook or example",
+"text": "\"liquidity\": \"omitted (panel_from_returns has no volume); costs on\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 1,
+"kind": "research notebook or example",
+"text": "# NOTE (2026-11-21): this notebook used the old Monte Carlo package `backtest.simulation`, which was removed from the"
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 5,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "# `mc_generators.MonteCarloEngine`; `run_until_converged` -> `mc_standard.sequential`; `run_batch` ->"
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 28,
+"kind": "research notebook or example",
+"text": "from backtest.simulation import ("
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 29,
+"kind": "research notebook or example",
+"text": "MonteCarloEngine,"
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 30,
+"kind": "research notebook or example",
+"text": "BlockBootstrapGenerator,"
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 31,
+"kind": "research notebook or example",
+"text": "GaussianGenerator,"
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 32,
+"kind": "research notebook or example",
+"text": "PermutationGenerator,"
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 33,
+"kind": "research notebook or example",
+"text": "GeneratorValidator,"
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 70,
+"kind": "research notebook or example",
+"text": "\"gaussian\": GaussianGenerator.fit(real_asset_rets),"
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 71,
+"kind": "research notebook or example",
+"text": "\"block_bootstrap\": BlockBootstrapGenerator.fit(real_asset_rets),"
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 72,
+"kind": "research notebook or example",
+"text": "\"permutation\": PermutationGenerator(real_asset_rets),"
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 75,
+"kind": "research notebook or example",
+"text": "validator = GeneratorValidator(real_asset_rets, n_paths=20, seed=0)"
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 91,
+"kind": "research notebook or example",
+"text": "print(\"NOTE: LiquidityCap dropped for MC \u2014 panel_from_returns has no volume field.\")"
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 93,
+"kind": "research notebook or example",
+"text": "mc = MonteCarloEngine("
+},
+{
+"file": "repo:backtest_engine2/notebooks/arhmm_oil_faithful/run_mc.py",
+"line": 136,
+"kind": "research notebook or example",
+"text": "\"LiquidityCap omitted (panel_from_returns has no volume). Costs still on.\""
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09.py",
+"line": 1,
+"kind": "research notebook or example",
+"text": "# NOTE (2026-11-21): this notebook used the old Monte Carlo package `backtest.simulation`, which was removed from the"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09.py",
+"line": 5,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "# `mc_generators.MonteCarloEngine`; `run_until_converged` -> `mc_standard.sequential`; `run_batch` ->"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09.py",
+"line": 22,
+"kind": "research notebook or example",
+"text": "from backtest.simulation import (MonteCarloEngine, BlockBootstrapGenerator, PermutationGenerator)"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09.py",
+"line": 45,
+"kind": "research notebook or example",
+"text": "GENS = {\"block_bootstrap\": lambda: BlockBootstrapGenerator(rr, block_length=288),"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09.py",
+"line": 46,
+"kind": "research notebook or example",
+"text": "\"permutation\":     lambda: PermutationGenerator(rr)}"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09.py",
+"line": 57,
+"kind": "research notebook or example",
+"text": "eng = MonteCarloEngine(strat[\"full\"], {gname: gfac()}, assets=[\"BTCUSD\"], dates=dates,"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09b.py",
+"line": 1,
+"kind": "research notebook or example",
+"text": "# NOTE (2026-11-21): this notebook used the old Monte Carlo package `backtest.simulation`, which was removed from the"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09b.py",
+"line": 5,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "# `mc_generators.MonteCarloEngine`; `run_until_converged` -> `mc_standard.sequential`; `run_batch` ->"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09b.py",
+"line": 11,
+"kind": "research notebook or example",
+"text": "# (411,211), because the first bar has no return. BlockBootstrapGenerator resamples blocks with"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09b.py",
+"line": 12,
+"kind": "research notebook or example",
+"text": "# replacement so it does not care; PermutationGenerator permutes the ACTUAL history and refuses"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09b.py",
+"line": 20,
+"kind": "research notebook or example",
+"text": "from backtest.simulation import MonteCarloEngine, PermutationGenerator"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09b.py",
+"line": 35,
+"kind": "research notebook or example",
+"text": "eng = MonteCarloEngine(strat[\"full\"], {gname: PermutationGenerator(rr_full)},"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09_probe.py",
+"line": 1,
+"kind": "research notebook or example",
+"text": "# NOTE (2026-11-21): this notebook used the old Monte Carlo package `backtest.simulation`, which was removed from the"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09_probe.py",
+"line": 5,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "# `mc_generators.MonteCarloEngine`; `run_until_converged` -> `mc_standard.sequential`; `run_batch` ->"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09_probe.py",
+"line": 12,
+"kind": "research notebook or example",
+"text": "from backtest.simulation import (MonteCarloEngine, BlockBootstrapGenerator, PermutationGenerator)"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09_probe.py",
+"line": 23,
+"kind": "research notebook or example",
+"text": "gens = {\"block_bootstrap\": BlockBootstrapGenerator(rr, block_length=288)}   # 1-day mean block"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x045_flow_fragility/cell_09_probe.py",
+"line": 25,
+"kind": "research notebook or example",
+"text": "eng = MonteCarloEngine(strat[\"full\"], gens, assets=[\"BTCUSD\"], dates=dates,"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_21.py",
+"line": 1,
+"kind": "research notebook or example",
+"text": "# NOTE (2026-11-21): this notebook used the old Monte Carlo package `backtest.simulation`, which was removed from the"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_21.py",
+"line": 5,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "# `mc_generators.MonteCarloEngine`; `run_until_converged` -> `mc_standard.sequential`; `run_batch` ->"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_21.py",
+"line": 16,
+"kind": "research notebook or example",
+"text": "# MonteCarloEngine reconstructs synthetic PRICE PANELS via panel_from_returns and re-runs the"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_21.py",
+"line": 24,
+"kind": "research notebook or example",
+"text": "from backtest.simulation import ("
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_21.py",
+"line": 25,
+"kind": "research notebook or example",
+"text": "MonteCarloEngine, BlockBootstrapGenerator, GaussianGenerator,"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_21.py",
+"line": 26,
+"kind": "research notebook or example",
+"text": "PermutationGenerator, GeneratorValidator,"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_21.py",
+"line": 32,
+"kind": "research notebook or example",
+"text": "\"gaussian\": GaussianGenerator.fit(real_returns),"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_21.py",
+"line": 33,
+"kind": "research notebook or example",
+"text": "\"block_bootstrap\": BlockBootstrapGenerator.fit(real_returns),"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_21.py",
+"line": 34,
+"kind": "research notebook or example",
+"text": "\"permutation\": PermutationGenerator(real_returns),"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_21.py",
+"line": 37,
+"kind": "research notebook or example",
+"text": "validator = GeneratorValidator(real_returns, n_paths=20, seed=0)"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_21.py",
+"line": 46,
+"kind": "research notebook or example",
+"text": "mc_basket = MonteCarloEngine("
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_21.py",
+"line": 52,
+"kind": "research notebook or example",
+"text": "mc_ada = MonteCarloEngine("
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_22.py",
+"line": 4,
+"kind": "research notebook or example",
+"text": "# WHY THE PIVOT: MonteCarloEngine synthesizes price panels via panel_from_returns(), which only"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_23.py",
+"line": 6,
+"kind": "research notebook or example",
+"text": "# parallel (this is exactly why MultiPathEngine/MonteCarloEngine use joblib.Parallel internally)."
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_26.py",
+"line": 1,
+"kind": "research notebook or example",
+"text": "# NOTE (2026-11-21): this notebook used the old Monte Carlo package `backtest.simulation`, which was removed from the"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_26.py",
+"line": 5,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "# `mc_generators.MonteCarloEngine`; `run_until_converged` -> `mc_standard.sequential`; `run_batch` ->"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_26.py",
+"line": 11,
+"kind": "research notebook or example",
+"text": "# Fix for the real limitation found earlier: MonteCarloEngine's panel_from_returns() only builds"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_26.py",
+"line": 25,
+"kind": "research notebook or example",
+"text": "from backtest.simulation import GaussianGenerator, BlockBootstrapGenerator, PermutationGenerator"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_26.py",
+"line": 38,
+"kind": "research notebook or example",
+"text": "\"gaussian\": GaussianGenerator.fit(real_ret_4),"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_26.py",
+"line": 39,
+"kind": "research notebook or example",
+"text": "\"block_bootstrap\": BlockBootstrapGenerator.fit(real_ret_4),"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/cell_26.py",
+"line": 40,
+"kind": "research notebook or example",
+"text": "\"permutation\": PermutationGenerator(real_ret_4),"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 7,
+"kind": "research notebook or example",
+"text": "\"> NOTE (2026-11-21): this notebook used the old Monte Carlo package `backtest.simulation`, which was removed from the engine (SPEC_ENGINE Part D). The code bel"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1442,
+"kind": "research notebook or example",
+"text": "\"# MonteCarloEngine reconstructs synthetic PRICE PANELS via panel_from_returns and re-runs the\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1450,
+"kind": "research notebook or example",
+"text": "\"from backtest.simulation import (\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1451,
+"kind": "research notebook or example",
+"text": "\"    MonteCarloEngine, BlockBootstrapGenerator, GaussianGenerator,\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1452,
+"kind": "research notebook or example",
+"text": "\"    PermutationGenerator, GeneratorValidator,\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1458,
+"kind": "research notebook or example",
+"text": "\"    \\\"gaussian\\\": GaussianGenerator.fit(real_returns),\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1459,
+"kind": "research notebook or example",
+"text": "\"    \\\"block_bootstrap\\\": BlockBootstrapGenerator.fit(real_returns),\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1460,
+"kind": "research notebook or example",
+"text": "\"    \\\"permutation\\\": PermutationGenerator(real_returns),\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1463,
+"kind": "research notebook or example",
+"text": "\"validator = GeneratorValidator(real_returns, n_paths=20, seed=0)\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1472,
+"kind": "research notebook or example",
+"text": "\"mc_basket = MonteCarloEngine(\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1478,
+"kind": "research notebook or example",
+"text": "\"mc_ada = MonteCarloEngine(\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1533,
+"kind": "research notebook or example",
+"text": "\"# WHY THE PIVOT: MonteCarloEngine synthesizes price panels via panel_from_returns(), which only\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1628,
+"kind": "research notebook or example",
+"text": "\"# parallel (this is exactly why MultiPathEngine/MonteCarloEngine use joblib.Parallel internally).\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1952,
+"kind": "research notebook or example",
+"text": "\"# Fix for the real limitation found earlier: MonteCarloEngine's panel_from_returns() only builds\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1966,
+"kind": "research notebook or example",
+"text": "\"from backtest.simulation import GaussianGenerator, BlockBootstrapGenerator, PermutationGenerator\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1979,
+"kind": "research notebook or example",
+"text": "\"    \\\"gaussian\\\": GaussianGenerator.fit(real_ret_4),\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1980,
+"kind": "research notebook or example",
+"text": "\"    \\\"block_bootstrap\\\": BlockBootstrapGenerator.fit(real_ret_4),\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation/x049_btc_propagation.ipynb",
+"line": 1981,
+"kind": "research notebook or example",
+"text": "\"    \\\"permutation\\\": PermutationGenerator(real_ret_4),\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation_TEST/cell_26.py",
+"line": 1,
+"kind": "research notebook or example",
+"text": "# NOTE (2026-11-21): this notebook used the old Monte Carlo package `backtest.simulation`, which was removed from the"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation_TEST/cell_26.py",
+"line": 5,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "# `mc_generators.MonteCarloEngine`; `run_until_converged` -> `mc_standard.sequential`; `run_batch` ->"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation_TEST/cell_26.py",
+"line": 11,
+"kind": "research notebook or example",
+"text": "# Fix for the real limitation found earlier: MonteCarloEngine's panel_from_returns() only builds"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation_TEST/cell_26.py",
+"line": 25,
+"kind": "research notebook or example",
+"text": "from backtest.simulation import GaussianGenerator, BlockBootstrapGenerator, PermutationGenerator"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation_TEST/cell_26.py",
+"line": 38,
+"kind": "research notebook or example",
+"text": "\"gaussian\": GaussianGenerator.fit(real_ret_4),"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation_TEST/cell_26.py",
+"line": 39,
+"kind": "research notebook or example",
+"text": "\"block_bootstrap\": BlockBootstrapGenerator.fit(real_ret_4),"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation_TEST/cell_26.py",
+"line": 40,
+"kind": "research notebook or example",
+"text": "\"permutation\": PermutationGenerator(real_ret_4),"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation_TEST/x049_btc_propagation_TEST.ipynb",
+"line": 7,
+"kind": "research notebook or example",
+"text": "\"> NOTE (2026-11-21): this notebook used the old Monte Carlo package `backtest.simulation`, which was removed from the engine (SPEC_ENGINE Part D). The code bel"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation_TEST/x049_btc_propagation_TEST.ipynb",
+"line": 792,
+"kind": "research notebook or example",
+"text": "\"# Fix for the real limitation found earlier: MonteCarloEngine's panel_from_returns() only builds\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation_TEST/x049_btc_propagation_TEST.ipynb",
+"line": 806,
+"kind": "research notebook or example",
+"text": "\"from backtest.simulation import GaussianGenerator, BlockBootstrapGenerator, PermutationGenerator\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation_TEST/x049_btc_propagation_TEST.ipynb",
+"line": 819,
+"kind": "research notebook or example",
+"text": "\"    \\\"gaussian\\\": GaussianGenerator.fit(real_ret_4),\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation_TEST/x049_btc_propagation_TEST.ipynb",
+"line": 820,
+"kind": "research notebook or example",
+"text": "\"    \\\"block_bootstrap\\\": BlockBootstrapGenerator.fit(real_ret_4),\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x049_btc_propagation_TEST/x049_btc_propagation_TEST.ipynb",
+"line": 821,
+"kind": "research notebook or example",
+"text": "\"    \\\"permutation\\\": PermutationGenerator(real_ret_4),\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/alpha_log_provided.md",
+"line": 89,
+"kind": "doc",
+"text": "**The trade TIMING carries information.** Unlooked-for corroboration: real maxDD **4.01%** vs null **median \u22126.65%**, null **worst \u221216.22%** \u2014 the same trades a"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/alpha_log_provided.md",
+"line": 548,
+"kind": "doc",
+"text": "- **STAGE 8 MONTE CARLO \u2014 NOT RUN.** Designed and launched, failed on **`MemoryError`**: 250 paths x 2 series x 411,211 points ~= 1.6 GB for joblib to pickle ba"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/ATTEMPTS.md",
+"line": 39,
+"kind": "doc",
+"text": "| 26 | cell_15 | **H2 D14: is D12's significance MANUFACTURED BY OVERLAP?** No new quantity is measured \u2014 the cell rebuilds cell_13's exact sample (x = log R(t)"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/BELIEFS.md",
+"line": 128,
+"kind": "doc",
+"text": "| e15 | cell_15 D14 **SUPPORTED** (`cell_15_report.md`): D12's IC is **not manufactured by overlap**, and the overlap is now priced rather than assumed away. ce"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15.py",
+"line": 1,
+"kind": "research notebook or example",
+"text": "# NOTE (2026-11-21): this notebook used the old Monte Carlo package `backtest.simulation`, which was removed from the"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15.py",
+"line": 5,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "# `mc_generators.MonteCarloEngine`; `run_until_converged` -> `mc_standard.sequential`; `run_batch` ->"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15.py",
+"line": 22,
+"kind": "research notebook or example",
+"text": "#   T4 block bootstrap - ENGINE PRIMITIVE backtest.simulation.generators.BlockBootstrapGenerator"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15.py",
+"line": 49,
+"kind": "research notebook or example",
+"text": "from backtest.simulation.generators import BlockBootstrapGenerator   # ENGINE PRIMITIVE (T4)"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15.py",
+"line": 291,
+"kind": "research notebook or example",
+"text": "print(\"T4 BLOCK BOOTSTRAP - engine primitive backtest.simulation.generators.BlockBootstrapGenerator\")"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15.py",
+"line": 305,
+"kind": "research notebook or example",
+"text": "g_fit = BlockBootstrapGenerator.fit(np.vstack(list(parts.values())))"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15.py",
+"line": 314,
+"kind": "research notebook or example",
+"text": "gen = BlockBootstrapGenerator(real_returns=arr, block_length=int(bl))"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15_report.md",
+"line": 5,
+"kind": "doc",
+"text": "- Write and run `cell_15.py`: re-run D12's operating point (\u2113 = 2, h \u2208 {4,8,12,24}h, EXPLORE only) and subject its IC to four inference tests that account for t"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15_report.md",
+"line": 9,
+"kind": "doc",
+"text": "**Inputs it needs:** `PLAN.md`, `BELIEFS.md`, `x101_SPLITS.md`; cell_13/cell_14's \u2113=2 pooled ICs (\u22120.0447 / \u22120.0784 / \u22120.0941 / \u22120.1138) as the target to reprod"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15_report.md",
+"line": 60,
+"kind": "doc",
+"text": "**Engine primitives (PROTOCOL \u00a77), with the gap partly closed rather than re-declared wholesale.** The engine **does** ship the block bootstrap \u2014 `backtest.simu"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15_rule.md",
+"line": 57,
+"kind": "doc",
+"text": "`backtest.simulation.generators.BlockBootstrapGenerator` is a stationary bootstrap (Politis &"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15_rule.md",
+"line": 144,
+"kind": "doc",
+"text": "5. **T4 \u2014 block bootstrap**, using `BlockBootstrapGenerator`."
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/cell_15_rule.md",
+"line": 153,
+"kind": "doc",
+"text": "- **Block length grid, in hourly units: {L+h, 2(L+h)} plus whatever `BlockBootstrapGenerator.fit()`"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/PLAN.md",
+"line": 93,
+"kind": "doc",
+"text": "| D14 | significance is not manufactured by overlap (24h lookback \u00d7 up to 24h horizon) | effective n; Newey-West with lag \u2265 L + h; IC on non-overlapping subsamp"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/x101_eda_autorun.ipynb",
+"line": 7,
+"kind": "research notebook or example",
+"text": "\"> NOTE (2026-11-21): this notebook used the old Monte Carlo package `backtest.simulation`, which was removed from the engine (SPEC_ENGINE Part D). The code bel"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/x101_eda_autorun.ipynb",
+"line": 4540,
+"kind": "research notebook or example",
+"text": "\"#   T4 block bootstrap - ENGINE PRIMITIVE backtest.simulation.generators.BlockBootstrapGenerator\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/x101_eda_autorun.ipynb",
+"line": 4567,
+"kind": "research notebook or example",
+"text": "\"from backtest.simulation.generators import BlockBootstrapGenerator   # ENGINE PRIMITIVE (T4)\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/x101_eda_autorun.ipynb",
+"line": 4809,
+"kind": "research notebook or example",
+"text": "\"print(\\\"T4 BLOCK BOOTSTRAP - engine primitive backtest.simulation.generators.BlockBootstrapGenerator\\\")\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/x101_eda_autorun.ipynb",
+"line": 4823,
+"kind": "research notebook or example",
+"text": "\"    g_fit = BlockBootstrapGenerator.fit(np.vstack(list(parts.values())))\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x101_eda_autorun/x101_eda_autorun.ipynb",
+"line": 4832,
+"kind": "research notebook or example",
+"text": "\"            gen = BlockBootstrapGenerator(real_returns=arr, block_length=int(bl))\\n\","
+},
+{
+"file": "repo:backtest_engine2/notebooks/x102_eda_haiku/alpha_log_provided.md",
+"line": 89,
+"kind": "doc",
+"text": "**The trade TIMING carries information.** Unlooked-for corroboration: real maxDD **4.01%** vs null **median \u22126.65%**, null **worst \u221216.22%** \u2014 the same trades a"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x102_eda_haiku/alpha_log_provided.md",
+"line": 548,
+"kind": "doc",
+"text": "- **STAGE 8 MONTE CARLO \u2014 NOT RUN.** Designed and launched, failed on **`MemoryError`**: 250 paths x 2 series x 411,211 points ~= 1.6 GB for joblib to pickle ba"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x102_eda_haiku/MC_NOTE.md",
+"line": 3,
+"kind": "doc",
+"text": "NOTE (2026-11-21): this notebook's provided alpha log (`alpha_log_provided.md`, left as it is) names parts of the old Monte Carlo package `backtest.simulation`,"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x103_eda_haiku/alpha_log_provided.md",
+"line": 89,
+"kind": "doc",
+"text": "**The trade TIMING carries information.** Unlooked-for corroboration: real maxDD **4.01%** vs null **median \u22126.65%**, null **worst \u221216.22%** \u2014 the same trades a"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x103_eda_haiku/alpha_log_provided.md",
+"line": 548,
+"kind": "doc",
+"text": "- **STAGE 8 MONTE CARLO \u2014 NOT RUN.** Designed and launched, failed on **`MemoryError`**: 250 paths x 2 series x 411,211 points ~= 1.6 GB for joblib to pickle ba"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x103_eda_haiku/MC_NOTE.md",
+"line": 3,
+"kind": "doc",
+"text": "NOTE (2026-11-21): this notebook's provided alpha log (`alpha_log_provided.md`, left as it is) names parts of the old Monte Carlo package `backtest.simulation`,"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x105_eda_sonnet/alpha_log_provided.md",
+"line": 89,
+"kind": "doc",
+"text": "**The trade TIMING carries information.** Unlooked-for corroboration: real maxDD **4.01%** vs null **median \u22126.65%**, null **worst \u221216.22%** \u2014 the same trades a"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x105_eda_sonnet/alpha_log_provided.md",
+"line": 548,
+"kind": "doc",
+"text": "- **STAGE 8 MONTE CARLO \u2014 NOT RUN.** Designed and launched, failed on **`MemoryError`**: 250 paths x 2 series x 411,211 points ~= 1.6 GB for joblib to pickle ba"
+},
+{
+"file": "repo:backtest_engine2/notebooks/x105_eda_sonnet/MC_NOTE.md",
+"line": 3,
+"kind": "doc",
+"text": "NOTE (2026-11-21): this notebook's provided alpha log (`alpha_log_provided.md`, left as it is) names parts of the old Monte Carlo package `backtest.simulation`,"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/BUILD_LOG.md",
+"line": 195,
+"kind": "doc",
+"text": "Steps: (1) makers take required `answer_weights` (equal weights = old maker exactly); (2) group maker's country effect uses the same window; (3) `validator.fit_"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MODULE_WALK.md",
+"line": 49,
+"kind": "doc",
+"text": "| s3 MC scope | TRANSLATE (D4) | Synthetic (signal, answer) panels with a planted effect. Three jobs: (1) power / minimum detectable effect per block; (2) a val"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MODULE_WALK.md",
+"line": 287,
+"kind": "doc",
+"text": "- D37 (AF): probes become self-tests of the tool, acceptance tests in the SPEC, all must pass before a real result is trusted: pure noise (about 0), planted (st"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MODULE_WALK.md",
+"line": 293,
+"kind": "doc",
+"text": "| PathGenerator ABC, same seed same data, shared random numbers | KEEP | Generators produce synthetic panels (D34). |"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MODULE_WALK.md",
+"line": 305,
+"kind": "doc",
+"text": "| GeneratorValidator | TRANSLATE | D36. |"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MODULE_WALK.md",
+"line": 306,
+"kind": "doc",
+"text": "| Probe, ProbeBattery | TRANSLATE | D37. |"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MODULE_WALK.md",
+"line": 307,
+"kind": "doc",
+"text": "| fingerprint, FingerprintCache, select_generators | DROP | Generator set is fixed. |"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MODULE_WALK.md",
+"line": 308,
+"kind": "doc",
+"text": "| MonteCarloEngine: per-generator seed isolation, parallel with sequential debug | KEEP | Scores instead of weights and PnL. |"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MODULE_WALK.md",
+"line": 309,
+"kind": "doc",
+"text": "| run_until_converged | KEEP | D35. |"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MODULE_WALK.md",
+"line": 310,
+"kind": "doc",
+"text": "| run_batch | KEEP | `generate_scores_batch` (D14); no cost caveat. |"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MODULE_WALK.md",
+"line": 311,
+"kind": "doc",
+"text": "| PathTensorCache | KEEP | Caches synthetic panels keyed by generator config. |"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MODULE_WALK.md",
+"line": 312,
+"kind": "doc",
+"text": "| panel_from_returns | TRANSLATE | Builds a SignalPanel from arrays. |"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MODULE_WALK.md",
+"line": 313,
+"kind": "doc",
+"text": "| MonteCarloResult, 76-key aggregate, sensitivity_table | TRANSLATE | D29 metrics per generator with 5/50/95% quantiles. |"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MODULE_WALK.md",
+"line": 594,
+"kind": "doc",
+"text": "- The fake answer's week-to-week overlap is no longer fixed to a flat window. Makers `pure_noise`, `planted`, `baseline_duplicate`, `group_factor` take a requir"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MONTE_CARLO_NOTES.md",
+"line": 25,
+"kind": "doc",
+"text": "`power.py`, `harness.py`). The routine runs it per block in `backtest-routine/lib/score.py` `score_montecarlo` (D-Q12)."
+},
+{
+"file": "repo:backtest_engine2/signal_eval/MONTE_CARLO_NOTES.md",
+"line": 67,
+"kind": "doc",
+"text": "centre is `mc.py` `MonteCarloEngine`:"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/harness.py",
+"line": 1,
+"kind": "inside signal_eval/simulation",
+"text": "\"\"\"Glue: a Synthetic -> SignalPanel -> ScoreEngine card. Also the cache of synthetic panels keyed by generator config (D37 keeps PathTensorCache).\"\"\""
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/power.py",
+"line": 12,
+"kind": "inside signal_eval/simulation",
+"text": "def quick_series(syn: Synthetic) -> np.ndarray:"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/power.py",
+"line": 18,
+"kind": "inside signal_eval/simulation",
+"text": "def quick_card(syn: Synthetic, nw_lag: int, step: int = 1) -> dict:"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/power.py",
+"line": 19,
+"kind": "inside signal_eval/simulation",
+"text": "return M.pooled_nw(quick_series(syn), np.arange(len(syn.signal)), nw_lag, step)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/power.py",
+"line": 22,
+"kind": "inside signal_eval/simulation",
+"text": "def power_curve(make, strengths, *, bar: float, confidence: float, nw_lag: int, target_se: float, batch: int, max_reps: int,"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/power.py",
+"line": 35,
+"kind": "inside signal_eval/simulation",
+"text": "c = quick_card(syn, nw_lag)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/selftests.py",
+"line": 17,
+"kind": "inside signal_eval/simulation",
+"text": "from .power import quick_card, quick_series"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/selftests.py",
+"line": 51,
+"kind": "inside signal_eval/simulation",
+"text": "syn = mk.pure_noise(**_base(spec, signal_persistence=0.0))"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/selftests.py",
+"line": 61,
+"kind": "inside signal_eval/simulation",
+"text": "syn = mk.pure_noise(**dict(_base(spec, signal_persistence=0.0), seed=spec.seed + r))"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/selftests.py",
+"line": 62,
+"kind": "inside signal_eval/simulation",
+"text": "c = quick_card(syn, spec.engine_kw[\"nw_lag\"])"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/selftests.py",
+"line": 71,
+"kind": "inside signal_eval/simulation",
+"text": "syn = mk.planted(**_base(spec, strength=s, signal_persistence=0.0))"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/selftests.py",
+"line": 80,
+"kind": "inside signal_eval/simulation",
+"text": "base = mk.pure_noise(**_base(spec, signal_persistence=0.0))"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/selftests.py",
+"line": 81,
+"kind": "inside signal_eval/simulation",
+"text": "syn = mk.leak(base, noise_sd=0.5, seed=spec.seed + 1)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/selftests.py",
+"line": 105,
+"kind": "inside signal_eval/simulation",
+"text": "syn = mk.pure_noise(**dict(_base(spec, signal_persistence=pers), seed=spec.seed + r))"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/selftests.py",
+"line": 106,
+"kind": "inside signal_eval/simulation",
+"text": "ic = pd.Series(quick_series(syn))"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/selftests.py",
+"line": 133,
+"kind": "inside signal_eval/simulation",
+"text": "syn = mk.group_factor(**dict(_base(spec, group_loading=0.8), n_groups=8))"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/simulation/validator.py",
+"line": 59,
+"kind": "inside signal_eval/simulation",
+"text": "def fit_answer_weights(real_answer: pd.DataFrame, horizon: int) -> dict:"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 6,
+"kind": "old test (signal_eval or routine)",
+"text": "from signal_eval.simulation import makers as mk"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 7,
+"kind": "old test (signal_eval or routine)",
+"text": "from signal_eval.simulation import selftests as st"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 8,
+"kind": "old test (signal_eval or routine)",
+"text": "from signal_eval.simulation.harness import SynthCache"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 9,
+"kind": "old test (signal_eval or routine)",
+"text": "from signal_eval.simulation.power import power_curve, quick_card"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 10,
+"kind": "old test (signal_eval or routine)",
+"text": "from signal_eval.simulation.validator import ValidatorSpec, validate"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 20,
+"kind": "old test (signal_eval or routine)",
+"text": "a = mk.pure_noise(**BASE, signal_persistence=0.5)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 21,
+"kind": "old test (signal_eval or routine)",
+"text": "b = mk.pure_noise(**BASE, signal_persistence=0.5)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 25,
+"kind": "old test (signal_eval or routine)",
+"text": "c = mk.pure_noise(**dict(BASE, seed=2), signal_persistence=0.5)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 30,
+"kind": "old test (signal_eval or routine)",
+"text": "s = mk.pure_noise(**dict(BASE, n_dates=200, horizon=8, answer_weights=mk.flat_weights(8)), signal_persistence=0.9)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 31,
+"kind": "old test (signal_eval or routine)",
+"text": "from signal_eval.simulation.validator import _overlap"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 38,
+"kind": "old test (signal_eval or routine)",
+"text": "syn = mk.planted(n_dates=20, n_stocks=20000, seed=3, horizon=1, answer_weights=mk.flat_weights(1), strength=0.3, signal_persistence=0.0, start=\"2010-01-01\", fre"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 39,
+"kind": "old test (signal_eval or routine)",
+"text": "got = quick_card(syn, 0)[\"mean\"]"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 47,
+"kind": "old test (signal_eval or routine)",
+"text": "g = mk.group_factor(**BASE, n_groups=5, group_loading=0.8)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 49,
+"kind": "old test (signal_eval or routine)",
+"text": "s = mk.shuffled(mk.planted(**BASE, strength=0.2, signal_persistence=0.0), seed=4)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 50,
+"kind": "old test (signal_eval or routine)",
+"text": "assert abs(quick_card(s, 0)[\"mean\"]) < 0.03"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 54,
+"kind": "old test (signal_eval or routine)",
+"text": "base = mk.planted(**BASE, strength=0.2, signal_persistence=0.0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 56,
+"kind": "old test (signal_eval or routine)",
+"text": "mk.block_resampled(base, block=3, horizon=6, seed=1)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 57,
+"kind": "old test (signal_eval or routine)",
+"text": "br = mk.block_resampled(base, block=6, horizon=6, seed=1)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 58,
+"kind": "old test (signal_eval or routine)",
+"text": "assert abs(quick_card(br, 6)[\"mean\"]) < abs(quick_card(base, 6)[\"mean\"])"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 67,
+"kind": "old test (signal_eval or routine)",
+"text": "m = np.mean([quick_card(x, 6)[\"mean\"] for x in (base, f, z)], 0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 68,
+"kind": "old test (signal_eval or routine)",
+"text": "assert quick_card(f, 6)[\"mean\"] < quick_card(base, 6)[\"mean\"]"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 73,
+"kind": "old test (signal_eval or routine)",
+"text": "a = c.get(mk.pure_noise, **BASE, signal_persistence=0.0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 74,
+"kind": "old test (signal_eval or routine)",
+"text": "b = c.get(mk.pure_noise, **BASE, signal_persistence=0.0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 83,
+"kind": "old test (signal_eval or routine)",
+"text": "real = mk.pure_noise(**dict(BASE, seed=50, horizon=6), signal_persistence=0.0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 84,
+"kind": "old test (signal_eval or routine)",
+"text": "good = mk.pure_noise(**dict(BASE, seed=51, horizon=6), signal_persistence=0.0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 86,
+"kind": "old test (signal_eval or routine)",
+"text": "bad_shares = mk.pure_noise(**dict(BASE, seed=52, horizon=6), signal_persistence=0.0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 92,
+"kind": "old test (signal_eval or routine)",
+"text": "no_overlap = mk.pure_noise(**dict(BASE, seed=53, horizon=1, answer_weights=mk.flat_weights(1)), signal_persistence=0.0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 94,
+"kind": "old test (signal_eval or routine)",
+"text": "fewer = mk.pure_noise(**dict(BASE, seed=54, n_stocks=100, horizon=6), signal_persistence=0.0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 99,
+"kind": "old test (signal_eval or routine)",
+"text": "real = mk.group_factor(**BASE, n_groups=4, group_loading=0.5)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 100,
+"kind": "old test (signal_eval or routine)",
+"text": "same = mk.group_factor(**dict(BASE, seed=9), n_groups=4, group_loading=0.5)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 102,
+"kind": "old test (signal_eval or routine)",
+"text": "skew = mk.group_factor(**dict(BASE, seed=9), n_groups=2, group_loading=0.5)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 211,
+"kind": "old test (signal_eval or routine)",
+"text": "def test_power_curve_rises_with_strength_and_stops_adaptively():"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 213,
+"kind": "old test (signal_eval or routine)",
+"text": "return mk.planted(n_dates=100, n_stocks=200, seed=seed, horizon=4, answer_weights=mk.flat_weights(4), strength=s, signal_persistence=0.0, start=\"2010-01-01\", fr"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 214,
+"kind": "old test (signal_eval or routine)",
+"text": "out = power_curve(make, [0.0, 0.03, 0.10], bar=0.0, confidence=0.95, nw_lag=4, target_se=0.05, batch=20, max_reps=200, power_level=0.8, seed0=1000)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 223,
+"kind": "old test (signal_eval or routine)",
+"text": "a = mk.pure_noise(**BASE, signal_persistence=0.5)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 224,
+"kind": "old test (signal_eval or routine)",
+"text": "b = mk.pure_noise(**dict(BASE, answer_weights=3.0 * np.ones(6)), signal_persistence=0.5)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 227,
+"kind": "old test (signal_eval or routine)",
+"text": "mk.pure_noise(**dict(BASE, answer_weights=np.ones(5)), signal_persistence=0.0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 231,
+"kind": "old test (signal_eval or routine)",
+"text": "from signal_eval.simulation.validator import bucket_rank_corr"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 241,
+"kind": "old test (signal_eval or routine)",
+"text": "from signal_eval.simulation.validator import _overlap, fit_answer_weights"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 243,
+"kind": "old test (signal_eval or routine)",
+"text": "real = mk.pure_noise(**dict(BASE, n_dates=300, n_stocks=2000, seed=60, answer_weights=true_w), signal_persistence=0.0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 244,
+"kind": "old test (signal_eval or routine)",
+"text": "fit = fit_answer_weights(real.answer, 6)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 246,
+"kind": "old test (signal_eval or routine)",
+"text": "fake = mk.pure_noise(**dict(BASE, n_dates=300, n_stocks=2000, seed=61, answer_weights=fit[\"weights\"]), signal_persistence=0.0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 247,
+"kind": "old test (signal_eval or routine)",
+"text": "flat = mk.pure_noise(**dict(BASE, n_dates=300, n_stocks=2000, seed=61), signal_persistence=0.0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 253,
+"kind": "old test (signal_eval or routine)",
+"text": "from signal_eval.simulation.validator import _overlap"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 254,
+"kind": "old test (signal_eval or routine)",
+"text": "g = mk.group_factor(**dict(BASE, n_dates=200, seed=62), n_groups=8, group_loading=0.8)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage3.py",
+"line": 255,
+"kind": "old test (signal_eval or routine)",
+"text": "n = mk.pure_noise(**dict(BASE, n_dates=200, seed=63), signal_persistence=0.0)"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage4.py",
+"line": 10,
+"kind": "old test (signal_eval or routine)",
+"text": "from signal_eval.simulation import makers as mk"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage4.py",
+"line": 11,
+"kind": "old test (signal_eval or routine)",
+"text": "from signal_eval.simulation.power import quick_series"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage4.py",
+"line": 22,
+"kind": "old test (signal_eval or routine)",
+"text": "s = mk.pure_noise(n_dates=T, n_stocks=N, seed=9000 + i, horizon=H, answer_weights=mk.flat_weights(H), signal_persistence=0.0, start=\"2010-01-01\", freq=\"W-FRI\")"
+},
+{
+"file": "repo:backtest_engine2/signal_eval/tests/test_stage4.py",
+"line": 23,
+"kind": "old test (signal_eval or routine)",
+"text": "ser[i] = quick_series(s)"
+},
+{
+"file": "repo:backtest_engine2/skills/00-overview.md",
+"line": 93,
+"kind": "doc",
+"text": "Monte Carlo nulls (mc_generators.MonteCarloEngine, selection)  \u2190 backtest_engine2/mc_generators/"
+},
+{
+"file": "repo:backtest_engine2/skills/00-overview.md",
+"line": 94,
+"kind": "doc",
+"text": "Batch fast path (run_batch)                                     \u2190 engine/batch.py"
+},
+{
+"file": "repo:backtest_engine2/skills/00-overview.md",
+"line": 98,
+"kind": "doc",
+"text": "What this diagram says, in one sentence: **the user supplies data and a Strategy; an orchestrator (`Engine`, `MultiPathEngine`, or `mc_generators.MonteCarloEngi"
+},
+{
+"file": "repo:backtest_engine2/skills/00-overview.md",
+"line": 116,
+"kind": "doc",
+"text": "| `backtest.engine.batch` | `run_batch`, `BatchDataView`, `BatchResult`, `MonteCarloResult`, `panel_from_returns` | Vectorized batch fast path over many paths ("
+},
+{
+"file": "repo:backtest_engine2/skills/00-overview.md",
+"line": 117,
+"kind": "doc",
+"text": "| `mc_generators` (backtest_engine2) | generators (gbm, student_t, merton_jump, garch, dcc, regime_switch, iid_resample, permutation, block_bootstrap, panel nul"
+},
+{
+"file": "repo:backtest_engine2/skills/00-overview.md",
+"line": 194,
+"kind": "doc",
+"text": "| **Path tensor** | The 3-D ndarray `(n_paths, n_steps, n_assets)` of synthetic returns. Cached on disk by `PathTensorCache`. |"
+},
+{
+"file": "repo:backtest_engine2/skills/02-strategy.md",
+"line": 77,
+"kind": "doc",
+"text": "| `generate_weights_batch` | No | \u2014 | Vectorized fast-path for `run_batch`. See \u00a710. |"
+},
+{
+"file": "repo:backtest_engine2/skills/02-strategy.md",
+"line": 341,
+"kind": "doc",
+"text": "Optional. Used by `backtest.engine.batch.run_batch` (the vectorized fast path over generated paths,"
+},
+{
+"file": "repo:backtest_engine2/skills/02-strategy.md",
+"line": 342,
+"kind": "doc",
+"text": "`10-simulation.md \u00a75`). Monte Carlo nulls on a strategy's book use `mc_generators.MonteCarloEngine` and need no"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 7,
+"kind": "doc",
+"text": "> `backtest_engine2/mc_generators/` (generators, selection, `MonteCarloEngine`), `backtest_engine2/mc_standard/`"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 11,
+"kind": "doc",
+"text": "adapters, `GeneratorValidator`, probes and fingerprints, the old `MonteCarloEngine`, `PathTensorCache`,"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 12,
+"kind": "doc",
+"text": "`run_until_converged`) was removed: the mc_standard audit (`mc_standard/AUDIT.md`) found its validator, cache and"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 19,
+"kind": "doc",
+"text": "| `select_generators`, `ProbeBattery`, `fingerprint` | `mc_generators.selection` (diagnose the real data's features, pick the nulls the known-answer record allo"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 20,
+"kind": "doc",
+"text": "| `GeneratorValidator`, thresholds | the known-answer record (`mc_generators/known_answers/RECORD.md`) + tail realism (`MonteCarloEngine.realism`) |"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 21,
+"kind": "doc",
+"text": "| `MonteCarloEngine` (a strategy over generated paths) | `mc_generators.MonteCarloEngine` |"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 22,
+"kind": "doc",
+"text": "| `run_until_converged` | `mc_standard.sequential` (Besag-Clifford stopping, built into every null) |"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 23,
+"kind": "doc",
+"text": "| `AntitheticAdapter` | `mc_standard.errors.antithetic_mean` (analysis only) |"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 24,
+"kind": "doc",
+"text": "| `run_batch`, `BatchDataView`, `BatchResult`, `panel_from_returns` | `backtest.engine.batch` (moved, unchanged) |"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 25,
+"kind": "doc",
+"text": "| `HistoricalReplayGenerator`, `PathTensorCache`, Sobol generators, `JumpOverlayAdapter`, `LambertWTailAdapter` | none (AUDIT: replay never rejects, the cache s"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 44,
+"kind": "doc",
+"text": "| Could the strategy's return on this block come from returns with no edge? | `MonteCarloEngine.price_nulls` (fixed-signal null; recomputed-signal null when the"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 45,
+"kind": "doc",
+"text": "| Could a cross-sectional score's rank correlation come from answers with no edge? | `MonteCarloEngine.score_nulls` |"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 47,
+"kind": "doc",
+"text": "| Do a null's generated returns have the real data's tails? | `MonteCarloEngine.realism` |"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 48,
+"kind": "doc",
+"text": "| A set of simulated paths to look at or to run a strategy on | `mc_generators` spec `.fit(...)` + `sample_paths(...)`; then `backtest.engine.batch.run_batch` |"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 55,
+"kind": "doc",
+"text": "1. **Rows.** `r, dates = MonteCarloEngine.train_returns(prices, live)` \u2014 log returns on the bars every instrument"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 62,
+"kind": "doc",
+"text": "3. **Nulls.** `mce = MonteCarloEngine.from_frozen(folder, sha256, workers=4)` (or `MonteCarloEngine(selection)` in a"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 72,
+"kind": "doc",
+"text": "## 3. `MonteCarloEngine` (`mc_generators/engine.py`)"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 76,
+"kind": "doc",
+"text": "| `MonteCarloEngine(selection, sha256=None, workers=1)` / `.from_frozen(folder, sha256, workers)` | wraps a frozen selection; `from_frozen` refuses a changed fi"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 117,
+"kind": "doc",
+"text": "`backtest.engine.batch.run_batch(strategy, paths, assets=..., dates=..., warmup_bars=..., initial_capital=...)`,"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 128,
+"kind": "doc",
+"text": "from mc_generators import MonteCarloEngine"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 131,
+"kind": "doc",
+"text": "r, dates = MonteCarloEngine.train_returns(panel._prices[list(W.columns)])"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 135,
+"kind": "doc",
+"text": "mce = MonteCarloEngine(selection, workers=4)"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 157,
+"kind": "doc",
+"text": "| \"Skip costs for speed\" | `run_batch` (no costs) is exploration only; the nulls exclude costs by design. | Final results keep costs on the single path. |"
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 163,
+"kind": "doc",
+"text": "- **Do not import `backtest.simulation`** (removed) or the audit copy."
+},
+{
+"file": "repo:backtest_engine2/skills/10-simulation.md",
+"line": 168,
+"kind": "doc",
+"text": "- **Do not treat `run_batch` output as cost-inclusive.**"
+},
+{
+"file": "repo:backtest_engine2/skills/11-registry.md",
+"line": 264,
+"kind": "doc",
+"text": "A 16-char hex digest. Used by SQLite for the `strategy_hash` column and by `FingerprintCache` (skill 10 \u00a77.2) for cache lookups."
+},
+{
+"file": "repo:examples/end_to_end.ipynb",
+"line": 13,
+"kind": "research notebook or example",
+"text": "\"from the known-answer record, `MonteCarloEngine`, tail realism) + the batch\\n\","
+},
+{
+"file": "repo:examples/end_to_end.ipynb",
+"line": 65,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"from mc_generators import MonteCarloEngine, sample_paths\\n\","
+},
+{
+"file": "repo:examples/end_to_end.ipynb",
+"line": 68,
+"kind": "research notebook or example",
+"text": "\"from backtest.engine.batch import run_batch\\n\","
+},
+{
+"file": "repo:examples/end_to_end.ipynb",
+"line": 292,
+"kind": "research notebook or example",
+"text": "\"`run_batch`).\""
+},
+{
+"file": "repo:examples/end_to_end.ipynb",
+"line": 908,
+"kind": "research notebook or example",
+"text": "\"p-value (`skills/10-simulation.md`). The old `backtest.simulation` package was\\n\","
+},
+{
+"file": "repo:examples/end_to_end.ipynb",
+"line": 941,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"r_log, mc_dates_iso = MonteCarloEngine.train_returns(panel._prices[mc_assets])\\n\","
+},
+{
+"file": "repo:examples/end_to_end.ipynb",
+"line": 1047,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"mce = MonteCarloEngine(selection, workers=4)\\n\","
+},
+{
+"file": "repo:examples/end_to_end.ipynb",
+"line": 1156,
+"kind": "research notebook or example",
+"text": "\"For strategies that implement `generate_weights_batch`, `run_batch`\\n\","
+},
+{
+"file": "repo:examples/end_to_end.ipynb",
+"line": 1192,
+"kind": "research notebook or example",
+"text": "\"batch_result = run_batch(\\n\","
+},
+{
+"file": "repo:examples/end_to_end.ipynb",
+"line": 1217,
+"kind": "research notebook or example",
+"text": "\"BatchResult: 20 paths \u00d7 748 bars\\n\","
+},
+{
+"file": "repo:examples/end_to_end.ipynb",
+"line": 1385,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"  known-answer record), `mc_generators.MonteCarloEngine` (walk-forward nulls,\\n\","
+},
+{
+"file": "repo:examples/end_to_end.ipynb",
+"line": 1386,
+"kind": "research notebook or example",
+"text": "\"  sequential p-values, tail realism); `backtest.engine.batch.run_batch`\\n\","
+},
+{
+"file": "repo:examples/_build.py",
+"line": 39,
+"kind": "research notebook or example",
+"text": "from the known-answer record, `MonteCarloEngine`, tail realism) + the batch"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 76,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "from mc_generators import MonteCarloEngine, sample_paths"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 79,
+"kind": "research notebook or example",
+"text": "from backtest.engine.batch import run_batch"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 114,
+"kind": "research notebook or example",
+"text": "`run_batch`).\"\"\")"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 285,
+"kind": "research notebook or example",
+"text": "p-value (`skills/10-simulation.md`). The old `backtest.simulation` package was"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 295,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "r_log, mc_dates_iso = MonteCarloEngine.train_returns(panel._prices[mc_assets])"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 326,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "mce = MonteCarloEngine(selection, workers=4)"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 339,
+"kind": "research notebook or example",
+"text": "For strategies that implement `generate_weights_batch`, `run_batch`"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 352,
+"kind": "research notebook or example",
+"text": "batch_result = run_batch("
+},
+{
+"file": "repo:examples/_build.py",
+"line": 444,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "known-answer record), `mc_generators.MonteCarloEngine` (walk-forward nulls,"
+},
+{
+"file": "repo:examples/_build.py",
+"line": 445,
+"kind": "research notebook or example",
+"text": "sequential p-values, tail realism); `backtest.engine.batch.run_batch`"
+},
+{
+"file": "routine:BUILD_LOG.md",
+"line": 164,
+"kind": "doc",
+"text": "Steps: score_montecarlo loops blocks (size, persistence, fitted overlap per block; validator, self-tests, power per block);"
+},
+{
+"file": "routine:BUILD_LOG.md",
+"line": 307,
+"kind": "doc",
+"text": "runner is the engine's `mc_generators.MonteCarloEngine`. RUNBOOK 2A-2D cells call it. **E3:** every Monte Carlo"
+},
+{
+"file": "routine:gate.py",
+"line": 466,
+"kind": "engine or routine code",
+"text": "fails.append(\"Monte Carlo section has no tail realism check (E3: MonteCarloEngine.realism)\")"
+},
+{
+"file": "routine:prep.py",
+"line": 532,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "from mc_generators.engine import MonteCarloEngine"
+},
+{
+"file": "routine:prep.py",
+"line": 533,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "train_returns, answer_panel = MonteCarloEngine.train_returns, MonteCarloEngine.answer_panel"
+},
+{
+"file": "routine:prep.py",
+"line": 624,
+"kind": "engine or routine code",
+"text": "def select_generators(spec, base, window, workers=4, doc=None):"
+},
+{
+"file": "routine:prep.py",
+"line": 737,
+"kind": "engine or routine code",
+"text": "ok = select_generators(spec, base, window, workers=workers, doc=doc)"
+},
+{
+"file": "routine:RUNBOOK.md",
+"line": 64,
+"kind": "doc",
+"text": "| 10 | Test the book against random data that has no edge | `mce = mc_engine(inp, spec, workers=4)` (the engine's `mc_generators.MonteCarloEngine` on the frozen"
+},
+{
+"file": "routine:RUNBOOK.md",
+"line": 85,
+"kind": "doc",
+"text": "| 12 | Test the books against random data that has no edge | as 2A cell 10 (`MonteCarloEngine`, tail realism included) with `R` from the handed coin mids (live "
+},
+{
+"file": "routine:RUNBOOK.md",
+"line": 126,
+"kind": "doc",
+"text": "| 7 | Test the tool on fake data shaped like this data | `mc = score_montecarlo(spec, panel, guard, blocks, res, run_dir)`; `for t in mc_tables(mc): display(t)`"
+},
+{
+"file": "routine:SPEC.md",
+"line": 46,
+"kind": "doc",
+"text": "| `simulation.power.power_curve` | no | piped (APPROVED strengths and stopping) |"
+},
+{
+"file": "routine:SPEC.md",
+"line": 77,
+"kind": "doc",
+"text": "| `lib/score.py` | v1 functions kept; extended or added: `score_panel` (quality, universe), `score_signals` (pipelines), `score_run` (deflated score, report met"
+},
+{
+"file": "routine:SPEC.md",
+"line": 144,
+"kind": "doc",
+"text": "`fit_answer_weights` on that block's own answers. The validator, self-tests A1-A7 and the power curve run per block"
+},
+{
+"file": "routine:SPEC_ENGINE.md",
+"line": 66,
+"kind": "doc",
+"text": "| HistoricalReplayGenerator | none needed: AUDIT showed it never rejects (every path is the real path) |"
+},
+{
+"file": "routine:SPEC_ENGINE.md",
+"line": 67,
+"kind": "doc",
+"text": "| `select_generators`, `ProbeBattery`, `fingerprint`, `FingerprintCache` | `mc_generators.selection` |"
+},
+{
+"file": "routine:SPEC_ENGINE.md",
+"line": 68,
+"kind": "doc",
+"text": "| `run_until_converged` | `mc_standard.sequential` (Besag-Clifford) |"
+},
+{
+"file": "routine:SPEC_ENGINE.md",
+"line": 69,
+"kind": "doc",
+"text": "| `GeneratorValidator`, thresholds | the known-answer record (`mc_generators/known_answers`, RECORD.md) |"
+},
+{
+"file": "routine:SPEC_ENGINE.md",
+"line": 70,
+"kind": "doc",
+"text": "| `PathTensorCache` | none needed: AUDIT found it served wrong paths; new generators are seeded per path |"
+},
+{
+"file": "routine:SPEC_ENGINE.md",
+"line": 71,
+"kind": "doc",
+"text": "| `AntitheticAdapter` | `mc_standard.errors.antithetic_mean` for the analysis; no generator (see E3) |"
+},
+{
+"file": "routine:SPEC_ENGINE.md",
+"line": 72,
+"kind": "doc",
+"text": "| `run_batch`, `BatchDataView`, `BatchResult` | **no replacement**: moved, not deleted, to `backtest/engine/batch.py` (AUDIT: \"keep as a fast path\"; `Strategy.g"
+},
+{
+"file": "routine:SPEC_ENGINE.md",
+"line": 73,
+"kind": "doc",
+"text": "| `MonteCarloEngine` (strategy over generated paths) | the routine's `lib/montecarlo.py` runner, moved into the engine as the new `mc_generators.MonteCarloEngin"
+},
+{
+"file": "routine:SPEC_ENGINE.md",
+"line": 74,
+"kind": "doc",
+"text": "| Sobol generators, `JumpOverlayAdapter`, `LambertWTailAdapter` | **no replacement**. See E3 |"
+},
+{
+"file": "routine:SPEC_ENGINE.md",
+"line": 101,
+"kind": "doc",
+"text": "`MonteCarloEngine` class (`mc_generators/engine.py`, exported as `mc_generators.MonteCarloEngine`; under"
+},
+{
+"file": "routine:SPEC_ENGINE.md",
+"line": 121,
+"kind": "doc",
+"text": "9. After the removal, `import backtest.simulation` fails, and the audit and compare_old still run from the copy."
+},
+{
+"file": "routine:lib/montecarlo.py",
+"line": 1,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"\"\"Monte Carlo nulls in the routine: the engine's `mc_generators.MonteCarloEngine` (SPEC_ENGINE E4), wired to the"
+},
+{
+"file": "routine:lib/montecarlo.py",
+"line": 6,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "prep side (host): `MonteCarloEngine.train_returns` / `answer_panel` turn the prepared TRAIN data into the rows the"
+},
+{
+"file": "routine:lib/montecarlo.py",
+"line": 7,
+"kind": "engine or routine code",
+"text": "selector diagnoses (`prep.select_generators` freezes the result into spec/montecarlo_selection.json with its sha256);"
+},
+{
+"file": "routine:lib/montecarlo.py",
+"line": 35,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "return importlib.import_module(\"mc_generators.engine\").MonteCarloEngine"
+},
+{
+"file": "routine:lib/montecarlo.py",
+"line": 38,
+"kind": "engine or routine code",
+"text": "def __getattr__(name):               # `MonteCarloEngine` without importing the selection at `from lib import *`"
+},
+{
+"file": "routine:lib/montecarlo.py",
+"line": 39,
+"kind": "engine or routine code",
+"text": "if name == \"MonteCarloEngine\":"
+},
+{
+"file": "routine:lib/montecarlo.py",
+"line": 45,
+"kind": "engine or routine code",
+"text": "\"\"\"The engine's MonteCarloEngine on the frozen selection, after its sha256 check (edge case 2: changed after"
+},
+{
+"file": "routine:lib/score.py",
+"line": 21,
+"kind": "engine or routine code",
+"text": "\"score_run\", \"score_folds\", \"score_montecarlo\", \"score_handoff\", \"score_promote\", \"score_table\", \"fold_table\","
+},
+{
+"file": "routine:lib/score.py",
+"line": 482,
+"kind": "engine or routine code",
+"text": "from signal_eval.simulation.makers import planted_population_ic"
+},
+{
+"file": "routine:lib/score.py",
+"line": 495,
+"kind": "engine or routine code",
+"text": "def score_montecarlo(spec, panel, guard, blocks, results, run_dir):"
+},
+{
+"file": "routine:lib/score.py",
+"line": 500,
+"kind": "engine or routine code",
+"text": "from signal_eval.simulation import makers as mk"
+},
+{
+"file": "routine:lib/score.py",
+"line": 501,
+"kind": "engine or routine code",
+"text": "from signal_eval.simulation.power import power_curve, quick_series"
+},
+{
+"file": "routine:lib/score.py",
+"line": 502,
+"kind": "engine or routine code",
+"text": "from signal_eval.simulation.selftests import RunSpec, run_all"
+},
+{
+"file": "routine:lib/score.py",
+"line": 503,
+"kind": "engine or routine code",
+"text": "from signal_eval.simulation.validator import ValidatorSpec, fit_answer_weights, validate"
+},
+{
+"file": "routine:lib/score.py",
+"line": 522,
+"kind": "engine or routine code",
+"text": "fit = fit_answer_weights(answer.loc[d], h)"
+},
+{
+"file": "routine:lib/score.py",
+"line": 528,
+"kind": "engine or routine code",
+"text": "syn = mk.pure_noise(**base, signal_persistence=0.0)"
+},
+{
+"file": "routine:lib/score.py",
+"line": 530,
+"kind": "engine or routine code",
+"text": "syn_g = mk.group_factor(**base, n_groups=8, group_loading=0.8)"
+},
+{
+"file": "routine:lib/score.py",
+"line": 538,
+"kind": "engine or routine code",
+"text": "return mk.planted(**dict(base, seed=seed), strength=strength, signal_persistence=rho)"
+},
+{
+"file": "routine:lib/score.py",
+"line": 540,
+"kind": "engine or routine code",
+"text": "pc = power_curve(make, loadings, bar=float(mc[\"found_bar\"]), confidence=float(mc[\"found_confidence\"]), nw_lag=int(eng[\"nw_lag\"]),"
+},
+{
+"file": "routine:lib/score.py",
+"line": 556,
+"kind": "engine or routine code",
+"text": "real = float(np.nanmean(quick_series(base)))"
+},
+{
+"file": "routine:lib/score.py",
+"line": 557,
+"kind": "engine or routine code",
+"text": "draws = np.array([np.nanmean(quick_series(mk.block_resampled(base, block=h, horizon=h, seed=int(eng[\"seed\"]) + i)))"
+},
+{
+"file": "routine:specs/_smoke-score/make_data.py",
+"line": 21,
+"kind": "engine or routine code",
+"text": "from signal_eval.simulation import makers as mk  # noqa: E402"
+},
+{
+"file": "routine:specs/_smoke-score/make_data.py",
+"line": 25,
+"kind": "engine or routine code",
+"text": "syn = mk.planted(n_dates=n_dates, n_stocks=n_stocks, seed=seed, horizon=4, answer_weights=mk.flat_weights(4), strength=strength, signal_persistence=0.0,"
+},
+{
+"file": "routine:tests/test_engine_spec.py",
+"line": 176,
+"kind": "old test (signal_eval or routine)",
+"text": "importlib.import_module(\"backtest.simulation\")"
+},
+{
+"file": "routine:tests/test_montecarlo.py",
+"line": 2,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "8, 13). The runner is the engine's mc_generators.MonteCarloEngine (SPEC_ENGINE E4); its own tests (statistics,"
+},
+{
+"file": "routine:tests/test_montecarlo.py",
+"line": 106,
+"kind": "old test (signal_eval or routine)",
+"text": "assert prep.select_generators(spec, base, \"TRAIN\", workers=1)"
+},
+{
+"file": "routine:tests/test_montecarlo.py",
+"line": 117,
+"kind": "old test (signal_eval or routine)",
+"text": "assert prep.select_generators(spec, base, \"VAL\")              # S18: reused, not re-selected"
+},
+{
+"file": "routine:tests/test_montecarlo.py",
+"line": 129,
+"kind": "old test (signal_eval or routine)",
+"text": "prep.select_generators(spec, base, \"VAL\")"
+},
+{
+"file": "routine:tests/test_montecarlo.py",
+"line": 135,
+"kind": "old test (signal_eval or routine)",
+"text": "assert prep.select_generators(spec, base, \"TRAIN\", workers=1) is False"
+},
+{
+"file": "routine:tests/test_montecarlo.py",
+"line": 143,
+"kind": "old test (signal_eval or routine)",
+"text": "prep.select_generators(spec, base, \"TRAIN\", workers=1)"
+},
+{
+"file": "routine:tests/test_montecarlo.py",
+"line": 241,
+"kind": "old test (signal_eval or routine)",
+"text": "assert prep.select_generators(spec, base, \"TRAIN\", workers=1)"
+},
+{
+"file": "routine:tests/test_score.py",
+"line": 84,
+"kind": "old test (signal_eval or routine)",
+"text": "mc = S.score_montecarlo(sp, panel, guard, blocks, res, str(run))"
+},
+{
+"file": "routine:tests/test_score.py",
+"line": 270,
+"kind": "old test (signal_eval or routine)",
+"text": "from signal_eval.simulation.makers import planted_population_ic"
+},
+{
+"file": "routine:tests/test_score.py",
+"line": 295,
+"kind": "old test (signal_eval or routine)",
+"text": "mc = S.score_montecarlo(spec, full[\"panel\"], _prepare(smoke, tmp_path)[4], [\"EXPLORE\"], {\"planted\": full[\"res\"][\"planted\"]}, str(tmp_path))"
+},
+{
+"file": "routine:tests/test_score.py",
+"line": 551,
+"kind": "old test (signal_eval or routine)",
+"text": "again = S.score_montecarlo(smoke[\"spec\"], panel, guard, blocks, full[\"res\"], str(tmp_path))"
+},
+{
+"file": "routine:_prepared/_code/backtest/engine/batch.py",
+"line": 5,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "it needs from the old package: `MonteCarloResult` (the per-path result container, from simulation/mc.py) and"
+},
+{
+"file": "routine:_prepared/_code/backtest/engine/batch.py",
+"line": 6,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "`panel_from_returns` (from simulation/base.py). For Monte Carlo nulls use mc_generators.MonteCarloEngine."
+},
+{
+"file": "routine:_prepared/_code/backtest/engine/batch.py",
+"line": 21,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "class MonteCarloResult:"
+},
+{
+"file": "routine:_prepared/_code/backtest/engine/batch.py",
+"line": 178,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "def panel_from_returns("
+},
+{
+"file": "routine:_prepared/_code/backtest/engine/batch.py",
+"line": 206,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "class BatchDataView:"
+},
+{
+"file": "routine:_prepared/_code/backtest/engine/batch.py",
+"line": 227,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "class BatchResult:"
+},
+{
+"file": "routine:_prepared/_code/backtest/engine/batch.py",
+"line": 240,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": ") -> MonteCarloResult:"
+},
+{
+"file": "routine:_prepared/_code/backtest/engine/batch.py",
+"line": 241,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "\"\"\"Repackage as MonteCarloResult for downstream sensitivity_table etc.\"\"\""
+},
+{
+"file": "routine:_prepared/_code/backtest/engine/batch.py",
+"line": 246,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "return MonteCarloResult("
+},
+{
+"file": "routine:_prepared/_code/backtest/engine/batch.py",
+"line": 280,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "print(f\"BatchResult: {self.n_paths} paths \u00d7 {len(self.dates)} bars\")"
+},
+{
+"file": "routine:_prepared/_code/backtest/engine/batch.py",
+"line": 340,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "def run_batch("
+},
+{
+"file": "routine:_prepared/_code/backtest/engine/batch.py",
+"line": 348,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": ") -> BatchResult:"
+},
+{
+"file": "routine:_prepared/_code/backtest/engine/batch.py",
+"line": 355,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "MonteCarloEngine."
+},
+{
+"file": "routine:_prepared/_code/backtest/engine/batch.py",
+"line": 378,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "# bar IS a rebalance \u2014 matches MonteCarloEngine's behavior under start=."
+},
+{
+"file": "routine:_prepared/_code/backtest/engine/batch.py",
+"line": 409,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "view = BatchDataView(prices, t, assets)"
+},
+{
+"file": "routine:_prepared/_code/backtest/engine/batch.py",
+"line": 432,
+"kind": "kept fast path, moved to backtest/engine/batch.py",
+"text": "return BatchResult("
+},
+{
+"file": "routine:_prepared/_code/mc_generators/BUILD_LOG.md",
+"line": 42,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "The signal_eval reuse candidates (`block_resampled`, `window_replay`) were read, not wrapped: each seeds its own `default_rng(seed)` from an integer and resampl"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/compare_old.py",
+"line": 11,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "`PathTensorCache` is not used), so no temporary copy is needed; the hash check confirms nothing changed."
+},
+{
+"file": "routine:_prepared/_code/mc_generators/COMPARISON.md",
+"line": 11,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `AntitheticAdapter` | pass 5.2% (3.9%-6.6%) | pass 4.8% (3.6%-6.2%) | fail 41.2% (38.2%-44.1%) | pass 4.7% (3.6%-6.1%) | too_cautious 1.3% (0.7%-2.1%) |"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/COMPARISON.md",
+"line": 12,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `BlockBootstrapGenerator` | pass 5.0% (3.8%-6.4%) | pass 4.9% (3.8%-6.4%) | pass 5.9% (4.6%-7.4%) | pass 4.9% (3.7%-6.3%) | too_cautious 0.0% (0.0%-0.3%) "
+},
+{
+"file": "routine:_prepared/_code/mc_generators/COMPARISON.md",
+"line": 13,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `GarchGenerator` | pass 4.8% (3.7%-6.3%) | pass 5.0% (3.8%-6.4%) | fail 41.4% (38.5%-44.4%) | pass 4.8% (3.7%-6.3%) | fail 36.7% (33.8%-39.6%) |"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/COMPARISON.md",
+"line": 14,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `GaussianGenerator` | pass 5.2% (3.9%-6.6%) | pass 4.7% (3.6%-6.1%) | fail 41.2% (38.3%-44.2%) | pass 5.0% (3.8%-6.4%) | too_cautious 1.3% (0.7%-2.1%) |"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/COMPARISON.md",
+"line": 15,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `HistoricalReplayGenerator` | too_cautious 0.0% (0.0%-0.3%) | too_cautious 0.0% (0.0%-0.3%) | too_cautious 0.0% (0.0%-0.3%) | too_cautious 0.0% (0.0%-0.3%"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/COMPARISON.md",
+"line": 16,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `JumpOverlayAdapter` | pass 4.3% (3.2%-5.7%) | pass 4.4% (3.3%-5.8%) | pass 5.7% (4.4%-7.2%) | pass 4.2% (3.1%-5.5%) | too_cautious 0.0% (0.0%-0.3%) |"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/COMPARISON.md",
+"line": 17,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `LambertWTailAdapter` | pass 5.1% (3.9%-6.5%) | pass 4.7% (3.5%-6.1%) | fail 41.3% (38.4%-44.2%) | pass 5.0% (3.8%-6.4%) | too_cautious 1.3% (0.7%-2.1%) |"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/COMPARISON.md",
+"line": 18,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `MultivariateGenerator` | inconclusive (1900 failed: ValueError: cov must be (1, 1) to match mu, got ()) | inconclusive (1900 failed: ValueError: cov must"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/COMPARISON.md",
+"line": 19,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `PermutationGenerator` | pass 4.9% (3.7%-6.3%) | pass 5.2% (4.0%-6.7%) | fail 42.5% (39.5%-45.4%) | pass 4.5% (3.4%-5.9%) | pass 4.5% (3.4%-5.9%) |"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/COMPARISON.md",
+"line": 20,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `SobolGaussianGenerator` | pass 4.8% (3.7%-6.3%) | pass 4.8% (3.7%-6.3%) | fail 40.9% (38.0%-43.9%) | pass 4.7% (3.6%-6.1%) | inconclusive (1900 failed: V"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/COMPARISON.md",
+"line": 21,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `SobolMultivariateGenerator` | inconclusive (1900 failed: ValueError: cov must be (1, 1) to match mu, got ()) | inconclusive (1900 failed: ValueError: cov"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/COMPARISON.md",
+"line": 36,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `AntitheticAdapter` | reported 95.3% (94.1%-96.3%) | reported 98.9% (98.3%-99.4%) | reported 95.3% (94.1%-96.3%) | reported 80.9% (78.8%-82.9%) | reported"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/COMPARISON.md",
+"line": 37,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `BlockBootstrapGenerator` | reported 95.4% (94.2%-96.4%) | reported 98.8% (98.1%-99.3%) | reported 66.7% (64.2%-69.1%) | reported 81.2% (79.1%-83.1%) | re"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/COMPARISON.md",
+"line": 38,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `GarchGenerator` | reported 95.2% (94.0%-96.3%) | reported 98.9% (98.3%-99.4%) | reported 95.2% (94.0%-96.3%) | reported 81.3% (79.2%-83.2%) | reported 89"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/COMPARISON.md",
+"line": 39,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `GaussianGenerator` | reported 95.2% (93.9%-96.2%) | reported 98.9% (98.3%-99.4%) | reported 95.2% (94.0%-96.2%) | reported 81.0% (78.9%-82.9%) | reported"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/COMPARISON.md",
+"line": 40,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `HistoricalReplayGenerator` | reported 0.0% (0.0%-0.2%) | reported 0.0% (0.0%-0.2%) | reported 0.0% (0.0%-0.2%) | reported 0.0% (0.0%-0.2%) | reported 0.0"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/COMPARISON.md",
+"line": 41,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `JumpOverlayAdapter` | reported 94.4% (93.1%-95.5%) | reported 98.7% (98.0%-99.2%) | reported 66.4% (63.9%-68.8%) | reported 79.3% (77.2%-81.4%) | reporte"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/COMPARISON.md",
+"line": 42,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `LambertWTailAdapter` | reported 95.2% (94.0%-96.2%) | reported 98.9% (98.3%-99.4%) | reported 95.2% (94.0%-96.2%) | reported 80.9% (78.8%-82.9%) | report"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/COMPARISON.md",
+"line": 43,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `MultivariateGenerator` | inconclusive (2500 failed: ValueError: cov must be (1, 1) to match mu, got ()) | inconclusive (2500 failed: ValueError: cov must"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/COMPARISON.md",
+"line": 44,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `PermutationGenerator` | reported 95.0% (93.8%-96.1%) | reported 98.8% (98.2%-99.3%) | reported 95.6% (94.5%-96.6%) | reported 80.9% (78.8%-82.9%) | repor"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/COMPARISON.md",
+"line": 45,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `SobolGaussianGenerator` | reported 95.5% (94.3%-96.5%) | reported 99.0% (98.4%-99.5%) | reported 95.3% (94.1%-96.3%) | reported 81.4% (79.3%-83.4%) | inc"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/COMPARISON.md",
+"line": 46,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| old `SobolMultivariateGenerator` | inconclusive (2500 failed: ValueError: cov must be (1, 1) to match mu, got ()) | inconclusive (2500 failed: ValueError: cov"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/engine.py",
+"line": 1,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "\"\"\"MonteCarloEngine: run a strategy's statistic over generated paths, with the frozen generator selection"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/engine.py",
+"line": 7,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "mce = MonteCarloEngine.from_frozen(spec_dir, sha256, workers=4)      # the frozen selection, sha-checked"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/engine.py",
+"line": 8,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "r, dates = MonteCarloEngine.train_returns(mid, live)                 # rows the nulls redraw"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/engine.py",
+"line": 40,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "__all__ = [\"MonteCarloEngine\", \"MC_REPORT_HEADING\", \"book_gross_stat\", \"rank_ic_stat\", \"recomputed_stat\"]"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/engine.py",
+"line": 112,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "class MonteCarloEngine:"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/GENERATOR_BRIEF.md",
+"line": 213,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "- `MultivariateGenerator` had 0.0% false alarms and 3.3% power."
+},
+{
+"file": "routine:_prepared/_code/mc_generators/GENERATOR_BRIEF.md",
+"line": 296,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "- The old `LambertWTailAdapter` forced moments (E5)."
+},
+{
+"file": "routine:_prepared/_code/mc_generators/GENERATOR_BRIEF.md",
+"line": 304,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "- `HistoricalReplayGenerator` is degenerate at full length."
+},
+{
+"file": "routine:_prepared/_code/mc_generators/GENERATOR_BRIEF.md",
+"line": 307,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "- `LambertWTailAdapter` forces moments."
+},
+{
+"file": "routine:_prepared/_code/mc_generators/GENERATOR_BRIEF.md",
+"line": 308,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "- Reuse candidates: the `PathGenerator` interface, `panel_from_returns`, the permutation null for data with no time structure, and the block sampler with an exp"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/SKILL.md",
+"line": 14,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "**Status.** The backtest-routine runs the frozen selection through `MonteCarloEngine` (below) in every run with a"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/SKILL.md",
+"line": 27,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "**Running a strategy over generated paths: `MonteCarloEngine`** (`source: mc_generators/engine.py:112` (`class MonteCarloEngine`))."
+},
+{
+"file": "routine:_prepared/_code/mc_generators/SKILL.md",
+"line": 29,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "copy). `MonteCarloEngine.from_frozen(folder, sha256, workers=)` -> `price_nulls(returns, {label: weights}, block=,"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/SPEC.md",
+"line": 79,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "- **Plugs into the existing tools:** `panel_from_returns` from the old engine, and the `PathGenerator` interface as a reuse candidate (E5). The build reads them"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/__init__.py",
+"line": 5,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "Importing this package runs nothing and touches no old code. `MonteCarloEngine` (engine.py) runs any strategy's"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/__init__.py",
+"line": 12,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "if name == \"MonteCarloEngine\":"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/__init__.py",
+"line": 13,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "from .engine import MonteCarloEngine"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/__init__.py",
+"line": 14,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "return MonteCarloEngine"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/__init__.py",
+"line": 18,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "__all__ = [\"FitRefused\", \"Fitted\", \"REFUSALS\", \"MonteCarloEngine\", \"prepare\", \"sample_paths\", \"to_prices\"]"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/selection/BUILD_LOG.md",
+"line": 218,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "- `prep.py`: `select_generators` after the window's data is prepared (TRAIN: select + freeze into `spec/montecarlo_selection.json`, sha256 into `frozen_sha256`;"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/selection/BUILD_LOG.md",
+"line": 275,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "- **E4:** `mc_generators/engine.py`: `MonteCarloEngine` (from the routine's lib/montecarlo.py, made generic: the"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/selection/BUILD_LOG.md",
+"line": 276,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "price input's name is the caller's `price_key`), exported lazily as `mc_generators.MonteCarloEngine`. SKILL.md"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/selection/BUILD_LOG.md",
+"line": 278,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "- **E3:** `MonteCarloEngine.realism`: per selected null, fitted with equal weights on all rows, `draws` generated"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/selection/BUILD_LOG.md",
+"line": 290,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "- **Part D (backtest/simulation removed):** `backtest/engine/batch.py` (moved unchanged with `MonteCarloResult` and"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/selection/BUILD_LOG.md",
+"line": 291,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "`panel_from_returns`; its 14 tests moved to `backtest/engine/batch_test.py`); `mc_standard/audit/old_simulation/`"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/selection/BUILD_LOG.md",
+"line": 296,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "connection_scan classifies `MonteCarloEngine` / mc_generators lines and the moved batch file as not the old code."
+},
+{
+"file": "routine:_prepared/_code/mc_generators/selection/BUILD_LOG.md",
+"line": 297,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "`backtest/simulation` and `build/lib/backtest/simulation` deleted; `import backtest.simulation` fails."
+},
+{
+"file": "routine:_prepared/_code/mc_generators/selection/BUILD_LOG.md",
+"line": 298,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "- Live references switched: `tfg_cell_12_mc.py` (ported to MonteCarloEngine; not run - its data is in the off-limits"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/selection/BUILD_LOG.md",
+"line": 315,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "AUDIT.md were regenerated (805 lines; 42 engine/routine lines, none importing `backtest.simulation`; template"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/selection/SPEC.md",
+"line": 59,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| backtest-routine | `prep.py` | `select_generators(...)` after the window is prepared: runs `mc_generators.selection.select` on TRAIN, writes `montecarlo_selec"
+},
+{
+"file": "routine:_prepared/_code/mc_generators/selection/SPEC.md",
+"line": 60,
+"kind": "new Monte Carlo (mc_generators), not the old code",
+"text": "| | `lib/montecarlo.py` | the cell's functions: load the frozen selection, run each null per block, return tables (since 2026-11-21, SPEC_ENGINE E4, these live "
+},
+{
+"file": "routine:_prepared/_code/signal_eval/BUILD_LOG.md",
+"line": 195,
+"kind": "doc",
+"text": "Steps: (1) makers take required `answer_weights` (equal weights = old maker exactly); (2) group maker's country effect uses the same window; (3) `validator.fit_"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/MODULE_WALK.md",
+"line": 49,
+"kind": "doc",
+"text": "| s3 MC scope | TRANSLATE (D4) | Synthetic (signal, answer) panels with a planted effect. Three jobs: (1) power / minimum detectable effect per block; (2) a val"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/MODULE_WALK.md",
+"line": 287,
+"kind": "doc",
+"text": "- D37 (AF): probes become self-tests of the tool, acceptance tests in the SPEC, all must pass before a real result is trusted: pure noise (about 0), planted (st"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/MODULE_WALK.md",
+"line": 293,
+"kind": "doc",
+"text": "| PathGenerator ABC, same seed same data, shared random numbers | KEEP | Generators produce synthetic panels (D34). |"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/MODULE_WALK.md",
+"line": 305,
+"kind": "doc",
+"text": "| GeneratorValidator | TRANSLATE | D36. |"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/MODULE_WALK.md",
+"line": 306,
+"kind": "doc",
+"text": "| Probe, ProbeBattery | TRANSLATE | D37. |"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/MODULE_WALK.md",
+"line": 307,
+"kind": "doc",
+"text": "| fingerprint, FingerprintCache, select_generators | DROP | Generator set is fixed. |"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/MODULE_WALK.md",
+"line": 308,
+"kind": "doc",
+"text": "| MonteCarloEngine: per-generator seed isolation, parallel with sequential debug | KEEP | Scores instead of weights and PnL. |"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/MODULE_WALK.md",
+"line": 309,
+"kind": "doc",
+"text": "| run_until_converged | KEEP | D35. |"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/MODULE_WALK.md",
+"line": 310,
+"kind": "doc",
+"text": "| run_batch | KEEP | `generate_scores_batch` (D14); no cost caveat. |"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/MODULE_WALK.md",
+"line": 311,
+"kind": "doc",
+"text": "| PathTensorCache | KEEP | Caches synthetic panels keyed by generator config. |"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/MODULE_WALK.md",
+"line": 312,
+"kind": "doc",
+"text": "| panel_from_returns | TRANSLATE | Builds a SignalPanel from arrays. |"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/MODULE_WALK.md",
+"line": 313,
+"kind": "doc",
+"text": "| MonteCarloResult, 76-key aggregate, sensitivity_table | TRANSLATE | D29 metrics per generator with 5/50/95% quantiles. |"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/MODULE_WALK.md",
+"line": 594,
+"kind": "doc",
+"text": "- The fake answer's week-to-week overlap is no longer fixed to a flat window. Makers `pure_noise`, `planted`, `baseline_duplicate`, `group_factor` take a requir"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/MONTE_CARLO_NOTES.md",
+"line": 25,
+"kind": "doc",
+"text": "`power.py`, `harness.py`). The routine runs it per block in `backtest-routine/lib/score.py` `score_montecarlo` (D-Q12)."
+},
+{
+"file": "routine:_prepared/_code/signal_eval/MONTE_CARLO_NOTES.md",
+"line": 67,
+"kind": "doc",
+"text": "centre is `mc.py` `MonteCarloEngine`:"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/simulation/harness.py",
+"line": 1,
+"kind": "engine or routine code",
+"text": "\"\"\"Glue: a Synthetic -> SignalPanel -> ScoreEngine card. Also the cache of synthetic panels keyed by generator config (D37 keeps PathTensorCache).\"\"\""
+},
+{
+"file": "routine:_prepared/_code/signal_eval/simulation/power.py",
+"line": 12,
+"kind": "engine or routine code",
+"text": "def quick_series(syn: Synthetic) -> np.ndarray:"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/simulation/power.py",
+"line": 18,
+"kind": "engine or routine code",
+"text": "def quick_card(syn: Synthetic, nw_lag: int, step: int = 1) -> dict:"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/simulation/power.py",
+"line": 19,
+"kind": "engine or routine code",
+"text": "return M.pooled_nw(quick_series(syn), np.arange(len(syn.signal)), nw_lag, step)"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/simulation/power.py",
+"line": 22,
+"kind": "engine or routine code",
+"text": "def power_curve(make, strengths, *, bar: float, confidence: float, nw_lag: int, target_se: float, batch: int, max_reps: int,"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/simulation/power.py",
+"line": 35,
+"kind": "engine or routine code",
+"text": "c = quick_card(syn, nw_lag)"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/simulation/selftests.py",
+"line": 17,
+"kind": "engine or routine code",
+"text": "from .power import quick_card, quick_series"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/simulation/selftests.py",
+"line": 51,
+"kind": "engine or routine code",
+"text": "syn = mk.pure_noise(**_base(spec, signal_persistence=0.0))"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/simulation/selftests.py",
+"line": 61,
+"kind": "engine or routine code",
+"text": "syn = mk.pure_noise(**dict(_base(spec, signal_persistence=0.0), seed=spec.seed + r))"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/simulation/selftests.py",
+"line": 62,
+"kind": "engine or routine code",
+"text": "c = quick_card(syn, spec.engine_kw[\"nw_lag\"])"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/simulation/selftests.py",
+"line": 71,
+"kind": "engine or routine code",
+"text": "syn = mk.planted(**_base(spec, strength=s, signal_persistence=0.0))"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/simulation/selftests.py",
+"line": 80,
+"kind": "engine or routine code",
+"text": "base = mk.pure_noise(**_base(spec, signal_persistence=0.0))"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/simulation/selftests.py",
+"line": 81,
+"kind": "engine or routine code",
+"text": "syn = mk.leak(base, noise_sd=0.5, seed=spec.seed + 1)"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/simulation/selftests.py",
+"line": 105,
+"kind": "engine or routine code",
+"text": "syn = mk.pure_noise(**dict(_base(spec, signal_persistence=pers), seed=spec.seed + r))"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/simulation/selftests.py",
+"line": 106,
+"kind": "engine or routine code",
+"text": "ic = pd.Series(quick_series(syn))"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/simulation/selftests.py",
+"line": 133,
+"kind": "engine or routine code",
+"text": "syn = mk.group_factor(**dict(_base(spec, group_loading=0.8), n_groups=8))"
+},
+{
+"file": "routine:_prepared/_code/signal_eval/simulation/validator.py",
+"line": 59,
+"kind": "engine or routine code",
+"text": "def fit_answer_weights(real_answer: pd.DataFrame, horizon: int) -> dict:"
+},
+{
+"file": "routine:_prepared/_smoke-score/signal/make_data.py",
+"line": 21,
+"kind": "engine or routine code",
+"text": "from signal_eval.simulation import makers as mk  # noqa: E402"
+},
+{
+"file": "routine:_prepared/_smoke-score/signal/make_data.py",
+"line": 25,
+"kind": "engine or routine code",
+"text": "syn = mk.planted(n_dates=n_dates, n_stocks=n_stocks, seed=seed, horizon=4, answer_weights=mk.flat_weights(4), strength=strength, signal_persistence=0.0,"
+}
+]

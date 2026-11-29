@@ -1,0 +1,19 @@
+{
+ "measure": "power",
+ "events": 2391,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.9564,
+ "se": 0.004084068559659594,
+ "lower": 0.9447785385589017,
+ "upper": 0.9662417298029319,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null,
+ "task": "generator/PermutationGenerator/slow_signals/power",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 5.180582199987839
+}

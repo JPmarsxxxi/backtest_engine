@@ -1,0 +1,22 @@
+{
+ "task": "battery/panel_stock_resample/panel/few_assets/false_alarm",
+ "seconds": 6.4,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "panel_stock_resample",
+ "kind": "panel",
+ "case": "few_assets",
+ "measure": "false_alarm",
+ "events": 133,
+ "n": 1900,
+ "nominal": 0.05,
+ "outcome": "fail",
+ "rate": 0.07,
+ "se": 0.0058534740022261,
+ "lower": 0.05575415570319591,
+ "upper": 0.08644716618173279,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

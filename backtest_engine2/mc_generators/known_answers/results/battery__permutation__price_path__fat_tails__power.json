@@ -1,0 +1,22 @@
+{
+ "task": "battery/permutation/price_path/fat_tails/power",
+ "seconds": 5.3,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "permutation",
+ "kind": "price_path",
+ "case": "fat_tails",
+ "measure": "power",
+ "events": 2469,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.9876,
+ "se": 0.0022132546170741375,
+ "lower": 0.9806920007790604,
+ "upper": 0.9925692356911364,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

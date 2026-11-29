@@ -1,0 +1,22 @@
+{
+ "task": "battery/iid_resample/price_path/slow_signals/power",
+ "seconds": 5.0,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "iid_resample",
+ "kind": "price_path",
+ "case": "slow_signals",
+ "measure": "power",
+ "events": 2384,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.9536,
+ "se": 0.0042069960779634675,
+ "lower": 0.9416690497232262,
+ "upper": 0.9637633841562047,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

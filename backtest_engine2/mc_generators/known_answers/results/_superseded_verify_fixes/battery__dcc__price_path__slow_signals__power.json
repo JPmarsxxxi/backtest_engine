@@ -1,0 +1,22 @@
+{
+ "task": "battery/dcc/price_path/slow_signals/power",
+ "seconds": 3.7,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "dcc",
+ "kind": "price_path",
+ "case": "slow_signals",
+ "measure": "power",
+ "events": 0,
+ "n": 1,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.0,
+ "se": 1.0,
+ "lower": 0.0,
+ "upper": 0.995,
+ "full_precision": false,
+ "failed_repetitions": 2500,
+ "bias": null,
+ "first_failure": "FitRefused: [too_few_assets] DCC models correlation, so it needs at least two assets. Found: 1. Expected: '>= 2'."
+}

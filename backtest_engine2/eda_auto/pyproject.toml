@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eda-auto"
+version = "0.1.4"
+description = "Enforced EDA harness: the seal, the guard, run state, and an open-model agent loop."
+requires-python = ">=3.9"
+dependencies = ["pandas>=1.5", "numpy>=1.23", "pyarrow>=10", "scipy>=1.9"]
+
+[project.optional-dependencies]
+# Only needed to drive open models; the guard and state modules have no LLM dependency at all.
+openmodel = ["openai>=1.30"]
+
+[tool.setuptools]
+# Flat layout: the modules sit next to this file.
+py-modules = ["guard", "state", "runner"]
+
+[tool.setuptools.data-files]
+"eda_auto_agents" = [
+    "agents/ea-planner.md",
+    "agents/ea-analyst.md",
+    "agents/ea-verifier.md",
+    "agents/ea-reviewer.md",
+    "agents/ea-synthesizer.md",
+]
+"eda_auto_docs" = ["DATA_CARD.md", "RUNBOOK.md"]

@@ -1,0 +1,22 @@
+{
+ "task": "battery/panel_date_blocks/panel/linked_assets/false_alarm",
+ "seconds": 118.7,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "panel_date_blocks",
+ "kind": "panel",
+ "case": "linked_assets",
+ "measure": "false_alarm",
+ "events": 0,
+ "n": 1900,
+ "nominal": 0.05,
+ "outcome": "too_cautious",
+ "rate": 0.0,
+ "se": 1.2074512308976935e-05,
+ "lower": 0.0,
+ "upper": 0.0027847035874914326,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

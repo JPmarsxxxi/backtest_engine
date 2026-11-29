@@ -5,6 +5,7 @@ from backtest.costs.components import (
     RealizedSpread,
     MarketImpact,
     ShortBorrow,
+    Swap,
 )
 from backtest.costs.liquidity import LiquidityCap
 from backtest.costs import spread_source
@@ -17,6 +18,7 @@ __all__ = [
     "RealizedSpread",
     "MarketImpact",
     "ShortBorrow",
+    "Swap",
     "LiquidityCap",
     "spread_source",
 ]

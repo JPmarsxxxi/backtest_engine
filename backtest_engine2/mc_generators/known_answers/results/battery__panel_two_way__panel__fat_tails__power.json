@@ -1,0 +1,22 @@
+{
+ "task": "battery/panel_two_way/panel/fat_tails/power",
+ "seconds": 34.2,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "panel_two_way",
+ "kind": "panel",
+ "case": "fat_tails",
+ "measure": "power",
+ "events": 2484,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.9936,
+ "se": 0.0015948717816802655,
+ "lower": 0.9882390040671812,
+ "upper": 0.996968682083233,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

@@ -1,0 +1,23 @@
+{
+  "half_spread_bps": 1.0,
+  "lambda_map": "half_bps=1 \u2192 ~2bp round-trip \u2248 Pollok \u03bb=2bp (assumed)",
+  "liquidity_cap": {
+    "cap_pct": 0.1,
+    "adv_lookback": 20
+  },
+  "components": [
+    "Spread",
+    "LiquidityCap"
+  ],
+  "skipped": [
+    "MarketImpact",
+    "Commission",
+    "ShortBorrow"
+  ],
+  "approximations": [
+    "Spread(half_bps=1.0) assumed mapping of Pollok \u03bb=2bp turnover penalty \u2192 ~2bp round-trip; NOT measured bid-ask",
+    "Cell 2 trained on gross Sharpe; net friction deferred to Engine Stage 4",
+    "No MarketImpact / Commission / ShortBorrow (paper silent; shorts understate carry)",
+    "LiquidityCap uses yfinance contract Volume as ADV proxy \u2014 units \u2260 dollar ADV"
+  ]
+}

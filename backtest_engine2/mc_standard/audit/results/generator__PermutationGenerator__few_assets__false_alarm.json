@@ -1,0 +1,19 @@
+{
+ "measure": "false_alarm",
+ "events": 86,
+ "n": 1900,
+ "nominal": 0.05,
+ "outcome": "pass",
+ "rate": 0.045263157894736845,
+ "se": 0.004769111383196365,
+ "lower": 0.03386877670104936,
+ "upper": 0.058997208291358585,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null,
+ "task": "generator/PermutationGenerator/few_assets/false_alarm",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 6.435749500000384
+}

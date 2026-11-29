@@ -1,0 +1,63 @@
+====================================================================================================
+cell 12  |  source nb_cell_12.py  |  run 2026-09-08 04:57:24 -> 04:57:56 (32.2s)
+====================================================================================================
+================================================================================================================
+TEACHING SET — P&L label.  Does augmentation still change the lesson?
+================================================================================================================
+C:\Users\User\AppData\Roaming\Python\Python313\site-packages\numpy\lib\_nanfunctions_impl.py:2015: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+C:\Users\User\AppData\Local\Temp\ipykernel_15888\1129379174.py:37: RuntimeWarning: Mean of empty slice
+  disagree = np.nanstd(yk, axis=1) / np.maximum(np.nanmean(np.abs(yk), axis=1), 1e-6)
+C:\Users\User\AppData\Local\Temp\ipykernel_15888\1129379174.py:38: RuntimeWarning: Mean of empty slice
+  ebar = np.nanmean(ek, axis=1)
+C:\Users\User\AppData\Local\Temp\ipykernel_15888\1129379174.py:42: RuntimeWarning: Mean of empty slice
+  zbar = np.nanmean(zs, axis=1)
+  copy 0         (REAL TRAIN)  rows  18,190   lam_star<1.0 on  50.9%   lam_star=1.0 on  49.1%
+  copy 1    (synthetic flips)  rows  18,190   lam_star<1.0 on  52.4%   lam_star=1.0 on  47.6%
+  copy 2    (synthetic flips)  rows  18,190   lam_star<1.0 on  50.9%   lam_star=1.0 on  49.1%
+  copy 3    (synthetic flips)  rows  18,190   lam_star<1.0 on  53.8%   lam_star=1.0 on  46.2%
+  copy 4    (synthetic flips)  rows  18,190   lam_star<1.0 on  55.1%   lam_star=1.0 on  44.9%
+  copy 5    (synthetic flips)  rows  18,190   lam_star<1.0 on  53.1%   lam_star=1.0 on  46.9%
+  copy 6    (synthetic flips)  rows  18,190   lam_star<1.0 on  53.2%   lam_star=1.0 on  46.8%
+
+  real TRAIN only ... short memory on 50.9% of bars   (cell 10's ERROR label said 84.7%)
+  augmented ......... short memory on 52.8%
+
+================================================================================================================
+THE FITTED FUNCTIONS — real-TRAIN-only vs augmented
+================================================================================================================
+               basis     real only     augmented               reading (augmented)
+           intercept      1.014377      1.007405                                  
+        disagreement      0.000030      0.000280         higher -> remember longer
+      resid_autocorr     -0.019171     -0.011785           higher -> FORGET FASTER
+         calib_drift     -0.002657     -0.002735           higher -> FORGET FASTER
+     |resid|/sqrt(S)      0.000124      0.000009         higher -> remember longer
+            rv ratio      0.000204      0.000257         higher -> remember longer
+
+   real only:  R^2 0.0138   fitted lambda 0.9963 -> 0.9996   spread 0.00333
+
+   augmented:  R^2 0.0099   fitted lambda 0.9962 -> 0.9991   spread 0.00292
+
+================================================================================================================
+HELD-OUT FLIP — a break neither fit was trained on
+================================================================================================================
+         fit   pre-break      +200      +500      +1000      +2000   reacts?
+   real only     0.99722   0.99699   0.99744    0.99760   0.99770        no
+   augmented     0.99718   0.99715   0.99740    0.99757   0.99760        no
+
+  reference — cell 6 single filters: lam=1.0 NEVER, lam=0.999 641, lam=0.995 422, lam=0.99 31
+  reference — cell 8 gated mixture:  425-442 bars (18 days)
+  reference — cell 10 (error label):  no reaction at any window
+
+================================================================================================================
+--- verdict ---
+  augmented R^2 ......... 0.0099
+  fitted lambda spread .. 0.00292  (a constant would be 0)
+  -> the basis functions carry essentially nothing about the P&L-optimal lambda either.
+     With the label now correct, this DOES test the idea: these five state variables do
+     not tell you which memory to use. A different state vector, not a different label.
+  TRAIN + synthetic only. VAL closed. Any real test is TEST, pre-registered.
+================================================================================================================
+[figure rendered inline]
+[plot] plots\cell_12_lambda_regression_pnl.png
+'plots\\cell_12_lambda_regression_pnl.png'

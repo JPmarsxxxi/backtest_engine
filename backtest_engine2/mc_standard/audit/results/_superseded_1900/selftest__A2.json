@@ -1,0 +1,20 @@
+{
+ "measure": "power",
+ "events": 1745,
+ "n": 1900,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.9184210526315789,
+ "se": 0.006279617098395723,
+ "lower": 0.9009111134187922,
+ "upper": 0.9337921972683844,
+ "full_precision": false,
+ "runs": 1900,
+ "completed": 1900,
+ "failed": 0,
+ "first_failure": null,
+ "task": "selftest/A2",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 144.21413569999277
+}

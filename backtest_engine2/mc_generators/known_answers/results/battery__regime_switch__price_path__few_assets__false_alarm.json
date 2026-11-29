@@ -1,0 +1,22 @@
+{
+ "task": "battery/regime_switch/price_path/few_assets/false_alarm",
+ "seconds": 3.3,
+ "code_hash": "2a54bd1baac9518aa05beddb430b262e5768d6a687be928b6b3c6ca332a32f74",
+ "workers": 12,
+ "generator": "regime_switch",
+ "kind": "price_path",
+ "case": "few_assets",
+ "measure": "false_alarm",
+ "events": 0,
+ "n": 1,
+ "nominal": 0.05,
+ "outcome": "pass",
+ "rate": 0.0,
+ "se": 1.0,
+ "lower": 0.0,
+ "upper": 0.995,
+ "full_precision": false,
+ "failed_repetitions": 1900,
+ "bias": null,
+ "first_failure": "FitRefused: [too_many_assets] regime_switch fits one series (the repo's HMM is univariate). Found: 5. Expected: 1."
+}

@@ -1,0 +1,22 @@
+{
+ "task": "battery/permutation/price_path/slow_signals/false_alarm",
+ "seconds": 4.7,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "permutation",
+ "kind": "price_path",
+ "case": "slow_signals",
+ "measure": "false_alarm",
+ "events": 805,
+ "n": 1900,
+ "nominal": 0.05,
+ "outcome": "fail",
+ "rate": 0.4236842105263158,
+ "se": 0.01133638530241193,
+ "lower": 0.39444327739917007,
+ "upper": 0.45331154474770524,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

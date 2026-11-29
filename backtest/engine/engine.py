@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 
 from backtest.costs.base import CostModel
+from backtest.costs.coverage import CostCoverage
 from backtest.costs.liquidity import LiquidityCap
 from backtest.data.panel import DataPanel
 from backtest.strategy.base import Strategy
@@ -24,6 +25,7 @@ class BacktestResult:
     costs: pd.Series
     unfilled: pd.DataFrame
     metadata: dict
+    skipped: Optional[pd.DataFrame] = None   # trades not executed for a missing cost (CostCoverage)
 
     @property
     def pnl(self) -> pd.Series:
@@ -127,6 +129,7 @@ class Engine:
         initial_capital: float = 1_000_000.0,
         cash_rate: float = 0.0,
         borrow_rate: float = 0.0,
+        coverage: Optional[CostCoverage] = None,
     ):
         if initial_capital <= 0:
             raise ValueError("initial_capital must be positive")
@@ -147,6 +150,7 @@ class Engine:
         self.strategy = strategy
         self.costs = costs
         self.liquidity = liquidity
+        self.coverage = coverage
         self.initial_capital = float(initial_capital)
         self.cash_rate = float(cash_rate)
         self.borrow_rate = float(borrow_rate)
@@ -185,6 +189,10 @@ class Engine:
         trades_arr = np.zeros((n, m))
         unfilled_arr = np.zeros((n, m))
         costs_arr = np.zeros(n)
+        if self.coverage is not None:
+            cost_ok = self.coverage.available(dates, assets)
+            attempted_arr = np.zeros((n, m))
+            skipped_arr = np.zeros((n, m))
 
         positions = np.zeros(m)
         cash = self.initial_capital
@@ -252,6 +260,12 @@ class Engine:
                 if price_invalid.any():
                     proposed_trades = np.where(price_invalid, 0.0, proposed_trades)
 
+                if self.coverage is not None:
+                    attempted_arr[i] = proposed_trades
+                    skip = ~cost_ok[i] & (proposed_trades != 0)
+                    skipped_arr[i] = np.where(skip, proposed_trades, 0.0)
+                    proposed_trades = np.where(skip, 0.0, proposed_trades)
+
                 if self.liquidity is not None:
                     pt_series = pd.Series(proposed_trades, index=assets)
                     exec_s, unfill_s = self.liquidity.apply(pt_series, view)
@@ -287,6 +301,12 @@ class Engine:
             "n_rebalances": int(rebalance_mask.sum()),
             "fit_called": train_dates is not None and len(train_dates) > 0,
         }
+        skipped = None
+        if self.coverage is not None:
+            meta["cost_coverage"] = self.coverage.report(dates, assets, cost_ok, attempted_arr,
+                                                         skipped_arr, positions_arr)
+            self.coverage.announce(meta["cost_coverage"])
+            skipped = pd.DataFrame(skipped_arr, index=dates, columns=assets)
 
         return BacktestResult(
             equity_curve=pd.Series(eq_curve, index=dates, name="equity"),
@@ -297,6 +317,7 @@ class Engine:
             costs=pd.Series(costs_arr, index=dates, name="costs"),
             unfilled=pd.DataFrame(unfilled_arr, index=dates, columns=assets),
             metadata=meta,
+            skipped=skipped,
         )
 
     def _resolve_dates(self, start, end, test_dates) -> pd.DatetimeIndex:

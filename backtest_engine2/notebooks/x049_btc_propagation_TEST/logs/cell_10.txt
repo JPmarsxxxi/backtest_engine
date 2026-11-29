@@ -1,0 +1,27 @@
+C:\Users\User\AppData\Local\Temp\ipykernel_15588\2285517615.py:53: UserWarning: DataPanel: 112 bar(s) with |return - median| > 10.0*MAD detected.
+  Top examples:
+    2024-02-28 DOGEUSD: ret=+18.49%, mad_score=42.9
+    2024-04-13 XRPUSD: ret=-12.30%, mad_score=41.2
+    2024-03-11 XRPUSD: ret=+11.62%, mad_score=38.8
+    2024-01-03 XRPUSD: ret=-9.09%, mad_score=30.4
+    2023-11-13 XRPUSD: ret=+9.11%, mad_score=30.4
+  Verify these are real moves, not bad ticks. Pass check_outliers=False to silence.
+  panel = DataPanel(
+====================================================================================================
+PANEL
+====================================================================================================
+  assets ............... ['DOGEUSD', 'ADAUSD', 'XRPUSD']
+  span ................. 2023-10-21 22:00:00+00:00  ->  2024-07-31 23:00:00+00:00
+  bars ................. 6,818
+  DOGEUSD NaN prices ........ 0
+  ADAUSD NaN prices ........ 0
+  XRPUSD NaN prices ........ 0
+  dist warmup NaN ...... 3  (expected 3)
+  thresh_lo warmup NaN . 1082  (expected ~1080)
+
+  raw bars where dist<=thresh_lo (BEFORE the hold-timer state machine): 69
+
+PIT AUDIT: lag=1 CONFIRMED on every row at t=2024-02-23 22:00:00+00:00.
+<Figure size 1430x704 with 2 Axes>
+[plot] plots\cell_10_engine_panel.png
+'plots\\cell_10_engine_panel.png'

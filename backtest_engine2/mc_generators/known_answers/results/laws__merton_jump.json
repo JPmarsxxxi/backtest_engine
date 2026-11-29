@@ -1,0 +1,59 @@
+{
+ "task": "laws/merton_jump",
+ "seconds": 2.8,
+ "code_hash": "889c91d2370be9405bdb1ca3ff515365b2895b60f11d175ece513017f775ce89",
+ "workers": 12,
+ "checks": [
+  {
+   "check": "merton: one-step law is Press's Poisson mixture of normals (KS, eq. II.7)",
+   "gate": {
+    "measure": "false_alarm",
+    "events": 95,
+    "n": 1900,
+    "nominal": 0.05,
+    "outcome": "pass",
+    "rate": 0.05,
+    "se": 0.005,
+    "lower": 0.037999817661951395,
+    "upper": 0.06431260942476794,
+    "full_precision": true
+   },
+   "passed": true,
+   "rule": "KS rejection rate at 5% through mc_standard's gate (exact 99% interval)"
+  },
+  {
+   "check": "merton: E[S_{t+1}/S_t] = exp(alpha) with the compensated drift (eq. 2-3)",
+   "closed_form": 1.0008003200853504,
+   "estimate": {
+    "kind": "mean",
+    "value": 1.0008206213745334,
+    "se": 1.3870501588322746e-05,
+    "lower": 1.0007848933300874,
+    "upper": 1.0008563494189795,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "passed": true,
+   "rule": "the closed form lies inside the estimate's 99% interval"
+  },
+  {
+   "check": "merton: mean log return = m + lambda theta (Press II.5)",
+   "closed_form": -0.003,
+   "estimate": {
+    "kind": "mean",
+    "value": -0.0030050667863637556,
+    "se": 1.461831543459205e-05,
+    "lower": -0.003042721071628699,
+    "upper": -0.002967412501098812,
+    "confidence": 0.99,
+    "n": 1900,
+    "status": "ok",
+    "method": "sd/sqrt(n)"
+   },
+   "passed": true,
+   "rule": "the closed form lies inside the estimate's 99% interval"
+  }
+ ]
+}

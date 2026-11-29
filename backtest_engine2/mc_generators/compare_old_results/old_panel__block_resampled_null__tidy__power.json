@@ -1,0 +1,19 @@
+{
+ "task": "old_panel/block_resampled_null/tidy/power",
+ "kind": "panel",
+ "seed": 20261109,
+ "mc_standard_code_hash": "236242b93020bc50eabf8ebf710758b38ddf6741ad2248d261504d8dc062d45c",
+ "measure": "power",
+ "events": 2295,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.918,
+ "se": 0.0054872944152833635,
+ "lower": 0.9028543327368684,
+ "upper": 0.9315258216596752,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

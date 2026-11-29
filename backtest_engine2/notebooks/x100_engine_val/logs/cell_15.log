@@ -1,0 +1,37 @@
+====================================================================================================
+cell 15  |  source nb_cell_15.py  |  run 2026-09-08 05:47:27 -> 05:48:11 (44.4s)
+====================================================================================================
+====================================================================================================================
+AMPLIFYING THE DIAL — both sides measured, on data the fit never saw
+====================================================================================================================
+  fitted regression (cell 14, augmented): lambda = 0.99742 -0.00799 * resid_ac
+  gain 1.0 = as fitted.  gain 0 = a constant lambda at the fitted mean.
+
+   gain      lam range used    --- BREAK: b crosses 0   P&L/bar  |   --- CALM: P&L/bar    hit %  |   reads
+C:\Users\User\AppData\Local\Temp\ipykernel_15888\3826850286.py:46: RuntimeWarning: Mean of empty slice
+  ac = ac_nonoverlap(np.nanmean(ek_all, axis=1), n, hf)
+    0.0       0.9973-0.9973                 442 bars     18.71  |               28.96    53.3%  |evidence
+    1.0       0.9961-0.9987                 438 bars     16.31  |               19.94    52.6%  |evidence
+    3.0       0.9937-1.0000                 419 bars     17.23  |               21.20    53.1%  |evidence
+   10.0       0.9851-1.0000                   0 bars     22.38  |               19.55    52.2%  |  FLINCH
+   30.0       0.9800-1.0000                   0 bars      1.27  |               -0.29    47.9%  |  FLINCH
+  100.0       0.9800-1.0000                   0 bars      1.27  |               -0.29    47.9%  |  FLINCH
+
+  the ~129-observation evidence floor = 129 bars here (12h non-overlapping at hourly).
+  a lag BELOW that is not detection, it is reacting to noise.
+
+====================================================================================================================
+--- what the two sides say ---
+  best P&L AFTER A BREAK ...... gain  10.0  (+22.38 bp/bar, lag 0 bars)
+  best P&L IN CALM ............ gain   0.0  (+28.96 bp/bar)
+  same gain wins both? ........ False
+  -> there IS a trade-off: the gain that adapts fastest is not the gain that survives calm.
+     Which end you want is a risk preference, not a measurement.
+
+  CAVEAT, recorded before the numbers: G is being chosen by looking at TRAIN and synthetic
+  outcomes — the same selection-on-a-stable-sample trap as the original lambda, one level up.
+  A good G here is a hypothesis. VAL is closed; any real test is TEST, pre-registered.
+====================================================================================================================
+[figure rendered inline]
+[plot] plots\cell_15_lambda_gain_sweep.png
+'plots\\cell_15_lambda_gain_sweep.png'

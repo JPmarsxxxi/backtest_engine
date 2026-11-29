@@ -1,0 +1,31 @@
+{
+  "spec": "arhmm-oil-spread-ou-optimal-exit",
+  "universe_planned": [
+    "BZ=F",
+    "CL=F",
+    "SHANGHAI_CRUDE_FUTURES"
+  ],
+  "universe_loaded": [
+    "BZ=F",
+    "CL=F"
+  ],
+  "scope_deviation": "SHANGHAI_CRUDE_FUTURES deferred \u2014 no free engine-reachable series; universe reduced to 2 legs for Cell 1 (2-leg cointegration residual, not 3-leg \u03bb).",
+  "price_source": "yfinance daily Adj Close (\u2260 Datastream LLCC.01/NCLC.01 nearest-month roll)",
+  "costs_bps": {
+    "BZ=F": 5.8,
+    "CL=F": 20.24,
+    "SHANGHAI_DEFERRED": 53.71
+  },
+  "sample_floor": "2018-03-26",
+  "start_date": "2018-03-26",
+  "end_date": "2026-07-31",
+  "n_obs": 2101,
+  "assets": [
+    "BZ=F",
+    "CL=F"
+  ],
+  "panel_fields": [
+    "prices",
+    "volume"
+  ]
+}

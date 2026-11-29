@@ -1,0 +1,67 @@
+{
+  "cell": 5,
+  "n_blocks": 4,
+  "oos_start": "2010-03-10",
+  "oos_end": "2024-12-31",
+  "n_bars": 3725,
+  "compounded_net": -3.089999562235354,
+  "ann_sharpe_net": -0.25579637195073773,
+  "blocks": [
+    {
+      "block": 1,
+      "train_end": "2010-03-08",
+      "test_start": "2010-03-09",
+      "test_end": "2014-03-07",
+      "n_test": 1007,
+      "net_return": 0.27367563186368526,
+      "ann_sharpe": 0.39152094005571825,
+      "total_costs_usd": 3099.4722716343294,
+      "epochs_ran": 12,
+      "best_val_loss": -0.09368861466646194
+    },
+    {
+      "block": 2,
+      "train_end": "2014-03-07",
+      "test_start": "2014-03-10",
+      "test_end": "2018-03-07",
+      "n_test": 1005,
+      "net_return": 0.016747558941250018,
+      "ann_sharpe": 0.12163979861057173,
+      "total_costs_usd": 10996.085391967801,
+      "epochs_ran": 10,
+      "best_val_loss": -0.05517126992344856
+    },
+    {
+      "block": 3,
+      "train_end": "2018-03-07",
+      "test_start": "2018-03-08",
+      "test_end": "2022-03-07",
+      "n_test": 1007,
+      "net_return": -3.4317051581243456,
+      "ann_sharpe": -0.5045982931432065,
+      "total_costs_usd": 405.0689753186826,
+      "epochs_ran": 14,
+      "best_val_loss": -0.07766056805849075
+    },
+    {
+      "block": 4,
+      "train_end": "2022-03-07",
+      "test_start": "2022-03-08",
+      "test_end": "2024-12-31",
+      "n_test": 710,
+      "net_return": -0.33649644553046953,
+      "ann_sharpe": -0.4428466329067735,
+      "total_costs_usd": 1478.7303653212725,
+      "epochs_ran": 8,
+      "best_val_loss": -0.0785180926322937
+    }
+  ],
+  "approximations": [
+    "expanding WF: initial 40% train, ~4y test blocks, re-fit each block",
+    "chronological 90/10 train/val + early_stop_patience=5 inside fit (assumed patience)",
+    "n_seeds=1 (paper averages 3) \u2014 deferred",
+    "epochs_max=30; may early-stop; hyperparams assumed",
+    "Spread half_bps=1.0 + LiqCap 10%/20; NOT paper Sharpe 0.55 claim"
+  ],
+  "n_seeds": 1
+}

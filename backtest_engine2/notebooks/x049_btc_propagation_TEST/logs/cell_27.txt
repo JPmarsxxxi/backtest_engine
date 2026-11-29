@@ -1,0 +1,14 @@
+=== ADA-ONLY full generative MC ===
+  ada/gaussian         n=50  wall=379s  mean=+0.052 sd=1.278 q05=-2.126 q50=+0.097 q95=+1.898
+  ada/block_bootstrap  n=50  wall=378s  mean=+0.328 sd=1.265 q05=-1.667 q50=+0.109 q95=+2.786
+  ada/permutation      n=50  wall=372s  mean=+0.152 sd=1.045 q05=-1.356 q50=+0.172 q95=+1.744
+
+=== BASKET full generative MC ===
+  basket/gaussian         n=50  wall=364s  mean=+0.494 sd=1.396 q05=-1.464 q50=+0.309 q95=+2.629
+  basket/block_bootstrap  n=50  wall=363s  mean=+0.758 sd=1.061 q05=-0.620 q50=+0.691 q95=+2.594
+  basket/permutation      n=50  wall=366s  mean=+0.202 sd=1.105 q05=-1.504 q50=+0.162 q95=+2.055
+
+Real single-path Sharpe: basket=1.996  ada=1.798
+<Figure size 1430x495 with 2 Axes>
+[plot] plots\cell_27_generative_mc_full.png
+'plots\\cell_27_generative_mc_full.png'

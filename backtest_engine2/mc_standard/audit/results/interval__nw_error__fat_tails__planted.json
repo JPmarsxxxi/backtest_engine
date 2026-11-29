@@ -1,0 +1,22 @@
+{
+ "measure": "coverage",
+ "events": 1792,
+ "n": 1900,
+ "nominal": 0.95,
+ "outcome": "pass",
+ "rate": 0.9431578947368421,
+ "se": 0.005311907197014032,
+ "lower": 0.9280643841674214,
+ "upper": 0.9559775825999612,
+ "full_precision": true,
+ "truth": 0.04598424028811524,
+ "truth_se": 0.00014246512023628164,
+ "runs": 1900,
+ "completed": 1900,
+ "failed": 0,
+ "first_failure": null,
+ "task": "interval/nw_error/fat_tails/planted",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 15.761769700009609
+}

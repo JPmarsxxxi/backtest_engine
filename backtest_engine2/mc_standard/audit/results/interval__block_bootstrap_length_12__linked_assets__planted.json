@@ -1,0 +1,29 @@
+{
+ "measure": "coverage",
+ "events": 1739,
+ "n": 1900,
+ "nominal": 0.95,
+ "outcome": "fail",
+ "rate": 0.9152631578947369,
+ "se": 0.006388991753719865,
+ "lower": 0.8974808300543725,
+ "upper": 0.9309235938598703,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": {
+  "kind": "bias",
+  "value": 0.0004808604625275853,
+  "se": 0.0007518303431153246,
+  "lower": -0.0009926999324628427,
+  "upper": 0.0019544208575180133,
+  "confidence": 0.95,
+  "n": 1900,
+  "status": "ok",
+  "method": "sqrt(var/n_sim)"
+ },
+ "first_failure": null,
+ "task": "interval/block_bootstrap_length_12/linked_assets/planted",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 15.465142200002447
+}

@@ -1,0 +1,22 @@
+{
+ "task": "battery/regime_switch/price_path/fat_tails/power",
+ "seconds": 334.7,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "regime_switch",
+ "kind": "price_path",
+ "case": "fat_tails",
+ "measure": "power",
+ "events": 2464,
+ "n": 2497,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.986784140969163,
+ "se": 0.002285333091076708,
+ "lower": 0.9796934157589332,
+ "upper": 0.9919394122539866,
+ "full_precision": false,
+ "failed_repetitions": 3,
+ "bias": null,
+ "first_failure": "FitRefused: [constraint] A state's variance collapsed to the repo's floor: a degenerate state. Found: [6.564600600418948e-05, 7.224982102487964e-17]. Expected: '> 7.22498e-17'."
+}

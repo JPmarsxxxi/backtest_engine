@@ -1,0 +1,19 @@
+{
+ "measure": "power",
+ "events": 2229,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.8916,
+ "se": 0.006217698609614334,
+ "lower": 0.8746300050785982,
+ "upper": 0.9070557473754506,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null,
+ "task": "generator/GarchGenerator/linked_assets/power",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 340.6327625000122
+}

@@ -1,0 +1,22 @@
+{
+ "task": "battery/block_bootstrap/price_path/tidy/power",
+ "seconds": 230.6,
+ "code_hash": "de616d2edbdf3574e11c4b4dc5971d55d74ded85389dcbede6d3aed2b99cff59",
+ "workers": 12,
+ "generator": "block_bootstrap",
+ "kind": "price_path",
+ "case": "tidy",
+ "measure": "power",
+ "events": 2379,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.9516,
+ "se": 0.004292199436186534,
+ "lower": 0.9394546043667013,
+ "upper": 0.961986443312876,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null
+}

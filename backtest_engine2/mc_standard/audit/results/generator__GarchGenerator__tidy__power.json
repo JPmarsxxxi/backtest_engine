@@ -1,0 +1,19 @@
+{
+ "measure": "power",
+ "events": 2381,
+ "n": 2500,
+ "nominal": null,
+ "outcome": "reported",
+ "rate": 0.9524,
+ "se": 0.004258367762417895,
+ "lower": 0.9403397472651663,
+ "upper": 0.9626978619617773,
+ "full_precision": true,
+ "failed_repetitions": 0,
+ "bias": null,
+ "first_failure": null,
+ "task": "generator/GarchGenerator/tidy/power",
+ "seed": 20261109,
+ "code_hash": "6c13a0267572360f2b88c0da72a4012fdedab514b53923aa4941d9b6710f600f",
+ "seconds": 9.826860200002557
+}

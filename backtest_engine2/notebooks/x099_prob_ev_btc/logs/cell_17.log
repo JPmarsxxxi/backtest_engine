@@ -1,0 +1,105 @@
+====================================================================================================
+cell 17  |  source nb_cell_17.py  |  run 2026-09-06 01:52:16 -> 01:52:17 (1.0s)
+====================================================================================================
+==========================================================================================================================
+THE THREE BELIEFS ABOUT OUR EDGE  (bp per trade)
+==========================================================================================================================
+  win   H  rule   raw mu      se  posterior mu  posterior sd   p(edge<=0)  -> RoR FLOOR
+   z7   6     A    10.81    5.06          7.92          4.67         4.5%          4.5%
+   z7   6     B     8.45    3.99          6.83          3.79         3.6%          3.6%
+   z7   6     C    10.00    4.34          7.93          4.09         2.6%          2.6%
+   z7  12     A    24.64    9.75         10.82          7.62         7.8%          7.8%
+   z7  12     B    22.21    7.37         13.46          6.31         1.6%          1.6%
+   z7  12     C    22.31    7.79         12.81          6.57         2.6%          2.6%
+   d1   6     A     8.96    5.26          6.15          4.83        10.1%         10.1%
+   d1   6     B     9.04    4.60          6.89          4.30         5.5%          5.5%
+   d1   6     C     5.96    5.09          3.85          4.70        20.6%         20.6%
+   d1  12     A    23.81   10.61          8.88          8.01        13.4%         13.4%
+   d1  12     B    15.39    8.20          7.38          6.80        13.9%         13.9%
+   d1  12     C    18.78    8.92          8.64          7.20        11.5%         11.5%
+
+  The last two columns are the same number. That is the point: mass at or below zero
+  is ruin with certainty, so it survives the integral untouched and floors the answer.
+
+==========================================================================================================================
+HOW MUCH DOES THE UNCERTAINTY COST?   (z7 12h — the cell that passed every earlier gate)
+==========================================================================================================================
+
+  z7 12h rule A   sigma 258.7 bp   289 trades/yr
+   size f   ann ret    1 NAIVE     2 CH23     3 OURS    floor
+     0.05      1.6%      0.00%      1.04%     12.03%     7.7%
+     0.10      3.1%      0.06%      2.12%     18.07%     7.7%
+     0.15      4.7%      0.74%      4.09%     24.66%     7.7%
+     0.20      6.2%      2.52%      6.82%     30.95%     7.7%
+     0.35     10.9%     12.21%     17.06%     45.99%     7.7%
+     0.50     15.6%     22.94%     27.05%     56.15%     7.7%
+
+  z7 12h rule B   sigma 275.5 bp   569 trades/yr
+   size f   ann ret    1 NAIVE     2 CH23     3 OURS    floor
+     0.05      3.8%      0.00%      0.43%      4.08%     1.6%
+     0.10      7.7%      0.29%      1.75%      9.46%     1.6%
+     0.15     11.5%      2.02%      4.60%     16.37%     1.6%
+     0.20     15.3%      5.36%      8.54%     23.32%     1.6%
+     0.35     26.8%     18.79%     21.89%     40.32%     1.6%
+     0.50     38.3%     31.03%     33.44%     51.78%     1.6%
+
+  z7 12h rule C   sigma 283.0 bp   536 trades/yr
+   size f   ann ret    1 NAIVE     2 CH23     3 OURS    floor
+     0.05      3.4%      0.00%      0.64%      5.87%     2.5%
+     0.10      6.9%      0.38%      2.28%     12.29%     2.5%
+     0.15     10.3%      2.44%      5.53%     19.88%     2.5%
+     0.20     13.7%      6.17%      9.82%     27.17%     2.5%
+     0.35     24.1%     20.35%     23.71%     44.20%     2.5%
+     0.50     34.4%     32.81%     35.36%     55.29%     2.5%
+
+==========================================================================================================================
+THE FUNDABLE WINDOW UNDER UNCERTAINTY   (needs RoR<=5%, return>=10%/yr, maxDD<=10%, 0 breaches)
+==========================================================================================================================
+  win   H  rule    floor  f min (10%/yr)  f max (naive)  f max (ch23)  f max (ours)    window
+   z7   6     A     4.5%           0.220          0.140         0.100         0.010     EMPTY
+   z7   6     B     3.6%           0.150          0.110         0.070         0.020     EMPTY
+   z7   6     C     2.6%           0.140          0.120         0.090         0.040     EMPTY
+   z7  12     A     7.8%           0.330          0.100         0.160           nan     EMPTY
+   z7  12     B     1.6%           0.140          0.110         0.150         0.060     EMPTY
+   z7  12     C     2.6%           0.150          0.100         0.140         0.040     EMPTY
+   d1   6     A    10.1%           0.270          0.100         0.010           nan     EMPTY
+   d1   6     B     5.5%           0.180          0.100         0.050           nan     EMPTY
+   d1   6     C    20.6%           0.350          0.050           nan           nan     EMPTY
+   d1  12     A    13.4%           0.380          0.070         0.100           nan     EMPTY
+   d1  12     B    13.9%           0.280          0.050         0.030           nan     EMPTY
+   d1  12     C    11.5%           0.260          0.060         0.070           nan     EMPTY
+
+==========================================================================================================================
+INVERTING THE QUESTION — what ruin tolerance buys FTMO's 10%/yr?
+==========================================================================================================================
+  win   H  rule   f for 10%/yr   RoR there (ours)    floor                   reading
+   z7   6     A          0.220              23.4%     4.5%             material risk
+   z7   6     B          0.150              19.9%     3.6%             material risk
+   z7   6     C          0.140              15.9%     2.6%             material risk
+   z7  12     A          0.330              44.3%     7.7%              heavy gamble
+   z7  12     B          0.140              15.0%     1.6%             material risk
+   z7  12     C          0.150              19.9%     2.5%             material risk
+   d1   6     A          0.270              41.7%    10.1%              heavy gamble
+   d1   6     B          0.180              27.6%     5.4%              heavy gamble
+   d1   6     C          0.350              65.3%    20.8%        coin flip or worse
+   d1  12     A          0.380              60.5%    13.5%        coin flip or worse
+   d1  12     B          0.280              57.2%    13.9%        coin flip or worse
+   d1  12     C          0.260              52.5%    11.4%        coin flip or worse
+
+==========================================================================================================================
+AND IT IS WORSE THAN ANY NUMBER ABOVE (ch22 key concept):
+  'Maintaining a bankroll at a given level will not provide insulation from risk of ruin;
+   if we have a bankroll N and we take all the money above N out of the bankroll on a
+   regular basis, our risk of ruin is 100%.'
+  FTMO pays profit out and resets the balance. Every figure above assumes the account is
+  allowed to COMPOUND. Under a payout-and-reset policy the correct answer is 100%.
+
+==========================================================================================================================
+--- pre-committed decision rule ---
+  rules with a non-empty fundable window under UNCERTAINTY: 0 of 12
+  lowest achievable RoR for ANY rule at ANY size (the floor) . 1.6%
+  VERDICT: NOT FUNDABLE — uncertainty closes the window further
+==========================================================================================================================
+[figure rendered inline]
+[plot] plots\cell_17_ruin_under_uncertainty.png
+'plots\\cell_17_ruin_under_uncertainty.png'

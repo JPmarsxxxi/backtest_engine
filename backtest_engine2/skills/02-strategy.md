@@ -338,7 +338,9 @@ This is also why **all hyperparameters belong in `__init__`**, not as class attr
 
 ## 10. `generate_weights_batch` — vectorized fast-path
 
-Optional. Used by `run_batch` (Monte Carlo simulation, `10-simulation.md §6`).
+Optional. Used by `backtest.engine.batch.run_batch` (the vectorized fast path over generated paths,
+`10-simulation.md §5`). Monte Carlo nulls on a strategy's book use `mc_generators.MonteCarloEngine` and need no
+batch method (`10-simulation.md §6`).
 
 ```python
 def generate_weights_batch(self, view, t):
